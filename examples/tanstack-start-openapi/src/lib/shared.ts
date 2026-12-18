@@ -6,5 +6,5 @@ export const docsImageRoute = '/og/docs';
 export const gitConfig = {
   user: 'kumo-group',
   repo: 'kumodocs',
-  branch: 'main',
+  branch: 'master',
 };
