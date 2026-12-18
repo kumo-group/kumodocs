@@ -11,7 +11,7 @@ description: 自動產生的型別表格
 
 /**
 * Markdown syntax like links, `code` are supported.
-* See https://fumadocs.dev/docs/ui/components/type-table
+* See https://dev.kumose.cc/docs/ui/components/type-table
 **/
 name: boolean | null;
 
@@ -45,20 +45,20 @@ options?: Partial<{ a: unknown }>;
 ## 使用方式 [#usage]
 
 ```npm
-npm i fumadocs-typescript
+npm i kumodocs-typescript
 ```
 
 初始化 TypeScript 編譯器，並將其加入為 MDX 元件。
 
 ```tsx title="components/mdx.tsx"
-import defaultComponents from 'fumadocs-ui/mdx';
+import defaultComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
-import { createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
-import { AutoTypeTable, type AutoTypeTableProps } from 'fumadocs-typescript/ui';
+import { createGenerator, createFileSystemGeneratorCache } from 'kumodocs-typescript';
+import { AutoTypeTable, type AutoTypeTableProps } from 'kumodocs-typescript/ui';
 
 const generator = createGenerator({
   // 設定快取，在 Vercel 等 serverless 平台上必須設定
-  cache: createFileSystemGeneratorCache('.next/fumadocs-typescript'),
+  cache: createFileSystemGeneratorCache('.next/kumodocs-typescript'),
 });
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -141,7 +141,7 @@ export interface MyInterface {
 您可以透過 [`createGenerator()`](/docs/markdown/typescript) 變更編譯器設定。
 
 ```ts
-import { createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
+import { createGenerator, createFileSystemGeneratorCache } from 'kumodocs-typescript';
 
 const generator = createGenerator({
   tsconfigPath: './tsconfig.json',

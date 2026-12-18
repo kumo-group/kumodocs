@@ -8,35 +8,35 @@ staticParams:
 
 <Callout type="warn">Python のサポートは実験的な機能です。</Callout>
 
-`fumadocs-python` は、Python パッケージのソースコードと docstring からドキュメントを生成し、モジュールとクラスごとにページを作成します。Python コマンドでパッケージの情報を JSON ファイルに収集し、そのファイルをコンテンツソースとして読み込むか、MDX ファイルに変換して利用します。
+`kumodocs-python` は、Python パッケージのソースコードと docstring からドキュメントを生成し、モジュールとクラスごとにページを作成します。Python コマンドでパッケージの情報を JSON ファイルに収集し、そのファイルをコンテンツソースとして読み込むか、MDX ファイルに変換して利用します。
 
 ## セットアップ [#setup]
 
 ```package-install
-fumadocs-python
+kumodocs-python
 ```
 
 Python のコマンドで JSON ファイルを生成します。
 
 ```bash
 # パッケージの Python 環境にインストールします
-pip install ./node_modules/fumadocs-python
+pip install ./node_modules/kumodocs-python
 
 # httpx.json を書き出します。`--dir` で出力ディレクトリを変更できます
-fumapy-generate httpx
+kumopy-generate httpx
 
 # Google スタイルの代わりに NumPy または Sphinx スタイルで docstring のセクションをパースします
-fumapy-generate httpx --docstring-style numpy
+kumopy-generate httpx --docstring-style numpy
 ```
 
 コンポーネントのスタイルを追加します。
 
 ```css title="Tailwind CSS"
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 /* [!code ++] */
-@import 'fumadocs-python/preset.css';
+@import 'kumodocs-python/preset.css';
 ```
 
 ## コンテンツソース [#content-source]
@@ -44,8 +44,8 @@ fumapy-generate httpx --docstring-style numpy
 JSON ファイルからソースを作成し、`loader()` に渡します。
 
 ```ts title="lib/source.ts"
-import { loader } from 'fumadocs-core/source';
-import { createPython } from 'fumadocs-python';
+import { loader } from 'kumodocs-core/source';
+import { createPython } from 'kumodocs-python';
 
 const python = createPython({
   file: './httpx.json',
@@ -67,7 +67,7 @@ export const source = loader(await python.staticSource(), {
   ```tsx title="app/docs/[[...slug]]/page.tsx"
   import { source } from '@/lib/source';
   import { notFound } from 'next/navigation';
-  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 
   export default async function Page({ params }: PageProps<'/docs/[[...slug]]'>) {
     const page = source.getPage((await params).slug);
@@ -91,7 +91,7 @@ export const source = loader(await python.staticSource(), {
   ```tsx title="src/pages/docs/[...slugs].tsx"
   import type { PageProps } from 'waku/router';
   import { unstable_notFound } from 'waku/router/server';
-  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
   import { source } from '@/lib/source';
 
   export default async function Page({ slugs }: PageProps<'/docs/[...slugs]'>) {
@@ -124,7 +124,7 @@ export const source = loader(await python.staticSource(), {
 docstring は Markdown であるため、remark や rehype のプラグインをそのまま適用できます。
 
 ```ts title="lib/source.ts"
-import { createPython } from 'fumadocs-python';
+import { createPython } from 'kumodocs-python';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
@@ -147,7 +147,7 @@ const python = createPython({
 `staticSource()` はJSONファイルを一度だけ読み込みます。サーバーを再起動せずに、再生成されたファイルを読み込むには、`dynamicSource()` と `dynamicLoader()` を組み合わせて使用します。
 
 ```ts title="lib/source.ts"
-import { dynamicLoader } from 'fumadocs-core/source';
+import { dynamicLoader } from 'kumodocs-core/source';
 
 const pythonLoader = dynamicLoader(python.dynamicSource(), {
   baseUrl: '/docs',
@@ -167,7 +167,7 @@ export function getSource() {
 
 ```js tab="scripts/generate-docs.mjs"
 import * as fs from 'node:fs/promises';
-import * as Python from 'fumadocs-python';
+import * as Python from 'kumodocs-python';
 
 const content = JSON.parse(await fs.readFile('./httpx.json', 'utf-8'));
 // 削除済みモジュールのページを取り除く
@@ -177,9 +177,9 @@ await Python.write(Python.convert(content, { baseUrl: '/docs' }), 'content/docs'
 ```
 
 ```tsx tab="components/mdx.tsx"
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
-import * as Python from 'fumadocs-python/components';
+import * as Python from 'kumodocs-python/components';
 
 const { createPythonComponents, ...PythonComponents } = Python;
 

@@ -16,7 +16,7 @@ export default defineConfig({
   platform: 'neutral',
   exports: true,
   deps: {
-    onlyBundle: ['@fumadocs/vite'],
+    onlyBundle: ['@kumodocs/vite'],
     neverBundle: ['webpack', 'bun', /^node:/],
   },
 });

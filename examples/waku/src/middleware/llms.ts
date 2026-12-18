@@ -1,5 +1,5 @@
 import type { MiddlewareHandler } from 'hono';
-import { isMarkdownPreferred } from 'fumadocs-core/negotiation';
+import { isMarkdownPreferred } from 'kumodocs-core/negotiation';
 import { docsLlms } from '@/lib/source';
 
 /** serve the files of `docsLlms` at their paths, and docs pages as Markdown to clients that prefer it */

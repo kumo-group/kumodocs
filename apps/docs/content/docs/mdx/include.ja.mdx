@@ -5,7 +5,7 @@ description: 他のファイルのコンテンツを再利用します。
 
 ## 使い方 [#usage]
 
-Fumadocs MDX では、unified と Sätteri のどちらを使用する場合でも、[Remark Include](/docs/headless/mdx/remark-include) が常に有効になっています。
+Kumodocs MDX では、unified と Sätteri のどちらを使用する場合でも、[Remark Include](/docs/headless/mdx/remark-include) が常に有効になっています。
 
 ### コンテンツ [#content]
 
@@ -28,7 +28,7 @@ Fumadocs MDX では、unified と Sätteri のどちらを使用する場合で�
   Sätteri はデフォルトでディレクティブを解析します。unified を使用する場合は、remark プラグインの `remark-directive` を追加してください。
 
   ```ts title="source.config.ts"
-  import { defineConfig } from 'fumadocs-mdx/config';
+  import { defineConfig } from 'kumodocs-mdx/config';
   import remarkDirective from 'remark-directive';
 
   export default defineConfig({

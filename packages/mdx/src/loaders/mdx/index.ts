@@ -1,4 +1,4 @@
-import { frontmatter } from 'fumadocs-core/content/md/frontmatter';
+import { frontmatter } from 'kumodocs-core/content/md/frontmatter';
 import type { Loader, LoaderInput, LoaderOutput } from '@/loaders/adapter';
 import { z } from 'zod';
 import type { DocCollectionItem } from '@/macro/eval';
@@ -7,7 +7,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import type { ConfigLoader } from '@/loaders/config';
 import { cached, type CompilerOptions, type Core, type Dependencies } from '@/core';
-import { isDynamicPath } from 'fumadocs-core/source';
+import { isDynamicPath } from 'kumodocs-core/source';
 import { compileCode, frontmatterCode, frontmatterValue, valueCode } from '@/loaders/mdx/code';
 import { resolveLastModified } from '@/loaders/mdx/last-modified';
 import { slash } from '@/utils/codegen';

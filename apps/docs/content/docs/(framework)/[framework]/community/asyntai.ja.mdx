@@ -9,7 +9,7 @@ staticParams:
 
 読者が必要なページを見つけられなかったり、検索ボックスでは解決できない疑問を抱えていたりすることはよくあります。その結果、読者はサイトを離れるか、サポートチケットを作成することになります。
 
-[Asyntai](https://asyntai.com/documentation/integrations/nextjs/) を使うと、Fumadocs サイトに AI チャットアシスタントを追加できます。公開済みのページを読み取り、その内容をもとに80以上の言語で読者の質問に回答します。[`nextjs-ai-chatbot`](https://www.npmjs.com/package/nextjs-ai-chatbot) パッケージを使えば、コンポーネントを1つ追加するだけでチャットウィジェットを導入できます。無料プランも用意されています。
+[Asyntai](https://asyntai.com/documentation/integrations/nextjs/) を使うと、Kumodocs サイトに AI チャットアシスタントを追加できます。公開済みのページを読み取り、その内容をもとに80以上の言語で読者の質問に回答します。[`nextjs-ai-chatbot`](https://www.npmjs.com/package/nextjs-ai-chatbot) パッケージを使えば、コンポーネントを1つ追加するだけでチャットウィジェットを導入できます。無料プランも用意されています。
 
 ## セットアップ [#setup]
 
@@ -26,7 +26,7 @@ nextjs-ai-chatbot
 ルートレイアウトの `<body>` の末尾に `<AsyntaiChatbot />` を配置します。このコンポーネントはサーバーコンポーネント内でも使用できます。レイアウトのその他の部分は変更する必要はありません。
 
 ```tsx title="app/layout.tsx"
-import { RootProvider } from 'fumadocs-ui/provider/next';
+import { RootProvider } from 'kumodocs-ui/provider/next';
 import { AsyntaiChatbot } from 'nextjs-ai-chatbot';
 import type { ReactNode } from 'react';
 
@@ -42,7 +42,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 }
 ```
 
-ウィジェットはページの `load` イベントの後に読み込まれるため、ドキュメントは常に先にレンダリングされます。Fumadocs はページ全体を再読み込みせずにページを切り替えるため、読者がドキュメント内を移動している間もチャットは画面に表示されたままです。
+ウィジェットはページの `load` イベントの後に読み込まれるため、ドキュメントは常に先にレンダリングされます。Kumodocs はページ全体を再読み込みせずにページを切り替えるため、読者がドキュメント内を移動している間もチャットは画面に表示されたままです。
 
 ### 3. ダッシュボードにドキュメントを追加する [#add-your-docs-in-the-dashboard]
 

@@ -5,7 +5,7 @@ description: 重複使用其他檔案的內容。
 
 ## 使用方式 [#usage]
 
-無論使用 unified 或 Sätteri，Fumadocs MDX 都會預設啟用 [Remark 引入](/docs/headless/mdx/remark-include)。
+無論使用 unified 或 Sätteri，Kumodocs MDX 都會預設啟用 [Remark 引入](/docs/headless/mdx/remark-include)。
 
 ### 內容 [#content]
 
@@ -28,7 +28,7 @@ description: 重複使用其他檔案的內容。
   Sätteri 預設會解析指令；若使用 unified，請加入 `remark-directive` 這個 remark 外掛：
 
   ```ts title="source.config.ts"
-  import { defineConfig } from 'fumadocs-mdx/config';
+  import { defineConfig } from 'kumodocs-mdx/config';
   import remarkDirective from 'remark-directive';
 
   export default defineConfig({

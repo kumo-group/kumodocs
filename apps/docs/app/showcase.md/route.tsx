@@ -1,4 +1,4 @@
-import { renderRoute } from 'fumadocs-core/server';
+import { renderRoute } from 'kumodocs-core/server';
 import Page from '@/app/[lang]/(landing)/showcase/page';
 
 export const dynamic = 'force-static';

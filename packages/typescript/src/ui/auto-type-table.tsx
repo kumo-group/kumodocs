@@ -1,13 +1,13 @@
-import { type ParameterNode, type TypeNode, TypeTable } from 'fumadocs-ui/components/type-table';
-import { toJsx } from 'fumadocs-core/utils/hast-to-jsx';
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import { type ParameterNode, type TypeNode, TypeTable } from 'kumodocs-ui/components/type-table';
+import { toJsx } from 'kumodocs-core/utils/hast-to-jsx';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 import type { ComponentProps, ReactNode } from 'react';
 import { type BaseTypeTableProps, type GenerateTypeTableOptions } from '@/lib/type-table';
 import { type Generator } from '@/lib/base';
 import type { Nodes } from 'hast';
 import { parseTags } from '@/lib/parse-tags';
 import { markdownRenderer } from '@/markdown';
-import type { Highlighter } from 'fumadocs-core/highlight';
+import type { Highlighter } from 'kumodocs-core/highlight';
 
 export interface AutoTypeTableProps extends BaseTypeTableProps, ComponentProps<'div'> {
   generator: Generator;

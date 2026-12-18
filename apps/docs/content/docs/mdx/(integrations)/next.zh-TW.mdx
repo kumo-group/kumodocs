@@ -1,24 +1,24 @@
 ---
 title: Next.js
-description: 在 Next.js 中使用 Fumadocs MDX
+description: 在 Next.js 中使用 Kumodocs MDX
 ---
 
 ## 設定 [#setup]
 
-為您的 Next.js 應用程式設定 Fumadocs MDX。
+為您的 Next.js 應用程式設定 Kumodocs MDX。
 
 <section id="setup-section">
   <div className="fd-steps [&_h3]:fd-step">
     ### 安裝 [#installation]
 
     ```npm
-    npm i fumadocs-mdx fumadocs-core @types/mdx
+    npm i kumodocs-mdx kumodocs-core @types/mdx
     ```
 
     將外掛加入 Next.js 設定檔：
 
     ```js title="next.config.mjs"
-    import { createMDX } from 'fumadocs-mdx/next';
+    import { createMDX } from 'kumodocs-mdx/next';
 
     /** @type {import('next').NextConfig} */
     const config = {
@@ -33,24 +33,24 @@ description: 在 Next.js 中使用 Fumadocs MDX
     ```
 
     <Callout title="僅支援 ESM" type="warn">
-      Fumadocs MDX 僅支援 ESM，建議使用 `next.config.mjs`，以確保 ESM 能正確解析。
+      Kumodocs MDX 僅支援 ESM，建議使用 `next.config.mjs`，以確保 ESM 能正確解析。
 
       若使用 TypeScript 設定檔，則需搭配 Node.js 原生 TypeScript 解析器，詳情請參閱 [Next.js 文件](https://nextjs.org/docs/app/api-reference/config/typescript#using-nodejs-native-typescript-resolver-for-nextconfigts)。
     </Callout>
 
-    ### 與 Fumadocs 整合 [#integrate-with-fumadocs]
+    ### 與 Kumodocs 整合 [#integrate-with-kumodocs]
 
     建立 `lib/source.ts` 檔案：
 
     ```ts title="lib/source.ts"
-    import { defineDocs } from 'fumadocs-mdx/macro';
-    import { loader } from 'fumadocs-core/source';
+    import { defineDocs } from 'kumodocs-mdx/macro';
+    import { loader } from 'kumodocs-core/source';
 
     const docs = defineDocs({
       dir: 'content/docs',
     });
 
-    export const source = loader(docs.toFumadocsSource(), {
+    export const source = loader(docs.toKumodocsSource(), {
       baseUrl: '/docs',
     });
     ```
@@ -65,7 +65,7 @@ description: 在 Next.js 中使用 Fumadocs MDX
 
 <Cards>
   <Card title="Macro API" href="/docs/mdx/macro">
-    使用 `fumadocs-mdx/macro` 在應用程式模組中定義集合。
+    使用 `kumodocs-mdx/macro` 在應用程式模組中定義集合。
   </Card>
 
   <Card title="集合" href="/docs/mdx/collections">

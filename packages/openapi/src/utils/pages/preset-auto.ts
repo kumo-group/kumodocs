@@ -1,4 +1,4 @@
-import { PathUtils } from 'fumadocs-core/source';
+import { PathUtils } from 'kumodocs-core/source';
 import type {
   OperationOutput,
   OutputEntry,
@@ -9,7 +9,7 @@ import type {
   WebhookOutput,
 } from '@/utils/pages/builder';
 import type { DistributiveOmit, TagObject } from '@/types';
-import { dereference } from '@fumadocs/json-schema';
+import { dereference } from '@kumodocs/json-schema';
 import { getTagDisplayName } from '@/utils/schema';
 
 interface OperationConfig extends BaseConfig {
@@ -82,8 +82,8 @@ interface NameFnOptions {
   /**
    * The version of algorithm used to generate file paths.
    *
-   * v1: Fumadocs OpenAPI v8
-   * v2: Fumadocs OpenAPI v9
+   * v1: Kumodocs OpenAPI v8
+   * v2: Kumodocs OpenAPI v9
    *
    * @defaultValue v2
    */
@@ -190,7 +190,7 @@ export function createAutoPreset(options: SchemaToPagesOptions): PagesBuilderCon
         if (!warnedUntagged) {
           warnedUntagged = true;
           console.warn(
-            '[Fumadocs OpenAPI] found operations without tags, they will be grouped under "unknown".',
+            '[Kumodocs OpenAPI] found operations without tags, they will be grouped under "unknown".',
           );
         }
         return ['unknown'];

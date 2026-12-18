@@ -1,4 +1,4 @@
-import { asMarkdown } from 'fumadocs-core/server';
+import { asMarkdown } from 'kumodocs-core/server';
 import { cn } from '@/lib/cn';
 import { fetchContributors } from '@/lib/get-contributors';
 import { owner, repo } from '@/lib/github';

@@ -1,8 +1,8 @@
 'use client';
-import type * as PageTree from 'fumadocs-core/page-tree';
+import type * as PageTree from 'kumodocs-core/page-tree';
 import { type IconItemType, isLinkItemActive, type LinkItemType } from '@/layouts/shared';
 import { useTreeContext, useTreePath } from '@/contexts/tree';
-import Link from 'fumadocs-core/link';
+import Link from 'kumodocs-core/link';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import {
   cloneElement,
@@ -23,11 +23,11 @@ import {
   SidebarIcon,
   XIcon,
 } from 'lucide-react';
-import { useOnChange } from 'fumadocs-core/utils/use-on-change';
+import { useOnChange } from 'kumodocs-core/utils/use-on-change';
 import { cn } from '@/utils/cn';
 import * as ScrollArea from '@radix-ui/react-scroll-area';
 import { buttonVariants } from '@/components/ui/button';
-import { usePathname } from 'fumadocs-core/framework';
+import { usePathname } from 'kumodocs-core/framework';
 import { useTranslations } from '@fuma-translate/react';
 import {
   SidebarDrawerContent,

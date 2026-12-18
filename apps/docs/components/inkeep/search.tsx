@@ -3,11 +3,11 @@ import type { ReactNode } from 'react';
 import { useChat } from '@ai-sdk/react';
 import { DefaultChatTransport } from 'ai';
 import type { z } from 'zod';
-import { AIChatProvider, AIChatSources } from '@fumadocs/ai-chat';
+import { AIChatProvider, AIChatSources } from '@kumodocs/ai-chat';
 import type { ProvideLinksToolSchema } from '@/lib/inkeep/inkeep-qa-schema';
 import type { InkeepUIMessage } from '@/lib/inkeep/route';
 
-export { AIChatPanel, AIChatTrigger, useAIChat } from '@fumadocs/ai-chat';
+export { AIChatPanel, AIChatTrigger, useAIChat } from '@kumodocs/ai-chat';
 
 export function AIChat({ children }: { children: ReactNode }) {
   const chat = useChat<InkeepUIMessage>({

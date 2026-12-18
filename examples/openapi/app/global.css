@@ -1,7 +1,7 @@
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/solar.css';
-@import 'fumadocs-ui/css/preset.css';
-@import 'fumadocs-openapi/css/preset.css';
+@import 'kumodocs-ui/css/solar.css';
+@import 'kumodocs-ui/css/preset.css';
+@import 'kumodocs-openapi/css/preset.css';
 
 html {
   scrollbar-gutter: stable;

@@ -7,8 +7,8 @@ import {
   type PageFeedback,
 } from '@/components/feedback/schema';
 
-export const repo = 'fumadocs';
-export const owner = 'fuma-nama';
+export const repo = 'kumodocs';
+export const owner = 'kumo-group';
 export const DocsCategory = 'Docs Feedback';
 
 let instance: Octokit | undefined;

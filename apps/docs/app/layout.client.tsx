@@ -19,7 +19,7 @@ export function useMode(): string | undefined {
   if (Array.isArray(slug)) return getSection(slug[0]);
 }
 
-export function FumadocsIcon(props: React.SVGProps<SVGSVGElement>) {
+export function KumodocsIcon(props: React.SVGProps<SVGSVGElement>) {
   const id = useId();
   return (
     <svg width="80" height="80" viewBox="0 0 180 180" {...props}>
@@ -45,13 +45,13 @@ export function Logo() {
   return (
     <>
       <Image
-        alt="Fumadocs"
+        alt="Kumodocs"
         src={LogoImage}
         sizes="100px"
         className="hidden w-22 in-[.uwu]:block"
-        aria-label="Fumadocs"
+        aria-label="Kumodocs"
       />
-      <FumadocsIcon className="size-5 in-[.uwu]:hidden" />
+      <KumodocsIcon className="size-5 in-[.uwu]:hidden" />
     </>
   );
 }
@@ -61,7 +61,7 @@ export function NavTitle({ href = '/', ...props }: ComponentProps<'a'>) {
   return (
     <Link href={href} prefetch={false} {...props}>
       <Logo />
-      <span className="font-medium in-[.uwu]:hidden">Fumadocs</span>
+      <span className="font-medium in-[.uwu]:hidden">Kumodocs</span>
     </Link>
   );
 }

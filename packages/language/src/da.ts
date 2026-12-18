@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Dansk',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'Spørg AI',
   'Back to Home(404 not found page)': 'Tilbage til forsiden',
   'Choose a language(language switcher)': 'Vælg et sprog',
@@ -164,7 +164,7 @@ const translations = {
   'Variables(playground server select)': 'Variabler',
   '{count} items(playground)': '{count} elementer',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     "Føj dette til de tilladte omdirigerings-URI'er i Deres OAuth-applikation.",
   'Authenticate using username and password.(OAuth dialog)':
@@ -261,7 +261,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'De får en kode, som skal indtastes på bekræftelsessiden.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API-nøgle',
   'Address Parameters(operation page)': 'Adresseparametre',
   'Asymmetric encryption(security scheme)': 'Asymmetrisk kryptering',
@@ -343,7 +343,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} sender disse meddelelser til Dem',
   '{length} bytes(playground)': '{length} byte',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '+{count} flere',
   'Argument of(type page)': 'Argument til',
   'Arguments(graphql schema ui)': 'Argumenter',
@@ -402,7 +402,7 @@ const translations = {
   'Variables(operation page)': 'Variabler',
   'Waiting for events.(graphql playground)': 'Venter på hændelser.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 element',
   'Add Item(story arguments form)': 'Tilføj element',
   'Back(story controls)': 'Tilbage',
@@ -425,7 +425,7 @@ const translations = {
   'Variant(story controls)': 'Variant',
   '{count} items(story arguments form)': '{count} elementer',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 resultat',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Svarene kommer fra dokumentationen. AI kan begå fejl.',

@@ -5,14 +5,14 @@ description: 提供 GraphQL 頁面的狀態與邏輯，不含 UI。
 
 ## 概覽 [#overview]
 
-除了 `@fumadocs/graphql/ui` 之外，其餘部分皆為無頭式。
+除了 `@kumodocs/graphql/ui` 之外，其餘部分皆為無頭式。
 
 | 路徑                             | 模組                                      |
 | ------------------------------ | --------------------------------------- |
-| `@fumadocs/graphql`            | 頁面：由 SDL 建構的 schema、交叉連結，以及您的元件         |
-| `@fumadocs/graphql/operation`  | 單一 operation：其欄位、標題、指示詞 (directive) 與範例 |
-| `@fumadocs/graphql/type-docs`  | 具名型別：其種類、指示詞 (directive) 、關聯與使用位置       |
-| `@fumadocs/graphql/playground` | 互動測試區的狀態，以及傳送 operation 與訂閱             |
+| `@kumodocs/graphql`            | 頁面：由 SDL 建構的 schema、交叉連結，以及您的元件         |
+| `@kumodocs/graphql/operation`  | 單一 operation：其欄位、標題、指示詞 (directive) 與範例 |
+| `@kumodocs/graphql/type-docs`  | 具名型別：其種類、指示詞 (directive) 、關聯與使用位置       |
+| `@kumodocs/graphql/playground` | 互動測試區的狀態，以及傳送 operation 與訂閱             |
 
 ## 頁面 [#page]
 
@@ -20,7 +20,7 @@ description: 提供 GraphQL 頁面的狀態與邏輯，不含 UI。
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { type CodeBlockProps, createGraphQLRenderer } from '@fumadocs/graphql';
+import { type CodeBlockProps, createGraphQLRenderer } from '@kumodocs/graphql';
 import { Operation } from '@/components/my-operation';
 import { TypeDocs } from '@/components/my-type';
 
@@ -72,12 +72,12 @@ export const GraphQLPage = createGraphQLRenderer({
 
 ```tsx title="components/my-operation.tsx"
 'use client';
-import { useComponents } from '@fumadocs/graphql';
+import { useComponents } from '@kumodocs/graphql';
 import {
   OperationProvider,
   type PageOperationProps,
   useOperation,
-} from '@fumadocs/graphql/operation';
+} from '@kumodocs/graphql/operation';
 
 export function Operation({ kind, name }: PageOperationProps) {
   return (
@@ -125,8 +125,8 @@ function Content() {
 
 ```tsx title="components/my-type.tsx"
 'use client';
-import { useComponents } from '@fumadocs/graphql';
-import { type PageTypeProps, TypeProvider, useNamedType } from '@fumadocs/graphql/type-docs';
+import { useComponents } from '@kumodocs/graphql';
+import { type PageTypeProps, TypeProvider, useNamedType } from '@kumodocs/graphql/type-docs';
 
 export function TypeDocs({ name }: PageTypeProps) {
   return (
@@ -175,8 +175,8 @@ function Content() {
 ```tsx title="components/my-playground.tsx"
 'use client';
 import { StfProvider, useFieldValue } from '@fumari/stf';
-import { useOperation } from '@fumadocs/graphql/operation';
-import { usePlayground } from '@fumadocs/graphql/playground';
+import { useOperation } from '@kumodocs/graphql/operation';
+import { usePlayground } from '@kumodocs/graphql/playground';
 
 export function MyPlayground() {
   const { field } = useOperation();
@@ -228,7 +228,7 @@ function Variable({ name }: { name: string }) {
 `subscribeGraphQL()` 會依 URL scheme 選擇通訊協定，與 [`subscriptionUrl`](/docs/integrations/graphql/api-page#subscriptions) 的規則相同。
 
 ```ts
-import { subscribeGraphQL } from '@fumadocs/graphql/playground';
+import { subscribeGraphQL } from '@kumodocs/graphql/playground';
 
 const stop = subscribeGraphQL(
   {

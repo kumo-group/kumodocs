@@ -1,5 +1,5 @@
-import type * as PageTree from 'fumadocs-core/page-tree';
-import { flattenTree } from 'fumadocs-core/page-tree';
+import type * as PageTree from 'kumodocs-core/page-tree';
+import { flattenTree } from 'kumodocs-core/page-tree';
 
 /**
  * Get pages in the order they appear in the page tree (navigation order).

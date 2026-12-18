@@ -8,7 +8,7 @@ description: 讓 AI 代理能夠讀取您的文件，並加入 AI 聊天功能�
 以 Markdown 格式將您的文件提供給 AI 代理：
 
 ```package-install
-npx @fumadocs/cli feature llms
+npx @kumodocs/cli feature llms
 ```
 
 接著，您的網站會提供：
@@ -20,7 +20,7 @@ npx @fumadocs/cli feature llms
 CLI 會在 `lib/source.ts` 中加入 `docsLlms`，用來算繪這些檔案：
 
 ```ts title="lib/source.ts"
-import { llms } from 'fumadocs-core/source';
+import { llms } from 'kumodocs-core/source';
 
 export const docsLlms = llms(source, {
   // 頁面的 Markdown
@@ -66,7 +66,7 @@ export const docsLlms = llms(source, {
   將它們加入您的文件頁面：
 
   ```tsx
-  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'kumodocs-ui/layouts/docs/page';
 
   // 使用靜態匯出時改為 `/llms.mdx${page.url}.md`
   const markdownUrl = `${page.url}.md`;
@@ -85,7 +85,7 @@ export const docsLlms = llms(source, {
   將它們加入您的文件頁面：
 
   ```tsx
-  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'kumodocs-ui/layouts/docs/page';
 
   // 靜態部署時同樣可提供此路徑
   const markdownUrl = `/llms.mdx${page.url}.md`;
@@ -104,7 +104,7 @@ export const docsLlms = llms(source, {
   從載入器回傳 Markdown URL，並將它們加入您的文件頁面：
 
   ```tsx
-  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'kumodocs-ui/layouts/docs/page';
 
   // 在載入器中
   return {
@@ -127,7 +127,7 @@ export const docsLlms = llms(source, {
   從載入器回傳 Markdown URL，並將它們加入您的文件頁面：
 
   ```tsx
-  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'kumodocs-ui/layouts/docs/page';
 
   // 在載入器中
   return {
@@ -160,7 +160,7 @@ export const docsLlms = llms(source, {
   ```
 
   ```tsx tab="src/components/docs.tsx"
-  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'kumodocs-ui/layouts/docs/page';
 
   <div className="flex flex-row gap-2 items-center border-b pt-2 pb-6">
     <MarkdownCopyButton markdownUrl={markdownUrl} />
@@ -180,7 +180,7 @@ export const docsLlms = llms(source, {
 
   ```ts title="proxy.ts"
   import { NextRequest, NextResponse } from 'next/server';
-  import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
+  import { isMarkdownPreferred, rewritePath } from 'kumodocs-core/negotiation';
 
   const { rewrite: rewriteDocs } = rewritePath('/docs{/*path}', '/llms.mdx/docs{/*path}.md');
 
@@ -209,7 +209,7 @@ export const docsLlms = llms(source, {
   ```ts title="src/start.ts"
   import { createMiddleware, createStart } from '@tanstack/react-start';
   import { redirect } from '@tanstack/react-router';
-  import { isMarkdownPreferred } from 'fumadocs-core/negotiation';
+  import { isMarkdownPreferred } from 'kumodocs-core/negotiation';
 
   const llmMiddleware = createMiddleware().server(({ next, request }) => {
     const url = new URL(request.url);
@@ -254,7 +254,7 @@ export const docsLlms = llms(source, {
 
   ```ts title="react-router.config.ts"
   import type { Config } from '@react-router/dev/config';
-  import { fumadocsMdx } from 'fumadocs-mdx/vite';
+  import { kumodocsMdx } from 'kumodocs-mdx/vite';
   import { runnerImport } from 'vite';
 
   export default {
@@ -264,7 +264,7 @@ export const docsLlms = llms(source, {
       // 載入設定檔時不會套用您的 Vite 外掛
       const { docsLlms } = (
         await runnerImport<typeof import('./app/lib/source')>('./app/lib/source.ts', {
-          plugins: [fumadocsMdx()],
+          plugins: [kumodocsMdx()],
           resolve: { tsconfigPaths: true },
         })
       ).module;
@@ -282,13 +282,13 @@ export const docsLlms = llms(source, {
 
   ```ts title="vite.config.ts"
   import { defineConfig, runnerImport } from 'vite';
-  import { fumadocsMdx } from 'fumadocs-mdx/vite';
+  import { kumodocsMdx } from 'kumodocs-mdx/vite';
   import { nitro } from 'nitro/vite';
 
   // 載入此設定時，不會套用您的 Vite 外掛
   const { docsLlms } = (
     await runnerImport<typeof import('./src/lib/source')>('./src/lib/source.ts', {
-      plugins: [fumadocsMdx()],
+      plugins: [kumodocsMdx()],
       resolve: { tsconfigPaths: true },
     })
   ).module;
@@ -309,7 +309,7 @@ export const docsLlms = llms(source, {
 透過 [MCP](https://modelcontextprotocol.io) 伺服器，讓 AI 代理列出、搜尋及閱讀您的文件：
 
 ```package-install
-npx @fumadocs/cli feature mcp
+npx @kumodocs/cli feature mcp
 ```
 
 <show when={props.framework === 'astro'}>
@@ -326,7 +326,7 @@ npx @fumadocs/cli feature mcp
 }
 ```
 
-若要自訂這些工具，請參閱 [`fumadocs-core/mcp`](/docs/headless/utils/mcp)。
+若要自訂這些工具，請參閱 [`kumodocs-core/mcp`](/docs/headless/utils/mcp)。
 
 ## WebMCP [#webmcp]
 
@@ -338,7 +338,7 @@ npx @fumadocs/cli feature mcp
 WebMCP 為讀者瀏覽器中的 AI 代理提供工具，讓它能搜尋並閱讀您的文件：
 
 ```package-install
-npx @fumadocs/cli feature webmcp
+npx @kumodocs/cli feature webmcp
 ```
 
 在 `<RootProvider />` 內算繪產生出的 `WebMCP` 元件。
@@ -350,7 +350,7 @@ npx @fumadocs/cli feature webmcp
 在您的文件版面配置中加入 AI 聊天功能：
 
 ```package-install
-npx @fumadocs/cli feature ai
+npx @kumodocs/cli feature ai
 ```
 
 請選擇一個供應商，並在 `.env.local` 中設定對應的 API 金鑰，例如 OpenRouter 為 `OPENROUTER_API_KEY`。若要改用其他模型，請編輯產生的 `/api/chat` 路由。
@@ -359,7 +359,7 @@ CLI 會將聊天功能加入您的文件版面配置。如果 CLI 找不到您�
 
 ```tsx tab="components/ai/layout.tsx"
 'use client';
-import { DocsLayout as Layout, type DocsLayoutProps } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout as Layout, type DocsLayoutProps } from 'kumodocs-ui/layouts/docs';
 import { AIChat, AIChatPanel, useAIChat } from './search';
 
 export function DocsLayout(props: DocsLayoutProps) {
@@ -384,35 +384,35 @@ function ChatLayout(props: DocsLayoutProps) {
 
 <show when={props.framework === 'next'}>
   ```tsx tab="app/docs/layout.tsx"
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs'; // [!code --]
   import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
   ```
 </show>
 
 <show when={props.framework === 'react-router'}>
   ```tsx tab="app/routes/docs.tsx"
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs'; // [!code --]
   import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
   ```
 </show>
 
 <show when={props.framework === 'tanstack-start'}>
   ```tsx tab="src/routes/docs/$.tsx"
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs'; // [!code --]
   import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
   ```
 </show>
 
 <show when={props.framework === 'waku'}>
   ```tsx tab="src/pages/docs/_layout.tsx"
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs'; // [!code --]
   import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
   ```
 </show>
 
 <show when={props.framework === 'astro'}>
   ```tsx tab="src/components/docs.tsx"
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs'; // [!code --]
   import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
   ```
 </show>

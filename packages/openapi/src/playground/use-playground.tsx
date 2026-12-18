@@ -10,7 +10,7 @@ import {
   type OnUpdateContext,
   type Stf,
 } from '@fumari/stf';
-import type { JsonSchema } from '@fumadocs/json-schema';
+import type { JsonSchema } from '@kumodocs/json-schema';
 import { useExampleRequests, useOperation } from '@/operation';
 import { pathnameFromRequest } from '@/requests/generators';
 import { encodeRequestData } from '@/requests/media/encode';

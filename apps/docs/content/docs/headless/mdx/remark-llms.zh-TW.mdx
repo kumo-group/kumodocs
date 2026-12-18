@@ -6,7 +6,7 @@ description: 匯出文件的 Markdown 內容，供 LLM 使用。
 `remarkLLMs` 外掛會將文件的 Markdown 匯出為 `_markdown`，供 LLM 使用，並保留您原本撰寫的 Markdown。其產生方式請參閱[字串化](/docs/headless/mdx/stringification)。
 
 ```mdx tab="Input"
-import { Callout } from 'fumadocs-ui/components/callout';
+import { Callout } from 'kumodocs-ui/components/callout';
 
 ## Getting Started
 
@@ -19,14 +19,14 @@ import { Callout } from 'fumadocs-ui/components/callout';
 <Callout>Hello **world**.</Callout>
 ```
 
-使用 Fumadocs MDX 時，ESM 會被移除、標題會取得各自的 ID (請參閱 `headingIds`) ，引入的內容也會被展開。
+使用 Kumodocs MDX 時，ESM 會被移除、標題會取得各自的 ID (請參閱 `headingIds`) ，引入的內容也會被展開。
 
 ## 使用方式 [#usage]
 
-`remarkLLMs` 是一個 remark 外掛，Fumadocs MDX 在 unified 與 Sätteri 上皆預設啟用。請將其選項傳入 `includeProcessedMarkdown`：
+`remarkLLMs` 是一個 remark 外掛，Kumodocs MDX 在 unified 與 Sätteri 上皆預設啟用。請將其選項傳入 `includeProcessedMarkdown`：
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',
@@ -68,7 +68,7 @@ public 目錄中的圖片會保留原本的位址。小於 [`build.assetsInlineL
 * `function`：`_markdown` 是一個元件，您可以使用 [`renderToMarkdown()`](/docs/headless/utils/markdown) 將其算繪。Markdown 會依據頁面的 props 產生：[`<show>`](/docs/markdown#show) 中未算繪的內容會被省略，表達式會替換為其值，JSX 元素則會替換為對應的 [Markdown 形式](#jsx-elements)。
 * `string`：`_markdown` 是一個字串。表達式與 JSX 元素會保留為原始文字，而包含 `<show>` 的文件將無法編譯。
 
-在 Fumadocs MDX 與 `@fumadocs/astro` 中，預設值為 `function`，其他情況則為 `string`。自訂內容來源若使用[執行階段輸出](/docs/headless/source-api/source#runtime-outputs)，則會取得 `function`。
+在 Kumodocs MDX 與 `@kumodocs/astro` 中，預設值為 `function`，其他情況則為 `string`。自訂內容來源若使用[執行階段輸出](/docs/headless/source-api/source#runtime-outputs)，則會取得 `function`。
 
 ## JSX 元素 [#jsx-elements]
 
@@ -82,4 +82,4 @@ const page = source.getPage(slugs, { props: { components } });
 
 ## 選項 [#options]
 
-<auto-type-table type="import('fumadocs-core/mdx-plugins/remark-llms').LLMsOptions" />
+<auto-type-table type="import('kumodocs-core/mdx-plugins/remark-llms').LLMsOptions" />

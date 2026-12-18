@@ -5,7 +5,7 @@ import { Head } from './head';
 import { Archive, day, engrave } from './parts';
 import { type Station, Timeline } from './timeline';
 
-const description = 'Release announcements and design notes from Fumadocs.';
+const description = 'Release announcements and design notes from Kumodocs.';
 
 export const metadata = createMetadata({
   title: 'Blog',
@@ -38,7 +38,7 @@ export default function Page() {
   return (
     <div className="pb-(--section)">
       <Head
-        title="Fumadocs Blog"
+        title="Kumodocs Blog"
         description={description}
         posts={posts}
         metrics={[

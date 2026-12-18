@@ -1,5 +1,5 @@
-import type * as PageTree from 'fumadocs-core/page-tree';
-import type { BaseLayoutProps, LinkItemType, NavOptions } from 'fumadocs-ui/layouts/shared';
+import type * as PageTree from 'kumodocs-core/page-tree';
+import type { BaseLayoutProps, LinkItemType, NavOptions } from 'kumodocs-ui/layouts/shared';
 import { Book, LayoutTemplate, Palette, Rocket, Server, Terminal } from 'lucide-react';
 
 /** layout options shared by the previews */
@@ -28,13 +28,13 @@ export function getLayoutOptions<P extends PreviewProps>(base: string, { nav, ..
     links: [
       {
         text: 'Showcase',
-        url: 'https://fumadocs.dev/showcase',
+        url: 'https://dev.kumose.cc/showcase',
         icon: <LayoutTemplate />,
         external: true,
       },
       {
         type: 'icon',
-        url: 'https://github.com/fuma-nama/fumadocs',
+        url: 'https://github.com/fuma-cli',
         label: 'GitHub',
         text: 'GitHub',
         icon: (

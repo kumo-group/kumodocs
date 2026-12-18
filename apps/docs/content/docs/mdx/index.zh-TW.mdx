@@ -1,6 +1,6 @@
 ---
 title: 快速入門
-description: 介紹 Fumadocs 的官方內容來源 Fumadocs MDX。
+description: 介紹 Kumodocs 的官方內容來源 Kumodocs MDX。
 ---
 
 import { SquareBookmark } from 'lucide-static';
@@ -9,7 +9,7 @@ export const frontmatter = { icon: SquareBookmark };
 
 ## 簡介 [#introduction]
 
-Fumadocs MDX 是一個將內容轉換為型別安全資料的工具，類似於 Content Collections。
+Kumodocs MDX 是一個將內容轉換為型別安全資料的工具，類似於 Content Collections。
 
 它並非完整的 CMS，而是為 React 框架打造的內容處理層，您可以用它來處理部落格文章及其他內容。
 
@@ -22,7 +22,7 @@ Fumadocs MDX 是一個將內容轉換為型別安全資料的工具，類似於 
     將 Markdown 與 MDX 檔案編譯為 React 元件，並提供**目錄**等實用屬性。
 
     ```ts
-    import { defineCollections } from 'fumadocs-mdx/macro';
+    import { defineCollections } from 'kumodocs-mdx/macro';
 
     export const test = defineCollections({
       type: 'doc',
@@ -35,7 +35,7 @@ Fumadocs MDX 是一個將內容轉換為型別安全資料的工具，類似於 
     將 YAML/JSON 檔案轉換為資料陣列。
 
     ```ts
-    import { defineCollections } from 'fumadocs-mdx/macro';
+    import { defineCollections } from 'kumodocs-mdx/macro';
 
     export const test = defineCollections({
       type: 'meta',
@@ -45,10 +45,10 @@ Fumadocs MDX 是一個將內容轉換為型別安全資料的工具，類似於 
   </Tab>
 
   <Tab value="docs">
-    結合 `meta` 與 `doc` 兩種集合，是 Fumadocs 必要的設定。
+    結合 `meta` 與 `doc` 兩種集合，是 Kumodocs 必要的設定。
 
     ```ts
-    import { defineDocs } from 'fumadocs-mdx/macro';
+    import { defineDocs } from 'kumodocs-mdx/macro';
 
     export const docs = defineDocs({
       dir: 'content/docs',
@@ -79,19 +79,19 @@ Fumadocs MDX 是一個將內容轉換為型別安全資料的工具，類似於 
 
 ## 安裝 [#installation]
 
-在以下環境中設定 Fumadocs MDX：
+在以下環境中設定 Kumodocs MDX：
 
 <Cards>
   <Card title="Next.js" href="/docs/mdx/next">
-    在 Next.js 中使用 Fumadocs MDX。
+    在 Next.js 中使用 Kumodocs MDX。
   </Card>
 
   <Card title="Vite" href="/docs/mdx/vite">
-    在 Vite 中使用 Fumadocs MDX。
+    在 Vite 中使用 Kumodocs MDX。
   </Card>
 
   <Card title="執行階段載入器" href="/docs/mdx/loader">
-    在 JavaScript 執行階段中使用 Fumadocs MDX。
+    在 JavaScript 執行階段中使用 Kumodocs MDX。
   </Card>
 </Cards>
 
@@ -130,7 +130,7 @@ export const frontmatter = {
 
 ### 自訂編譯器 [#customize-compiler]
 
-Fumadocs MDX 透過 [MDX Compiler](https://mdxjs.com/packages/mdx)，以 unified 將 MDX 檔案編譯為 JavaScript 檔案。
+Kumodocs MDX 透過 [MDX Compiler](https://mdxjs.com/packages/mdx)，以 unified 將 MDX 檔案編譯為 JavaScript 檔案。
 
 集合也可以改用 [Sätteri](/docs/mdx/mdx#satteri) 編譯。兩者都內建一組由外掛與設定組成的預設組合。
 

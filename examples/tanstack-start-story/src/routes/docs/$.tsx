@@ -1,8 +1,8 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 import { docsClient, source } from '@/lib/source';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 import { Suspense, use } from 'react';
 
 export const Route = createFileRoute('/docs/$')({

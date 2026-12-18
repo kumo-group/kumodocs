@@ -68,7 +68,7 @@ export interface StructureOptions {
 declare module 'mdast' {
   interface Data {
     /**
-     * [Fumadocs: remark-structure] Items to add to the structured data, in place of the node.
+     * [Kumodocs: remark-structure] Items to add to the structured data, in place of the node.
      */
     structuredData?: {
       contents: StructuredDataContent[];
@@ -79,7 +79,7 @@ declare module 'mdast' {
 declare module 'vfile' {
   interface DataMap {
     /**
-     * [Fumadocs: remark-structure] output data.
+     * [Kumodocs: remark-structure] output data.
      */
     structuredData: StructuredData;
   }

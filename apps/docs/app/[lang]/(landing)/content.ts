@@ -1,13 +1,13 @@
 /** the page's description in search results and link previews, and the hero's first sentence */
 export const summary =
-  'Fumadocs is a React documentation framework for developers, beautifully designed by Fuma\u{a0}Nama.';
+  'Kumodocs is a React documentation framework for developers, beautifully designed by Fuma\u{a0}Nama.';
 
 /** shared by each page and its Markdown version */
 export const copy = {
   hero: {
     title: 'Build better docs, in seconds.',
     body: summary,
-    /** what Fumadocs brings, each answered by its row */
+    /** what Kumodocs brings, each answered by its row */
     strengths: [
       { row: 'features', text: 'Powerful yet simple' },
       { row: 'layers', text: 'Customizable at every layer' },
@@ -31,14 +31,14 @@ export const copy = {
   },
   layers: {
     title: 'Customize every layer.',
-    body: "Change each layer through its options and still get Fumadocs updates, or copy the UI's source with the CLI and edit any line.",
+    body: "Change each layer through its options and still get Kumodocs updates, or copy the UI's source with the CLI and edit any line.",
   },
   features: {
     title: 'Every docs feature is built in.',
   },
   stack: {
     title: 'Bring your own stack.',
-    body: "Fumadocs works with the React framework and the CMS or Markdown files you already use, and serves your docs in your readers' languages.",
+    body: "Kumodocs works with the React framework and the CMS or Markdown files you already use, and serves your docs in your readers' languages.",
   },
   proof: {
     title: 'Trusted by teams in production.',
@@ -48,7 +48,7 @@ export const copy = {
   },
   /** the `/showcase` page */
   showcase: {
-    title: 'Your favorite docs run on Fumadocs.',
+    title: 'Your favorite docs run on Kumodocs.',
     vercel: "Vercel's open source SDKs",
     sites: 'Sites',
     blogs: 'Blogs',
@@ -68,7 +68,7 @@ export const integrations: Record<string, string> = {
   story: 'Live previews of your components, with their controls.',
 };
 
-export const command = 'pnpm create fumadocs-app';
+export const command = 'pnpm create kumodocs-app';
 
 export const frameworks = [
   { name: 'Next.js', href: '/docs/next/manual-installation' },
@@ -85,14 +85,14 @@ export const quotes = [
     handle: 'shadcn',
     role: 'Creator of Shadcn UI',
     message:
-      'You know how you end up rebuilding a full docs site every time you start a new project? Fumadocs fixes this by giving you all the right blocks that you compose together. Like headless docs to build exactly what you need.',
+      'You know how you end up rebuilding a full docs site every time you start a new project? Kumodocs fixes this by giving you all the right blocks that you compose together. Like headless docs to build exactly what you need.',
   },
   {
     name: 'Anthony Shew',
     handle: 'anthonyshew',
     role: 'Turbo DX at Vercel',
     message:
-      'Major shoutout to @fuma_nama for making fumadocs, a gorgeous documentation framework that composes beautifully into the App Router.',
+      'Major shoutout to @fuma_nama for making kumodocs, a gorgeous documentation framework that composes beautifully into the App Router.',
   },
   {
     name: 'David Blass',

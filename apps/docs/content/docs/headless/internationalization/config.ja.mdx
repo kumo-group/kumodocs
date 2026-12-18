@@ -9,7 +9,7 @@ description: 共通の i18n 設定
 
 ## 設定を定義する [#define-config]
 
-Fumadocs Core は、i18n 対応に必要なミドルウェアとユーティリティを提供しています。
+Kumodocs Core は、i18n 対応に必要なミドルウェアとユーティリティを提供しています。
 
 各ユーティリティで共有する設定を定義できます。
 
@@ -22,7 +22,7 @@ Fumadocs Core は、i18n 対応に必要なミドルウェアとユーティリ�
 ロケールプレフィックスを非表示にする (例: `/en/page` -&gt; `/page`) には、`hideLocale` オプションを使用します。
 
 ```ts
-import { defineI18n } from 'fumadocs-core/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
 
 export const i18n = defineI18n({
   defaultLanguage: 'en',
@@ -50,7 +50,7 @@ export const i18n = defineI18n({
 `languages` 配列に含まれる言語のいずれかを指定できます。
 
 ```ts
-import { defineI18n } from 'fumadocs-core/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
 
 export const i18n = defineI18n({
   languages: ['en', 'cn'],
@@ -63,7 +63,7 @@ export const i18n = defineI18n({
 フォールバックを無効にするには、`null` を設定します。
 
 ```ts
-import { defineI18n } from 'fumadocs-core/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
 
 export const i18n = defineI18n({
   languages: ['en', 'cn'],

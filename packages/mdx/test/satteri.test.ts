@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import { expect, test } from 'vitest';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins/rehype-code';
+import { rehypeCodeDefaultOptions } from 'kumodocs-core/mdx-plugins/rehype-code';
 import type { DocCollectionItem } from '@/macro/eval';
 import { createCore } from '@/core';
 import { buildMDX } from '@/loaders/mdx/build';

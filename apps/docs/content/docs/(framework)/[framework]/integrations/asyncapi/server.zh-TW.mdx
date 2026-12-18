@@ -5,7 +5,7 @@ description: AsyncAPI 伺服器實例。
 
 ## AsyncAPI 伺服器 [#asyncapi-server]
 
-Fumadocs AsyncAPI 的主要設定。
+Kumodocs AsyncAPI 的主要設定。
 
 > 請勿在瀏覽器環境中引用此設定。
 
@@ -24,7 +24,7 @@ Fumadocs AsyncAPI 的主要設定。
 </Callout>
 
 ```ts tab="Basic"
-import { createAsyncAPI } from '@fumadocs/asyncapi/server';
+import { createAsyncAPI } from '@kumodocs/asyncapi/server';
 
 export const asyncapi = createAsyncAPI({
   input: ['./streetlights.yaml'],
@@ -32,7 +32,7 @@ export const asyncapi = createAsyncAPI({
 ```
 
 ```ts tab="Functions"
-import { createAsyncAPI } from '@fumadocs/asyncapi/server';
+import { createAsyncAPI } from '@kumodocs/asyncapi/server';
 
 export const asyncapi = createAsyncAPI({
   input: {
@@ -50,7 +50,7 @@ export const asyncapi = createAsyncAPI({
 停用已載入 schema 的快取。適合在開發階段 schema 頻繁變動時使用。
 
 ```ts
-import { createAsyncAPI } from '@fumadocs/asyncapi/server';
+import { createAsyncAPI } from '@kumodocs/asyncapi/server';
 
 export const asyncapi = createAsyncAPI({
   input: ['./asyncapi.yaml'],
@@ -63,7 +63,7 @@ export const asyncapi = createAsyncAPI({
 頁面會透過 props 接收完整的文件，因此每次載入頁面、導覽或預先擷取時，都會再傳送一次文件。若文件較大，建議不要透過 props 傳遞：
 
 ```ts title="lib/asyncapi.ts"
-import { createAsyncAPI } from '@fumadocs/asyncapi/server';
+import { createAsyncAPI } from '@kumodocs/asyncapi/server';
 
 export const asyncapi = createAsyncAPI({
   // ID 最終會出現在 URL 中，請確保可安全用於 URL
@@ -80,7 +80,7 @@ export const asyncapi = createAsyncAPI({
   ```tsx title="components/api-page.tsx"
   'use client';
   import { preload } from 'react-dom';
-  import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+  import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
   export const AsyncAPIPage = createAsyncAPIPage({
     async loadDocument(id) {
@@ -100,7 +100,7 @@ export const asyncapi = createAsyncAPI({
   ```tsx title="components/api-page.tsx"
   'use client';
   import { preload } from 'react-dom';
-  import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+  import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
   export const AsyncAPIPage = createAsyncAPIPage({
     async loadDocument(id) {
@@ -189,7 +189,7 @@ export const asyncapi = createAsyncAPI({
 
   ```tsx title="src/routes/docs/$.tsx"
   import { createServerFn } from '@tanstack/react-start';
-  import type { AsyncAPI } from '@fumadocs/asyncapi';
+  import type { AsyncAPI } from '@kumodocs/asyncapi';
   import { asyncapi } from '@/lib/asyncapi';
 
   // 瀏覽器已載入的文件
@@ -212,7 +212,7 @@ export const asyncapi = createAsyncAPI({
   });
 
   function Page() {
-    const page = useFumadocsLoader(Route.useLoaderData());
+    const page = useKumodocsLoader(Route.useLoaderData());
     // 第一個頁面的文件也要記錄
     if (page.type === 'asyncapi' && typeof window !== 'undefined')
       documents.set(page.props.document, page.props.payload.bundled!);
@@ -223,7 +223,7 @@ export const asyncapi = createAsyncAPI({
 
 <show when={props.framework !== 'tanstack-start'}>
   * `loadDocument` 同樣適用於產生的 MDX 檔案。
-  * 若使用[由 Fumadocs CLI 安裝的 UI](/docs/integrations/asyncapi/api-page#full-ui)，請將 `loadDocument` 傳入 `createAsyncAPIRenderer()`。
+  * 若使用[由 Kumodocs CLI 安裝的 UI](/docs/integrations/asyncapi/api-page#full-ui)，請將 `loadDocument` 傳入 `createAsyncAPIRenderer()`。
   * 瀏覽器會保留每份文件，直到頁面重新載入為止。使用 [`disableCache`](#disablecache) 時，請保持開啟 `includeDocument`。
 </show>
 

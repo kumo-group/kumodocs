@@ -1,6 +1,6 @@
 ---
 title: Typesense Search
-description: Integrate Typesense Search with Fumadocs
+description: Integrate Typesense Search with Kumodocs
 ---
 
 > This is a community-maintained integration.
@@ -35,7 +35,7 @@ The `build` script syncs on every build, set the same variables on your deployme
 
 To implement the search UI, you can either:
 
-- Use [Fumadocs UI search dialog](/docs/search/typesense).
+- Use [Kumodocs UI search dialog](/docs/search/typesense).
 - Build your own search UI with the Typesense search client hook.
 
   ```ts
@@ -69,7 +69,7 @@ documents.push({
 
 And update your search client:
 
-- **Fumadocs UI**: Enable [Tag Filter](/docs/search/typesense#tag-filter) on Search UI.
+- **Kumodocs UI**: Enable [Tag Filter](/docs/search/typesense#tag-filter) on Search UI.
 - **Search Client**: You can add the tag filter like:
 
   ```ts
@@ -85,7 +85,7 @@ And update your search client:
 Documents include the `locale` of their pages, pass `locale` to the search client:
 
 ```ts
-import { useI18n } from 'fumadocs-ui/contexts/i18n';
+import { useI18n } from 'kumodocs-ui/contexts/i18n';
 import { useTypesenseSearch } from 'typesense-fumadocs-adapter/client';
 
 const { locale } = useI18n();

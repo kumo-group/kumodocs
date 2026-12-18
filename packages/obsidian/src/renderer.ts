@@ -1,7 +1,7 @@
-import type { RehypeTOCItemType, StructuredData } from 'fumadocs-core/mdx-plugins';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { RehypeTOCItemType, StructuredData } from 'kumodocs-core/mdx-plugins';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import type { Root } from 'hast';
-import { type Components, type Evaluator, toJsx } from 'fumadocs-core/utils/hast-to-jsx';
+import { type Components, type Evaluator, toJsx } from 'kumodocs-core/utils/hast-to-jsx';
 import type { MDXComponents } from 'mdx/types';
 import type { ReactNode } from 'react';
 
@@ -25,7 +25,7 @@ export interface ObsidianRenderer {
   structuredData: StructuredData;
   render: (components?: MDXComponents) => Promise<ObsidianRendererResult>;
   renderSync: (components?: MDXComponents) => ObsidianRendererResult;
-  /** a serializable form, restore it with `rendererFromSerialized` from `fumadocs-obsidian/client` */
+  /** a serializable form, restore it with `rendererFromSerialized` from `kumodocs-obsidian/client` */
   serialize: () => ObsidianRendererOptions;
 }
 

@@ -6,10 +6,10 @@ import {
   Scripts,
   ScrollRestoration,
 } from 'react-router';
-import { RootProvider } from 'fumadocs-ui/provider/react-router';
+import { RootProvider } from 'kumodocs-ui/provider/react-router';
 import type { Route } from './+types/root';
 import './app.css';
-import { isMarkdownPreferred } from 'fumadocs-core/negotiation';
+import { isMarkdownPreferred } from 'kumodocs-core/negotiation';
 import { docsLlms } from '@/lib/source';
 import { lazy } from 'react';
 

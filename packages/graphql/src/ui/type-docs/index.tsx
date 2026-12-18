@@ -12,7 +12,7 @@ import {
   isObjectType,
   isScalarType,
 } from 'graphql';
-import Link from 'fumadocs-core/link';
+import Link from 'kumodocs-core/link';
 import { AnchorSection } from 'shared-api/auto-anchor';
 import { exampleCodeBlock } from 'shared-api/components/example';
 import {

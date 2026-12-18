@@ -8,9 +8,9 @@ body:
         Before opening a new issue:
 
         - do a search of existing issues.
-        - upgrade to the latest versions of Fumadocs.
+        - upgrade to the latest versions of Kumodocs.
 
-        If you need help with your own project, you can start a discussion in the [Q&A Section](https://github.com/fuma-nama/fumadocs/discussions/categories/q-a).
+        If you need help with your own project, you can start a discussion in the [Q&A Section](https://github.com/fuma-cli/discussions/categories/q-a).
   - type: textarea
     attributes:
       label: To Reproduce
@@ -56,9 +56,9 @@ body:
           Node: 22.0.0
           npm: 10.0.0
         Relevant Packages:
-          fumadocs-core: 16.0.0
-          fumadocs-ui: 16.0.0
-          fumadocs-mdx: 14.0.0
+          kumodocs-core: 16.0.0
+          kumodocs-ui: 16.0.0
+          kumodocs-mdx: 14.0.0
           react: 19.2.0
           react-dom: 19.2.0
           typescript: 5.9.0
@@ -72,8 +72,8 @@ body:
         - 'Not sure'
         - 'Core'
         - 'UI'
-        - 'CLI (create-fumadocs-app)'
-        - 'Content Sources (e.g. Fumadocs MDX, Content Collections)'
+        - 'CLI (create-kumodocs-app)'
+        - 'Content Sources (e.g. Kumodocs MDX, Content Collections)'
         - 'Integrations (e.g OpenAPI, Typescript DocsGen)'
         - 'TypeScript (built-in types)'
         - 'Examples'

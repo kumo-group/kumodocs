@@ -1,16 +1,16 @@
 {
-  "name": "create-fumadocs-app",
+  "name": "create-kumodocs-app",
   "version": "16.3.24",
-  "description": "Create a new documentation site with Fumadocs",
+  "description": "Create a new documentation site with Kumodocs",
   "keywords": [
     "Docs",
-    "Fumadocs",
+    "Kumodocs",
     "react"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "bin": "./dist/bin.js",
   "files": [
     "dist",
@@ -43,7 +43,7 @@
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",
-    "@fumadocs/cli": "workspace:*",
+    "@kumodocs/cli": "workspace:*",
     "cac": "^7.1.1",
     "tinyexec": "^1.4.0"
   },

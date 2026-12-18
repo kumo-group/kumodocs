@@ -1,15 +1,15 @@
 {
-  "name": "@fumadocs/content",
+  "name": "@kumodocs/content",
   "version": "0.1.3",
-  "description": "The Fuma Content adapter for Fumadocs",
+  "description": "The Fuma Content adapter for Kumodocs",
   "keywords": [
     "Docs",
-    "Fumadocs"
+    "Kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "dist"
   ],
@@ -36,13 +36,13 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "fuma-content": "^1.4.0",
-    "fumadocs-core": "workspace:*",
+    "kumodocs-core": "workspace:*",
     "react-dom": "^19.3.1",
     "tsconfig": "workspace:*",
     "tsdown": "0.23.8"
   },
   "peerDependencies": {
     "fuma-content": "^1.2.3",
-    "fumadocs-core": "^16.6.17 || ^17.0.0"
+    "kumodocs-core": "^16.6.17 || ^17.0.0"
   }
 }

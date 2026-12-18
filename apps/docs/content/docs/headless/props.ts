@@ -1,8 +1,8 @@
-import type * as Breadcrumb from 'fumadocs-core/breadcrumb';
-import type * as TOC from 'fumadocs-core/toc';
-import type * as Search from 'fumadocs-core/search';
-import type * as PageTree from 'fumadocs-core/page-tree';
-import type * as MDX from 'fumadocs-core/mdx-plugins';
+import type * as Breadcrumb from 'kumodocs-core/breadcrumb';
+import type * as TOC from 'kumodocs-core/toc';
+import type * as Search from 'kumodocs-core/search';
+import type * as PageTree from 'kumodocs-core/page-tree';
+import type * as MDX from 'kumodocs-core/mdx-plugins';
 
 export type SortedResult = Search.SortedResult;
 

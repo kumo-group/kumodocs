@@ -1,9 +1,9 @@
 import { pathToFileURL } from 'node:url';
 import type { StandardSchemaV1 } from '@standard-schema/spec';
-import type { SourceOptions, WatchableSource } from '@fumadocs/local-content';
+import type { SourceOptions, WatchableSource } from '@kumodocs/local-content';
 import { createMarkdownSource, type MarkdownPage } from '../../shared/local-md';
-import type { DynamicSource, MetaData, StaticSource } from 'fumadocs-core/source';
-import type * as defaultSchemas from 'fumadocs-core/source/schema';
+import type { DynamicSource, MetaData, StaticSource } from 'kumodocs-core/source';
+import type * as defaultSchemas from 'kumodocs-core/source/schema';
 import { createMarkdownCompiler, type MarkdownCompilerOptions } from './md/compiler';
 import {
   fromAst,
@@ -33,10 +33,10 @@ export interface LocalMarkdown<
 > extends WatchableSource {
   /**
    * Connect to the standalone dev server for hot reload. On Vite, prefer
-   * `watchWithVite()` from `@fumadocs/local-content/dev/vite`.
+   * `watchWithVite()` from `@kumodocs/local-content/dev/vite`.
    *
-   * @deprecated import `watchWithDevServer` from `@fumadocs/local-md/dev/ws`,
-   * or `watchWithVite` from `@fumadocs/local-md/dev/vite`, instead.
+   * @deprecated import `watchWithDevServer` from `@kumodocs/local-md/dev/ws`,
+   * or `watchWithVite` from `@kumodocs/local-md/dev/vite`, instead.
    */
   devServer: (url?: string) => Promise<void>;
   staticSource: <ModuleExports = Record<string, unknown>>(

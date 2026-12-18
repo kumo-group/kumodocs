@@ -9,7 +9,7 @@ description: 共用的 i18n 設定
 
 ## 定義設定 [#define-config]
 
-Fumadocs core 提供了支援 i18n 所需的中介軟體與工具函式。
+Kumodocs core 提供了支援 i18n 所需的中介軟體與工具函式。
 
 您可以定義一份設定，讓各個工具函式共用。
 
@@ -22,7 +22,7 @@ Fumadocs core 提供了支援 i18n 所需的中介軟體與工具函式。
 若要隱藏語系前綴 (例如 `/en/page` -&gt; `/page`) ，請使用 `hideLocale` 選項。
 
 ```ts
-import { defineI18n } from 'fumadocs-core/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
 
 export const i18n = defineI18n({
   defaultLanguage: 'en',
@@ -50,7 +50,7 @@ export const i18n = defineI18n({
 其值須為您 `languages` 陣列中的其中一個語言。
 
 ```ts
-import { defineI18n } from 'fumadocs-core/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
 
 export const i18n = defineI18n({
   languages: ['en', 'cn'],
@@ -63,7 +63,7 @@ export const i18n = defineI18n({
 若要停用備用機制，請將其設為 `null`：
 
 ```ts
-import { defineI18n } from 'fumadocs-core/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
 
 export const i18n = defineI18n({
   languages: ['en', 'cn'],

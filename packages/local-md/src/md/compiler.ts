@@ -1,20 +1,20 @@
-import { remarkGfm } from 'fumadocs-core/mdx-plugins/remark-gfm';
+import { remarkGfm } from 'kumodocs-core/mdx-plugins/remark-gfm';
 import { plugin, plugins } from './utils';
 import {
   rehypeHeading,
   remarkHeading,
   type RemarkHeadingOptions,
-} from 'fumadocs-core/mdx-plugins/remark-heading';
-import { remarkNpm, type RemarkNpmOptions } from 'fumadocs-core/mdx-plugins/remark-npm';
+} from 'kumodocs-core/mdx-plugins/remark-heading';
+import { remarkNpm, type RemarkNpmOptions } from 'kumodocs-core/mdx-plugins/remark-npm';
 import {
   remarkCodeTab,
   type RemarkCodeTabOptions,
-} from 'fumadocs-core/mdx-plugins/remark-code-tab';
-import { rehypeCode, type RehypeCodeOptions } from 'fumadocs-core/mdx-plugins/rehype-code';
-import { rehypeToc, type RehypeTocOptions } from 'fumadocs-core/mdx-plugins/rehype-toc';
-import { remarkStructure, type StructureOptions } from 'fumadocs-core/mdx-plugins/remark-structure';
-import { remarkInclude, type RemarkIncludeOptions } from 'fumadocs-core/mdx-plugins/remark-include';
-import { remarkShow } from 'fumadocs-core/mdx-plugins/remark-show';
+} from 'kumodocs-core/mdx-plugins/remark-code-tab';
+import { rehypeCode, type RehypeCodeOptions } from 'kumodocs-core/mdx-plugins/rehype-code';
+import { rehypeToc, type RehypeTocOptions } from 'kumodocs-core/mdx-plugins/rehype-toc';
+import { remarkStructure, type StructureOptions } from 'kumodocs-core/mdx-plugins/remark-structure';
+import { remarkInclude, type RemarkIncludeOptions } from 'kumodocs-core/mdx-plugins/remark-include';
+import { remarkShow } from 'kumodocs-core/mdx-plugins/remark-show';
 import { Compatible, VFile } from 'vfile';
 import type { Root } from 'hast';
 import * as Mdx from '@mdx-js/mdx';

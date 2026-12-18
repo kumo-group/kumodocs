@@ -1,7 +1,7 @@
 import type { Document } from '@/types';
 import { createMagicProxy } from '@scalar/json-magic/magic-proxy';
-import { dereference } from '@fumadocs/json-schema';
-import type { DereferencedShallow } from '@fumadocs/json-schema';
+import { dereference } from '@kumodocs/json-schema';
+import type { DereferencedShallow } from '@kumodocs/json-schema';
 
 export interface DereferencedDocument {
   /**

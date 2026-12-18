@@ -31,11 +31,11 @@ REST API integration requires your docs to upload the indexes.
 
 To search documents on the client side, consider:
 
-- Using [Fumadocs UI search dialog](/docs/search/orama-cloud).
-- Custom search UI using the built-in hook of Fumadocs:
+- Using [Kumodocs UI search dialog](/docs/search/orama-cloud).
+- Custom search UI using the built-in hook of Kumodocs:
 
   ```ts
-  import { useOramaCloudSearch } from 'fumadocs-core/search/client';
+  import { useOramaCloudSearch } from 'kumodocs-core/search/client';
   import { OramaCloud } from '@orama/core';
 
   const orama = new OramaCloud({
@@ -65,7 +65,7 @@ To search documents on the client side, consider:
 Same as REST API integration, but make sure to set `index` to `crawler`.
 
 ```ts
-import { useOramaCloudSearch } from 'fumadocs-core/search/client';
+import { useOramaCloudSearch } from 'kumodocs-core/search/client';
 import { OramaCloud } from '@orama/core';
 
 const orama = new OramaCloud({
@@ -84,4 +84,4 @@ const { search, onSearchChange, isLoading, data } = useOramaCloudSearch({
 });
 ```
 
-It's same for Fumadocs UI.
+It's same for Kumodocs UI.

@@ -95,7 +95,7 @@ npm install takumi-js
 
 <show when={props.framework === 'tanstack-start' || props.framework === 'waku' || props.framework === 'astro'}>
   ```ts tab="src/lib/shared.ts"
-  import { createGetUrl } from 'fumadocs-core/source';
+  import { createGetUrl } from 'kumodocs-core/source';
 
   // [!code ++:7]
   const getImageUrl = createGetUrl('/og/docs');
@@ -190,7 +190,7 @@ npm install takumi-js
   ```tsx title="app/og/docs/[...slug]/route.tsx"
   import { getPageImageUrl, source } from '@/lib/source';
   import { notFound } from 'next/navigation';
-  import { generateOGImage } from 'fumadocs-ui/og/takumi';
+  import { generateOGImage } from 'kumodocs-ui/og/takumi';
 
   export const revalidate = false;
 
@@ -219,7 +219,7 @@ npm install takumi-js
 <show when={props.framework === 'react-router'}>
   ```tsx tab="app/routes/docs.og.tsx"
   import { source } from '@/lib/source';
-  import { generateOGImage } from 'fumadocs-ui/og/takumi';
+  import { generateOGImage } from 'kumodocs-ui/og/takumi';
   import type { Route } from './+types/docs.og';
 
   export function loader({ params }: Route.LoaderArgs) {
@@ -252,7 +252,7 @@ npm install takumi-js
   ```ts tab="react-router.config.ts"
   import type { Config } from '@react-router/dev/config';
   import { glob } from 'node:fs/promises';
-  import { createGetUrl, getSlugs } from 'fumadocs-core/source';
+  import { createGetUrl, getSlugs } from 'kumodocs-core/source';
   import { getPageImagePath } from './app/lib/shared';
 
   const getUrl = createGetUrl('/docs');
@@ -279,7 +279,7 @@ npm install takumi-js
 <show when={props.framework === 'tanstack-start'}>
   ```ts tab="src/routes/og/docs/$.ts"
   import { createFileRoute } from '@tanstack/react-router';
-  import { generateOGImage } from 'fumadocs-ui/og/takumi';
+  import { generateOGImage } from 'kumodocs-ui/og/takumi';
   import { source } from '@/lib/source';
 
   export const Route = createFileRoute('/og/docs/$')({
@@ -308,7 +308,7 @@ npm install takumi-js
   import { nitro } from 'nitro/vite';
   // [!code ++:3]
   import { glob } from 'node:fs/promises';
-  import { getSlugs } from 'fumadocs-core/source';
+  import { getSlugs } from 'kumodocs-core/source';
   import { getPageImageUrl } from './src/lib/shared';
 
   // [!code ++:4]
@@ -332,7 +332,7 @@ npm install takumi-js
 <show when={props.framework === 'waku'}>
   ```tsx title="src/pages/_api/og/docs/[...slugs]/image.webp.tsx"
   import { source } from '@/lib/source';
-  import { generateOGImage } from 'fumadocs-ui/og/takumi';
+  import { generateOGImage } from 'kumodocs-ui/og/takumi';
   import { ApiContext } from 'waku/router';
 
   export async function GET(_: Request, { params }: ApiContext<'/og/docs/[...slugs]/image.webp'>) {

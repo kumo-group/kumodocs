@@ -1,10 +1,10 @@
 import { createRootRoute, HeadContent, Outlet, Scripts, useParams } from '@tanstack/react-router';
 import * as React from 'react';
 import appCss from '@/styles/app.css?url';
-import { RootProvider } from 'fumadocs-ui/provider/tanstack';
-import { i18nProvider, uiTranslations } from 'fumadocs-ui/i18n';
+import { RootProvider } from 'kumodocs-ui/provider/tanstack';
+import { i18nProvider, uiTranslations } from 'kumodocs-ui/i18n';
 import { i18n } from '@/lib/i18n';
-import { zhTW } from '@fumadocs/language/zh-tw';
+import { zhTW } from '@kumodocs/language/zh-tw';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -17,7 +17,7 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Fumadocs on TanStack Start',
+        title: 'Kumodocs on TanStack Start',
       },
     ],
     links: [{ rel: 'stylesheet', href: appCss }],

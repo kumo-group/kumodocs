@@ -255,8 +255,8 @@ function getDocEntry(prop: TsSymbol, context: EntryContext): DocEntry | undefine
 
   for (const tag of tags) {
     switch (tag.name) {
-      case 'fumadocsType': {
-        // replace full type with @fumadocsType
+      case 'kumodocsType': {
+        // replace full type with @kumodocsType
         const match = /`(?<name>.+)`$/.exec(tag.text)?.[1];
         if (match) entry.type = match;
         break;
@@ -267,7 +267,7 @@ function getDocEntry(prop: TsSymbol, context: EntryContext): DocEntry | undefine
         if (match) entry.simplifiedType = match;
         break;
       }
-      case 'fumadocsHref': {
+      case 'kumodocsHref': {
         // add anchor to output property type
         const content = tag.text.trim();
         if (content.length > 0) entry.typeHref = content;

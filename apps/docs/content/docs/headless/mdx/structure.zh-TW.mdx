@@ -34,9 +34,9 @@ Run the [command](/docs/cli) below.
 
 ## 使用方式 [#usage]
 
-Remark Structure 是一個 remark 外掛。Fumadocs MDX 預設會啟用它，並將紀錄匯出為 `structuredData`。您可以透過 `remarkStructureOptions` 傳入選項。
+Remark Structure 是一個 remark 外掛。Kumodocs MDX 預設會啟用它，並將紀錄匯出為 `structuredData`。您可以透過 `remarkStructureOptions` 傳入選項。
 
-在 Fumadocs MDX 中，紀錄會依據頁面 props 產生：[`<show>`](/docs/markdown#show) 內未算繪的內容會被略過，表達式則會替換成其求值結果。在 Fumadocs MDX 以外的環境中，表達式會保留為原始碼文字。
+在 Kumodocs MDX 中，紀錄會依據頁面 props 產生：[`<show>`](/docs/markdown#show) 內未算繪的內容會被略過，表達式則會替換成其求值結果。在 Kumodocs MDX 以外的環境中，表達式會保留為原始碼文字。
 
 ## 紀錄 [#records]
 
@@ -48,10 +48,10 @@ Remark Structure 是一個 remark 外掛。Fumadocs MDX 預設會啟用它，並
 * JSX 元素若沒有子元素 (請參閱 `mdxTypes`) ，或能放在單行內，就會成為一筆紀錄。
 * 紀錄內的內容不會重複記錄。
 
-在 Fumadocs MDX 中，此外掛預設會保留元件的元素，例如 `<Callout>`，但不包括 `<div>`。在 Fumadocs MDX 以外的環境，則會保留 `File`、`TypeTable`、`Callout` 與 `Card`。您可以透過 `filterElement` 變更此行為：
+在 Kumodocs MDX 中，此外掛預設會保留元件的元素，例如 `<Callout>`，但不包括 `<div>`。在 Kumodocs MDX 以外的環境，則會保留 `File`、`TypeTable`、`Callout` 與 `Card`。您可以透過 `filterElement` 變更此行為：
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -63,7 +63,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -76,7 +76,7 @@ export default defineConfig({
 
 ## 元件 [#components]
 
-在 Fumadocs MDX 中，保留下來的 JSX 元素會依您讀取紀錄的方式，以下列兩種形式之一記錄：
+在 Kumodocs MDX 中，保留下來的 JSX 元素會依您讀取紀錄的方式，以下列兩種形式之一記錄：
 
 * `await page.data.structuredData()`：元件會針對 [`search` 目標](/docs/headless/utils/markdown#targets)進行算繪，並將該元素替換為其 Markdown 形式。設定 `async: false` 的集合沒有此函式。
 * 已載入頁面的 `structuredData`，或設定 `async: false` 時 `page.data` 的 `structuredData`：元件不會被算繪。該元素會保留為 HTML 標籤，再由搜尋對話方塊將其算繪為元件。
@@ -88,11 +88,11 @@ export default defineConfig({
 元件可透過 [`asMarkdown()`](/docs/headless/utils/markdown#asmarkdown) 定義供搜尋使用的文字：
 
 ```tsx
-import { asMarkdown } from 'fumadocs-core/server';
+import { asMarkdown } from 'kumodocs-core/server';
 
 export function ProductName() {
-  if (asMarkdown()) return 'Fumadocs';
-  return <span className="font-semibold">Fumadocs</span>;
+  if (asMarkdown()) return 'Kumodocs';
+  return <span className="font-semibold">Kumodocs</span>;
 }
 ```
 
@@ -119,7 +119,7 @@ node.data = {
 在 unified 中，`structure()` 會從字串中擷取紀錄：
 
 ```ts
-import { structure } from 'fumadocs-core/mdx-plugins';
+import { structure } from 'kumodocs-core/mdx-plugins';
 import remarkMath from 'remark-math';
 
 // 傳入內容所需的 remark 外掛

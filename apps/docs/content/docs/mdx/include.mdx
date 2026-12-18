@@ -5,7 +5,7 @@ description: Reuse content from other files.
 
 ## Usage
 
-Fumadocs MDX always enables [Remark Include](/docs/headless/mdx/remark-include), on both unified and Sätteri.
+Kumodocs MDX always enables [Remark Include](/docs/headless/mdx/remark-include), on both unified and Sätteri.
 
 ### Content
 
@@ -31,7 +31,7 @@ Markdown (`.md`) files do not support JSX syntax. Use the directive syntax inste
 Sätteri parses directives by default. On unified, add the `remark-directive` remark plugin:
 
 ```ts title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 import remarkDirective from 'remark-directive';
 
 export default defineConfig({

@@ -1,4 +1,4 @@
-import { PathUtils } from 'fumadocs-core/source';
+import { PathUtils } from 'kumodocs-core/source';
 import type { GraphQLField, GraphQLNamedType, GraphQLSchema } from 'graphql';
 import { idToTitle } from 'shared-api/utils/id-to-title';
 import type { DistributiveOmit } from '@/types';

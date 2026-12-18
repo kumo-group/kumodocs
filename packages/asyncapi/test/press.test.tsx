@@ -1,9 +1,9 @@
 import { fileURLToPath } from 'node:url';
 import type { ReactElement } from 'react';
 import { describe, expect, test } from 'vitest';
-import type { PluginContext } from 'fumadocs-core/framework/plugin';
-import { flattenTree } from 'fumadocs-core/page-tree';
-import { loader } from 'fumadocs-core/source';
+import type { PluginContext } from 'kumodocs-core/framework/plugin';
+import { flattenTree } from 'kumodocs-core/page-tree';
+import { loader } from 'kumodocs-core/source';
 import asyncapiPlugin, { type AsyncAPIPluginOptions } from '@/press';
 import { AsyncAPIPage } from '@/ui/press';
 import { createAsyncAPI, type AsyncAPIOptions } from '@/server';

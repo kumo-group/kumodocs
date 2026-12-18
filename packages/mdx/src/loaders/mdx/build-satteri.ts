@@ -5,11 +5,11 @@ import type { GlobalConfig } from '@/config/define';
 import type { BuildMDXOptions, ParseMDXOptions } from '@/loaders/mdx/build';
 import type { PostprocessOptions } from '@/loaders/mdx/remark-postprocess';
 import type { MdxCompileOptions, Data, MdastPluginInput, MdastPluginDefinition } from 'satteri';
-import type { SatteriPresetOptions } from '@fumadocs/satteri/preset';
+import type { SatteriPresetOptions } from '@kumodocs/satteri/preset';
 import { frontmatterValue } from '@/loaders/mdx/code';
 import { listCode } from '../../../../shared/code-output';
 import { showConditions } from '../../../../shared/show';
-import type { ExtraPluginHooks } from '@fumadocs/satteri/compile';
+import type { ExtraPluginHooks } from '@kumodocs/satteri/compile';
 import type { Root } from 'mdast';
 
 export async function buildSatteriMDX(
@@ -24,9 +24,9 @@ export async function buildSatteriMDX(
     ...collection?.postprocess,
   };
   const [{ compileMdx }, { remarkLlms }, { remarkInclude }] = await Promise.all([
-    import(/* turbopackOptional: true */ '@fumadocs/satteri/compile'),
-    import(/* turbopackOptional: true */ '@fumadocs/satteri/remark-llms'),
-    import(/* turbopackOptional: true */ '@fumadocs/satteri/remark-include'),
+    import(/* turbopackOptional: true */ '@kumodocs/satteri/compile'),
+    import(/* turbopackOptional: true */ '@kumodocs/satteri/remark-llms'),
+    import(/* turbopackOptional: true */ '@kumodocs/satteri/remark-include'),
   ]);
 
   const data: Data = {
@@ -128,7 +128,7 @@ export type SatteriOptionsInput =
 async function resolvePresetOptions(input: SatteriOptionsInput): Promise<MdxCompileOptions> {
   const options = typeof input === 'function' ? await input() : input;
   const { applySatteriPreset } = await import(
-    /* turbopackOptional: true */ '@fumadocs/satteri/preset'
+    /* turbopackOptional: true */ '@kumodocs/satteri/preset'
   );
   return applySatteriPreset(options)('bundler');
 }

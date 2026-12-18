@@ -63,7 +63,7 @@ export const ai: Feature<{ provider: AIProvider }> = {
             (node): node is ImportDeclaration =>
               node.type === 'ImportDeclaration' &&
               node.importKind !== 'type' &&
-              /^fumadocs-ui\/layouts\/(docs|notebook|glass|spacious)$/.test(node.source.value) &&
+              /^kumodocs-ui\/layouts\/(docs|notebook|glass|spacious)$/.test(node.source.value) &&
               node.specifiers.length === 1 &&
               node.specifiers[0].local.name === 'DocsLayout',
           );
@@ -85,7 +85,7 @@ export const ai: Feature<{ provider: AIProvider }> = {
       );
     } else if (!wired) {
       ctx.note(
-        'Pass the AI chat to your docs layout, see https://fumadocs.dev/docs/integrations/llms#ask-ai.',
+        'Pass the AI chat to your docs layout, see https://dev.kumose.cc/docs/integrations/llms#ask-ai.',
       );
     }
     ctx.note(`Set ${providers[provider].env} in \`.env.local\`.`);

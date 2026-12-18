@@ -8,11 +8,11 @@ description: GitHub リポジトリにあるファイルの最終編集日時を
 リポジトリ名とファイルのパスを渡してください。
 
 ```ts
-import { getGithubLastEdit } from 'fumadocs-core/content/github';
+import { getGithubLastEdit } from 'kumodocs-core/content/github';
 
 const time = await getGithubLastEdit({
-  owner: 'fuma-nama',
-  repo: 'fumadocs',
+  owner: 'kumo-group',
+  repo: 'kumodocs',
   // 例: "content/docs/index.mdx"
   path: `content/docs/${page.path}`,
 });
@@ -27,7 +27,7 @@ const time = await getGithubLastEdit({
 [Authenticating to the REST API](https://docs.github.com/en/rest/overview/authenticating-to-the-rest-api) を参照してください。
 
 ```ts
-import { getGithubLastEdit } from 'fumadocs-core/content/github'
+import { getGithubLastEdit } from 'kumodocs-core/content/github'
 
  const time = await getGithubLastEdit({
     ...,
@@ -46,7 +46,7 @@ process.env.NODE_ENV === 'development'? null : getGithubLastEdit(...)
 `https://api.github.com` 以外の URL で GitHub インスタンスにアクセスする必要がある場合は、次のようにベース URL を上書きできます。
 
 ```ts
-import { getGithubLastEdit } from 'fumadocs-core/content/github';
+import { getGithubLastEdit } from 'kumodocs-core/content/github';
 
 const time = await getGithubLastEdit({
   owner: 'your-org',

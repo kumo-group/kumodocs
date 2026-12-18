@@ -1,12 +1,12 @@
 ---
-title: create-fumadocs-app
-description: The CLI to create new Fumadocs apps
+title: create-kumodocs-app
+description: The CLI to create new Kumodocs apps
 ---
 
 ## Usage
 
 ```npm
-npx create-fumadocs-app@latest my-docs
+npx create-kumodocs-app@latest my-docs
 ```
 
 It asks for the template and features to configure, you can also pass them as options.
@@ -30,8 +30,8 @@ It asks for the template and features to configure, you can also pass them as op
 
 | Value                        | Description                |
 | ---------------------------- | -------------------------- |
-| `+next+fuma-docs-mdx`        | Next.js (default)          |
-| `+next+fuma-docs-mdx+static` | Next.js with static export |
+| `+next+kumo-docs-mdx`        | Next.js (default)          |
+| `+next+kumo-docs-mdx+static` | Next.js with static export |
 | `waku`                       | Waku                       |
 | `react-router`               | React Router               |
 | `react-router-spa`           | React Router in SPA mode   |
@@ -44,7 +44,7 @@ It asks for the template and features to configure, you can also pass them as op
 Pass `--yes` to skip prompts, useful for scripts, CI and AI agents:
 
 ```npm
-npx create-fumadocs-app@latest my-docs --template +next+fuma-docs-mdx --install --yes
+npx create-kumodocs-app@latest my-docs --template +next+kumo-docs-mdx --install --yes
 ```
 
 Options you didn't specify use their defaults: no linter, local search, no AI chat. It fails when the target directory already exists and is not empty.
@@ -56,15 +56,15 @@ The templates have no i18n option. To add i18n to the new project, follow the In
 Despite the classical CLI usage, you can also use it in scripts like:
 
 ```npm
-npm install create-fumadocs-app
+npm install create-kumodocs-app
 ```
 
 ```ts
-import { create } from 'create-fumadocs-app';
+import { create } from 'create-kumodocs-app';
 
 await create({
   outputDir: 'my-app',
-  template: '+next+fuma-docs-mdx',
+  template: '+next+kumo-docs-mdx',
   packageManager: 'pnpm',
 });
 ```

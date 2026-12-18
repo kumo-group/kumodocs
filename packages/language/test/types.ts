@@ -1,9 +1,9 @@
-import { asyncapiTranslations } from '@fumadocs/asyncapi/i18n';
-import { graphqlTranslations } from '@fumadocs/graphql/i18n';
-import { storyTranslations } from '@fumadocs/story/i18n';
-import { defineI18n } from 'fumadocs-core/i18n';
-import { openapiTranslations } from 'fumadocs-openapi/i18n';
-import { uiTranslations } from 'fumadocs-ui/i18n';
+import { asyncapiTranslations } from '@kumodocs/asyncapi/i18n';
+import { graphqlTranslations } from '@kumodocs/graphql/i18n';
+import { storyTranslations } from '@kumodocs/story/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
+import { openapiTranslations } from 'kumodocs-openapi/i18n';
+import { uiTranslations } from 'kumodocs-ui/i18n';
 import { zhTW } from '../src/zh-tw';
 
 const i18n = defineI18n({

@@ -1,14 +1,14 @@
 'use client';
 import { ChevronDown, ShareIcon } from 'lucide-react';
 import { useState } from 'react';
-import { TOCScrollArea, useTOCItems } from 'fumadocs-ui/components/toc';
-import { TOCItem, TOCItems } from 'fumadocs-ui/components/toc/default';
+import { TOCScrollArea, useTOCItems } from 'kumodocs-ui/components/toc';
+import { TOCItem, TOCItems } from 'kumodocs-ui/components/toc/default';
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from 'fumadocs-ui/components/ui/collapsible';
-import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button';
+} from 'kumodocs-ui/components/ui/collapsible';
+import { useCopyButton } from 'kumodocs-ui/utils/use-copy-button';
 import { cn } from '@/lib/cn';
 
 const buttonClass =

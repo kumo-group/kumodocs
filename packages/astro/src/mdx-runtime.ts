@@ -3,7 +3,7 @@ import { DevalueError, stringify } from 'devalue';
 import type { MDXComponents } from 'mdx/types';
 import type { ElementType, ReactNode } from 'react';
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import type { IslandNode } from './island';
 import type { StructuredRecords } from '../../shared/structured-data';
 
@@ -28,7 +28,7 @@ export function ContentIsland({
 }: {
   tree: IslandNode[];
   components?: Record<string, ElementType>;
-  /** `FumadocsIsland` with the slots of the document */
+  /** `KumodocsIsland` with the slots of the document */
   children: { type: ElementType; props: Record<string, unknown> };
 }) {
   const root = island.props;
@@ -127,7 +127,7 @@ export const pageOutputs = new Map<string, PageOutputs>();
  * Render the function output of a document into Markdown, its components can define their Markdown form with `asMarkdown()`.
  */
 export async function renderMarkdown(render: Render, props: MarkdownProps): Promise<string> {
-  const { renderToMarkdown } = await import('fumadocs-core/server');
+  const { renderToMarkdown } = await import('kumodocs-core/server');
   return renderToMarkdown(jsx(Markdown, { render, props }));
 }
 

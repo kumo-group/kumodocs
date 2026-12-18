@@ -1,6 +1,6 @@
 ---
 title: Trieve 検索
-description: Trieve Search を Fumadocs に統合します
+description: Trieve Search を Kumodocs に統合します
 ---
 
 > これはコミュニティによってメンテナンスされているインテグレーションです。
@@ -17,7 +17,7 @@ Trieve が公式に推奨している方法です。
 ### 依存関係のインストール [#install-dependencies]
 
 ```package-install
-trieve-ts-sdk trieve-fumadocs-adapter
+trieve-ts-sdk trieve-kumodocs-adapter
 ```
 
 ### Trieve に登録する [#sign-up-on-trieve]
@@ -49,8 +49,8 @@ Trieve は [Algolia 連携](/docs/headless/search/algolia)と同じレコード�
 
 ```tsx title="components/search.tsx"
 'use client';
-import type { SharedProps } from 'fumadocs-ui/contexts/search';
-import SearchDialog from 'trieve-fumadocs-adapter/components/dialog/search';
+import type { SharedProps } from 'kumodocs-ui/contexts/search';
+import SearchDialog from 'trieve-kumodocs-adapter/components/dialog/search';
 import { TrieveSDK } from 'trieve-ts-sdk';
 
 const trieveClient = new TrieveSDK({
@@ -73,7 +73,7 @@ export default function CustomSearchDialog(props: SharedProps) {
 
 ```ts
 import { TrieveSDK } from 'trieve-ts-sdk';
-import { useTrieveSearch } from 'trieve-fumadocs-adapter/search/trieve';
+import { useTrieveSearch } from 'trieve-kumodocs-adapter/search/trieve';
 
 const client = new TrieveSDK({
   apiKey: 'readOnlyApiKey',
@@ -90,7 +90,7 @@ const { search, setSearch, query } = useTrieveSearch(client);
 タグによるフィルタリングを設定するには、インデックスに `tag` の値を追加します。
 
 ```js
-import { sync } from 'trieve-fumadocs-adapter/search/sync';
+import { sync } from 'trieve-kumodocs-adapter/search/sync';
 import { TrieveSDK } from 'trieve-ts-sdk';
 
 const client = new TrieveSDK({
@@ -111,7 +111,7 @@ sync(client, documents);
 タグフィルターを有効にします。
 
 ```tsx title="components/search.tsx"
-import SearchDialog from 'trieve-fumadocs-adapter/components/dialog/search';
+import SearchDialog from 'trieve-kumodocs-adapter/components/dialog/search';
 
 <SearchDialog
   defaultTag="value"
@@ -143,7 +143,7 @@ import SearchDialog from 'trieve-fumadocs-adapter/components/dialog/search';
 
 ```ts
 import { TrieveSDK } from 'trieve-ts-sdk';
-import { useTrieveSearch } from 'trieve-fumadocs-adapter/search/trieve';
+import { useTrieveSearch } from 'trieve-kumodocs-adapter/search/trieve';
 
 const client = new TrieveSDK({
   apiKey: 'readOnlyApiKey',

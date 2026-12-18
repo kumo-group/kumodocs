@@ -25,7 +25,7 @@ import type { LoadedConfig } from '@/config';
 import { formatRoute } from '@/project/route';
 import { canPrompt, isCancel } from '@/utils/prompt';
 
-export class FumadocsComponentInstaller extends ComponentInstaller {
+export class KumodocsComponentInstaller extends ComponentInstaller {
   /** the component being installed by `installInteractive()` */
   private interactive: { name: string; spin: SpinnerResult } | null = null;
 
@@ -164,18 +164,18 @@ export class FumadocsComponentInstaller extends ComponentInstaller {
 }
 
 /**
- * Projects install Radix UI as `fumadocs-ui`, which other registries import. Its registry is compiled under the real package name, a second dependency on it would duplicate the package.
+ * Projects install Radix UI as `kumodocs-ui`, which other registries import. Its registry is compiled under the real package name, a second dependency on it would duplicate the package.
  */
 function radixUIPackage(): InstallerPlugin {
   return {
     name: 'radix-ui-package',
     resolveId({ info: { dependencies } }) {
-      if (dependencies && '@fumadocs/radix-ui' in dependencies) {
-        delete dependencies['@fumadocs/radix-ui'];
-        dependencies['fumadocs-ui'] = 'npm:@fumadocs/radix-ui';
+      if (dependencies && '@kumodocs/radix-ui' in dependencies) {
+        delete dependencies['@kumodocs/radix-ui'];
+        dependencies['kumodocs-ui'] = 'npm:@kumodocs/radix-ui';
       }
     },
-    transform: (code) => code.replaceAll(`'@fumadocs/radix-ui/`, `'fumadocs-ui/`),
+    transform: (code) => code.replaceAll(`'@kumodocs/radix-ui/`, `'kumodocs-ui/`),
   };
 }
 

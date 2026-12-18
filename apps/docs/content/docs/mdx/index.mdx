@@ -1,6 +1,6 @@
 ---
 title: Getting Started
-description: Introducing Fumadocs MDX, the official content source of Fumadocs.
+description: Introducing Kumodocs MDX, the official content source of Kumodocs.
 ---
 
 import { SquareBookmark } from 'lucide-static';
@@ -9,7 +9,7 @@ export const frontmatter = { icon: SquareBookmark };
 
 ## Introduction
 
-Fumadocs MDX is a tool to transform content into type-safe data, similar to Content Collections.
+Kumodocs MDX is a tool to transform content into type-safe data, similar to Content Collections.
 
 It is not a full CMS but rather a content processing layer for React frameworks, you can use it to handle blog posts and other contents.
 
@@ -24,7 +24,7 @@ It is not a full CMS but rather a content processing layer for React frameworks,
 Compile Markdown & MDX files into a React component, with useful properties like **Table of Contents**.
 
 ```ts
-import { defineCollections } from 'fumadocs-mdx/macro';
+import { defineCollections } from 'kumodocs-mdx/macro';
 
 export const test = defineCollections({
   type: 'doc',
@@ -39,7 +39,7 @@ export const test = defineCollections({
 Transform YAML/JSON files into an array of data.
 
 ```ts
-import { defineCollections } from 'fumadocs-mdx/macro';
+import { defineCollections } from 'kumodocs-mdx/macro';
 
 export const test = defineCollections({
   type: 'meta',
@@ -51,10 +51,10 @@ export const test = defineCollections({
 
     <Tab value='docs'>
 
-Combination of `meta` and `doc` collections, which is needed for Fumadocs.
+Combination of `meta` and `doc` collections, which is needed for Kumodocs.
 
 ```ts
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',
@@ -84,17 +84,17 @@ For example, a `doc` collection will transform the `.md` and `.mdx` files:
 
 ## Installation
 
-Configure Fumadocs MDX on:
+Configure Kumodocs MDX on:
 
 <Cards>
   <Card title="Next.js" href="/docs/mdx/next">
-    Using Fumadocs MDX with Next.js.
+    Using Kumodocs MDX with Next.js.
   </Card>
   <Card title="Vite" href="/docs/mdx/vite">
-    Using Fumadocs MDX with Vite.
+    Using Kumodocs MDX with Vite.
   </Card>
   <Card title="Runtime Loader" href="/docs/mdx/loader">
-    Using Fumadocs MDX with a JavaScript runtime.
+    Using Kumodocs MDX with a JavaScript runtime.
   </Card>
 </Cards>
 
@@ -133,7 +133,7 @@ The export is compiled with the page, so it can use the imports of the page and 
 
 ### Customize Compiler
 
-Fumadocs MDX compiles MDX files into JavaScript files with unified, through [MDX Compiler](https://mdxjs.com/packages/mdx).
+Kumodocs MDX compiles MDX files into JavaScript files with unified, through [MDX Compiler](https://mdxjs.com/packages/mdx).
 
 A collection can compile with [Sätteri](/docs/mdx/mdx#satteri) instead. Both come with a default preset of plugins and configurations.
 

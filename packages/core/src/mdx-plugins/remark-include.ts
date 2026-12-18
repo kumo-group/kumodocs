@@ -21,7 +21,7 @@ export interface RemarkIncludeOptions {
 declare module 'vfile' {
   interface DataMap {
     /**
-     * [Fumadocs: remark-include] the host compiler, included files are added as its dependencies.
+     * [Kumodocs: remark-include] the host compiler, included files are added as its dependencies.
      */
     _compiler?: { addDependency: (file: string) => void };
   }

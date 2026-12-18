@@ -19,20 +19,20 @@
   ],
   "entries": [
     {
-      "keyword": "Fumadocs",
+      "keyword": "Kumodocs",
       "definition": "The name of the documentation framework, never translated."
     },
     {
-      "keyword": "Fumadocs Core",
-      "definition": "The headless library of Fumadocs, a product name."
+      "keyword": "Kumodocs Core",
+      "definition": "The headless library of Kumodocs, a product name."
     },
     {
-      "keyword": "Fumadocs MDX",
-      "definition": "The official content source of Fumadocs, a product name."
+      "keyword": "Kumodocs MDX",
+      "definition": "The official content source of Kumodocs, a product name."
     },
     {
-      "keyword": "Fumadocs CLI",
-      "definition": "The command line tool of Fumadocs, a product name."
+      "keyword": "Kumodocs CLI",
+      "definition": "The command line tool of Kumodocs, a product name."
     },
     {
       "keyword": "Sätteri",
@@ -184,7 +184,7 @@
     },
     {
       "keyword": "content source",
-      "definition": "Where the pages of a docs site come from, like Fumadocs MDX or a CMS.",
+      "definition": "Where the pages of a docs site come from, like Kumodocs MDX or a CMS.",
       "translations": {
         "zh-TW": {
           "translation": "內容來源"

@@ -1,5 +1,5 @@
-import { dynamicLoader } from 'fumadocs-core/source';
-import { createPython } from 'fumadocs-python';
+import { dynamicLoader } from 'kumodocs-core/source';
+import { createPython } from 'kumodocs-python';
 
 const python = createPython({
   file: './tomli.json',

@@ -1,6 +1,6 @@
 'use client';
 
-import { Image, type ImageProps } from 'fumadocs-core/framework';
+import { Image, type ImageProps } from 'kumodocs-core/framework';
 import {
   type ComponentProps,
   createContext,

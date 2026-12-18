@@ -1,5 +1,5 @@
 import { source } from '@/lib/source';
-import { exportEpub } from 'fumadocs-epub';
+import { exportEpub } from 'kumodocs-epub';
 
 export const revalidate = false;
 
@@ -9,15 +9,15 @@ export async function GET(): Promise<Response> {
     getMarkdown(page) {
       if (page.type === 'docs') return page.data.getText('raw');
     },
-    title: 'Fumadocs Documentation',
+    title: 'Kumodocs Documentation',
     author: 'Fuma Nama',
-    description: 'Documentation for Fumadocs - the React.js documentation framework',
+    description: 'Documentation for Kumodocs - the React.js documentation framework',
     cover: '/og.png',
   });
   return new Response(new Uint8Array(buffer), {
     headers: {
       'Content-Type': 'application/epub+zip',
-      'Content-Disposition': 'attachment; filename="fumadocs-docs.epub"',
+      'Content-Disposition': 'attachment; filename="kumodocs-docs.epub"',
     },
   });
 }

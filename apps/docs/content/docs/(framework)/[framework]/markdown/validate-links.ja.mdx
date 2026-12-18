@@ -12,7 +12,7 @@ staticParams:
 
 [`next-validate-link`](https://next-validate-link.vercel.app) を使うと、コンテンツファイル内のリンクを検証できます。
 
-> このガイドは主に **Fumadocs MDX** を対象としています。その他の構成については `next-validate-link` のドキュメントを参照してください。
+> このガイドは主に **Kumodocs MDX** を対象としています。その他の構成については `next-validate-link` のドキュメントを参照してください。
 
 アプリのルートをスキャンするスクリプトを作成します。`populate` には docs ルートの params を列挙します。
 
@@ -95,7 +95,7 @@ staticParams:
 同じスクリプト内で、スキャンした URL を基にコンテンツファイルを検証します。
 
 ```ts title="scripts/lint.ts"
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { TOCItemType } from 'kumodocs-core/toc';
 
 printErrors(
   await validateFiles(await getFiles(), {
@@ -130,7 +130,7 @@ function getFiles() {
 
 ### Lint の実行 [#running-lint]
 
-アプリのランタイム外から `source` オブジェクトにアクセスするには、Bun 用に [Fumadocs MDX Loader](/docs/mdx/loader/bun) を設定してください。
+アプリのランタイム外から `source` オブジェクトにアクセスするには、Bun 用に [Kumodocs MDX Loader](/docs/mdx/loader/bun) を設定してください。
 
 その後、スクリプトを実行してリンクを検証します。
 
@@ -139,7 +139,7 @@ bun ./scripts/lint.ts
 ```
 
 <Callout title="Node.js ローダー">
-  TypeScript のトランスパイル設定(または新しいバージョンの Node.js)と、[Fumadocs MDX Loader](/docs/mdx/loader/node) の設定が必要になる場合があります。
+  TypeScript のトランスパイル設定(または新しいバージョンの Node.js)と、[Kumodocs MDX Loader](/docs/mdx/loader/node) の設定が必要になる場合があります。
 
   特別な理由がなければ、Bun または [`tsx`](https://github.com/privatenumber/tsx) を使うほうが手軽です。
 </Callout>

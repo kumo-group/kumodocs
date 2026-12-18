@@ -1,5 +1,5 @@
-import Link from 'fumadocs-core/link';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import Link from 'kumodocs-core/link';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
 
 export default function NotFound() {
   return (

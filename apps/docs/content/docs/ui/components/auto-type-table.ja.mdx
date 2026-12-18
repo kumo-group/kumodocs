@@ -11,7 +11,7 @@ description: 自動生成される型テーブル
 
 /**
 * Markdown syntax like links, `code` are supported.
-* See https://fumadocs.dev/docs/ui/components/type-table
+* See https://dev.kumose.cc/docs/ui/components/type-table
 **/
 name: boolean | null;
 
@@ -45,20 +45,20 @@ TypeScriptの型定義をもとに、ドキュメント用の型テーブルを�
 ## 使い方 [#usage]
 
 ```npm
-npm i fumadocs-typescript
+npm i kumodocs-typescript
 ```
 
 TypeScript コンパイラを初期化し、MDX コンポーネントとして追加します。
 
 ```tsx title="components/mdx.tsx"
-import defaultComponents from 'fumadocs-ui/mdx';
+import defaultComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
-import { createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
-import { AutoTypeTable, type AutoTypeTableProps } from 'fumadocs-typescript/ui';
+import { createGenerator, createFileSystemGeneratorCache } from 'kumodocs-typescript';
+import { AutoTypeTable, type AutoTypeTableProps } from 'kumodocs-typescript/ui';
 
 const generator = createGenerator({
   // キャッシュを設定（Vercel などのサーバーレスプラットフォームでは必須）
-  cache: createFileSystemGeneratorCache('.next/fumadocs-typescript'),
+  cache: createFileSystemGeneratorCache('.next/kumodocs-typescript'),
 });
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -142,7 +142,7 @@ export interface MyInterface {
 コンパイラの設定は [`createGenerator()`](/docs/markdown/typescript) で変更できます。
 
 ```ts
-import { createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
+import { createGenerator, createFileSystemGeneratorCache } from 'kumodocs-typescript';
 
 const generator = createGenerator({
   tsconfigPath: './tsconfig.json',

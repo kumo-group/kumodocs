@@ -7,7 +7,7 @@ import { createIsland, type IslandNode } from '@/island';
 import { ContentIsland, Slot } from '@/mdx-runtime';
 import components from './fixtures/components';
 
-const FumadocsIsland = createIsland(components);
+const KumodocsIsland = createIsland(components);
 
 interface Captured {
   tree: string;
@@ -67,7 +67,7 @@ function createContent({ tree, props, slots }: Captured, contentProps: object = 
     tree: new Function('_Slot', 'props', `return ${tree}`)(Slot, content) as IslandNode[],
     components: content.components,
     children: {
-      type: FumadocsIsland,
+      type: KumodocsIsland,
       props: { props: new Function('props', `return ${props}`)(content), ...slotProps },
     },
   }) as unknown as { type: ComponentType<object>; props: Record<string, unknown> };
@@ -96,7 +96,7 @@ describe('content island', () => {
       "import { X } from './x';\n\nexport const y = 1;\n\n# Hello\n\nWorld",
     );
 
-    expect(code).toContain('import { FumadocsIsland as _FumadocsIsland } from "/island.js"');
+    expect(code).toContain('import { KumodocsIsland as _KumodocsIsland } from "/island.js"');
     expect(code).toContain('"client:load": true');
     expect(code).toContain('import { X } from "./x"');
     expect(render(island)).toBe('<h1>Hello</h1><p>World</p>');
@@ -194,7 +194,7 @@ describe('content island', () => {
         ],
       },
     ]);
-    expect(code.match(/_jsx\(_FumadocsIsland,/g)).toHaveLength(2);
+    expect(code.match(/_jsx\(_KumodocsIsland,/g)).toHaveLength(2);
   });
 
   it('keeps code with components in the island', async () => {

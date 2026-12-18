@@ -9,7 +9,7 @@ export default ({ framework }: { framework: Framework }) => ({
   pages: [
     '---簡介---',
     'index',
-    'what-is-fumadocs',
+    'what-is-kumodocs',
     'comparisons',
     'manual-installation',
     'upgrade',

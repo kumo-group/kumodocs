@@ -3,7 +3,7 @@ title: MDX 預設組合
 description: 自訂 MDX 處理器的預設設定。
 ---
 
-Fumadocs MDX 提供 MDX 預設組合，可簡化**語法突顯**等功能的設定。
+Kumodocs MDX 提供 MDX 預設組合，可簡化**語法突顯**等功能的設定。
 
 它預設使用 unified 編譯。您也可以讓集合改用 [Sätteri](#satteri) 編譯，Sätteri 同樣提供包含相同外掛的預設組合。
 
@@ -29,7 +29,7 @@ Fumadocs MDX 提供 MDX 預設組合，可簡化**語法突顯**等功能的設�
 您可以透過以下方式加入其他 remark 外掛：
 
 ```ts tab="Global Config" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 import { myPlugin } from './remark-plugin';
 
 export default defineConfig({
@@ -42,8 +42,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Collection Config" title="lib/source.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
-import { applyMdxPreset } from 'fumadocs-mdx/config';
+import { defineCollections } from 'kumodocs-mdx/macro';
+import { applyMdxPreset } from 'kumodocs-mdx/config';
 import { myPlugin } from './remark-plugin';
 
 export const blog = defineCollections({
@@ -67,7 +67,7 @@ export const blog = defineCollections({
 如同 remark 外掛，您可以傳入陣列或函式來加入其他 rehype 外掛。
 
 ```ts tab="Global Config" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 import { myPlugin } from './rehype-plugin';
 
 export default defineConfig({
@@ -78,8 +78,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Collection Config" title="lib/source.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
-import { applyMdxPreset } from 'fumadocs-mdx/config';
+import { defineCollections } from 'kumodocs-mdx/macro';
+import { applyMdxPreset } from 'kumodocs-mdx/config';
 import { myPlugin } from './rehype-plugin';
 
 export const blog = defineCollections({
@@ -96,7 +96,7 @@ export const blog = defineCollections({
 您可以自訂內建外掛的選項，例如：
 
 ```ts tab="Global Config" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -115,8 +115,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Collection Config" title="lib/source.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
-import { applyMdxPreset } from 'fumadocs-mdx/config';
+import { defineCollections } from 'kumodocs-mdx/macro';
+import { applyMdxPreset } from 'kumodocs-mdx/config';
 
 export const blog = defineCollections({
   type: 'doc',
@@ -140,13 +140,13 @@ export const blog = defineCollections({
 [Sätteri](https://github.com/bruits/satteri) 是一款具備獨立外掛模型的編譯器。請先安裝：
 
 ```package-install
-@fumadocs/satteri satteri
+@kumodocs/satteri satteri
 ```
 
 請在[集合](/docs/mdx/collections#compiler)中設定 `compiler: 'satteri'`。這樣一來，它會讀取全域的 `satteriOptions`，而非 `mdxOptions`：
 
 ```ts tab="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',
@@ -157,8 +157,8 @@ export const docs = defineDocs({
 ```
 
 ```ts tab="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
-import { remarkSteps } from '@fumadocs/satteri/remark-steps';
+import { defineConfig } from 'kumodocs-mdx/config';
+import { remarkSteps } from '@kumodocs/satteri/remark-steps';
 
 export default defineConfig({
   satteriOptions: {
@@ -172,7 +172,7 @@ export default defineConfig({
 });
 ```
 
-remark 與 rehype 外掛無法在 Sätteri 上執行。Fumadocs 已將自家外掛移植至 `@fumadocs/satteri/<name>`，例如 `@fumadocs/satteri/remark-steps`。這兩個外掛選項都與 `mdxOptions` 一樣，可接受陣列或函式。
+remark 與 rehype 外掛無法在 Sätteri 上執行。Kumodocs 已將自家外掛移植至 `@kumodocs/satteri/<name>`，例如 `@kumodocs/satteri/remark-steps`。這兩個外掛選項都與 `mdxOptions` 一樣，可接受陣列或函式。
 
 預設組合所套用的外掛與 unified 上的相同。GFM 與 directives 屬於預設啟用的剖析器 `features`，此外，設定 `features: { math: true }` 也會透過 KaTeX 算繪[數學公式](/docs/markdown/math)。
 
@@ -189,7 +189,7 @@ npm i -D source-map
 ```
 
 ```ts tab="Global Config" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 import { SourceMapGenerator } from 'source-map';
 
 export default defineConfig({
@@ -200,8 +200,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Collection Config" title="lib/source.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
-import { applyMdxPreset } from 'fumadocs-mdx/config';
+import { defineCollections } from 'kumodocs-mdx/macro';
+import { applyMdxPreset } from 'kumodocs-mdx/config';
 import { SourceMapGenerator } from 'source-map';
 
 export const blog = defineCollections({

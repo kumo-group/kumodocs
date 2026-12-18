@@ -3,7 +3,7 @@ import { type ComponentProps, type FC, type ReactNode, useMemo, useRef, useState
 import { flushSync } from 'react-dom';
 import { Dialog } from '@base-ui/react/dialog';
 import { X } from 'lucide-react';
-import { useOnChange } from 'fumadocs-core/utils/use-on-change';
+import { useOnChange } from 'kumodocs-core/utils/use-on-change';
 import { useOpenAPI } from '@/utils/create-page';
 import { useExampleRequests, useOperation } from '@/operation';
 import { DefaultResultDisplay, type ResultDisplayProps } from './components/result-display';
@@ -47,7 +47,7 @@ export interface PlaygroundClientOptions extends PlaygroundOptions {
    * `ctx.renderDefault(schema)` renders the default input with another schema, like an `enum` of values loaded at runtime.
    *
    * for updating values, use:
-   * - the `Custom.useController()` from `fumadocs-openapi/ui/playground/client`.
+   * - the `Custom.useController()` from `kumodocs-openapi/ui/playground/client`.
    *
    * Recommended types packages: `json-schema-typed`.
    */

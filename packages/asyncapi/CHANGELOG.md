@@ -1,4 +1,4 @@
-## @fumadocs/asyncapi@0.7.0
+## @kumodocs/asyncapi@0.7.0
 
 ### Removed deprecated APIs
 
@@ -11,23 +11,23 @@
 - Code is highlighted with [Highlights](https://diffs.com/highlights) instead of Shiki, which is no longer installed.
 - `rehypeCode` keeps its options, including `theme`, `themes`, `defaultColor`, `fallbackLanguage`, `langAlias`, and Shiki `transformers`.
 - Removed `lazy` and `engine` from `rehypeCode`, along with Shiki TextMate themes and grammars (`langs` now takes custom Highlights `Language` objects): use Shiki through `createShikiHighlighter()` to keep TextMate themes or grammars.
-- `createShikiHighlighter()` from `fumadocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
+- `createShikiHighlighter()` from `kumodocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
 - Removed `getHighlighter()`, `createShikiFactory()`, `highlight/shiki/full`, `highlight/shiki/react` and `highlight/client`: use `createHighlights()`, or Shiki's `createHighlighter()` with `createShikiHighlighter()`.
 - `createHighlights()` loads only the languages in use, also in the browser: call `loadLanguage()` before `codeToHast()`.
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
 - `highlight()`, `highlightHast()` and `ServerCodeBlock` accept `HighlightsOptions` directly or a `highlighter` instance, removing Shiki-only options like `engine`.
 - Refactored `DynamicCodeBlock` of `dynamic-codeblock.core` to take a `highlighter` and `components`.
-- `fumadocs-python` highlights with Highlights by default and requires `fumadocs-core` 17.
-- `@fumadocs/local-html` and `fumadocs-twoslash` no longer need `shiki`.
+- `kumodocs-python` highlights with Highlights by default and requires `kumodocs-core` 17.
+- `@kumodocs/local-html` and `kumodocs-twoslash` no longer need `shiki`.
 
-## @fumadocs/asyncapi@0.6.10
+## @kumodocs/asyncapi@0.6.10
 
 ### Description under the title on API pages
 
 - The description of an operation follows its title, before the endpoint bar. It applies to pages that group several operations too.
 - Fixed the missing space between an operation title and the endpoint bar on grouped OpenAPI pages.
 
-## @fumadocs/asyncapi@0.6.9
+## @kumodocs/asyncapi@0.6.9
 
 ### Correct AMQP virtual hosts in code samples
 
@@ -61,13 +61,13 @@
 
 - Generated API page and navigation metadata paths use forward slashes on every platform.
 
-## @fumadocs/asyncapi@0.6.8
+## @kumodocs/asyncapi@0.6.8
 
 ### Python MQTT examples for IPv6 hosts
 
 - Fix generated Python MQTT examples breaking IPv6 broker addresses.
 
-## @fumadocs/asyncapi@0.6.7
+## @kumodocs/asyncapi@0.6.7
 
 ### Smaller API pages
 
@@ -76,28 +76,28 @@
 ### Bundled icons
 
 - The UI packages and integrations ship the Lucide icons they use, so `lucide-react` is no longer a dependency. Add it to your app if you import it.
-- A `<LucideProvider>` in the app no longer changes the icons of Fumadocs.
+- A `<LucideProvider>` in the app no longer changes the icons of Kumodocs.
 
-## @fumadocs/asyncapi@0.6.6
+## @kumodocs/asyncapi@0.6.6
 
 ### Merge `meta.json` of multiple schemas
 
 - Schemas that share a folder now list all their pages in one `meta.json`, instead of only one schema's pages.
 
-## @fumadocs/asyncapi@0.6.5
+## @kumodocs/asyncapi@0.6.5
 
 ### Type labels by type
 
 - `SchemaData` of primitives keeps their JSON Schema type in `primitive`.
 - Type labels of the Schema UI have a `data-type` attribute, like `string` or `object`, for styling them by type.
 
-## @fumadocs/asyncapi@0.6.4
+## @kumodocs/asyncapi@0.6.4
 
 ### Playgrounds with blocked storage
 
 - The playground and its server selector work where `localStorage` and `sessionStorage` are blocked, like with site data blocked, instead of throwing.
 
-## @fumadocs/asyncapi@0.6.3
+## @kumodocs/asyncapi@0.6.3
 
 ### API docs fixes
 
@@ -116,14 +116,14 @@
 - Opening a sidebar tab menu in the Spacious layout no longer shifts its trigger content.
 - The "Show Property" row of playground and story fields no longer draws an extra bottom border.
 
-## @fumadocs/asyncapi@0.6.2
+## @kumodocs/asyncapi@0.6.2
 
 ### Long paths and strings in API pages
 
 - A long field path in the playground truncates its middle crumbs and keeps Unset and Remove in reach, instead of widening the form under the request panel.
 - Long unbroken strings in descriptions wrap inside property cards, security scheme cards, playground panels and field info popovers.
 
-## @fumadocs/asyncapi@0.6.1
+## @kumodocs/asyncapi@0.6.1
 
 ### Credentials in the playground
 
@@ -137,11 +137,11 @@
 - Boolean fields use a select, like enums.
 - The connection URL is one line as tall as a field row, and the message composer shows only while connected.
 
-## @fumadocs/asyncapi@0.6.0
+## @kumodocs/asyncapi@0.6.0
 
 ### Framework plugins
 
-- Added `fumadocs-core/framework/plugin`: the plugin API for integrations to add routes and page content to frameworks.
+- Added `kumodocs-core/framework/plugin`: the plugin API for integrations to add routes and page content to frameworks.
 - Integrations export their plugin as the default export of `/press`: `openapiPlugin()`, `asyncapiPlugin()`, `graphqlPlugin()`, `notionPlugin()`, `obsidianPlugin()` and `sanityPlugin()`.
 - The pages of `staticSource()` and `dynamicSource()` of OpenAPI, AsyncAPI and GraphQL have `full: true` in their page data, like generated files.
 
@@ -149,13 +149,13 @@
 
 - Deprecated `openapiPlugin()`, `asyncapiPlugin()` and `graphqlPlugin()` of `/server`: use `loaderPlugin()` of `createOpenAPI()`, `createAsyncAPI()` and `createGraphQL()` instead.
 
-## @fumadocs/asyncapi@0.5.5
+## @kumodocs/asyncapi@0.5.5
 
 ### Unions of `const` members and `string` suggest their values
 
 - In the playground, a `oneOf`/`anyOf` of `const` strings and `string` is one input that suggests the `const` members, labelled by their `title` and filtered as you type, while it still takes any string, instead of a switch between members.
 
-## @fumadocs/asyncapi@0.5.4
+## @kumodocs/asyncapi@0.5.4
 
 ### Unions of `const` members render as a labelled select
 
@@ -166,30 +166,30 @@
 - `index.url.contentDir` of `generateFiles()` resolves the generated pages from the `output` directory, card links no longer start with `../`.
 - Card links use forward slashes on Windows.
 
-## @fumadocs/asyncapi@0.5.3
+## @kumodocs/asyncapi@0.5.3
 
 ### Bring your own highlighter
 
 Shiki stays the default, and isn't loaded when you highlight code with another highlighter.
 
-- `fumadocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `fumadocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `fumadocs-core/highlight/shiki`, `override()` creates one with other options.
-- `rehypeCodeFromHighlighter` from `fumadocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Fumadocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@fumadocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
-- `createServerCodeBlock()` and `createDynamicCodeBlock()` in Fumadocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
-- `toJsx()` from `fumadocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Fumadocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
+- `kumodocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `kumodocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `kumodocs-core/highlight/shiki`, `override()` creates one with other options.
+- `rehypeCodeFromHighlighter` from `kumodocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Kumodocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@kumodocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
+- `createServerCodeBlock()` and `createDynamicCodeBlock()` in Kumodocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
+- `toJsx()` from `kumodocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Kumodocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
 - Twoslash loads the languages of code blocks in popups before highlighting, an unknown language there no longer fails the code block.
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
 - Deprecated `shiki` and `shikiOptions` of the API pages and `shiki` of type tables, pass a `highlighter` instead.
-- Integrations require `fumadocs-core` 16.17.8, the API pages and shadcn also require `fumadocs-ui` 16.17.8.
+- Integrations require `kumodocs-core` 16.17.8, the API pages and shadcn also require `kumodocs-ui` 16.17.8.
 
-## @fumadocs/asyncapi@0.5.2
+## @kumodocs/asyncapi@0.5.2
 
 ### Load documents once
 
 - `includeDocument: false` of `createOpenAPI()` and `createAsyncAPI()` leaves documents out of page props, pages load each one once per browser session with `loadDocument` of `createOpenAPIPage()` and `createAsyncAPIPage()`.
 - Same for GraphQL schemas: `includeSchema: false` of `createGraphQL()` with `loadSchema` of `createGraphQLPage()`.
 
-## @fumadocs/asyncapi@0.5.1
+## @kumodocs/asyncapi@0.5.1
 
 ### TypeScript definitions on copy
 
@@ -206,9 +206,9 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 - Virtual files accept a `locale`, `$` for every language, instead of parsing it from their path.
 - Pages from `staticSource()` and `dynamicSource()` of OpenAPI, AsyncAPI and GraphQL are shared with every language of `loader()`.
 
-Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
+Fix [#3720](https://github.com/fuma-cli/issues/3720)
 
-## @fumadocs/asyncapi@0.5.0
+## @kumodocs/asyncapi@0.5.0
 
 ### Redesigned AsyncAPI pages
 
@@ -251,31 +251,31 @@ Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
 | `preloaded.proxyUrl` of `AsyncAPIPageProps_Preloaded`           | removed, it was never used          |
 | `meta.groupStyle` of `generateFiles()`                          | removed, use `folderStyle`          |
 
-- Added the `playground` option of `createAsyncAPIPage()` with `transports`, and `usePlayground()`, `usePlaygroundTransport()` and `sseTransport` from `@fumadocs/asyncapi/playground`.
+- Added the `playground` option of `createAsyncAPIPage()` with `transports`, and `usePlayground()`, `usePlaygroundTransport()` and `sseTransport` from `@kumodocs/asyncapi/playground`.
 - Added the `generateTypeScriptDefinitions` option, payloads and headers can be copied as TypeScript types.
-- Added the `codeUsages` option and `slots.usage` of `renderOperationLayout`, with `createCodeUsageGeneratorRegistry()` and `registerDefaultCodeUsages()` from `@fumadocs/asyncapi/ui`.
+- Added the `codeUsages` option and `slots.usage` of `renderOperationLayout`, with `createCodeUsageGeneratorRegistry()` and `registerDefaultCodeUsages()` from `@kumodocs/asyncapi/ui`.
 - Added `getText()` to the data of AsyncAPI pages, their operations in Markdown for LLMs.
 - Added `received` to `OperationMessage`, whether readers receive the message.
 
-## @fumadocs/asyncapi@0.4.6
+## @kumodocs/asyncapi@0.4.6
 
 ### Refuse schemas not listed in `input`
 
 - `getSchema()` and page preloads throw for schema IDs not listed in `input`, instead of loading them as file paths or URLs.
 
-## @fumadocs/asyncapi@0.4.5
+## @kumodocs/asyncapi@0.4.5
 
-### Share `@fumari/stf` and `@fumadocs/json-schema` with installed UI
+### Share `@fumari/stf` and `@kumodocs/json-schema` with installed UI
 
-They are depended on with a caret range instead of an exact version, so UI installed with Fumadocs CLI can share one copy with the package.
+They are depended on with a caret range instead of an exact version, so UI installed with Kumodocs CLI can share one copy with the package.
 
-## @fumadocs/asyncapi@0.4.4
+## @kumodocs/asyncapi@0.4.4
 
 ### Fix `imports` option of `generateFiles()`
 
-Imports were written one character per line. They are now written as whole `import` lines, same as the fix for `fumadocs-openapi` in #3678.
+Imports were written one character per line. They are now written as whole `import` lines, same as the fix for `kumodocs-openapi` in #3678.
 
-## @fumadocs/asyncapi@0.4.3
+## @kumodocs/asyncapi@0.4.3
 
 ### Fix images in descriptions, show the OAuth redirect URI
 
@@ -283,9 +283,9 @@ Imports were written one character per line. They are now written as whole `impo
 - The OAuth panel of the playground shows the `redirect_uri` of the authorization code and implicit flows, with a button to copy it: the `oauthRedirectUrl` route when set, otherwise the current page.
 - The Authorize row of OAuth schemes in the playground is one button, filling the row.
 
-Fix [#3661](https://github.com/fuma-nama/fumadocs/issues/3661), [#3663](https://github.com/fuma-nama/fumadocs/issues/3663)
+Fix [#3661](https://github.com/fuma-cli/issues/3661), [#3663](https://github.com/fuma-cli/issues/3663)
 
-## @fumadocs/asyncapi@0.4.2
+## @kumodocs/asyncapi@0.4.2
 
 ### Schema UI in cards
 
@@ -307,14 +307,14 @@ On API pages:
 - Runtime expressions in routes, like `{$request.body#/url}`, are highlighted as a whole.
 - TypeScript definitions are copied from a button in the top of the body and response cards.
 
-## @fumadocs/asyncapi@0.4.1
+## @kumodocs/asyncapi@0.4.1
 
 ### Name schema property link buttons for screen readers
 
 Give the icon-only property link button a translated label and announce when its link has been copied.
 Include Simplified and Traditional Chinese translations for both labels.
 
-## @fumadocs/asyncapi@0.4.0
+## @kumodocs/asyncapi@0.4.0
 
 ### Headless AsyncAPI pages
 
@@ -328,28 +328,28 @@ API pages are now built on a headless layer, use it to build your own UI:
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIRenderer } from '@fumadocs/asyncapi';
+import { createAsyncAPIRenderer } from '@kumodocs/asyncapi';
 
 export const AsyncAPIPage = createAsyncAPIRenderer({
   components: { Operation, Markdown, CodeBlock, Heading, SchemaUI },
 });
 ```
 
-See [Headless](https://fumadocs.dev/docs/integrations/asyncapi/headless).
+See [Headless](https://dev.kumose.cc/docs/integrations/asyncapi/headless).
 
-`@fumadocs/asyncapi/ui` renders through the layer, its options are unchanged except `content.renderAPIExampleLayout`, which was never rendered and is removed.
+`@kumodocs/asyncapi/ui` renders through the layer, its options are unchanged except `content.renderAPIExampleLayout`, which was never rendered and is removed.
 
 #### Install the UI
 
-The UI of API pages can be installed with Fumadocs CLI and edited, reusing the `components/ui` files you already have:
+The UI of API pages can be installed with Kumodocs CLI and edited, reusing the `components/ui` files you already have:
 
 ```npm
-npx @fumadocs/cli add fumadocs/asyncapi/page
+npx @kumodocs/cli add kumodocs/asyncapi/page
 ```
 
 It installs `<AsyncAPIPage />` itself, import it from `@/components/asyncapi/page` in place of your `components/api-page.tsx`.
 
-To replace parts of it, install `fumadocs/asyncapi/operation` or `fumadocs/api-docs/schema` and pass them to the new `components` options:
+To replace parts of it, install `kumodocs/asyncapi/operation` or `kumodocs/api-docs/schema` and pass them to the new `components` options:
 
 ```tsx
 export const AsyncAPIPage = createAsyncAPIPage({
@@ -393,30 +393,30 @@ The UI an API page renders through is now part of the installation, instead of b
 | `Accordion`, `Collapsible`, `Dialog`, `Popover`, `Spinner`, `SelectTabs`, playground inputs | `components/api/ui`                        |
 | anchor IDs of deep-linkable sections                                                        | `components/api/ui/auto-anchor`            |
 
-`Select` and `Input` follow the Shadcn UI API, so a project that already has them keeps its own. `@fumadocs/story` no longer ships a second copy of either.
+`Select` and `Input` follow the Shadcn UI API, so a project that already has them keeps its own. `@kumodocs/story` no longer ships a second copy of either.
 
 `labelVariants` moved to the installed `label` component, leaving the input a plain Shadcn-compatible primitive.
 
 The integrations share one implementation of these internally, instead of each keeping a copy: the selected server and its variables, the state of an async request, the coloured label of methods and kinds, and the plain-object check of both schema layers.
 
-The request pipeline of the playground stays in the package too, so an installed playground drives it instead of copying it: `encodeRequestData()`, `resolveMediaAdapter()`, `isMediaTypeSupported()` and the request data types come from `fumadocs-openapi/requests`, and `createBrowserFetcher()` with `usePlaygroundAuth()` from `fumadocs-openapi/playground`.
+The request pipeline of the playground stays in the package too, so an installed playground drives it instead of copying it: `encodeRequestData()`, `resolveMediaAdapter()`, `isMediaTypeSupported()` and the request data types come from `kumodocs-openapi/requests`, and `createBrowserFetcher()` with `usePlaygroundAuth()` from `kumodocs-openapi/playground`.
 
 ### JSON Schema toolkit
 
-#### `@fumadocs/json-schema`
+#### `@kumodocs/json-schema`
 
-The JSON Schema utilities of API pages are now their own package, with no Fumadocs dependencies:
+The JSON Schema utilities of API pages are now their own package, with no Kumodocs dependencies:
 
 ```ts
-import { dereference, matches, mergeAllOf, sample, stringify } from '@fumadocs/json-schema';
-import { bundle } from '@fumadocs/json-schema/bundle';
+import { dereference, matches, mergeAllOf, sample, stringify } from '@kumodocs/json-schema';
+import { bundle } from '@kumodocs/json-schema/bundle';
 ```
 
 `bundle()` is a separate entry because it reads files and URLs, everything else runs in the browser.
 
-`@fumadocs/json-schema/react` renders a schema into the data an API page draws: `generateSchemaUI()` with the `SchemaData` and `InfoTag` types. It was in the Schema UI before, where every install copied it. A labelled tag can be `prose`, for values like a Markdown deprecation reason.
+`@kumodocs/json-schema/react` renders a schema into the data an API page draws: `generateSchemaUI()` with the `SchemaData` and `InfoTag` types. It was in the Schema UI before, where every install copied it. A labelled tag can be `prose`, for values like a Markdown deprecation reason.
 
-They were `@fumadocs/api-docs/schema/*` before, and the API was cleaned up while moving:
+They were `@kumodocs/api-docs/schema/*` before, and the API was cleaned up while moving:
 
 | Before                                         | Now                                    |
 | ---------------------------------------------- | -------------------------------------- |
@@ -429,11 +429,11 @@ They were `@fumadocs/api-docs/schema/*` before, and the API was cleaned up while
 
 #### Trim code usages and TypeScript definitions
 
-`createOpenAPIBaseRenderer()` from `fumadocs-openapi` registers no code usage generators and no TypeScript definitions, so a page built on it bundles only what you pass:
+`createOpenAPIBaseRenderer()` from `kumodocs-openapi` registers no code usage generators and no TypeScript definitions, so a page built on it bundles only what you pass:
 
 ```tsx
-import { createCodeUsageGeneratorRegistry } from 'fumadocs-openapi/requests/generators';
-import { curl } from 'fumadocs-openapi/requests/generators/curl';
+import { createCodeUsageGeneratorRegistry } from 'kumodocs-openapi/requests/generators';
+import { curl } from 'kumodocs-openapi/requests/generators/curl';
 
 createOpenAPIBaseRenderer({
   shiki,
@@ -442,7 +442,7 @@ createOpenAPIBaseRenderer({
 });
 ```
 
-`createOpenAPIRenderer()` and `fumadocs-openapi/ui` register every language and TypeScript definitions for you.
+`createOpenAPIRenderer()` and `kumodocs-openapi/ui` register every language and TypeScript definitions for you.
 
 #### Remove `useStorageKey()`
 
@@ -455,33 +455,33 @@ localStorage.getItem(`${storageKeyPrefix}my-key`);
 
 `useAsyncAPI()` works the same way.
 
-#### `@fumadocs/api-docs` is no longer published
+#### `@kumodocs/api-docs` is no longer published
 
-It held the UI the integrations share, and that UI is now either bundled into them or installed with Fumadocs CLI, so nothing imports it by name any more. If you imported it directly:
+It held the UI the integrations share, and that UI is now either bundled into them or installed with Kumodocs CLI, so nothing imports it by name any more. If you imported it directly:
 
 | Before                                     | Now                                                  |
 | ------------------------------------------ | ---------------------------------------------------- |
-| `@fumadocs/api-docs/schema/*`              | `@fumadocs/json-schema`                              |
-| `@fumadocs/api-docs/components/schema*`    | `npx @fumadocs/cli add fumadocs/api-docs/schema`     |
-| `@fumadocs/api-docs/components/*` (the UI) | installed with the component that uses it            |
-| `@fumadocs/api-docs/i18n`                  | the integration's own `Translations` covers its keys |
-| `@fumadocs/api-docs/css/preset.css`        | already included by the integration's preset         |
+| `@kumodocs/api-docs/schema/*`              | `@kumodocs/json-schema`                              |
+| `@kumodocs/api-docs/components/schema*`    | `npx @kumodocs/cli add kumodocs/api-docs/schema`     |
+| `@kumodocs/api-docs/components/*` (the UI) | installed with the component that uses it            |
+| `@kumodocs/api-docs/i18n`                  | the integration's own `Translations` covers its keys |
+| `@kumodocs/api-docs/css/preset.css`        | already included by the integration's preset         |
 
-The CLI namespace is unchanged, `fumadocs/api-docs/schema` still installs the Schema UI.
+The CLI namespace is unchanged, `kumodocs/api-docs/schema` still installs the Schema UI.
 
-## @fumadocs/asyncapi@0.3.6
+## @kumodocs/asyncapi@0.3.6
 
 ### Mark packages side-effect free
 
 All packages now declare `sideEffects` in `package.json`, so bundlers can tree-shake unused modules. Packages shipping stylesheets list them as side effects to keep CSS imports.
 
-## @fumadocs/asyncapi@0.3.5
+## @kumodocs/asyncapi@0.3.5
 
 ### Replace `cnfast` with `cn`
 
 Internal refactor only.
 
-## @fumadocs/asyncapi@0.3.0
+## @kumodocs/asyncapi@0.3.0
 
 ### Redesign source API
 
@@ -518,9 +518,9 @@ Sanity now uses `cache: 'custom'` when given a `sanityFetch` from `next-sanity/l
 
 ### Cache the document proxy in `toStaticData`
 
-Matches `fumadocs-openapi`: the magic proxy is created once per document instead of once per generated page.
+Matches `kumodocs-openapi`: the magic proxy is created once per document instead of once per generated page.
 
-## @fumadocs/asyncapi@0.2.0
+## @kumodocs/asyncapi@0.2.0
 
 ### Use `@scalar/json-magic` for dereferencing
 
@@ -528,25 +528,25 @@ This will affect all raw access to OpenAPI/AsyncAPI documents, ensure to use `de
 
 ### Migrate from `js-yaml` to `yaml`
 
-## @fumadocs/asyncapi@0.1.1
+## @kumodocs/asyncapi@0.1.1
 
 ### Fix minor UI inconsistencies
 
 More aligned with original styles.
 
-## @fumadocs/asyncapi@0.1.0
+## @kumodocs/asyncapi@0.1.0
 
 ### Default to Base UI
 
 Internal packages & templates now use Base UI rather than Radix UI.
 
-## @fumadocs/asyncapi@0.0.4
+## @kumodocs/asyncapi@0.0.4
 
 ### Migrate to `cnfast`
 
 Drop `tailwind-merge`.
 
-# @fumadocs/asyncapi
+# @kumodocs/asyncapi
 
 ## 0.0.2
 
@@ -555,9 +555,9 @@ Drop `tailwind-merge`.
 - 5017289: Use stable `fuma-translate`
 - Updated dependencies [5017289]
 - Updated dependencies [7a77722]
-  - @fumadocs/api-docs@0.0.2
-  - fumadocs-ui@16.10.1
-  - fumadocs-core@16.10.1
+  - @kumodocs/api-docs@0.0.2
+  - kumodocs-ui@16.10.1
+  - kumodocs-core@16.10.1
 
 ## 0.0.1
 
@@ -567,5 +567,5 @@ Drop `tailwind-merge`.
 - Updated dependencies [9b9545f]
 - Updated dependencies [0cc1fac]
 - Updated dependencies [779efff]
-  - fumadocs-core@16.10.0
-  - fumadocs-ui@16.10.0
+  - kumodocs-core@16.10.0
+  - kumodocs-ui@16.10.0

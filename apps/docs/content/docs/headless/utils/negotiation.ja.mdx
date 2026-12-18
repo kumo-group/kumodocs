@@ -5,7 +5,7 @@ description: コンテンツネゴシエーションのためのユーティリ�
 
 ## 概要 [#overview]
 
-ミドルウェアをサポートする React フレームワークでは、Fumadocs の Negotiation API を使って基本的な機能を実装できます。
+ミドルウェアをサポートする React フレームワークでは、Kumodocs の Negotiation API を使って基本的な機能を実装できます。
 Waku では、`src/middleware` 内の [Hono ミドルウェア](https://hono.dev/docs/guides/middleware)で使用します。
 Astro では、[ミドルウェア](https://docs.astro.build/en/guides/middleware)で使用します。なお、Astro のミドルウェアはリクエスト時にレンダリングされるページでのみ実行されます。
 
@@ -15,7 +15,7 @@ Astro では、[ミドルウェア](https://docs.astro.build/en/guides/middlewar
 
 ```ts tab="Next.js" title="proxy.ts"
 import { NextRequest, NextResponse } from 'next/server';
-import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
+import { isMarkdownPreferred, rewritePath } from 'kumodocs-core/negotiation';
 
 const { rewrite: rewriteLLM } = rewritePath('/docs/*path', '/llms.mdx/*path');
 
@@ -34,7 +34,7 @@ export default function proxy(request: NextRequest) {
 
 ```tsx tab="React Router" title="app/root.tsx"
 import type { Route } from './+types/root';
-import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
+import { isMarkdownPreferred, rewritePath } from 'kumodocs-core/negotiation';
 
 const { rewrite: rewriteLLM } = rewritePath('/docs/*path', '/llms.mdx/*path');
 
@@ -58,7 +58,7 @@ export const middleware = [serverMiddleware];
 ```ts tab="TanStack Start" title="src/start.ts"
 import { createMiddleware, createStart } from '@tanstack/react-start';
 import { redirect } from '@tanstack/react-router';
-import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
+import { isMarkdownPreferred, rewritePath } from 'kumodocs-core/negotiation';
 
 const { rewrite: rewriteLLM } = rewritePath('/docs/*path', '/llms.mdx/*path');
 

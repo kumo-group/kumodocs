@@ -8,7 +8,7 @@ import {
   type Params,
   type StaticSource,
   type VirtualFile,
-} from 'fumadocs-core/source';
+} from 'kumodocs-core/source';
 import path from 'node:path';
 import { createStorage } from './storage';
 import type { ContentIntegration, ParsedFile } from './integration';
@@ -50,8 +50,8 @@ export interface LocalSource<Page extends PageData, Meta extends MetaData> exten
   /** drop every parsed file and source cache */
   invalidateAll: () => void;
   /**
-   * @deprecated import `watchWithDevServer` from `@fumadocs/local-content/dev/ws`,
-   * or `watchWithVite` from `@fumadocs/local-content/dev/vite`, instead.
+   * @deprecated import `watchWithDevServer` from `@kumodocs/local-content/dev/ws`,
+   * or `watchWithVite` from `@kumodocs/local-content/dev/vite`, instead.
    */
   devServer: (url?: string) => Promise<void>;
 }

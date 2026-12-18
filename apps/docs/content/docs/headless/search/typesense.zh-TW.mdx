@@ -1,6 +1,6 @@
 ---
 title: Typesense 搜尋
-description: 將 Typesense 搜尋整合至 Fumadocs
+description: 將 Typesense 搜尋整合至 Kumodocs
 ---
 
 > 此整合由社群維護。
@@ -35,7 +35,7 @@ TYPESENSE_API_KEY="API key with write access"
 
 若要實作搜尋 UI，您可以：
 
-* 使用 [Fumadocs UI 搜尋對話方塊](/docs/search/typesense)。
+* 使用 [Kumodocs UI 搜尋對話方塊](/docs/search/typesense)。
 * 使用 Typesense 搜尋用戶端 hook，自行打造搜尋 UI。
 
   ```ts
@@ -69,7 +69,7 @@ documents.push({
 
 接著更新您的搜尋用戶端：
 
-* **Fumadocs UI**：在搜尋 UI 中啟用[標籤篩選](/docs/search/typesense#tag-filter)。
+* **Kumodocs UI**：在搜尋 UI 中啟用[標籤篩選](/docs/search/typesense#tag-filter)。
 * **搜尋用戶端**：您可以依下列方式加入標籤篩選：
 
   ```ts
@@ -85,7 +85,7 @@ documents.push({
 文件會包含所屬頁面的 `locale`，請將 `locale` 傳入搜尋用戶端：
 
 ```ts
-import { useI18n } from 'fumadocs-ui/contexts/i18n';
+import { useI18n } from 'kumodocs-ui/contexts/i18n';
 import { useTypesenseSearch } from 'typesense-fumadocs-adapter/client';
 
 const { locale } = useI18n();

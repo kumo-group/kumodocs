@@ -5,7 +5,7 @@ description: 適用於所有版面配置的導覽設定。
 
 ## 概覽 [#overview]
 
-Fumadocs 可讓您透過 `links` prop 在版面配置中加入導覽連結，例如連結到您的「展示」頁面。
+Kumodocs 可讓您透過 `links` prop 在版面配置中加入導覽連結，例如連結到您的「展示」頁面。
 
 <div className="not-prose grid gap-2 *:border max-sm:*:last:hidden sm:grid-cols-[2fr_1fr]">
   <>![導覽](/docs/nav-layout-home.png)</>
@@ -14,7 +14,7 @@ Fumadocs 可讓您透過 `links` prop 在版面配置中加入導覽連結，例
 </div>
 
 ```tsx tab="All" title="lib/layout.shared.tsx"
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -24,7 +24,7 @@ export function baseOptions(): BaseLayoutProps {
 ```
 
 ```tsx tab="Docs Layout" title="app/docs/layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -43,7 +43,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 ```
 
 ```tsx tab="Home Layout" title="app/(home)/layout.tsx"
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { HomeLayout } from 'kumodocs-ui/layouts/home';
 import { baseOptions } from '@/lib/layout.shared';
 import type { ReactNode } from 'react';
 
@@ -67,7 +67,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ```tsx title="lib/layout.shared.tsx"
 import { BookIcon } from 'lucide-react';
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -95,7 +95,7 @@ export function baseOptions(): BaseLayoutProps {
 | `none`       | 永不啟用                              |
 
 ```tsx title="lib/layout.shared.tsx"
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -117,7 +117,7 @@ export function baseOptions(): BaseLayoutProps {
 
 ```tsx title="lib/layout.shared.tsx"
 import { BookIcon } from 'lucide-react';
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -139,7 +139,7 @@ export function baseOptions(): BaseLayoutProps {
 顯示自訂元件。
 
 ```tsx title="lib/layout.shared.tsx"
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -159,7 +159,7 @@ export function baseOptions(): BaseLayoutProps {
 此外，也提供了快速新增 GitHub 儲存庫連結項目的捷徑。
 
 ```tsx twoslash title="lib/layout.shared.tsx"
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -173,7 +173,7 @@ export function baseOptions(): BaseLayoutProps {
 包含多個連結項目的選單。
 
 ```tsx title="lib/layout.shared.tsx"
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -184,7 +184,7 @@ export function baseOptions(): BaseLayoutProps {
         items: [
           {
             text: 'Getting Started',
-            description: 'Learn to use Fumadocs',
+            description: 'Learn to use Kumodocs',
             url: '/docs',
           },
         ],
@@ -203,13 +203,13 @@ export function baseOptions(): BaseLayoutProps {
 ```tsx title="app/(home)/layout.tsx"
 import { baseOptions } from '@/lib/layout.shared';
 import type { ReactNode } from 'react';
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { HomeLayout } from 'kumodocs-ui/layouts/home';
 import {
   NavbarMenu,
   NavbarMenuContent,
   NavbarMenuLink,
   NavbarMenuTrigger,
-} from 'fumadocs-ui/layouts/home/navbar';
+} from 'kumodocs-ui/layouts/home/navbar';
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (

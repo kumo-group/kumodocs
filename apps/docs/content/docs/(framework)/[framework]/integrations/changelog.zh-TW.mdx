@@ -5,10 +5,10 @@ description: 顯示您專案的版本發布紀錄。
 
 ## 安裝 [#installation]
 
-請安裝時間軸元件，這會將 `@fumadocs/changelog` 加入您的相依套件：
+請安裝時間軸元件，這會將 `@kumodocs/changelog` 加入您的相依套件：
 
 ```npm
-npx @fumadocs/cli@latest add changelog
+npx @kumodocs/cli@latest add changelog
 ```
 
 ## 使用方式 [#usage]
@@ -18,7 +18,7 @@ npx @fumadocs/cli@latest add changelog
 <show when={props.framework === 'next'}>
   ```tsx title="app/(home)/changelog/[[...page]]/page.tsx"
   import { notFound } from 'next/navigation';
-  import { githubReleases } from '@fumadocs/changelog/github';
+  import { githubReleases } from '@kumodocs/changelog/github';
   import { ChangelogPagination, ChangelogTimeline } from '@/components/changelog';
 
   export const revalidate = 3600;
@@ -27,8 +27,8 @@ npx @fumadocs/cli@latest add changelog
     const { page: segments = [] } = await props.params;
     const page = Number(segments[0] ?? 1);
     const { entries, nextPage } = await githubReleases({
-      owner: 'fuma-nama',
-      repo: 'fumadocs',
+      owner: 'kumo-group',
+      repo: 'kumodocs',
       token: process.env.GITHUB_TOKEN,
       page,
     });
@@ -50,16 +50,16 @@ npx @fumadocs/cli@latest add changelog
 <show when={props.framework === 'react-router'}>
   ```tsx tab="app/routes/changelog.tsx"
   import type { Route } from './+types/changelog';
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
-  import { githubReleases } from '@fumadocs/changelog/github';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
+  import { githubReleases } from '@kumodocs/changelog/github';
   import { baseOptions } from '@/lib/layout.shared';
   import { ChangelogPagination, ChangelogTimeline } from '@/components/changelog';
 
   export async function loader({ params }: Route.LoaderArgs) {
     const page = Number(params.page ?? 1);
     const releases = await githubReleases({
-      owner: 'fuma-nama',
-      repo: 'fumadocs',
+      owner: 'kumo-group',
+      repo: 'kumodocs',
       token: process.env.GITHUB_TOKEN,
       page,
     });
@@ -99,8 +99,8 @@ npx @fumadocs/cli@latest add changelog
   ```tsx title="src/routes/changelog.{-$page}.tsx"
   import { createFileRoute, notFound } from '@tanstack/react-router';
   import { createServerFn } from '@tanstack/react-start';
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
-  import { githubReleases } from '@fumadocs/changelog/github';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
+  import { githubReleases } from '@kumodocs/changelog/github';
   import { baseOptions } from '@/lib/layout.shared';
   import { ChangelogPagination, ChangelogTimeline } from '@/components/changelog';
 
@@ -108,8 +108,8 @@ npx @fumadocs/cli@latest add changelog
     .validator((page: number) => page)
     .handler(async ({ data: page }) => {
       const releases = await githubReleases({
-        owner: 'fuma-nama',
-        repo: 'fumadocs',
+        owner: 'kumo-group',
+        repo: 'kumodocs',
         token: process.env.GITHUB_TOKEN,
         page,
       });
@@ -147,14 +147,14 @@ npx @fumadocs/cli@latest add changelog
 <show when={props.framework === 'waku'}>
   ```tsx tab="src/pages/(home)/changelog/[page].tsx"
   import { unstable_notFound } from 'waku/router/server';
-  import { githubReleases } from '@fumadocs/changelog/github';
+  import { githubReleases } from '@kumodocs/changelog/github';
   import { ChangelogPagination, ChangelogTimeline } from '@/components/changelog';
 
   export default async function Page({ page: param = '1' }: { page?: string }) {
     const page = Number(param);
     const { entries, nextPage } = await githubReleases({
-      owner: 'fuma-nama',
-      repo: 'fumadocs',
+      owner: 'kumo-group',
+      repo: 'kumodocs',
       token: process.env.GITHUB_TOKEN,
       page,
     });
@@ -184,7 +184,7 @@ npx @fumadocs/cli@latest add changelog
   ```astro tab="src/pages/changelog/[...page].astro"
   ---
   import { getSecret } from 'astro:env/server';
-  import { githubReleases } from '@fumadocs/changelog/github';
+  import { githubReleases } from '@kumodocs/changelog/github';
   import Layout from '@/layouts/Layout.astro';
   import { Changelog } from '@/components/changelog-page';
 
@@ -193,8 +193,8 @@ npx @fumadocs/cli@latest add changelog
 
   const page = Number(Astro.params.page ?? 1);
   const { entries, nextPage } = await githubReleases({
-    owner: 'fuma-nama',
-    repo: 'fumadocs',
+    owner: 'kumo-group',
+    repo: 'kumodocs',
     token: getSecret('GITHUB_TOKEN'),
     page,
   });
@@ -214,7 +214,7 @@ npx @fumadocs/cli@latest add changelog
   ```
 
   ```tsx tab="src/components/changelog-page.tsx"
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
   import { baseOptions } from '@/lib/layout.shared';
   import { Provider, type ProviderProps } from '@/components/provider';
   import {
@@ -250,18 +250,18 @@ npx @fumadocs/cli@latest add changelog
 
 `githubReleases()` 會回傳儲存庫已發布 release 的其中一頁；若還有更早的 release，則會一併回傳 `nextPage`。
 
-* 版本號會從 release 名稱 (例如 `fumadocs-ui@16.17.0`) 或其標籤讀取。
+* 版本號會從 release 名稱 (例如 `kumodocs-ui@16.17.0`) 或其標籤讀取。
 * 預先發布版本的項目會帶有 `prerelease` 屬性。
 * GitHub 將未經驗證的請求限制為每小時 60 次。請傳入 `token` 並快取該頁面<show when={props.framework === 'next'}>，例如 `export const revalidate = 3600`</show>。
 * GitHub 只會列出前 1000 個 release，使用 token 時則為 10000 個。超出範圍的頁面不會有任何項目。
 
-<auto-type-table type="import('@fumadocs/changelog/github').GitHubReleasesOptions" />
+<auto-type-table type="import('@kumodocs/changelog/github').GitHubReleasesOptions" />
 
 ### 自訂項目 [#custom-entries]
 
 項目就是一般物件，您可以從任何來源建立：
 
-<auto-type-table type="import('@fumadocs/changelog').ChangelogEntry" />
+<auto-type-table type="import('@kumodocs/changelog').ChangelogEntry" />
 
 <show when={props.framework === 'next' || props.framework === 'waku'}>
   例如，一組在 frontmatter 中含有 `date` 的 MDX 檔案集合。傳入 `body` 即可自行算繪內容：
@@ -269,9 +269,9 @@ npx @fumadocs/cli@latest add changelog
 
 <show when={props.framework === 'next'}>
   ```ts tab="lib/source.ts"
-  import { defineCollections } from 'fumadocs-mdx/macro';
-  import { loader } from 'fumadocs-core/source';
-  import { pageSchema } from 'fumadocs-core/source/schema';
+  import { defineCollections } from 'kumodocs-mdx/macro';
+  import { loader } from 'kumodocs-core/source';
+  import { pageSchema } from 'kumodocs-core/source/schema';
   import { z } from 'zod';
 
   const changelog = defineCollections({
@@ -284,7 +284,7 @@ npx @fumadocs/cli@latest add changelog
     }),
   });
 
-  export const changelogSource = loader(changelog.toFumadocsSource(), {
+  export const changelogSource = loader(changelog.toKumodocsSource(), {
     baseUrl: '/changelog',
   });
   ```
@@ -317,9 +317,9 @@ npx @fumadocs/cli@latest add changelog
 
 <show when={props.framework === 'waku'}>
   ```ts tab="src/lib/source.ts"
-  import { defineCollections } from 'fumadocs-mdx/macro';
-  import { loader } from 'fumadocs-core/source';
-  import { pageSchema } from 'fumadocs-core/source/schema';
+  import { defineCollections } from 'kumodocs-mdx/macro';
+  import { loader } from 'kumodocs-core/source';
+  import { pageSchema } from 'kumodocs-core/source/schema';
   import { z } from 'zod';
 
   const changelog = defineCollections({
@@ -332,7 +332,7 @@ npx @fumadocs/cli@latest add changelog
     }),
   });
 
-  export const changelogSource = loader(changelog.toFumadocsSource(), {
+  export const changelogSource = loader(changelog.toKumodocsSource(), {
     baseUrl: '/changelog',
   });
   ```

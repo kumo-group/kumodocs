@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { toHtml } from 'hast-util-to-html';
-import { createHighlights } from 'fumadocs-core/highlight/highlights';
+import { createHighlights } from 'kumodocs-core/highlight/highlights';
 import { transformerTwoslash } from '../src/transformer';
 import { fileURLToPath } from 'node:url';
 

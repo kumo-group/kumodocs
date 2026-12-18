@@ -60,7 +60,7 @@ describe('Next.js config', () => {
 
   test('the loader processes of Turbopack share a directory without the outputs of earlier builds', async () => {
     const distDir = await fs.mkdtemp(path.join(os.tmpdir(), 'next-config-'));
-    const sharedDir = path.join(distDir, 'fumadocs-mdx');
+    const sharedDir = path.join(distDir, 'kumodocs-mdx');
     await fs.mkdir(sharedDir);
     await fs.writeFile(path.join(sharedDir, 'page'), '');
 

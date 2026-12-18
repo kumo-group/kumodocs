@@ -12,14 +12,14 @@ Install the dependencies:
 ```
 
 ```package-install tab="Sätteri"
-@fumadocs/satteri
+@kumodocs/satteri
 ```
 
 Remark TS to JS is a remark plugin. Add it to your config:
 
 ```ts tab="unified" title="source.config.ts"
-import { remarkTypeScriptToJavaScript } from 'fumadocs-core/mdx-plugins/remark-ts2js';
-import { defineConfig } from 'fumadocs-mdx/config';
+import { remarkTypeScriptToJavaScript } from 'kumodocs-core/mdx-plugins/remark-ts2js';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -29,8 +29,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { remarkTs2js } from '@fumadocs/satteri/remark-ts2js';
-import { defineConfig } from 'fumadocs-mdx/config';
+import { remarkTs2js } from '@kumodocs/satteri/remark-ts2js';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -39,7 +39,7 @@ export default defineConfig({
 });
 ```
 
-It generates the same `CodeBlockTabs` components as [Remark NPM](/docs/headless/mdx/remark-npm#usage), which Fumadocs UI includes by default.
+It generates the same `CodeBlockTabs` components as [Remark NPM](/docs/headless/mdx/remark-npm#usage), which Kumodocs UI includes by default.
 
 You can now enable it on TypeScript/TSX codeblocks, like:
 

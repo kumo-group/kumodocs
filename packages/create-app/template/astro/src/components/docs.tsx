@@ -1,13 +1,13 @@
-import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { type SerializedPageTree, useKumodocsLoader } from 'kumodocs-core/source/client';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import {
   DocsDescription,
   DocsPage,
   DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/docs/page';
+} from 'kumodocs-ui/layouts/docs/page';
 import { Provider, type ProviderProps } from '@/components/provider';
 import { baseOptions } from '@/lib/layout.shared';
 
@@ -33,7 +33,7 @@ export function Docs({
   children,
   ...props
 }: DocsProps) {
-  const data = useFumadocsLoader({ tree });
+  const data = useKumodocsLoader({ tree });
 
   return (
     <Provider {...props}>

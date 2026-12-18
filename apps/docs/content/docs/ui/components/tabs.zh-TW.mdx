@@ -13,8 +13,8 @@ import { UrlBar } from './tabs.client';
 加入 MDX 元件。
 
 ```tsx title="components/mdx.tsx"
-import defaultMdxComponents from 'fumadocs-ui/mdx';
-import * as TabsComponents from 'fumadocs-ui/components/tabs';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
+import * as TabsComponents from 'kumodocs-ui/components/tabs';
 import type { MDXComponents } from 'mdx/types';
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -45,7 +45,7 @@ export function getMDXComponents(components?: MDXComponents) {
 若未提供 `value`，會依據 children 的索引來判斷。請注意，這可能會在重新算繪時導致錯誤；若頁籤可能會變動，則不建議採用此方式。
 
 ```mdx
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+import { Tab, Tabs } from 'kumodocs-ui/components/tabs';
 
 <Tabs items={['Javascript', 'Rust']}>
   <Tab>Javascript is weird</Tab>

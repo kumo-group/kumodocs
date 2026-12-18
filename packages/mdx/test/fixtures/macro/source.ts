@@ -1,4 +1,4 @@
-import { defineCollections, defineDocs } from 'fumadocs-mdx/macro';
+import { defineCollections, defineDocs } from 'kumodocs-mdx/macro';
 import { z } from 'zod';
 
 export const docs = defineDocs({

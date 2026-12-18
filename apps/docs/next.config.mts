@@ -1,6 +1,6 @@
 import createBundleAnalyzer from '@next/bundle-analyzer';
-import { createMDX } from 'fumadocs-mdx/next';
-import { createNextStory } from '@fumadocs/story/next';
+import { createMDX } from 'kumodocs-mdx/next';
+import { createNextStory } from '@kumodocs/story/next';
 import type { NextConfig } from 'next';
 import { defaultFramework, frameworks } from './lib/framework.ts';
 import { frameworkPages } from './lib/remark-framework-links.ts';
@@ -21,7 +21,7 @@ const config: NextConfig = {
   serverExternalPackages: ['ts-morph', 'typescript', 'shiki', '@takumi-rs/core'],
   // the landing page reads the theme presets when it re-renders
   outputFileTracingIncludes: {
-    '/': ['./node_modules/fumadocs-ui/css/**/*.css'],
+    '/': ['./node_modules/kumodocs-ui/css/**/*.css'],
   },
   images: {
     // 50 for the showcase's screenshot thumbnails

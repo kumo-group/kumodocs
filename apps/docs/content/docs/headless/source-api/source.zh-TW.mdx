@@ -12,16 +12,16 @@ description: 為載入器 API 設定來源
 請改為傳入由來源物件組成的 record：
 
 ```ts title="lib/source.ts"
-import { loader } from 'fumadocs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 const docs = defineDocs({ dir: 'content/docs' });
 const blog = defineDocs({ dir: 'content/blog' });
 
 export const source = loader(
   {
-    docs: docs.toFumadocsSource(),
-    blog: blog.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
+    blog: blog.toKumodocsSource(),
   },
   {
     baseUrl: '/docs',
@@ -48,7 +48,7 @@ if (page.type === 'docs') {
 由於載入器 API 不依賴檔案系統，檔案路徑只能使用虛擬路徑，例如 `file.mdx` 和 `content/file.mdx`；`./file.mdx` 和 `D://content/file.mdx` 則不允許使用。
 
 ```ts twoslash
-import type { StaticSource } from 'fumadocs-core/source';
+import type { StaticSource } from 'kumodocs-core/source';
 
 export function createMySource(): StaticSource<{
   metaData: { title: string; pages: string[] }; // 您的自訂型別
@@ -85,7 +85,7 @@ export function createMySource(): StaticSource<{
 若內容來源支援重新驗證 (revalidation) ，請改為回傳 `DynamicSource`：
 
 ```ts
-import type { DynamicSource } from 'fumadocs-core/source';
+import type { DynamicSource } from 'kumodocs-core/source';
 
 export function createMySource(): DynamicSource<{
   metaData: { title: string; pages: string[] };
@@ -128,7 +128,7 @@ Dynamic 來源只能交由 [`dynamicLoader()`](/docs/headless/source-api#dynamic
 若要在您的來源中支援[路徑參數](/docs/headless/page-conventions#path-params)，請將 `[framework]/deploy.mdx` 這類檔案作為單一虛擬檔案傳入。載入器會為每個值各產生一個頁面，並使用 `dataAt()` 提供的資料；若未提供 `dataAt()`，則改用 `data`。Meta 檔案的運作方式也相同：
 
 ```ts twoslash
-import type { StaticSource } from 'fumadocs-core/source';
+import type { StaticSource } from 'kumodocs-core/source';
 
 const files: StaticSource['files'] = [
   {
@@ -154,7 +154,7 @@ const files: StaticSource['files'] = [
 * `getFolderParams()` 會根據每個動態資料夾內頁面的參數，列出該資料夾的參數。請針對每一組參數，執行該資料夾中以程式碼撰寫的 meta 檔案。
 
 ```ts twoslash
-import { getFolderParams, getStaticParams, type Params } from 'fumadocs-core/source';
+import { getFolderParams, getStaticParams, type Params } from 'kumodocs-core/source';
 
 // 以頁面路徑為鍵的 frontmatter，例如 `[framework]/deploy.mdx`
 declare const pages: Map<string, { staticParams?: Params[] }>;
@@ -183,7 +183,7 @@ const folderParams = getFolderParams(pageParams);
 為了支援[自訂 props](/docs/headless/source-api#custom-props)，`dataAt()` 會以第二個引數接收這些 props，並一併接收經過載入器外掛處理後的頁面資料。請回傳依據參數與自訂 props 算繪後的資料：
 
 ```tsx twoslash
-import type { StaticSource } from 'fumadocs-core/source';
+import type { StaticSource } from 'kumodocs-core/source';
 
 declare function pageAt(props: object): { title: string };
 // ---cut---
@@ -220,10 +220,10 @@ const file = new VFile({
 這樣一來，外掛匯出的會是函式而非值，例如 [Rehype 目錄](/docs/headless/mdx/headings#rehype-toc) 的 `toc`，以及 [Remark LLMs](/docs/headless/mdx/remark-llms) 的 `_markdown` 元件。請傳入各頁面的 props 來呼叫它們：
 
 ```tsx twoslash
-import type { StaticSource } from 'fumadocs-core/source';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import { renderToMarkdown } from 'fumadocs-core/server';
+import type { StaticSource } from 'kumodocs-core/source';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import { renderToMarkdown } from 'kumodocs-core/server';
 import type { MDXContent, MDXProps } from 'mdx/types';
 
 declare const compiled: {

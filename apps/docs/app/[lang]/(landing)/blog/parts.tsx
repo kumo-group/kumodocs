@@ -9,8 +9,8 @@ import { signs } from '../ui/signs';
 /** a tag's sign, from the landing's: a release is a changelog entry, a product its own row's */
 const tagSigns: Record<string, ReactNode> = {
   release: signs.changelog,
-  'fumadocs-mdx': signs.mdx,
-  'fumadocs-openapi': signs.openapi,
+  'kumodocs-mdx': signs.mdx,
+  'kumodocs-openapi': signs.openapi,
 };
 
 export function tagSign(tag: BlogTag): ReactNode {

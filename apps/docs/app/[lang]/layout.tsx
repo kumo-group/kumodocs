@@ -4,23 +4,23 @@ import { baseUrl, createMetadata } from '@/lib/metadata';
 import { Body } from '@/app/layout.client';
 import { Framework, Provider } from '@/app/provider';
 import { Geist, JetBrains_Mono } from 'next/font/google';
-import { TreeContextProvider } from 'fumadocs-ui/contexts/tree';
+import { TreeContextProvider } from 'kumodocs-ui/contexts/tree';
 import { source } from '@/lib/source';
 import { i18n } from '@/lib/i18n';
 import { notFound } from 'next/navigation';
-import { i18nProvider, uiTranslations } from 'fumadocs-ui/i18n';
-import { openapiTranslations } from 'fumadocs-openapi/i18n';
-import { asyncapiTranslations } from '@fumadocs/asyncapi/i18n';
-import { graphqlTranslations } from '@fumadocs/graphql/i18n';
-import { storyTranslations } from '@fumadocs/story/i18n';
-import { aiChatTranslations } from '@fumadocs/ai-chat/i18n';
-import { zhTW } from '@fumadocs/language/zh-tw';
-import { ja } from '@fumadocs/language/ja';
+import { i18nProvider, uiTranslations } from 'kumodocs-ui/i18n';
+import { openapiTranslations } from 'kumodocs-openapi/i18n';
+import { asyncapiTranslations } from '@kumodocs/asyncapi/i18n';
+import { graphqlTranslations } from '@kumodocs/graphql/i18n';
+import { storyTranslations } from '@kumodocs/story/i18n';
+import { aiChatTranslations } from '@kumodocs/ai-chat/i18n';
+import { zhTW } from '@kumodocs/language/zh-tw';
+import { ja } from '@kumodocs/language/ja';
 
 export const metadata = createMetadata({
   title: {
-    template: '%s | Fumadocs',
-    default: 'Fumadocs',
+    template: '%s | Kumodocs',
+    default: 'Kumodocs',
   },
   description: 'The React.js documentation framework.',
   metadataBase: baseUrl,

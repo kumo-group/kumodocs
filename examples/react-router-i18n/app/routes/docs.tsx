@@ -1,9 +1,9 @@
 import type { Route } from './+types/docs';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 import { docsClient, source } from '#/lib/source.ts';
 import { baseOptions } from '#/lib/layout.shared.tsx';
-import { useFumadocsLoader } from 'fumadocs-core/source/client';
+import { useKumodocsLoader } from 'kumodocs-core/source/client';
 import { useMDXComponents } from '#/components/mdx.tsx';
 import { use } from 'react';
 
@@ -50,7 +50,7 @@ function Content({
 }
 
 export default function Page({ loaderData, params }: Route.ComponentProps) {
-  const { pageTree, ...page } = useFumadocsLoader(loaderData);
+  const { pageTree, ...page } = useKumodocsLoader(loaderData);
 
   return (
     <DocsLayout {...baseOptions(params.lang)} tree={pageTree}>

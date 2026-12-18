@@ -1,5 +1,5 @@
 import type { PortableTextBlock } from '@portabletext/react';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import type { ReactNode } from 'react';
 
 export function renderToc(opts: {

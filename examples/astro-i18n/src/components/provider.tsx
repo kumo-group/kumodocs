@@ -1,7 +1,7 @@
 import { navigate } from 'astro:transitions/client';
 import type { ReactNode } from 'react';
-import { RootProvider } from 'fumadocs-ui/provider/astro';
-import { i18nProvider } from 'fumadocs-ui/i18n';
+import { RootProvider } from 'kumodocs-ui/provider/astro';
+import { i18nProvider } from 'kumodocs-ui/i18n';
 import SearchDialog from '@/components/search';
 import { translations } from '@/lib/layout.shared';
 

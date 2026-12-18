@@ -1,7 +1,7 @@
 'use client';
 import { apiHighlighter } from '@/lib/highlighter';
 import { preload } from 'react-dom';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   highlighter: apiHighlighter,

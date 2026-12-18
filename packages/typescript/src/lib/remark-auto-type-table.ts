@@ -10,10 +10,10 @@ import { toEstree } from 'hast-util-to-estree';
 import { type ParameterTag, parseTags } from '@/lib/parse-tags';
 import type { MdxJsxAttribute, MdxJsxExpressionAttribute, MdxJsxFlowElement } from 'mdast-util-mdx';
 import type { VFile } from 'vfile';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import type { Highlighter } from 'fumadocs-core/highlight';
-import { tableRowToStructuredData } from 'fumadocs-core/search';
-import { markdownTable, replaceSource } from 'fumadocs-core/mdx-plugins/stringifier';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import type { Highlighter } from 'kumodocs-core/highlight';
+import { tableRowToStructuredData } from 'kumodocs-core/search';
+import { markdownTable, replaceSource } from 'kumodocs-core/mdx-plugins/stringifier';
 
 function objectBuilder() {
   const out: ObjectExpression = {
@@ -192,7 +192,7 @@ export interface TypeTableProps extends BaseTypeTableProps {
 }
 
 /**
- * Compile `auto-type-table` into Fumadocs UI compatible TypeTable
+ * Compile `auto-type-table` into Kumodocs UI compatible TypeTable
  *
  * MDX is required to use this plugin.
  */

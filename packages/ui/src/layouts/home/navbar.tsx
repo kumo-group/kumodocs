@@ -1,6 +1,6 @@
 'use client';
 import type { ComponentProps } from 'react';
-import Link, { type LinkProps } from 'fumadocs-core/link';
+import Link, { type LinkProps } from 'kumodocs-core/link';
 import { NavigationMenu as Primitive } from '@base-ui/react/navigation-menu';
 import { cn } from '@/utils/cn';
 import { navItemVariants } from './slots/header';

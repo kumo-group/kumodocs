@@ -1,7 +1,7 @@
 'use client';
 import { cn } from '@/lib/cn';
 import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react-dom';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
 import { CornerDownRightIcon, ThumbsDown, ThumbsUp } from 'lucide-react';
 import {
   type HTMLAttributes,
@@ -13,7 +13,7 @@ import {
   useState,
   useTransition,
 } from 'react';
-import { Collapsible, CollapsibleContent } from 'fumadocs-ui/components/ui/collapsible';
+import { Collapsible, CollapsibleContent } from 'kumodocs-ui/components/ui/collapsible';
 import { cva } from 'class-variance-authority';
 import {
   actionResponse,
@@ -24,7 +24,7 @@ import {
   type PageFeedback,
 } from './schema';
 import { z } from 'zod/mini';
-import { usePathname } from 'fumadocs-core/framework';
+import { usePathname } from 'kumodocs-core/framework';
 
 const rateButtonVariants = cva(
   'inline-flex items-center gap-2 px-3 py-2 rounded-full font-medium border text-sm [&_svg]:size-4 disabled:cursor-not-allowed',
@@ -200,7 +200,7 @@ export interface FeedbackTextProps {
 /**
  * A feedback component for each content block in page, should be used with `remarkBlockId({ addDataAttribute: 'feedback' })`.
  *
- * See https://fumadocs.dev/docs/integrations/feedback.
+ * See https://dev.kumose.cc/docs/integrations/feedback.
  */
 export function FeedbackText({ onSendAction, children }: FeedbackTextProps) {
   const [popup, _setPopup] = useState<{

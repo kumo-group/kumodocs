@@ -94,7 +94,7 @@ export interface CodeBlockAttributes<Name extends string = string> {
 const AttributeRegex = /(?<=^|\s)(?<name>[a-zA-Z0-9_-]+)(?:=(?:"([^"]*)"|'([^']*)'|(\d+)))?/g;
 
 /**
- * Parse Fumadocs-style code block attributes from meta string, like `title="hello world"`
+ * Parse Kumodocs-style code block attributes from meta string, like `title="hello world"`
  */
 export function parseCodeBlockAttributes<const Name extends string = string>(
   meta: string,

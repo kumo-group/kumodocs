@@ -31,12 +31,12 @@ REST API 連携では、ドキュメント側からインデックスをアッ�
 
 クライアント側でドキュメントを検索するには、次の方法を検討してください。
 
-* [Fumadocs UI の検索ダイアログ](/docs/search/orama-cloud)を使用する。
+* [Kumodocs UI の検索ダイアログ](/docs/search/orama-cloud)を使用する。
 
-* Fumadocs の組み込みフックを使用して、独自の検索 UI を作成する。
+* Kumodocs の組み込みフックを使用して、独自の検索 UI を作成する。
 
   ```ts
-  import { useOramaCloudSearch } from 'fumadocs-core/search/client';
+  import { useOramaCloudSearch } from 'kumodocs-core/search/client';
   import { OramaCloud } from '@orama/core';
 
   const orama = new OramaCloud({
@@ -66,7 +66,7 @@ REST API 連携では、ドキュメント側からインデックスをアッ�
 REST API 連携の場合と同じですが、`index` は必ず `crawler` に設定してください。
 
 ```ts
-import { useOramaCloudSearch } from 'fumadocs-core/search/client';
+import { useOramaCloudSearch } from 'kumodocs-core/search/client';
 import { OramaCloud } from '@orama/core';
 
 const orama = new OramaCloud({
@@ -85,4 +85,4 @@ const { search, onSearchChange, isLoading, data } = useOramaCloudSearch({
 });
 ```
 
-Fumadocs UI でも同様です。
+Kumodocs UI でも同様です。

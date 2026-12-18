@@ -73,7 +73,7 @@ function errorClass(error: NodeError, base: string): string {
 }
 
 /**
- * Hast of the type info & docs, with the popups rendered by `fumadocs-twoslash/ui`
+ * Hast of the type info & docs, with the popups rendered by `kumodocs-twoslash/ui`
  */
 export function createRenderer(options: RendererOptions = {}) {
   const { jsdoc = true, processHoverInfo = defaultHoverInfoProcessor, processHoverDocs } = options;
@@ -283,7 +283,7 @@ function renderMarkdown(this: ShikiTransformerContext, md: string): ElementConte
             // languages that aren't loaded stay plain
             if (!(e instanceof ShikiError) && e instanceof Error) {
               console.error(
-                `[fumadocs-twoslash] encountered an error when highlighting codeblock in a Twoslash popup: ${e.message}`,
+                `[kumodocs-twoslash] encountered an error when highlighting codeblock in a Twoslash popup: ${e.message}`,
               );
             }
 

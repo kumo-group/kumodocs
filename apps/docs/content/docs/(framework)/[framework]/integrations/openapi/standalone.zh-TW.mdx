@@ -3,16 +3,16 @@ title: 獨立模式
 description: 直接從您的 OpenAPI 文件產生 API 文件，無需建立文件網站。
 ---
 
-`@fumadocs/openapi-standalone` 會使用 Fumadocs UI 算繪您的 OpenAPI 文件，並以靜態 HTML 檔案或 [Hono](https://hono.dev) 伺服器的形式提供。
+`@kumodocs/openapi-standalone` 會使用 Kumodocs UI 算繪您的 OpenAPI 文件，並以靜態 HTML 檔案或 [Hono](https://hono.dev) 伺服器的形式提供。
 
 ## CLI [#cli]
 
 ```bash
-npx @fumadocs/openapi-standalone build ./openapi.yaml
+npx @kumodocs/openapi-standalone build ./openapi.yaml
 ```
 
 ```bash
-npx @fumadocs/openapi-standalone serve ./openapi.yaml --port 8080
+npx @kumodocs/openapi-standalone serve ./openapi.yaml --port 8080
 ```
 
 | 選項                    | 說明                          |
@@ -27,10 +27,10 @@ npx @fumadocs/openapi-standalone serve ./openapi.yaml --port 8080
 
 ### 設定檔 [#config-file]
 
-若未提供輸入，CLI 會讀取 `fumadocs-openapi.config.ts` (或 `.mts`、`.js`、`.mjs`) ，而命令列旗標會覆寫其中的設定。
+若未提供輸入，CLI 會讀取 `kumodocs-openapi.config.ts` (或 `.mts`、`.js`、`.mjs`) ，而命令列旗標會覆寫其中的設定。
 
-```ts title="fumadocs-openapi.config.ts"
-import type { Config } from '@fumadocs/openapi-standalone';
+```ts title="kumodocs-openapi.config.ts"
+import type { Config } from '@kumodocs/openapi-standalone';
 
 export default {
   input: ['./openapi.yaml'],
@@ -41,7 +41,7 @@ export default {
 ## 靜態 HTML [#static-html]
 
 ```ts
-import { generateStatic } from '@fumadocs/openapi-standalone';
+import { generateStatic } from '@kumodocs/openapi-standalone';
 
 await generateStatic({
   input: ['./openapi.yaml'],
@@ -54,14 +54,14 @@ out/
 ├── index.html                   # 文件總覽
 ├── pets/listPets/index.html     # 每個 operation 各有一個頁面
 ├── 404.html
-└── _fumadocs/                   # 指令碼、樣式、文件與搜尋索引
+└── _kumodocs/                   # 指令碼、樣式、文件與搜尋索引
 ```
 
 ## Hono [#hono]
 
 ```ts
 import { Hono } from 'hono';
-import { createApp } from '@fumadocs/openapi-standalone/hono';
+import { createApp } from '@kumodocs/openapi-standalone/hono';
 
 const app = new Hono();
 

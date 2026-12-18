@@ -2,18 +2,18 @@ import './styles.css';
 import { useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 import { hydrateRoot } from 'react-dom/client';
-import type { Router } from 'fumadocs-core/framework';
-import { deserializePageTree } from 'fumadocs-core/source/client';
-import type { Document } from 'fumadocs-openapi';
+import type { Router } from 'kumodocs-core/framework';
+import { deserializePageTree } from 'kumodocs-core/source/client';
+import type { Document } from 'kumodocs-openapi';
 import { App, normalizePathname } from '.';
 import type { SiteData } from './types';
 
 declare global {
   /** URL of the site data, written by the server */
-  var __fumadocs: string;
+  var __kumodocs: string;
 }
 
-const site: SiteData = await (await fetch(globalThis.__fumadocs)).json();
+const site: SiteData = await (await fetch(globalThis.__kumodocs)).json();
 const tree = deserializePageTree(site.tree);
 /** URL -> bundled document */
 const documents = new Map<string, Document>();

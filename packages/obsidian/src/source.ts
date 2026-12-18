@@ -5,16 +5,16 @@ import {
   createLocalSource,
   type ContentIntegration,
   type LocalSource,
-} from '@fumadocs/local-content';
-import { remarkGfm } from 'fumadocs-core/mdx-plugins/remark-gfm';
-import { remarkHeading, type RemarkHeadingOptions } from 'fumadocs-core/mdx-plugins/remark-heading';
-import { remarkImage, type RemarkImageOptions } from 'fumadocs-core/mdx-plugins/remark-image';
-import { remarkStructure, type StructureOptions } from 'fumadocs-core/mdx-plugins/remark-structure';
-import { rehypeCode, type RehypeCodeOptions } from 'fumadocs-core/mdx-plugins/rehype-code';
-import { rehypeToc, type RehypeTocOptions } from 'fumadocs-core/mdx-plugins/rehype-toc';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins';
-import type { MetaData, PageData } from 'fumadocs-core/source';
-import * as defaultSchemas from 'fumadocs-core/source/schema';
+} from '@kumodocs/local-content';
+import { remarkGfm } from 'kumodocs-core/mdx-plugins/remark-gfm';
+import { remarkHeading, type RemarkHeadingOptions } from 'kumodocs-core/mdx-plugins/remark-heading';
+import { remarkImage, type RemarkImageOptions } from 'kumodocs-core/mdx-plugins/remark-image';
+import { remarkStructure, type StructureOptions } from 'kumodocs-core/mdx-plugins/remark-structure';
+import { rehypeCode, type RehypeCodeOptions } from 'kumodocs-core/mdx-plugins/rehype-code';
+import { rehypeToc, type RehypeTocOptions } from 'kumodocs-core/mdx-plugins/rehype-toc';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins';
+import type { MetaData, PageData } from 'kumodocs-core/source';
+import * as defaultSchemas from 'kumodocs-core/source/schema';
 import remarkParse from 'remark-parse';
 import remarkRehype, { type Options as RemarkRehypeOptions } from 'remark-rehype';
 import { glob } from 'tinyglobby';
@@ -80,10 +80,10 @@ export interface ObsidianSource<
 > {
   /**
    * Connect to the standalone local-content dev server. On Vite, prefer
-   * `watchWithVite()` from `fumadocs-obsidian/dev/vite`.
+   * `watchWithVite()` from `kumodocs-obsidian/dev/vite`.
    *
-   * @deprecated import `watchWithDevServer` from `fumadocs-obsidian/dev/ws`,
-   * or `watchWithVite` from `fumadocs-obsidian/dev/vite`, instead.
+   * @deprecated import `watchWithDevServer` from `kumodocs-obsidian/dev/ws`,
+   * or `watchWithVite` from `kumodocs-obsidian/dev/vite`, instead.
    */
   devServer: (url?: string) => Promise<void>;
 }
@@ -103,7 +103,7 @@ interface VaultContext {
   processor: ReturnType<typeof createProcessor>;
 }
 
-/** Create a runtime Fumadocs content source from an Obsidian vault. */
+/** Create a runtime Kumodocs content source from an Obsidian vault. */
 export function obsidian<
   FrontmatterSchema extends StandardSchemaV1 = typeof defaultFrontmatterSchema,
   MetaSchema extends StandardSchemaV1 = typeof defaultSchemas.metaSchema,
@@ -186,7 +186,7 @@ export function obsidian<
           } catch (error) {
             // e.g. deleted between scan and read, skip it instead of failing the vault
             vaultFiles.delete(file.path);
-            console.error(`[fumadocs-obsidian] failed to read ${file.absolutePath}`, error);
+            console.error(`[kumodocs-obsidian] failed to read ${file.absolutePath}`, error);
           }
         }),
       );

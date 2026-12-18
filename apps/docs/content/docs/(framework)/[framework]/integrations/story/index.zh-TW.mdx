@@ -9,7 +9,7 @@ import { story } from './client.story';
 
 ## 簡介 [#introduction]
 
-Fumadocs Story 可用來展示元件並為其撰寫文件。
+Kumodocs Story 可用來展示元件並為其撰寫文件。
 它是 [Storybook](https://storybook.js.org) 的輕量替代方案，以文件為核心，主要為元件庫而設計。
 
 如果您初次接觸元件情境 (Story) 的概念，以下是 **Storybook** 文件中的簡短說明：
@@ -20,20 +20,20 @@ Fumadocs Story 可用來展示元件並為其撰寫文件。
 </blockquote>
 
 <Callout title="何時該選用它，而不是 Storybook？">
-  Fumadocs Story 並非用來取代 Storybook。若要進行完整的 UI 測試，我們仍建議使用 Storybook。
+  Kumodocs Story 並非用來取代 Storybook。若要進行完整的 UI 測試，我們仍建議使用 Storybook。
 </Callout>
 
 ## 安裝 [#installation]
 
 ```npm
-npm i @fumadocs/story
+npm i @kumodocs/story
 ```
 
 加入 Tailwind CSS 預設集：
 
 ```css title="Tailwind CSS"
 /* [!code ++] */
-@import '@fumadocs/story/css/preset.css';
+@import '@kumodocs/story/css/preset.css';
 ```
 
 <show when={props.framework === 'next'}>
@@ -42,7 +42,7 @@ npm i @fumadocs/story
   ```ts title="next.config.mts"
   import type { NextConfig } from 'next';
   // [!code ++]
-  import { createNextStory } from '@fumadocs/story/next';
+  import { createNextStory } from '@kumodocs/story/next';
 
   const config: NextConfig = {
     // ...
@@ -62,7 +62,7 @@ npm i @fumadocs/story
 
   ```ts title="vite.config.ts"
   import { defineConfig } from 'vite';
-  import story from '@fumadocs/story/vite';
+  import story from '@kumodocs/story/vite';
 
   export default defineConfig({
     plugins: [story()],
@@ -75,7 +75,7 @@ npm i @fumadocs/story
 
   ```ts title="waku.config.ts"
   import { defineConfig } from 'waku/config';
-  import story from '@fumadocs/story/vite';
+  import story from '@kumodocs/story/vite';
 
   export default defineConfig({
     vite: {
@@ -90,7 +90,7 @@ npm i @fumadocs/story
 
   ```js title="astro.config.mjs"
   import { defineConfig } from 'astro/config';
-  import story from '@fumadocs/story/vite';
+  import story from '@kumodocs/story/vite';
 
   export default defineConfig({
     vite: {
@@ -106,7 +106,7 @@ npm i @fumadocs/story
 
 <show when={props.framework === 'next'}>
   ```ts title="lib/story.ts"
-  import { defineStoryFactory } from '@fumadocs/story/next/client';
+  import { defineStoryFactory } from '@kumodocs/story/next/client';
 
   export const { defineStory } = defineStoryFactory();
   ```
@@ -114,7 +114,7 @@ npm i @fumadocs/story
 
 <show when={props.framework !== 'next'}>
   ```ts title="lib/story.ts"
-  import { defineStoryFactory } from '@fumadocs/story/vite/client';
+  import { defineStoryFactory } from '@kumodocs/story/vite/client';
 
   export const { defineStory } = defineStoryFactory();
   ```
@@ -390,9 +390,9 @@ export const story = defineStory({
 假設您已在 UI 層級設定好[國際化](/docs/internationalization)：
 
 ```tsx title="layout.shared.tsx"
-import { defineI18n } from 'fumadocs-core/i18n';
-import { uiTranslations } from 'fumadocs-ui/i18n';
-import { storyTranslations } from '@fumadocs/story/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
+import { uiTranslations } from 'kumodocs-ui/i18n';
+import { storyTranslations } from '@kumodocs/story/i18n';
 
 const i18n = defineI18n({
   languages: ['en', 'cn'],

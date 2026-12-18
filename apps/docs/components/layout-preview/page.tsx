@@ -1,6 +1,6 @@
-import type * as PageTree from 'fumadocs-core/page-tree';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import { usePathname } from 'fumadocs-core/framework';
+import type * as PageTree from 'kumodocs-core/page-tree';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import { usePathname } from 'kumodocs-core/framework';
 import { createContext, type FC, type ReactNode, use } from 'react';
 
 /** the body of a preview's page, rendered on the server by the frame's route */

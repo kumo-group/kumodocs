@@ -5,11 +5,11 @@ description: 用於算繪 OpenAPI 文件內容的元件
 
 ## 概覽 [#overview]
 
-Fumadocs OpenAPI 使用 `<OpenAPIPage />` 元件來算繪頁面內容，此元件應為用戶端元件。
+Kumodocs OpenAPI 使用 `<OpenAPIPage />` 元件來算繪頁面內容，此元件應為用戶端元件。
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 
 export const OpenAPIPage = createOpenAPIPage({
   // 設定
@@ -22,12 +22,12 @@ export const OpenAPIPage = createOpenAPIPage({
 
 ```tsx title="components/api-page.tsx" twoslash
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import {
   createCodeUsageGeneratorRegistry,
   type CodeUsageGenerator,
-} from 'fumadocs-openapi/requests/generators';
-import { registerDefault } from 'fumadocs-openapi/requests/generators/all';
+} from 'kumodocs-openapi/requests/generators';
+import { registerDefault } from 'kumodocs-openapi/requests/generators/all';
 
 const codeUsages = createCodeUsageGeneratorRegistry();
 
@@ -71,9 +71,9 @@ paths:
 假設您已在 UI 層級設定好[國際化](/docs/internationalization)：
 
 ```tsx title="layout.shared.tsx"
-import { defineI18n } from 'fumadocs-core/i18n';
-import { uiTranslations } from 'fumadocs-ui/i18n';
-import { openapiTranslations } from 'fumadocs-openapi/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
+import { uiTranslations } from 'kumodocs-ui/i18n';
+import { openapiTranslations } from 'kumodocs-openapi/i18n';
 
 const i18n = defineI18n({
   languages: ['en', 'cn'],
@@ -107,8 +107,8 @@ export const translations = i18n
 
 ```tsx title="components/api-page.tsx" twoslash
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
-import type { MediaAdapter } from 'fumadocs-openapi';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
+import type { MediaAdapter } from 'kumodocs-openapi';
 
 const mediaAdapters: Record<string, MediaAdapter> = {
   // 範例：自訂 `application/json
@@ -147,9 +147,9 @@ export const OpenAPIPage = createOpenAPIPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
-import { Custom } from 'fumadocs-openapi/ui/playground/client';
-import type { AuthPanelProps } from 'fumadocs-openapi/playground';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
+import { Custom } from 'kumodocs-openapi/ui/playground/client';
+import type { AuthPanelProps } from 'kumodocs-openapi/playground';
 
 export const OpenAPIPage = createOpenAPIPage({
   playground: {
@@ -200,12 +200,12 @@ function SignIn({ field, close }: AuthPanelProps) {
     請使用 `useAuthRedirect()` 回傳的函式離開頁面。頁面重新載入後，互動測試區會重新開啟，各列則會在 `onReturn` 中取回資料。
 
     ```tsx
-    import { Custom } from 'fumadocs-openapi/ui/playground/client';
+    import { Custom } from 'kumodocs-openapi/ui/playground/client';
     import {
       type AuthPanelProps,
       type AuthRenderProps,
       useAuthRedirect,
-    } from 'fumadocs-openapi/playground';
+    } from 'kumodocs-openapi/playground';
 
     function Rows({ field, Value, Panel }: AuthRenderProps) {
       const { setValue } = Custom.useController(field.fieldName);
@@ -243,14 +243,14 @@ function SignIn({ field, close }: AuthPanelProps) {
 
 ## 自訂 UI [#customise-ui]
 
-若現有選項無法滿足您的自訂需求，您可以使用 [Fumadocs CLI](/docs/cli) 將 UI 安裝到自己的程式碼庫中。
+若現有選項無法滿足您的自訂需求，您可以使用 [Kumodocs CLI](/docs/cli) 將 UI 安裝到自己的程式碼庫中。
 
 ### 完整 UI [#full-ui]
 
 API 頁面的完整 UI，建構於[無頭式層](/docs/integrations/openapi/headless)之上。
 
 ```npm
-npx @fumadocs/cli add openapi/page
+npx @kumodocs/cli add openapi/page
 ```
 
 它會直接安裝 `<OpenAPIPage />`，因此不再需要 `components/api-page.tsx`。請更新 `<OpenAPIPage />` 的匯入路徑：
@@ -265,12 +265,12 @@ import { OpenAPIPage } from '@/components/openapi/page'; // [!code ++]
 互動測試區的 UI，其狀態由 [`usePlayground()`](/docs/integrations/openapi/headless#playground) 提供。
 
 ```npm
-npx @fumadocs/cli add openapi/playground
+npx @kumodocs/cli add openapi/playground
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import PlaygroundClient from '@/components/openapi/playground';
 
 export const OpenAPIPage = createOpenAPIPage({
@@ -285,12 +285,12 @@ export const OpenAPIPage = createOpenAPIPage({
 operation 與 webhook 的 UI。
 
 ```npm
-npx @fumadocs/cli add openapi/operation
+npx @kumodocs/cli add openapi/operation
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import { Operation } from '@/components/openapi/operation';
 
 export const OpenAPIPage = createOpenAPIPage({
@@ -305,12 +305,12 @@ export const OpenAPIPage = createOpenAPIPage({
 用於呈現 JSON schema 的 UI，其狀態來自 [`<SchemaUIProvider />`](/docs/integrations/openapi/headless#schema-ui)。
 
 ```npm
-npx @fumadocs/cli add api-docs/schema
+npx @kumodocs/cli add api-docs/schema
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import { Schema } from '@/components/api/schema';
 
 export const OpenAPIPage = createOpenAPIPage({

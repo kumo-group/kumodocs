@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { useFumadocsLoader } from 'fumadocs-core/source/client';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+import { useKumodocsLoader } from 'kumodocs-core/source/client';
 import { getSource } from '@/lib/source';
 import { baseOptions } from '@/lib/layout.shared';
 
@@ -20,7 +20,7 @@ const serverLoader = createServerFn({
 });
 
 function Layout() {
-  const { pageTree } = useFumadocsLoader(Route.useLoaderData());
+  const { pageTree } = useKumodocsLoader(Route.useLoaderData());
 
   return (
     <DocsLayout {...baseOptions()} tree={pageTree}>

@@ -1,8 +1,8 @@
 import type { AsyncAPIObject } from '@/types';
-import { bundle } from '@fumadocs/json-schema/bundle';
+import { bundle } from '@kumodocs/json-schema/bundle';
 
 /**
- * Process input document to a Fumadocs AsyncAPI compatible format.
+ * Process input document to a Kumodocs AsyncAPI compatible format.
  */
 export async function loadDocument(input: string | AsyncAPIObject): Promise<{
   bundled: AsyncAPIObject;

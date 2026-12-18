@@ -1,6 +1,6 @@
 ---
 title: Remark Admonition
-description: 在 Fumadocs 中使用 Admonition
+description: 在 Kumodocs 中使用 Admonition
 ---
 
 Docusaurus 提供一種 [Admonition 語法](https://docusaurus.io/docs/markdown-features/admonitions)。
@@ -14,12 +14,12 @@ Docusaurus 提供一種 [Admonition 語法](https://docusaurus.io/docs/markdown-
 remark-directive
 ```
 
-Sätteri 透過 `directive` 功能解析指令，Fumadocs MDX 預設已啟用此功能。
+Sätteri 透過 `directive` 功能解析指令，Kumodocs MDX 預設已啟用此功能。
 
 ```ts tab="unified" title="source.config.ts"
 import remarkDirective from 'remark-directive';
-import { remarkDirectiveAdmonition } from 'fumadocs-core/mdx-plugins';
-import { defineConfig } from 'fumadocs-mdx/config';
+import { remarkDirectiveAdmonition } from 'kumodocs-core/mdx-plugins';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -29,8 +29,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { remarkDirectiveAdmonition } from '@fumadocs/satteri/remark-directive-admonition';
-import { defineConfig } from 'fumadocs-mdx/config';
+import { remarkDirectiveAdmonition } from '@kumodocs/satteri/remark-directive-admonition';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {

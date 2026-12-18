@@ -1,16 +1,16 @@
 {
-  "name": "@fumadocs/changelog",
+  "name": "@kumodocs/changelog",
   "version": "0.1.0",
   "description": "Changelog entries from your releases",
   "keywords": [
     "Changelog",
     "Docs",
-    "Fumadocs"
+    "Kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "dist"
   ],

@@ -7,8 +7,8 @@ import type {
   MdxJsxExpressionAttributeNode as MdxJsxExpressionAttribute,
   MdxJsxFlowElement,
 } from 'satteri';
-import { createHighlights } from 'fumadocs-core/highlight/highlights';
-import { rehypeCodeFromHighlighter } from 'fumadocs-core/mdx-plugins/rehype-code.core';
+import { createHighlights } from 'kumodocs-core/highlight/highlights';
+import { rehypeCodeFromHighlighter } from 'kumodocs-core/mdx-plugins/rehype-code.core';
 import {
   createGenerator,
   type DocEntry,
@@ -17,11 +17,11 @@ import {
   type TypeTableProps,
   typeTableToMarkdown,
   typeTableToStructuredData,
-} from 'fumadocs-typescript';
+} from 'kumodocs-typescript';
 import { replaceNode } from './stringifier';
 import { jsxToSource } from './utils';
 
-export type { RemarkAutoTypeTableOptions } from 'fumadocs-typescript';
+export type { RemarkAutoTypeTableOptions } from 'kumodocs-typescript';
 
 type RenderHast = (value: string) => Nodes | Promise<Nodes>;
 

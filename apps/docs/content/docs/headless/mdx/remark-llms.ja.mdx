@@ -6,7 +6,7 @@ description: LLM向けにドキュメントのMarkdownをエクスポートし�
 `remarkLLMs` プラグインは、ドキュメントのMarkdownをLLM向けに `_markdown` としてエクスポートします。記述したMarkdownはそのまま保持されます。生成の仕組みについては[文字列化](/docs/headless/mdx/stringification)を参照してください。
 
 ```mdx tab="Input"
-import { Callout } from 'fumadocs-ui/components/callout';
+import { Callout } from 'kumodocs-ui/components/callout';
 
 ## Getting Started
 
@@ -19,14 +19,14 @@ import { Callout } from 'fumadocs-ui/components/callout';
 <Callout>Hello **world**.</Callout>
 ```
 
-Fumadocs MDX では、ESM が除去され、見出しに ID が付与されます (`headingIds` を参照) 。また、インクルードされたコンテンツは展開されます。
+Kumodocs MDX では、ESM が除去され、見出しに ID が付与されます (`headingIds` を参照) 。また、インクルードされたコンテンツは展開されます。
 
 ## 使い方 [#usage]
 
-`remarkLLMs` は remark プラグインです。Fumadocs MDX では、unified と Sätteri のどちらを使う場合もデフォルトで有効になっています。オプションは `includeProcessedMarkdown` に渡してください。
+`remarkLLMs` は remark プラグインです。Kumodocs MDX では、unified と Sätteri のどちらを使う場合もデフォルトで有効になっています。オプションは `includeProcessedMarkdown` に渡してください。
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',
@@ -68,7 +68,7 @@ public ディレクトリ内の画像は、アドレスがそのまま維持さ�
 * `function`: `_markdown` はコンポーネントになり、[`renderToMarkdown()`](/docs/headless/utils/markdown) でレンダリングします。Markdown はページの props を使って生成されます。[`<show>`](/docs/markdown#show) 内のコンテンツのうちレンダリングされないものは除外され、式はその値に、JSX 要素は対応する [Markdown 形式](#jsx-elements)に置き換えられます。
 * `string`: `_markdown` は文字列になります。式と JSX 要素はソーステキストのまま残り、`<show>` を含むドキュメントはコンパイルに失敗します。
 
-デフォルトは、Fumadocs MDX と `@fumadocs/astro` では `function`、それ以外では `string` です。カスタムのコンテンツソースでは、[ランタイム出力](/docs/headless/source-api/source#runtime-outputs)を使う場合に `function` になります。
+デフォルトは、Kumodocs MDX と `@kumodocs/astro` では `function`、それ以外では `string` です。カスタムのコンテンツソースでは、[ランタイム出力](/docs/headless/source-api/source#runtime-outputs)を使う場合に `function` になります。
 
 ## JSX 要素 [#jsx-elements]
 
@@ -82,4 +82,4 @@ const page = source.getPage(slugs, { props: { components } });
 
 ## オプション [#options]
 
-<auto-type-table type="import('fumadocs-core/mdx-plugins/remark-llms').LLMsOptions" />
+<auto-type-table type="import('kumodocs-core/mdx-plugins/remark-llms').LLMsOptions" />

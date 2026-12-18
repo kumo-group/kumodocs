@@ -1,7 +1,7 @@
 import type { Blockquote, Nodes, PhrasingContent, Root } from 'mdast';
 import type { Transformer } from 'unified';
 import type { VFile } from 'vfile';
-import { replaceSource } from 'fumadocs-core/mdx-plugins/stringifier';
+import { replaceSource } from 'kumodocs-core/mdx-plugins/stringifier';
 import { separate } from '@/utils/mdast-separate';
 import { createCallout } from '@/utils/mdast-create';
 import { resolveInternalHref, VaultResolver } from '@/build-resolver';

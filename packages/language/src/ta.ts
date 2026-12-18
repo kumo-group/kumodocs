@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'தமிழ்',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'AI-யிடம் கேளுங்கள்',
   'Back to Home(404 not found page)': 'முகப்புக்குத் திரும்புங்கள்',
   'Choose a language(language switcher)': 'ஒரு மொழியைத் தேர்ந்தெடுங்கள்',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'மாறிகள்',
   '{count} items(playground)': '{count} உருப்படிகள்',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'உங்கள் OAuth பயன்பாட்டின் அனுமதிக்கப்பட்ட திசைமாற்று URI-களில் இதைச் சேருங்கள்.',
   'Authenticate using username and password.(OAuth dialog)':
@@ -261,7 +261,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'சரிபார்ப்புப் பக்கத்தில் உள்ளிடுவதற்கான குறியீட்டைப் பெறுவீர்கள்.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API விசை',
   'Address Parameters(operation page)': 'முகவரி அளவுருக்கள்',
   'Asymmetric encryption(security scheme)': 'சமச்சீரற்ற குறியாக்கம்',
@@ -344,7 +344,7 @@ const translations = {
     '{app} இந்தச் செய்திகளை உங்களுக்கு அனுப்புகிறது',
   '{length} bytes(playground)': '{length} பைட்டுகள்',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': 'மேலும் +{count}',
   'Argument of(type page)': 'இந்த உள்ளீடுகளுக்கான வகை',
   'Arguments(graphql schema ui)': 'உள்ளீடுகள்',
@@ -403,7 +403,7 @@ const translations = {
   'Variables(operation page)': 'மாறிகள்',
   'Waiting for events.(graphql playground)': 'நிகழ்வுகளுக்காகக் காத்திருக்கிறது.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 உருப்படி',
   'Add Item(story arguments form)': 'உருப்படியைச் சேர்க்கவும்',
   'Back(story controls)': 'பின்செல்லவும்',
@@ -426,7 +426,7 @@ const translations = {
   'Variant(story controls)': 'மாறுபாடு',
   '{count} items(story arguments form)': '{count} உருப்படிகள்',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 முடிவு',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'பதில்கள் ஆவணங்களிலிருந்து பெறப்படுகின்றன; AI தவறுகள் செய்யக்கூடும்.',

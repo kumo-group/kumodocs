@@ -1,12 +1,12 @@
 ---
-title: create-fumadocs-app
-description: 用於建立新 Fumadocs 應用程式的 CLI 工具
+title: create-kumodocs-app
+description: 用於建立新 Kumodocs 應用程式的 CLI 工具
 ---
 
 ## 使用方式 [#usage]
 
 ```npm
-npx create-fumadocs-app@latest my-docs
+npx create-kumodocs-app@latest my-docs
 ```
 
 執行時會詢問要使用的範本與要設定的功能，您也可以直接透過選項傳入。
@@ -30,8 +30,8 @@ npx create-fumadocs-app@latest my-docs
 
 | 值                            | 說明                     |
 | ---------------------------- | ---------------------- |
-| `+next+fuma-docs-mdx`        | Next.js (預設)           |
-| `+next+fuma-docs-mdx+static` | 採用靜態匯出的 Next.js        |
+| `+next+kumo-docs-mdx`        | Next.js (預設)           |
+| `+next+kumo-docs-mdx+static` | 採用靜態匯出的 Next.js        |
 | `waku`                       | Waku                   |
 | `react-router`               | React Router           |
 | `react-router-spa`           | SPA 模式的 React Router   |
@@ -44,7 +44,7 @@ npx create-fumadocs-app@latest my-docs
 傳入 `--yes` 即可略過所有提示，適合在指令碼、CI 及 AI 代理中使用：
 
 ```npm
-npx create-fumadocs-app@latest my-docs --template +next+fuma-docs-mdx --install --yes
+npx create-kumodocs-app@latest my-docs --template +next+kumo-docs-mdx --install --yes
 ```
 
 未指定的選項會使用預設值：不使用 linter、使用本機搜尋、不啟用 AI 聊天。若目標目錄已存在且不是空的，指令會執行失敗。
@@ -56,15 +56,15 @@ npx create-fumadocs-app@latest my-docs --template +next+fuma-docs-mdx --install 
 除了傳統的 CLI 用法之外，您也可以在指令碼中使用它，例如：
 
 ```npm
-npm install create-fumadocs-app
+npm install create-kumodocs-app
 ```
 
 ```ts
-import { create } from 'create-fumadocs-app';
+import { create } from 'create-kumodocs-app';
 
 await create({
   outputDir: 'my-app',
-  template: '+next+fuma-docs-mdx',
+  template: '+next+kumo-docs-mdx',
   packageManager: 'pnpm',
 });
 ```

@@ -10,8 +10,8 @@ A collection is a set of content files of one type. Define collections with the 
 `defineDocs()` defines the pages and meta files of a content directory, which `loader()` turns into your docs.
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
-import { loader } from 'fumadocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
 
 const docs = defineDocs({
   dir: 'content/docs',
@@ -23,7 +23,7 @@ const docs = defineDocs({
   },
 });
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
 });
 ```
@@ -37,8 +37,8 @@ export const source = loader(docs.toFumadocsSource(), {
 `defineCollections()` defines a collection of one type, like the posts of a blog. It has no default schema, so pass one to type the frontmatter. Any [Standard Schema](https://standardschema.dev) library works, like Zod.
 
 ```ts title="lib/blog.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
-import { loader } from 'fumadocs-core/source';
+import { defineCollections } from 'kumodocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
 import { z } from 'zod';
 
 const blog = defineCollections({
@@ -50,7 +50,7 @@ const blog = defineCollections({
   }),
 });
 
-export const blogSource = loader(blog.toFumadocsSource(), {
+export const blogSource = loader(blog.toKumodocsSource(), {
   baseUrl: '/blog',
 });
 ```
@@ -80,8 +80,8 @@ JSON and YAML files, and [meta files in code](/docs/page-conventions#meta) like 
 The schema validates the frontmatter of pages and the data of meta files. `defineDocs()` uses `pageSchema` and `metaSchema` by default. Extend them to add properties:
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
-import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import { defineDocs } from 'kumodocs-mdx/macro';
+import { metaSchema, pageSchema } from 'kumodocs-core/source/schema';
 import { z } from 'zod';
 
 export const docs = defineDocs({
@@ -111,8 +111,8 @@ The schema runs where the collection is imported, so importing the collection va
 Schemas can validate asynchronously, like Zod's async refinements:
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
-import { pageSchema } from 'fumadocs-core/source/schema';
+import { defineDocs } from 'kumodocs-mdx/macro';
+import { pageSchema } from 'kumodocs-core/source/schema';
 import { z } from 'zod';
 import { getAuthors } from './authors';
 
@@ -131,7 +131,7 @@ export const docs = defineDocs({
 Pass a function to choose the schema of each file. `path` is the path of the file from the project root.
 
 ```ts title="lib/blog.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
+import { defineCollections } from 'kumodocs-mdx/macro';
 import { z } from 'zod';
 
 export const blog = defineCollections({
@@ -155,8 +155,8 @@ Doc collections compile with the [global options](/docs/mdx/global), unless they
 Collection-level `mdxOptions` replace the global options and the default preset. Wrap them with [`applyMdxPreset`](/docs/mdx/mdx) to keep the preset:
 
 ```ts title="lib/blog.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
-import { applyMdxPreset } from 'fumadocs-mdx/config';
+import { defineCollections } from 'kumodocs-mdx/macro';
+import { applyMdxPreset } from 'kumodocs-mdx/config';
 
 export const blog = defineCollections({
   type: 'doc',
@@ -172,7 +172,7 @@ export const blog = defineCollections({
 Set `compiler: 'satteri'` to compile with [Sätteri](/docs/mdx/mdx#satteri) instead of unified, and pass `satteriOptions` in place of `mdxOptions`.
 
 ```ts title="lib/blog.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
+import { defineCollections } from 'kumodocs-mdx/macro';
 
 export const blog = defineCollections({
   type: 'doc',
@@ -209,7 +209,7 @@ Pass the options of Remark LLMs to customize it, or `false` to turn it off.
 Remark plugins may store their output in `vfile.data`, which your code can't access. List the names of properties to export them from each page:
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',

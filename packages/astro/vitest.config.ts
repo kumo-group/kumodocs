@@ -6,7 +6,7 @@ export default defineConfig({
     alias: [
       { find: '@', replacement: path.resolve(import.meta.dirname, 'src') },
       // the frontmatter in code of a file, the tests write its module next to it
-      { find: /^(.+\.mdx)\?fumadocs-frontmatter&lang\.ts$/, replacement: '$1.ts' },
+      { find: /^(.+\.mdx)\?kumodocs-frontmatter&lang\.ts$/, replacement: '$1.ts' },
     ],
   },
   test: {

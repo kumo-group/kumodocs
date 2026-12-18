@@ -1,7 +1,7 @@
 'use client';
 
-import { RootProvider, type RootProviderProps } from 'fumadocs-ui/provider/base';
-import { type Framework as FrameworkAPI, FrameworkProvider } from 'fumadocs-core/framework';
+import { RootProvider, type RootProviderProps } from 'kumodocs-ui/provider/base';
+import { type Framework as FrameworkAPI, FrameworkProvider } from 'kumodocs-core/framework';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -38,7 +38,7 @@ function usePathname(): string {
   return pathname.startsWith(`${hiddenLocale}/`) ? pathname.slice(hiddenLocale.length) : pathname;
 }
 
-/** `NextProvider` of `fumadocs-core/framework/next`, with the pathname of the URL */
+/** `NextProvider` of `kumodocs-core/framework/next`, with the pathname of the URL */
 export function Framework({ children }: { children: ReactNode }) {
   return (
     <FrameworkProvider

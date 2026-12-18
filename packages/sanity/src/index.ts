@@ -1,6 +1,6 @@
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import type { DynamicSource, MetaData, VirtualFile } from 'fumadocs-core/source';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import type { DynamicSource, MetaData, VirtualFile } from 'kumodocs-core/source';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import type { DefinedFetchType } from 'next-sanity/live';
 import { cache, type ReactNode } from 'react';
 import type { PortableTextBlock } from '@portabletext/react';
@@ -16,7 +16,7 @@ interface BaseSanityOptions<Doc extends BaseDoc> {
   /** document name for docs pages */
   docType: string;
 
-  /** generate [virtual file path](https://fumadocs.dev/docs/headless/source-api/source#static-source) from document */
+  /** generate [virtual file path](https://dev.kumose.cc/docs/headless/source-api/source#static-source) from document */
   generatePath?: (doc: ShallowDoc<Doc>) => string;
 
   /** base directory for the virutal file paths */

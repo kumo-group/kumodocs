@@ -2,17 +2,17 @@
   ".gitignore": ".cache
 ",
   "app/global.css": "@import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-twoslash/twoslash.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-twoslash/twoslash.css';
 
 html {
   scrollbar-gutter: stable;
 }
 ",
-  "components/mdx.tsx": "import defaultMdxComponents from 'fumadocs-ui/mdx';
+  "components/mdx.tsx": "import defaultMdxComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
-import { TypeTable } from 'fumadocs-ui/components/type-table';
-import * as Twoslash from 'fumadocs-twoslash/ui';
+import { TypeTable } from 'kumodocs-ui/components/type-table';
+import * as Twoslash from 'kumodocs-twoslash/ui';
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -23,7 +23,7 @@ export function getMDXComponents(components?: MDXComponents) {
   } satisfies MDXComponents;
 }
 ",
-  "next.config.mjs": "import { createMDX } from 'fumadocs-mdx/next';
+  "next.config.mjs": "import { createMDX } from 'kumodocs-mdx/next';
 
 const config = {
   reactStrictMode: true,
@@ -35,19 +35,19 @@ export default createMDX()(config);
   "package.json": "{
   "dependencies": {
     "next": "16.0.0",
-    "fumadocs-typescript": "latest",
-    "fumadocs-twoslash": "latest"
+    "kumodocs-typescript": "latest",
+    "kumodocs-twoslash": "latest"
   }
 }
 ",
-  "source.config.ts": "import { defineConfig } from 'fumadocs-mdx/config';
-import { remarkAutoTypeTable, createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
-import { transformerTwoslash } from 'fumadocs-twoslash';
-import { createFileSystemTypesCache } from 'fumadocs-twoslash/cache-fs';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+  "source.config.ts": "import { defineConfig } from 'kumodocs-mdx/config';
+import { remarkAutoTypeTable, createGenerator, createFileSystemGeneratorCache } from 'kumodocs-typescript';
+import { transformerTwoslash } from 'kumodocs-twoslash';
+import { createFileSystemTypesCache } from 'kumodocs-twoslash/cache-fs';
+import { rehypeCodeDefaultOptions } from 'kumodocs-core/mdx-plugins';
 
 const generator = createGenerator({
-  cache: createFileSystemGeneratorCache('.cache/fumadocs-typescript'),
+  cache: createFileSystemGeneratorCache('.cache/kumodocs-typescript'),
 });
 
 export default defineConfig({

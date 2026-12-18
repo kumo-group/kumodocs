@@ -1,6 +1,6 @@
 ---
 title: Algolia Search
-description: Algolia Search を Fumadocs と統合します
+description: Algolia Search を Kumodocs と統合します
 ---
 
 <Callout title="注意">
@@ -37,13 +37,13 @@ ALGOLIA_WRITE_KEY="write API key"
 
 UI の実装方法には、いくつかの選択肢があります。
 
-* [Fumadocs UI の検索ダイアログ](/docs/search/algolia)を使用する。
+* [Kumodocs UI の検索ダイアログ](/docs/search/algolia)を使用する。
 
 * 組み込みの検索クライアントフックを使って独自に構築する。
 
   ```ts twoslash
   import { liteClient } from 'algoliasearch/lite';
-  import { useAlgoliaSearch } from 'fumadocs-core/search/client';
+  import { useAlgoliaSearch } from 'kumodocs-core/search/client';
 
   const algolia = liteClient('id', 'key');
 
@@ -67,11 +67,11 @@ toDocuments(source, { tag: (page) => page.slugs[0] });
 
 次に、検索クライアントを更新します。
 
-* **Fumadocs UI**: 検索 UI で[タグフィルター](/docs/search/algolia#tag-filter)を有効にします。
+* **Kumodocs UI**: 検索 UI で[タグフィルター](/docs/search/algolia#tag-filter)を有効にします。
 * **検索クライアント**: 次のようにタグフィルターを追加できます。
 
   ```ts
-  import { useAlgoliaSearch } from 'fumadocs-core/search/client';
+  import { useAlgoliaSearch } from 'kumodocs-core/search/client';
 
   const { search, onSearchChange, isLoading, data } = useAlgoliaSearch({
     tag: '<your tag value>',

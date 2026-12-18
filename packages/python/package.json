@@ -1,17 +1,17 @@
 {
-  "name": "fumadocs-python",
+  "name": "kumodocs-python",
   "version": "2.0.0",
-  "description": "The built-in Python docgen for Fumadocs",
+  "description": "The built-in Python docgen for Kumodocs",
   "keywords": [
     "Docs",
     "Python"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
-    "fumapy",
+    "kumopy",
     "pyproject.toml",
     "styles",
     "dist"
@@ -63,8 +63,8 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "fumadocs-core": "workspace:*",
-    "fumadocs-ui": "workspace:*",
+    "kumodocs-core": "workspace:*",
+    "kumodocs-ui": "workspace:*",
     "lucide-react": "^1.87.0",
     "mdast-util-mdx": "^3.0.0",
     "react": "19.3.1",
@@ -77,8 +77,8 @@
     "@types/hast": "*",
     "@types/mdx": "*",
     "@types/react": "*",
-    "fumadocs-core": "^17.0.0",
-    "fumadocs-ui": "15.x.x || 16.x.x || 17.x.x",
+    "kumodocs-core": "^17.0.0",
+    "kumodocs-ui": "15.x.x || 16.x.x || 17.x.x",
     "react": "19.x.x"
   },
   "peerDependenciesMeta": {

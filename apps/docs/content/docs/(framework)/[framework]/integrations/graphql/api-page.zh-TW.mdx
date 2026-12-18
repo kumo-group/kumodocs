@@ -5,11 +5,11 @@ description: 用於算繪 GraphQL 文件內容的元件
 
 ## 概覽 [#overview]
 
-Fumadocs GraphQL 使用 `<GraphQLPage />` 元件算繪頁面內容，此元件應為用戶端元件。
+Kumodocs GraphQL 使用 `<GraphQLPage />` 元件算繪頁面內容，此元件應為用戶端元件。
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   // 設定
@@ -22,7 +22,7 @@ export const GraphQLPage = createGraphQLPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   playground: {
@@ -45,7 +45,7 @@ export const GraphQLPage = createGraphQLPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   playground: {
@@ -75,7 +75,7 @@ export const GraphQLPage = createGraphQLPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   playground: {
@@ -97,7 +97,7 @@ export const GraphQLPage = createGraphQLPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   playground: {
@@ -125,7 +125,7 @@ import {
   createCodeUsageGeneratorRegistry,
   createGraphQLPage,
   registerDefaultCodeUsages,
-} from '@fumadocs/graphql/ui';
+} from '@kumodocs/graphql/ui';
 
 // 若要從零開始，請不要註冊預設項目
 const codeUsages = registerDefaultCodeUsages(createCodeUsageGeneratorRegistry());
@@ -155,7 +155,7 @@ export const GraphQLPage = createGraphQLPage({ codeUsages });
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   typeLinks(name) {
@@ -177,7 +177,7 @@ export const GraphQLPage = createGraphQLPage({
   <Tab>
     ```tsx title="components/api-page.tsx"
     'use client';
-    import { createGraphQLPage } from '@fumadocs/graphql/ui';
+    import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
     export const GraphQLPage = createGraphQLPage({
       content: {
@@ -212,7 +212,7 @@ export const GraphQLPage = createGraphQLPage({
   <Tab>
     ```tsx title="components/api-page.tsx"
     'use client';
-    import { createGraphQLPage } from '@fumadocs/graphql/ui';
+    import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
     export const GraphQLPage = createGraphQLPage({
       content: {
@@ -251,7 +251,7 @@ export const GraphQLPage = createGraphQLPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   schemaUI: {
@@ -268,9 +268,9 @@ export const GraphQLPage = createGraphQLPage({
 假設您已在 UI 層級設定好[國際化](/docs/internationalization)：
 
 ```tsx title="layout.shared.tsx"
-import { defineI18n } from 'fumadocs-core/i18n';
-import { uiTranslations } from 'fumadocs-ui/i18n';
-import { graphqlTranslations } from '@fumadocs/graphql/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
+import { uiTranslations } from 'kumodocs-ui/i18n';
+import { graphqlTranslations } from '@kumodocs/graphql/i18n';
 
 const i18n = defineI18n({
   languages: ['en', 'cn'],
@@ -299,7 +299,7 @@ GraphQL 頁面會使用 Highlights 為程式碼區塊進行語法突顯。若要
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 import { highlighter } from '@/lib/highlighter';
 
 export const GraphQLPage = createGraphQLPage({ highlighter });
@@ -311,7 +311,7 @@ export const GraphQLPage = createGraphQLPage({ highlighter });
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   components: {
@@ -328,14 +328,14 @@ export const GraphQLPage = createGraphQLPage({
 
 ## 自訂 UI [#customise-ui]
 
-如需進行現有選項以外的自訂，您可以使用 [Fumadocs CLI](/docs/cli) 將 UI 安裝至您的程式碼庫。
+如需進行現有選項以外的自訂，您可以使用 [Kumodocs CLI](/docs/cli) 將 UI 安裝至您的程式碼庫。
 
 ### 完整 UI [#full-ui]
 
 GraphQL 頁面的完整 UI，建構在[無頭式層](/docs/integrations/graphql/headless)之上。
 
 ```npm
-npx @fumadocs/cli add graphql/page
+npx @kumodocs/cli add graphql/page
 ```
 
 它會自行安裝 `<GraphQLPage />`，因此不再需要 `components/api-page.tsx`。請更新 `<GraphQLPage />` 的匯入：
@@ -358,7 +358,7 @@ import { GraphQLPage } from '@/components/graphql/page'; // [!code ++]
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 import { Operation } from '@/components/graphql/operation';
 import { TypeDocs } from '@/components/graphql/type-docs';
 

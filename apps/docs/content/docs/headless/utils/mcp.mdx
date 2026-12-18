@@ -3,7 +3,7 @@ title: MCP
 description: Expose your docs to AI agents as MCP tools.
 ---
 
-`fumadocs-core/mcp` registers tools on a [MCP](https://modelcontextprotocol.io) server, for AI agents to read and search your docs.
+`kumodocs-core/mcp` registers tools on a [MCP](https://modelcontextprotocol.io) server, for AI agents to read and search your docs.
 
 <Callout>
   The [MCP Server](/docs/integrations/llms#mcp-server) guide sets up a route with these tools for
@@ -13,15 +13,15 @@ description: Expose your docs to AI agents as MCP tools.
 ## Usage
 
 ```package-install
-fumadocs-core @modelcontextprotocol/server zod
+kumodocs-core @modelcontextprotocol/server zod
 ```
 
 Register the tools with your source, its [`docsLlms`](/docs/integrations/llms#markdown-for-llms) renderer, and a search server:
 
 ```ts title="lib/mcp.ts"
 import { McpServer } from '@modelcontextprotocol/server';
-import { registerSearchTool, registerSourceTools } from 'fumadocs-core/mcp';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { registerSearchTool, registerSourceTools } from 'kumodocs-core/mcp';
+import { createFromSource } from 'kumodocs-core/search/server';
 import { source, docsLlms } from '@/lib/source';
 
 export const mcp = new McpServer({ name: 'docs', version: '1.0.0' });

@@ -37,7 +37,7 @@ export function Banner({
   rainbowColors?: string[];
 
   /**
-   * Change Fumadocs layout styles
+   * Change Kumodocs layout styles
    *
    * @defaultValue true
    */

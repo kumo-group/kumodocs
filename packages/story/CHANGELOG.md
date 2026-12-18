@@ -1,17 +1,17 @@
-## @fumadocs/story@1.5.7
+## @kumodocs/story@1.5.7
 
-### Fumadocs 17 support
+### Kumodocs 17 support
 
-- Support Fumadocs 17 in `peerDependencies`.
+- Support Kumodocs 17 in `peerDependencies`.
 
-## @fumadocs/story@1.5.6
+## @kumodocs/story@1.5.6
 
 ### Bundled icons
 
 - The UI packages and integrations ship the Lucide icons they use, so `lucide-react` is no longer a dependency. Add it to your app if you import it.
-- A `<LucideProvider>` in the app no longer changes the icons of Fumadocs.
+- A `<LucideProvider>` in the app no longer changes the icons of Kumodocs.
 
-## @fumadocs/story@1.5.5
+## @kumodocs/story@1.5.5
 
 ### Focus indicators in forced colors mode
 
@@ -22,26 +22,26 @@
 - Opening a sidebar tab menu in the Spacious layout no longer shifts its trigger content.
 - The "Show Property" row of playground and story fields no longer draws an extra bottom border.
 
-## @fumadocs/story@1.5.4
+## @kumodocs/story@1.5.4
 
 ### Stop TypeScript processes when idle
 
 - Twoslash, type tables and story transforms stop their TypeScript process once they have no pending work, instead of keeping it until the build ends.
 
-## @fumadocs/story@1.5.3
+## @kumodocs/story@1.5.3
 
 ### Story panel refinements
 
 - Inset the preview panel, without separators between the header, preview and controls.
 - Hide the fullscreen button when the browser doesn't support fullscreen.
 
-## @fumadocs/story@1.5.2
+## @kumodocs/story@1.5.2
 
 ### Faster story controls in dev servers
 
 Story files requested together share one TypeScript program, and Vite environments share their results. A cold start with 300 story files takes 4s instead of 30s, without blocking the Vite dev server.
 
-Fix [#3742](https://github.com/fuma-nama/fumadocs/issues/3742)
+Fix [#3742](https://github.com/fuma-cli/issues/3742)
 
 ### TypeScript 7.1
 
@@ -49,11 +49,11 @@ Twoslash, type tables and story controls run on the stable API of TypeScript 7.1
 
 - Twoslash no longer writes code blocks to the `.twoslash` directory, you can remove it from `.gitignore`.
 - Twoslash completions work in the global scope, relative paths in compiler options (like `paths`) resolve from `cwd`.
-- No `tsconfig.fumadocs-typescript.json` or `tsconfig.fumadocs-story.json` is generated.
+- No `tsconfig.kumodocs-typescript.json` or `tsconfig.kumodocs-story.json` is generated.
 - Type tables are 2.4x faster on large API references, each from a program of its file and the files it imports.
 - The `transform` option of type tables gets the checker of TypeScript 7.1, `typeToString()` takes `TypeFormatFlags`.
 
-## @fumadocs/story@1.5.0
+## @kumodocs/story@1.5.0
 
 ### Redesigned story controls
 
@@ -62,7 +62,7 @@ Twoslash, type tables and story controls run on the stable API of TypeScript 7.1
 - `fixed` values hide their controls with the Vite plugin and Turbopack loader too.
 - Switching back to a variant restores its default values.
 - `getDefaultValue()` leaves optional properties unset, `typeToString()` prints enums as their members.
-- Updated translation keys of the controls, see `@fumadocs/language` for the new ones.
+- Updated translation keys of the controls, see `@kumodocs/language` for the new ones.
 
 ### Story frames
 
@@ -71,7 +71,7 @@ Twoslash, type tables and story controls run on the stable API of TypeScript 7.1
 - Story components can be any component type, like lazy ones that only the frame page loads.
 - `useStoryFrame()` connects your own panel to the frame.
 
-## @fumadocs/story@1.4.0
+## @kumodocs/story@1.4.0
 
 ### Shared components of API pages
 
@@ -97,13 +97,13 @@ The UI an API page renders through is now part of the installation, instead of b
 | `Accordion`, `Collapsible`, `Dialog`, `Popover`, `Spinner`, `SelectTabs`, playground inputs | `components/api/ui`                        |
 | anchor IDs of deep-linkable sections                                                        | `components/api/ui/auto-anchor`            |
 
-`Select` and `Input` follow the Shadcn UI API, so a project that already has them keeps its own. `@fumadocs/story` no longer ships a second copy of either.
+`Select` and `Input` follow the Shadcn UI API, so a project that already has them keeps its own. `@kumodocs/story` no longer ships a second copy of either.
 
 `labelVariants` moved to the installed `label` component, leaving the input a plain Shadcn-compatible primitive.
 
 The integrations share one implementation of these internally, instead of each keeping a copy: the selected server and its variables, the state of an async request, the coloured label of methods and kinds, and the plain-object check of both schema layers.
 
-The request pipeline of the playground stays in the package too, so an installed playground drives it instead of copying it: `encodeRequestData()`, `resolveMediaAdapter()`, `isMediaTypeSupported()` and the request data types come from `fumadocs-openapi/requests`, and `createBrowserFetcher()` with `usePlaygroundAuth()` from `fumadocs-openapi/playground`.
+The request pipeline of the playground stays in the package too, so an installed playground drives it instead of copying it: `encodeRequestData()`, `resolveMediaAdapter()`, `isMediaTypeSupported()` and the request data types come from `kumodocs-openapi/requests`, and `createBrowserFetcher()` with `usePlaygroundAuth()` from `kumodocs-openapi/playground`.
 
 ### Headless stories
 
@@ -112,7 +112,7 @@ The request pipeline of the playground stays in the package too, so an installed
 The control panel is no longer fixed, `defineStoryFactory()` takes your own:
 
 ```tsx title="lib/story.tsx"
-import { defineStoryFactory } from '@fumadocs/story/vite/client';
+import { defineStoryFactory } from '@kumodocs/story/vite/client';
 import { WithControl } from '@/components/story';
 
 export const { defineStory } = defineStoryFactory({ WithControl });
@@ -121,28 +121,28 @@ export const { defineStory } = defineStoryFactory({ WithControl });
 Install the built-in one and edit it:
 
 ```npm
-npx @fumadocs/cli add fumadocs/story/controls
+npx @kumodocs/cli add kumodocs/story/controls
 ```
 
-Or build your own on `@fumadocs/story`: `<StoryProvider />` holds the selected variant and the form engine, `useStory()` exposes the presets and `useStoryArgs()` the arguments of the rendered component.
+Or build your own on `@kumodocs/story`: `<StoryProvider />` holds the selected variant and the form engine, `useStory()` exposes the presets and `useStoryArgs()` the arguments of the rendered component.
 
-The entry ships a stubbed build under the `browser` condition, so client components can import them without pulling the story factory's Node dependencies. `@fumadocs/story/type-tree` does the same: `collapse()` is stubbed under the `browser` condition, so the installed controls import the sampler, stringifier and validator from it.
+The entry ships a stubbed build under the `browser` condition, so client components can import them without pulling the story factory's Node dependencies. `@kumodocs/story/type-tree` does the same: `collapse()` is stubbed under the `browser` condition, so the installed controls import the sampler, stringifier and validator from it.
 
-See [Headless](https://fumadocs.dev/docs/integrations/story/headless).
+See [Headless](https://dev.kumose.cc/docs/integrations/story/headless).
 
 #### Fix the initial branch of union controls
 
 The control of a union prop validated the field against the index of each branch, so it picked an arbitrary one. It now validates against the current value, falling back to the first branch.
 
-`validate()` from `@fumadocs/story/type-tree` also rejected `null` for `null` nodes, it compared against the string `'null'`.
+`validate()` from `@kumodocs/story/type-tree` also rejected `null` for `null` nodes, it compared against the string `'null'`.
 
-## @fumadocs/story@1.3.1
+## @kumodocs/story@1.3.1
 
 ### Mark packages side-effect free
 
 All packages now declare `sideEffects` in `package.json`, so bundlers can tree-shake unused modules. Packages shipping stylesheets list them as side effects to keep CSS imports.
 
-## @fumadocs/story@1.3.0
+## @kumodocs/story@1.3.0
 
 ### Replace `cnfast` with `cn`
 
@@ -150,28 +150,28 @@ Internal refactor only.
 
 ### Generate controls with the native TypeScript compiler
 
-`@fumadocs/story` no longer depends on ts-morph. Story controls are generated with the TypeScript 7 native compiler (`tsgo`), bundled as a dependency, independent of the TypeScript version of your project.
+`@kumodocs/story` no longer depends on ts-morph. Story controls are generated with the TypeScript 7 native compiler (`tsgo`), bundled as a dependency, independent of the TypeScript version of your project.
 
 Transforming a story file is about 5x faster (first file 300 ms → 30 ms, edits 20 ms → 5 ms) and uses a fraction of the memory, which mostly matters in dev where every edit regenerates controls.
 
 **Behavior changes**
 
-- Custom handlers of `@fumadocs/story/type-tree` receive TypeScript 7 API objects (`Type`, `Node`, and a `Project` exposing `project.checker`) instead of ts-morph wrappers.
+- Custom handlers of `@kumodocs/story/type-tree` receive TypeScript 7 API objects (`Type`, `Node`, and a `Project` exposing `project.checker`) instead of ts-morph wrappers.
 - Properties of mapped types (e.g. `Pick<Props, ...>`) and members of string literal unions may appear in a different order in the generated controls, following the native compiler.
 
-## @fumadocs/story@1.2.0
+## @kumodocs/story@1.2.0
 
 ### Default to Base UI
 
 Internal packages & templates now use Base UI rather than Radix UI.
 
-## @fumadocs/story@1.1.2
+## @kumodocs/story@1.1.2
 
 ### Migrate to `cnfast`
 
 Drop `tailwind-merge`.
 
-# @fumadocs/story
+# @kumodocs/story
 
 ## 1.1.1
 
@@ -180,8 +180,8 @@ Drop `tailwind-merge`.
 - 5017289: Use stable `fuma-translate`
 - Updated dependencies [5017289]
 - Updated dependencies [7a77722]
-  - fumadocs-ui@16.10.1
-  - fumadocs-core@16.10.1
+  - kumodocs-ui@16.10.1
+  - kumodocs-core@16.10.1
 
 ## 1.1.0
 
@@ -196,8 +196,8 @@ Drop `tailwind-merge`.
 - Updated dependencies [9b9545f]
 - Updated dependencies [0cc1fac]
 - Updated dependencies [779efff]
-  - fumadocs-core@16.10.0
-  - fumadocs-ui@16.10.0
+  - kumodocs-core@16.10.0
+  - kumodocs-ui@16.10.0
 
 ## 1.0.2
 
@@ -213,8 +213,8 @@ Drop `tailwind-merge`.
 - Updated dependencies [5d579bd]
 - Updated dependencies [84ce691]
 - Updated dependencies [5836093]
-  - fumadocs-core@16.9.2
-  - fumadocs-ui@16.9.2
+  - kumodocs-core@16.9.2
+  - kumodocs-ui@16.9.2
 
 ## 1.0.0
 
@@ -233,8 +233,8 @@ Drop `tailwind-merge`.
 - Updated dependencies [818ed21]
 - Updated dependencies [214d5b0]
 - Updated dependencies [3b66725]
-  - fumadocs-core@16.9.0
-  - fumadocs-ui@16.9.0
+  - kumodocs-core@16.9.0
+  - kumodocs-ui@16.9.0
 
 ## 0.0.14
 
@@ -248,7 +248,7 @@ Drop `tailwind-merge`.
 
 - 690ddb9: bundle more deps
 - Updated dependencies [690ddb9]
-  - fumadocs-ui@16.7.13
+  - kumodocs-ui@16.7.13
   - @fumari/stf@1.0.5
 
 ## 0.0.12
@@ -264,7 +264,7 @@ Drop `tailwind-merge`.
 
 - 5453502: use Shiki.js v4
 - Updated dependencies [5453502]
-  - fumadocs-ui@16.6.8
+  - kumodocs-ui@16.6.8
   - @fumari/stf@1.0.3
 
 ## 0.0.10
@@ -273,7 +273,7 @@ Drop `tailwind-merge`.
 
 - Updated dependencies [38bd784]
 - Updated dependencies [bd8c33a]
-  - fumadocs-ui@16.6.6
+  - kumodocs-ui@16.6.6
   - @fumari/stf@1.0.2
 
 ## 0.0.9
@@ -298,7 +298,7 @@ Drop `tailwind-merge`.
 
 - Updated dependencies [7872e27]
   - @fumari/stf@0.0.3
-  - fumadocs-ui@16.5.4
+  - kumodocs-ui@16.5.4
 
 ## 0.0.6
 
@@ -306,7 +306,7 @@ Drop `tailwind-merge`.
 
 - c22f6ee: bump tsdown
 - Updated dependencies [c22f6ee]
-  - fumadocs-ui@16.5.2
+  - kumodocs-ui@16.5.2
   - @fumari/stf@0.0.2
 
 ## 0.0.5

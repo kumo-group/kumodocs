@@ -3,16 +3,16 @@ title: スタンドアロン
 description: ドキュメントサイトなしで、OpenAPI ドキュメントから API ドキュメントを生成します。
 ---
 
-`@fumadocs/openapi-standalone` は、OpenAPI ドキュメントを Fumadocs UI でレンダリングし、静的な HTML ファイルまたは [Hono](https://hono.dev) サーバーとして提供します。
+`@kumodocs/openapi-standalone` は、OpenAPI ドキュメントを Kumodocs UI でレンダリングし、静的な HTML ファイルまたは [Hono](https://hono.dev) サーバーとして提供します。
 
 ## CLI [#cli]
 
 ```bash
-npx @fumadocs/openapi-standalone build ./openapi.yaml
+npx @kumodocs/openapi-standalone build ./openapi.yaml
 ```
 
 ```bash
-npx @fumadocs/openapi-standalone serve ./openapi.yaml --port 8080
+npx @kumodocs/openapi-standalone serve ./openapi.yaml --port 8080
 ```
 
 | オプション                 | 説明                                |
@@ -27,10 +27,10 @@ npx @fumadocs/openapi-standalone serve ./openapi.yaml --port 8080
 
 ### 設定ファイル [#config-file]
 
-入力を指定しない場合、CLI は `fumadocs-openapi.config.ts`(または `.mts`、`.js`、`.mjs`)を読み込みます。フラグを指定すると、設定ファイルの内容より優先されます。
+入力を指定しない場合、CLI は `kumodocs-openapi.config.ts`(または `.mts`、`.js`、`.mjs`)を読み込みます。フラグを指定すると、設定ファイルの内容より優先されます。
 
-```ts title="fumadocs-openapi.config.ts"
-import type { Config } from '@fumadocs/openapi-standalone';
+```ts title="kumodocs-openapi.config.ts"
+import type { Config } from '@kumodocs/openapi-standalone';
 
 export default {
   input: ['./openapi.yaml'],
@@ -41,7 +41,7 @@ export default {
 ## 静的 HTML [#static-html]
 
 ```ts
-import { generateStatic } from '@fumadocs/openapi-standalone';
+import { generateStatic } from '@kumodocs/openapi-standalone';
 
 await generateStatic({
   input: ['./openapi.yaml'],
@@ -54,14 +54,14 @@ out/
 ├── index.html                   # ドキュメントの概要
 ├── pets/listPets/index.html     # オペレーションごとに 1 ページ
 ├── 404.html
-└── _fumadocs/                   # スクリプト、スタイル、ドキュメント、検索インデックス
+└── _kumodocs/                   # スクリプト、スタイル、ドキュメント、検索インデックス
 ```
 
 ## Hono [#hono]
 
 ```ts
 import { Hono } from 'hono';
-import { createApp } from '@fumadocs/openapi-standalone/hono';
+import { createApp } from '@kumodocs/openapi-standalone/hono';
 
 const app = new Hono();
 

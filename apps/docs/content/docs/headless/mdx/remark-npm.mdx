@@ -5,7 +5,7 @@ description: Generate code blocks for package managers
 
 ## Usage
 
-Remark NPM is a remark plugin. Fumadocs MDX enables it by default. Pass options with `remarkNpmOptions`.
+Remark NPM is a remark plugin. Kumodocs MDX enables it by default. Pass options with `remarkNpmOptions`.
 
 Define the required components:
 
@@ -24,8 +24,8 @@ export function getMDXComponents(components?: MDXComponents) {
 }
 ```
 
-```tsx tab="Fumadocs UI" title="components/mdx.tsx"
-import defaultComponents from 'fumadocs-ui/mdx';
+```tsx tab="Kumodocs UI" title="components/mdx.tsx"
+import defaultComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -79,10 +79,10 @@ npm i my-package
 
 ### Persistent
 
-When using with Fumadocs UI, you can persist the selected value with the `persist` option.
+When using with Kumodocs UI, you can persist the selected value with the `persist` option.
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -96,7 +96,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {

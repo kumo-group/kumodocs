@@ -5,7 +5,7 @@ description: OpenAPI 伺服器實例。
 
 ## OpenAPI 伺服器 [#openapi-server]
 
-Fumadocs OpenAPI 的主要設定。
+Kumodocs OpenAPI 的主要設定。
 
 > 請勿在瀏覽器環境中引用此設定。
 
@@ -24,7 +24,7 @@ Fumadocs OpenAPI 的主要設定。
 </Callout>
 
 ```ts tab="Basic"
-import { createOpenAPI } from 'fumadocs-openapi/server';
+import { createOpenAPI } from 'kumodocs-openapi/server';
 
 export const openapi = createOpenAPI({
   input: ['./unkey.json'],
@@ -32,7 +32,7 @@ export const openapi = createOpenAPI({
 ```
 
 ```ts tab="Functions"
-import { createOpenAPI } from 'fumadocs-openapi/server';
+import { createOpenAPI } from 'kumodocs-openapi/server';
 
 export const openapi = createOpenAPI({
   input: {
@@ -50,7 +50,7 @@ export const openapi = createOpenAPI({
 頁面會透過 props 接收完整的文件，因此每次載入頁面、切換頁面或預先擷取時，都會重新傳送整份文件。若文件較大，建議不要將它放進 props：
 
 ```ts title="lib/openapi.ts"
-import { createOpenAPI } from 'fumadocs-openapi/server';
+import { createOpenAPI } from 'kumodocs-openapi/server';
 
 export const openapi = createOpenAPI({
   // ID 會出現在 URL 中，請確保可安全用於 URL
@@ -67,7 +67,7 @@ export const openapi = createOpenAPI({
   ```tsx title="components/api-page.tsx"
   'use client';
   import { preload } from 'react-dom';
-  import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+  import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 
   export const OpenAPIPage = createOpenAPIPage({
     async loadDocument(id) {
@@ -87,7 +87,7 @@ export const openapi = createOpenAPI({
   ```tsx title="components/api-page.tsx"
   'use client';
   import { preload } from 'react-dom';
-  import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+  import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 
   export const OpenAPIPage = createOpenAPIPage({
     async loadDocument(id) {
@@ -176,7 +176,7 @@ export const openapi = createOpenAPI({
 
   ```tsx title="src/routes/docs/$.tsx"
   import { createServerFn } from '@tanstack/react-start';
-  import type { Document } from 'fumadocs-openapi';
+  import type { Document } from 'kumodocs-openapi';
   import { openapi } from '@/lib/openapi';
 
   // 瀏覽器已載入的文件
@@ -199,7 +199,7 @@ export const openapi = createOpenAPI({
   });
 
   function Page() {
-    const page = useFumadocsLoader(Route.useLoaderData());
+    const page = useKumodocsLoader(Route.useLoaderData());
     // 第一個頁面的文件也一併記錄
     if (page.type === 'openapi' && typeof window !== 'undefined')
       documents.set(page.props.document, page.props.payload.bundled!);
@@ -210,7 +210,7 @@ export const openapi = createOpenAPI({
 
 <show when={props.framework !== 'tanstack-start'}>
   * `loadDocument` 同樣適用於產生的 MDX 檔案。
-  * 若使用 [Fumadocs CLI 安裝的 UI](/docs/integrations/openapi/api-page#full-ui)，請將 `loadDocument` 傳入 `createOpenAPIRenderer()`。
+  * 若使用 [Kumodocs CLI 安裝的 UI](/docs/integrations/openapi/api-page#full-ui)，請將 `loadDocument` 傳入 `createOpenAPIRenderer()`。
   * 瀏覽器會保留每份文件，直到重新載入頁面為止。使用 `disableCache` 時，請保持 `includeDocument` 為開啟狀態。
 </show>
 
@@ -306,7 +306,7 @@ export const openapi = createOpenAPI({
 接著在 `createOpenAPI()` 中設定代理伺服器的 URL：
 
 ```ts title="lib/openapi.ts"
-import { createOpenAPI } from 'fumadocs-openapi/server';
+import { createOpenAPI } from 'kumodocs-openapi/server';
 
 export const openapi = createOpenAPI({
   proxyUrl: '/api/proxy', // [!code ++]

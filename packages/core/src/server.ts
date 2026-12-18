@@ -54,7 +54,7 @@ interface Frame {
 
 const NOT_OPTED_IN = Symbol();
 const store = new AsyncLocalStorage<Frame>({
-  name: 'fumadocs:markdown',
+  name: 'kumodocs:markdown',
 });
 
 /**
@@ -459,7 +459,7 @@ async function host(tag: string, props: Props, state: State): Promise<string> {
     case 'a': {
       const href = typeof props.href === 'string' ? props.href : undefined;
       const c = await children({ inline: true });
-      // anchor links in headings (e.g. fumadocs headings), search has the text of links
+      // anchor links in headings (e.g. kumodocs headings), search has the text of links
       if (!href || state.target === 'search' || (state.heading && href.startsWith('#'))) return c;
       const text = c.trim();
       return text.length === 0 ? `<${href}>` : `[${text}](${href})`;

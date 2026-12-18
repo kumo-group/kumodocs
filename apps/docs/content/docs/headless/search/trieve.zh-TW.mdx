@@ -1,6 +1,6 @@
 ---
 title: Trieve 搜尋
-description: 將 Trieve Search 整合至 Fumadocs
+description: 將 Trieve Search 整合至 Kumodocs
 ---
 
 > 此整合由社群維護。
@@ -17,7 +17,7 @@ Trieve 官方建議的做法。
 ### 安裝相依套件 [#install-dependencies]
 
 ```package-install
-trieve-ts-sdk trieve-fumadocs-adapter
+trieve-ts-sdk trieve-kumodocs-adapter
 ```
 
 ### 註冊 Trieve [#sign-up-on-trieve]
@@ -49,8 +49,8 @@ Trieve 使用的是 [Algolia 整合](/docs/headless/search/algolia)的紀錄。�
 
 ```tsx title="components/search.tsx"
 'use client';
-import type { SharedProps } from 'fumadocs-ui/contexts/search';
-import SearchDialog from 'trieve-fumadocs-adapter/components/dialog/search';
+import type { SharedProps } from 'kumodocs-ui/contexts/search';
+import SearchDialog from 'trieve-kumodocs-adapter/components/dialog/search';
 import { TrieveSDK } from 'trieve-ts-sdk';
 
 const trieveClient = new TrieveSDK({
@@ -73,7 +73,7 @@ export default function CustomSearchDialog(props: SharedProps) {
 
 ```ts
 import { TrieveSDK } from 'trieve-ts-sdk';
-import { useTrieveSearch } from 'trieve-fumadocs-adapter/search/trieve';
+import { useTrieveSearch } from 'trieve-kumodocs-adapter/search/trieve';
 
 const client = new TrieveSDK({
   apiKey: 'readOnlyApiKey',
@@ -90,7 +90,7 @@ const { search, setSearch, query } = useTrieveSearch(client);
 若要設定標籤篩選，請在索引中加入 `tag` 值。
 
 ```js
-import { sync } from 'trieve-fumadocs-adapter/search/sync';
+import { sync } from 'trieve-kumodocs-adapter/search/sync';
 import { TrieveSDK } from 'trieve-ts-sdk';
 
 const client = new TrieveSDK({
@@ -111,7 +111,7 @@ sync(client, documents);
 啟用標籤篩選。
 
 ```tsx title="components/search.tsx"
-import SearchDialog from 'trieve-fumadocs-adapter/components/dialog/search';
+import SearchDialog from 'trieve-kumodocs-adapter/components/dialog/search';
 
 <SearchDialog
   defaultTag="value"
@@ -143,7 +143,7 @@ import SearchDialog from 'trieve-fumadocs-adapter/components/dialog/search';
 
 ```ts
 import { TrieveSDK } from 'trieve-ts-sdk';
-import { useTrieveSearch } from 'trieve-fumadocs-adapter/search/trieve';
+import { useTrieveSearch } from 'trieve-kumodocs-adapter/search/trieve';
 
 const client = new TrieveSDK({
   apiKey: 'readOnlyApiKey',

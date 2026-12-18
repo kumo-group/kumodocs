@@ -4,7 +4,7 @@ description: ドキュメント内の画像をズームできるようにしま�
 preview: zoomImage
 ---
 
-import { ImageZoom, Lightbox } from 'fumadocs-ui/components/image-zoom';
+import { ImageZoom, Lightbox } from 'kumodocs-ui/components/image-zoom';
 
 <Installation name="image-zoom" />
 
@@ -13,8 +13,8 @@ import { ImageZoom, Lightbox } from 'fumadocs-ui/components/image-zoom';
 MDX コンポーネントの `img` を `ImageZoom` に置き換えてください。
 
 ```tsx title="components/mdx.tsx"
-import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
-import defaultComponents from 'fumadocs-ui/mdx';
+import { ImageZoom } from 'kumodocs-ui/components/image-zoom';
+import defaultComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -64,7 +64,7 @@ Next.js では、`<Image />` コンポーネントに [`sizes` プロパティ](
 ページのコンテンツ全体をラップすると、ページ内のすべての画像を閲覧できます。
 
 ```tsx title="app/docs/[[...slug]]/page.tsx"
-import { Lightbox } from 'fumadocs-ui/components/image-zoom';
+import { Lightbox } from 'kumodocs-ui/components/image-zoom';
 
 <DocsBody>
   {/* [!code ++] */}

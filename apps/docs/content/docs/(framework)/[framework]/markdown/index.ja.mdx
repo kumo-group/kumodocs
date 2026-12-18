@@ -1,6 +1,6 @@
 ---
 title: Markdown
-description: Fumadocs のページで使える Markdown 構文です。
+description: Kumodocs のページで使える Markdown 構文です。
 ---
 
 import { Building, HomeIcon, Rocket } from 'lucide-react';
@@ -49,7 +49,7 @@ export const frontmatter = {
 </show>
 
 <show when={props.framework === 'astro'}>
-  フロントマターにプロパティを追加するには、`fumadocs-core/source/schema` の `pageSchema` を拡張した `schema` をコンテンツコレクションに指定してください。
+  フロントマターにプロパティを追加するには、`kumodocs-core/source/schema` の `pageSchema` を拡張した `schema` をコンテンツコレクションに指定してください。
 </show>
 
 ## 見出し [#headings]
@@ -96,8 +96,8 @@ console.log('Hello World');
 ```tsx
 <div>Hello World</div> // [\!code highlight]
 
-// [\!code word:Fumadocs]
-<div>Fumadocs</div>
+// [\!code word:Kumodocs]
+<div>Kumodocs</div>
 
 console.log('hewwo'); // [\!code --]
 console.log('hello'); // [\!code ++]
@@ -109,8 +109,8 @@ return new ResizeObserver(() => {}) // [\!code focus]
 ```tsx tab="Output"
 <div>Hello World</div> // [!code highlight]
 
-// [!code word:Fumadocs]
-<div>Fumadocs</div>
+// [!code word:Kumodocs]
+<div>Kumodocs</div>
 
 console.log('hewwo'); // [!code --]
 console.log('hello'); // [!code ++]
@@ -146,27 +146,27 @@ console.log('B');
 
 ````mdx
 ```bash tab="npm" tab-group="package-manager"
-npm i fumadocs-core
+npm i kumodocs-core
 ```
 
 ```bash tab="pnpm"
-pnpm add fumadocs-core
+pnpm add kumodocs-core
 ```
 ````
 
 ```bash tab="npm" tab-group="package-manager"
-npm i fumadocs-core
+npm i kumodocs-core
 ```
 
 ```bash tab="pnpm"
-pnpm add fumadocs-core
+pnpm add kumodocs-core
 ```
 
 タブ名にMDXを記述するには、`parseMdx` を有効にします。
 
 <show when={props.framework !== 'astro'}>
   ```ts tab="unified" title="source.config.ts"
-  import { defineConfig } from 'fumadocs-mdx/config';
+  import { defineConfig } from 'kumodocs-mdx/config';
 
   export default defineConfig({
     mdxOptions: {
@@ -178,7 +178,7 @@ pnpm add fumadocs-core
   ```
 
   ```ts tab="Sätteri" title="source.config.ts"
-  import { defineConfig } from 'fumadocs-mdx/config';
+  import { defineConfig } from 'kumodocs-mdx/config';
 
   export default defineConfig({
     satteriOptions: {
@@ -193,11 +193,11 @@ pnpm add fumadocs-core
 <show when={props.framework === 'astro'}>
   ```js title="astro.config.mjs"
   import { defineConfig } from 'astro/config';
-  import fumadocs from '@fumadocs/astro';
+  import kumodocs from '@kumodocs/astro';
 
   export default defineConfig({
     integrations: [
-      fumadocs({
+      kumodocs({
         remarkCodeTabOptions: {
           parseMdx: true,
         },

@@ -1,7 +1,7 @@
 import * as tabs from './tabs';
 import * as collapsible from './components/collapsible';
-import * as codeblock from 'fumadocs-ui/components/codeblock';
-import * as heading from 'fumadocs-ui/components/heading';
+import * as codeblock from 'kumodocs-ui/components/codeblock';
+import * as heading from 'kumodocs-ui/components/heading';
 
 // the interactive components of `NotionRenderer`, for frameworks hydrating components by name
 

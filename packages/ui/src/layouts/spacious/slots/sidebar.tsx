@@ -2,8 +2,8 @@
 import { Menu } from '@base-ui/react/menu';
 import { ScrollArea } from '@base-ui/react/scroll-area';
 import { cva } from 'class-variance-authority';
-import { usePathname } from 'fumadocs-core/framework';
-import Link from 'fumadocs-core/link';
+import { usePathname } from 'kumodocs-core/framework';
+import Link from 'kumodocs-core/link';
 import {
   CheckIcon,
   ChevronsUpDownIcon,

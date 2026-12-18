@@ -1,4 +1,4 @@
-import type { LoaderConfig, LoaderOutput } from 'fumadocs-core/source';
+import type { LoaderConfig, LoaderOutput } from 'kumodocs-core/source';
 
 export interface EpubConfig<Config extends LoaderConfig = LoaderConfig> {
   /** Book title */
@@ -28,7 +28,7 @@ export interface EpubConfig<Config extends LoaderConfig = LoaderConfig> {
 export interface EpubExportOptions<
   Config extends LoaderConfig = LoaderConfig,
 > extends EpubConfig<Config> {
-  /** Fumadocs source (from `loader()`, or a function resolving one for runtime content sources) */
+  /** Kumodocs source (from `loader()`, or a function resolving one for runtime content sources) */
   source: LoaderOutput<Config> | (() => Promise<LoaderOutput<Config>>);
   /** function to get page Markdown content */
   getMarkdown?: (page: Config['page']) => string | undefined | Promise<string | undefined>;

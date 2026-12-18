@@ -1,28 +1,28 @@
-import { type LoaderPlugin, loader } from 'fumadocs-core/source';
+import { type LoaderPlugin, loader } from 'kumodocs-core/source';
 import { openapi } from '@/lib/openapi';
 import { asyncapi } from '../asyncapi';
 import { graphql } from '../graphql';
-import { defineCollections, defineDocs } from 'fumadocs-mdx/macro';
-import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import { defineCollections, defineDocs } from 'kumodocs-mdx/macro';
+import { metaSchema, pageSchema } from 'kumodocs-core/source/schema';
 import z from 'zod';
 import {
   createFileSystemGeneratorCache,
   createGenerator,
   RemarkAutoTypeTableOptions,
-} from 'fumadocs-typescript';
+} from 'kumodocs-typescript';
 import { apiHighlighter, contentHighlighter } from '../highlighter';
 import type { ShikiTransformer } from '@shikijs/types';
 import type { ElementContent } from 'hast';
-import { remarkSteps } from '@fumadocs/satteri/remark-steps';
-import { remarkBlockId } from '@fumadocs/satteri/remark-block-id';
-import { remarkTs2js } from '@fumadocs/satteri/remark-ts2js';
+import { remarkSteps } from '@kumodocs/satteri/remark-steps';
+import { remarkBlockId } from '@kumodocs/satteri/remark-block-id';
+import { remarkTs2js } from '@kumodocs/satteri/remark-ts2js';
 import { remarkFeature } from '@/lib/remark-feature';
 import { type BlogAuthor, blogPageSchema } from '@/lib/blog';
-import { remarkAutoTypeTable } from '@fumadocs/satteri/remark-auto-type-table';
-import { rehypeCodeFromHighlighter } from '@fumadocs/satteri/rehype-code';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins/rehype-code.core';
-import { transformerTwoslash } from 'fumadocs-twoslash';
-import { createFileSystemTypesCache } from 'fumadocs-twoslash/cache-fs';
+import { remarkAutoTypeTable } from '@kumodocs/satteri/remark-auto-type-table';
+import { rehypeCodeFromHighlighter } from '@kumodocs/satteri/rehype-code';
+import { rehypeCodeDefaultOptions } from 'kumodocs-core/mdx-plugins/rehype-code.core';
+import { transformerTwoslash } from 'kumodocs-twoslash';
+import { createFileSystemTypesCache } from 'kumodocs-twoslash/cache-fs';
 import type { MdastPluginDefinition } from 'satteri';
 import { remarkFrameworkLinks } from '@/lib/remark-framework-links';
 import { i18n } from '@/lib/i18n';
@@ -30,7 +30,7 @@ import { isFramework } from '@/lib/framework';
 import { FrameworkLogo } from '@/components/framework-logo';
 
 const typeTableGenerator = createGenerator({
-  cache: createFileSystemGeneratorCache('.next/cache/fumadocs-typescript'),
+  cache: createFileSystemGeneratorCache('.next/cache/kumodocs-typescript'),
 });
 
 const isLint = process.env.LINT === '1';
@@ -195,7 +195,7 @@ const blog = defineCollections({
 
 export const source = loader(
   {
-    docs: docs.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
     openapi: await openapi.staticSource({
       baseDir: 'openapi/(generated)',
       meta: {
@@ -278,13 +278,13 @@ function transformerEscape(): ShikiTransformer {
   };
 }
 
-export const blogLoader = loader(blog.toFumadocsSource(), { baseUrl: '/blog' });
+export const blogLoader = loader(blog.toKumodocsSource(), { baseUrl: '/blog' });
 
 export const blogAuthors: Record<string, BlogAuthor> = {
-  fuma: {
+  kumo: {
     name: 'Fuma Nama',
     title: 'Maintainer',
-    url: 'https://fuma-nama.dev',
+    url: 'https://kumo-group.dev',
     image: 'https://avatars.githubusercontent.com/u/76240755',
   },
 };

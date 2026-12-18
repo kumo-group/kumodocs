@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { githubReleases } from '@fumadocs/changelog/github';
+import { githubReleases } from '@kumodocs/changelog/github';
 import { ChangelogPagination, ChangelogTimeline } from '@/components/changelog';
 import { createMetadata } from '@/lib/metadata';
 
@@ -7,9 +7,9 @@ export const revalidate = 3600;
 
 export const metadata = createMetadata({
   title: 'Changelog',
-  description: 'The latest releases of Fumadocs',
+  description: 'The latest releases of Kumodocs',
   openGraph: {
-    url: 'https://fumadocs.dev/changelog',
+    url: 'https://dev.kumose.cc/changelog',
   },
 });
 
@@ -19,8 +19,8 @@ export default async function Page(props: PageProps<'/[lang]/changelog/[[...page
   if (segments.length > 1 || !Number.isInteger(page) || page < 1) notFound();
 
   const { entries, nextPage } = await githubReleases({
-    owner: 'fuma-nama',
-    repo: 'fumadocs',
+    owner: 'kumo-group',
+    repo: 'kumodocs',
     token: process.env.GITHUB_TOKEN,
     page,
   });
@@ -29,7 +29,7 @@ export default async function Page(props: PageProps<'/[lang]/changelog/[[...page
   return (
     <div className="mx-auto w-full max-w-[900px] px-4 py-12">
       <h1 className="mb-2 text-3xl font-semibold">Changelog</h1>
-      <p className="mb-4 text-fd-muted-foreground">The latest releases of Fumadocs.</p>
+      <p className="mb-4 text-fd-muted-foreground">The latest releases of Kumodocs.</p>
       <ChangelogTimeline entries={entries} />
       <ChangelogPagination
         newer={page > 1 ? getPageUrl(page - 1) : undefined}

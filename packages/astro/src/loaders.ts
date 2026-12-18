@@ -11,9 +11,9 @@ import {
   type MetaData,
   type PageData,
   type Params,
-} from 'fumadocs-core/source';
-import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
-import { features, loaders, root } from 'virtual:fumadocs/config';
+} from 'kumodocs-core/source';
+import { metaSchema, pageSchema } from 'kumodocs-core/source/schema';
+import { features, loaders, root } from 'virtual:kumodocs/config';
 import { hasFrontmatterCode, metaModule } from '../../shared/frontmatter-code';
 import { frontmatterQuery, metaQuery } from './shared';
 import type { ExtractedReference } from './source';
@@ -22,13 +22,13 @@ function getOptions(collection: string) {
   const options = loaders[collection];
   if (!options)
     throw new Error(
-      `Collection "${collection}" is not in the \`collections\` option of the Fumadocs integration.`,
+      `Collection "${collection}" is not in the \`collections\` option of the Kumodocs integration.`,
     );
   return options;
 }
 
 /**
- * Load the MDX files of a Fumadocs collection, entry IDs are the file paths.
+ * Load the MDX files of a Kumodocs collection, entry IDs are the file paths.
  *
  * Their schema is `pageSchema`, unless the content collection defines one.
  */
@@ -65,7 +65,7 @@ export function pageLoader(collection = 'docs'): Loader & { schema: typeof pageS
 }
 
 /**
- * Like Fumadocs MDX, the frontmatter in code runs over the frontmatter for the page of a file, or each listed params
+ * Like Kumodocs MDX, the frontmatter in code runs over the frontmatter for the page of a file, or each listed params
  * of a dynamic file, validated by the schema.
  */
 async function parsePage<Data extends Record<string, unknown>>(
@@ -172,9 +172,9 @@ async function listFolderParams(
 }
 
 /**
- * Load the meta files (`meta.json`) of a Fumadocs collection, entry IDs are the file paths.
+ * Load the meta files (`meta.json`) of a Kumodocs collection, entry IDs are the file paths.
  *
- * Like Fumadocs MDX, a meta file can be a module, like `meta.ts`, whose default export can be a function of the params
+ * Like Kumodocs MDX, a meta file can be a module, like `meta.ts`, whose default export can be a function of the params
  * of its folder: it runs at the params of the pages of its folder, or at `{}` outside dynamic folders.
  *
  * Their schema is `metaSchema`, unless the content collection defines one.
@@ -220,7 +220,7 @@ export function metaLoader(collection = 'docs'): Loader & { schema: typeof metaS
 
 type Store = LoaderContext['store'];
 
-/** entries get the data of the collection options, like Fumadocs MDX */
+/** entries get the data of the collection options, like Kumodocs MDX */
 function withSet(store: Store, set: Store['set']): Store {
   return new Proxy(store, {
     get(target, key) {

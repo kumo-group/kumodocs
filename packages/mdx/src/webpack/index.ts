@@ -15,7 +15,7 @@ export interface WebpackLoaderOptions extends NextEvaluatorOptions {
   sharedDir?: string;
 
   /**
-   * whether the macro API (`fumadocs-mdx/macro`) is enabled
+   * whether the macro API (`kumodocs-mdx/macro`) is enabled
    */
   macro?: boolean;
 }

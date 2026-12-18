@@ -25,7 +25,7 @@ function normalizeParams(params: AstroParams = {}): Record<string, string | stri
 }
 
 /**
- * Fumadocs adapter for Astro with React islands.
+ * Kumodocs adapter for Astro with React islands.
  *
  * Pass `pathname` and `params` from `Astro.url.pathname` and `Astro.params`.
  * You can pass `navigate` from `astro:transitions/client` to preserve client navigation.

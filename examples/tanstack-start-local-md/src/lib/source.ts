@@ -1,8 +1,8 @@
-import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
+import { lucideIconsPlugin } from 'kumodocs-core/source/lucide-icons';
 import { docsRoute } from './shared';
-import { localMd } from '@fumadocs/local-md';
-import { watchWithDevServer } from '@fumadocs/local-md/dev/ws';
-import { dynamicLoader, llms } from 'fumadocs-core/source';
+import { localMd } from '@kumodocs/local-md';
+import { watchWithDevServer } from '@kumodocs/local-md/dev/ws';
+import { dynamicLoader, llms } from 'kumodocs-core/source';
 
 const docs = localMd({
   dir: 'content/docs',

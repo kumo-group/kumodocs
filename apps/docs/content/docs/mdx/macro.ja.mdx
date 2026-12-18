@@ -1,23 +1,23 @@
 ---
 title: Macro API
-description: fumadocs-mdx/macro を使用して、アプリ内でコレクションを定義します。
+description: kumodocs-mdx/macro を使用して、アプリ内でコレクションを定義します。
 ---
 
-`fumadocs-mdx/macro` を使うと、アプリのモジュール内でコレクションを定義できます。バンドラープラグインが各呼び出しをコンテンツファイルのインポートにコンパイルするため、ファイルは生成されません。
+`kumodocs-mdx/macro` を使うと、アプリのモジュール内でコレクションを定義できます。バンドラープラグインが各呼び出しをコンテンツファイルのインポートにコンパイルするため、ファイルは生成されません。
 
 ## 使い方 [#usage]
 
 コレクションを定義して、`loader()` に渡します。
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
-import { loader } from 'fumadocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
 
 const docs = defineDocs({
   dir: 'content/docs',
 });
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
 });
 ```
@@ -31,7 +31,7 @@ export const source = loader(docs.toFumadocsSource(), {
 * コレクションは変数名で識別されるため、各呼び出しはトップレベルの `const` に代入してください。
 * `defineDocs()` の `docs` オブジェクトや `meta` オブジェクトも含め、オプションはインラインで記述してください。
 * `dir`、`files`、`async` はリテラルで指定する必要があります。動的なロジックは `schema` や `mdxOptions` などのオプションに記述してください。
-* 関数は `fumadocs-mdx/macro` から名前付きインポートしてください。再エクスポートには対応していません。
+* 関数は `kumodocs-mdx/macro` から名前付きインポートしてください。再エクスポートには対応していません。
 
 ```ts
 // ✓
@@ -98,8 +98,8 @@ export default function Page({ path }: { path: string }) {
 アプリ間でコレクションを共有するには、ワークスペースパッケージでコレクションを定義します。`dir` はコレクションをインポートするアプリを基準とした相対パスになるため、各アプリはそれぞれ自身のコンテンツを読み込みます。
 
 ```ts tab="packages/content/index.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
-import { pageSchema } from 'fumadocs-core/source/schema';
+import { defineCollections } from 'kumodocs-mdx/macro';
+import { pageSchema } from 'kumodocs-core/source/schema';
 
 export const blog = defineCollections({
   type: 'doc',
@@ -109,10 +109,10 @@ export const blog = defineCollections({
 ```
 
 ```ts tab="apps/web/lib/source.ts"
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 import { blog } from '@acme/content';
 
-export const blogSource = loader(blog.toFumadocsSource(), {
+export const blogSource = loader(blog.toKumodocsSource(), {
   baseUrl: '/blog',
 });
 ```
@@ -122,7 +122,7 @@ export const blogSource = loader(blog.toFumadocsSource(), {
 `node_modules` 以外にあるすべての JS および TS モジュールで Macro API を使用できます。一部のモジュールに限定するにはプラグインに `macro` を渡し、無効にするには `false` を渡してください。React Router と TanStack Start では、Vite プラグインに渡してください。
 
 ```js tab="Next.js" title="next.config.mjs"
-import { createMDX } from 'fumadocs-mdx/next';
+import { createMDX } from 'kumodocs-mdx/next';
 
 const withMDX = createMDX({
   macro: {
@@ -134,11 +134,11 @@ const withMDX = createMDX({
 
 ```ts tab="Vite" title="vite.config.ts"
 import { defineConfig } from 'vite';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
 
 export default defineConfig({
   plugins: [
-    fumadocsMdx({
+    kumodocsMdx({
       macro: {
         include: ['src/**/*.ts', 'src/**/*.tsx'],
       },
@@ -149,12 +149,12 @@ export default defineConfig({
 
 ```ts tab="Waku" title="waku.config.ts"
 import { defineConfig } from 'waku/config';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
 
 export default defineConfig({
   vite: {
     plugins: [
-      fumadocsMdx({
+      kumodocsMdx({
         macro: {
           include: ['src/**/*.ts', 'src/**/*.tsx'],
         },
@@ -165,7 +165,7 @@ export default defineConfig({
 ```
 
 ```js tab="Node.js"
-import { register } from 'fumadocs-mdx/node';
+import { register } from 'kumodocs-mdx/node';
 
 register({
   macro: {
@@ -175,7 +175,7 @@ register({
 ```
 
 ```ts tab="Bun" title="scripts/preload.ts"
-import { createMdxPlugin } from 'fumadocs-mdx/bun';
+import { createMdxPlugin } from 'kumodocs-mdx/bun';
 
 await Bun.plugin(
   createMdxPlugin({

@@ -531,7 +531,7 @@ export function loader(
       const { renderToString } = await import('react-dom/server.edge');
 
       out = {
-        $fumadocs_loader: 'page-tree',
+        $kumodocs_loader: 'page-tree',
         // as text: a framework sends a string as it is, and an object property by property, on every page
         data: JSON.stringify(
           visit(tree, (node) => {

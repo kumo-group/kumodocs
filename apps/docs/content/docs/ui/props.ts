@@ -1,13 +1,13 @@
-import type { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
-import type { Callout } from 'fumadocs-ui/components/callout';
-import type { File, Folder } from 'fumadocs-ui/components/files';
-import type { InlineTOC } from 'fumadocs-ui/components/inline-toc';
-import type { TypeTable } from 'fumadocs-ui/components/type-table';
-import type { Card } from 'fumadocs-ui/components/card';
-import type { DocsLayoutProps } from 'fumadocs-ui/layouts/docs';
+import type { Accordion, Accordions } from 'kumodocs-ui/components/accordion';
+import type { Callout } from 'kumodocs-ui/components/callout';
+import type { File, Folder } from 'kumodocs-ui/components/files';
+import type { InlineTOC } from 'kumodocs-ui/components/inline-toc';
+import type { TypeTable } from 'kumodocs-ui/components/type-table';
+import type { Card } from 'kumodocs-ui/components/card';
+import type { DocsLayoutProps } from 'kumodocs-ui/layouts/docs';
 import type { ComponentProps, ComponentPropsWithoutRef } from 'react';
-import type { AutoTypeTable } from 'fumadocs-typescript/ui';
-import type { RootProviderProps } from 'fumadocs-ui/provider/base';
+import type { AutoTypeTable } from 'kumodocs-typescript/ui';
+import type { RootProviderProps } from 'kumodocs-ui/provider/base';
 
 export type AccordionsProps = Omit<
   ComponentPropsWithoutRef<typeof Accordions>,
@@ -67,4 +67,4 @@ export type AutoTypeTableProps = Omit<
 
 export type SearchProps = Required<RootProviderProps>['search'];
 
-export type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+export type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';

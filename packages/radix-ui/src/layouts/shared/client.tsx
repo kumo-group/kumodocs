@@ -1,6 +1,6 @@
 'use client';
-import { usePathname } from 'fumadocs-core/framework';
-import Link from 'fumadocs-core/link';
+import { usePathname } from 'kumodocs-core/framework';
+import Link from 'kumodocs-core/link';
 import { useI18n } from '@/contexts/i18n';
 import { cn } from '@/utils/cn';
 import { useTranslations } from '@fuma-translate/react';

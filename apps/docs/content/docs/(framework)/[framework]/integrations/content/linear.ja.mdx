@@ -1,17 +1,17 @@
 ---
 title: Linear
-description: Fumadocs で Linear のドキュメントを公開します。
+description: Kumodocs で Linear のドキュメントを公開します。
 staticParams:
   - framework: next
   - framework: waku
 ---
 
-`@fumadocs/linear` は、[Linear のドキュメント](https://linear.app/docs/documents)を[コンテンツソース](/docs/headless/source-api)として読み込み、その Markdown をサーバー側でレンダリングします。
+`@kumodocs/linear` は、[Linear のドキュメント](https://linear.app/docs/documents)を[コンテンツソース](/docs/headless/source-api)として読み込み、その Markdown をサーバー側でレンダリングします。
 
 ## セットアップ [#setup]
 
 ```package-install
-@fumadocs/linear @linear/sdk
+@kumodocs/linear @linear/sdk
 ```
 
 ### API キー [step] [#api-key]
@@ -28,8 +28,8 @@ LINEAR_API_KEY=lin_api_...
 
 ```ts title="lib/source.ts"
 import { LinearClient } from '@linear/sdk';
-import { dynamicLoader } from 'fumadocs-core/source';
-import { createLinear } from '@fumadocs/linear';
+import { dynamicLoader } from 'kumodocs-core/source';
+import { createLinear } from '@kumodocs/linear';
 
 export const linear = createLinear({
   client: new LinearClient({ apiKey: process.env.LINEAR_API_KEY }),
@@ -64,7 +64,7 @@ linear.dynamicSource({
 <show when={props.framework === 'next'}>
   ```tsx tab="app/docs/layout.tsx"
   import { getSource } from '@/lib/source';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
   export default async function Layout({ children }: LayoutProps<'/docs'>) {
     const source = await getSource();
@@ -75,8 +75,8 @@ linear.dynamicSource({
 
   ```tsx tab="app/docs/[[...slug]]/page.tsx"
   import { notFound } from 'next/navigation';
-  import { createRelativeLink } from 'fumadocs-ui/mdx';
-  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { createRelativeLink } from 'kumodocs-ui/mdx';
+  import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
   import { getMDXComponents } from '@/components/mdx';
   import { getSource } from '@/lib/source';
 
@@ -109,7 +109,7 @@ linear.dynamicSource({
 <show when={props.framework === 'waku'}>
   ```tsx tab="src/pages/docs/_layout.tsx"
   import type { ReactNode } from 'react';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
   import { getSource } from '@/lib/source';
 
   export default async function Layout({ children }: { children: ReactNode }) {
@@ -122,8 +122,8 @@ linear.dynamicSource({
   ```tsx tab="src/pages/docs/[...slugs].tsx"
   import type { PageProps } from 'waku/router';
   import { unstable_notFound } from 'waku/router/server';
-  import { createRelativeLink } from 'fumadocs-ui/mdx';
-  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { createRelativeLink } from 'kumodocs-ui/mdx';
+  import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
   import { getMDXComponents } from '@/components/mdx';
   import { getSource } from '@/lib/source';
 
@@ -156,7 +156,7 @@ Linear にアップロードされた画像などのファイルは非公開で�
 
 <show when={props.framework === 'next'}>
   ```ts title="app/api/linear/file/route.ts"
-  import { createLinearFileHandler } from '@fumadocs/linear';
+  import { createLinearFileHandler } from '@kumodocs/linear';
   import { getSource, linear } from '@/lib/source';
 
   export const GET = createLinearFileHandler(linear, getSource);
@@ -165,7 +165,7 @@ Linear にアップロードされた画像などのファイルは非公開で�
 
 <show when={props.framework === 'waku'}>
   ```ts title="src/pages/_api/api/linear/file.ts"
-  import { createLinearFileHandler } from '@fumadocs/linear';
+  import { createLinearFileHandler } from '@kumodocs/linear';
   import { getSource, linear } from '@/lib/source';
 
   export const GET = createLinearFileHandler(linear, getSource);
@@ -204,7 +204,7 @@ const source = dynamicLoader(
 公開済みドキュメントへのリンクは該当するページを指し、折りたたみ可能なセクションは[アコーディオン](/docs/ui/components/accordion)としてレンダリングされます。アコーディオンをカスタマイズするには、MDX コンポーネントで上書きしてください。
 
 ```tsx title="components/mdx.tsx"
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import { Accordion, Accordions } from '@/components/accordion'; // [!code ++]
 

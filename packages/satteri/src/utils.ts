@@ -9,7 +9,7 @@ import { replaceSource } from './stringifier';
 import type {
   rehypeCodeFromHighlighter,
   RehypeCodeFromHighlighterOptions,
-} from 'fumadocs-core/mdx-plugins/rehype-code.core';
+} from 'kumodocs-core/mdx-plugins/rehype-code.core';
 import {
   createCodeOutput as createSharedCodeOutput,
   jsxComponents,

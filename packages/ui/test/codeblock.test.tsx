@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
-import type { Highlighter } from 'fumadocs-core/highlight';
+import type { Highlighter } from 'kumodocs-core/highlight';
 import { CodeBlock, Pre } from '../src/components/codeblock';
 import { ServerCodeBlock } from '../src/components/codeblock.rsc';
 

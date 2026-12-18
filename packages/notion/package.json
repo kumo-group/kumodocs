@@ -1,16 +1,16 @@
 {
-  "name": "@fumadocs/notion",
+  "name": "@kumodocs/notion",
   "version": "0.3.5",
-  "description": "The official Notion integration for Fumadocs",
+  "description": "The official Notion integration for Kumodocs",
   "keywords": [
     "Docs",
-    "Fumadocs",
+    "Kumodocs",
     "Notion"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "css",
     "dist"
@@ -68,8 +68,8 @@
     "@types/node": "26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "fumadocs-core": "workspace:*",
-    "fumadocs-ui": "workspace:*",
+    "kumodocs-core": "workspace:*",
+    "kumodocs-ui": "workspace:*",
     "lucide-react": "^1.87.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -81,8 +81,8 @@
   "peerDependencies": {
     "@notionhq/client": "^5.23.0",
     "@types/react": "*",
-    "fumadocs-core": "^16.17.11 || ^17.0.0",
-    "fumadocs-ui": "^16.17.8 || ^17.0.0",
+    "kumodocs-core": "^16.17.11 || ^17.0.0",
+    "kumodocs-ui": "^16.17.8 || ^17.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

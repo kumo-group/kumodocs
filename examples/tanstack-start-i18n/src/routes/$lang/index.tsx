@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { HomeLayout } from 'kumodocs-ui/layouts/home';
 import { baseOptions } from '@/lib/layout.shared';
 
 export const Route = createFileRoute('/$lang/')({
@@ -12,7 +12,7 @@ function Home() {
   return (
     <HomeLayout {...baseOptions(lang)}>
       <div className="p-4 text-center my-auto">
-        <h1 className="font-medium text-xl mb-4">Fumadocs on Tanstack Start.</h1>
+        <h1 className="font-medium text-xl mb-4">Kumodocs on Tanstack Start.</h1>
         <Link
           to="/$lang/docs/$"
           params={{

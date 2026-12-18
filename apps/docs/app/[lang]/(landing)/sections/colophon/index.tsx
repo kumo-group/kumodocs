@@ -1,5 +1,5 @@
-import { asMarkdown } from 'fumadocs-core/server';
-import core from 'fumadocs-core/package.json';
+import { asMarkdown } from 'kumodocs-core/server';
+import core from 'kumodocs-core/package.json';
 import { cn } from '@/lib/cn';
 import { fetchContributors } from '@/lib/get-contributors';
 import { owner, repo } from '@/lib/github';

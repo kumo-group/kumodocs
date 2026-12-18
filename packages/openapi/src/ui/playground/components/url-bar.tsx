@@ -1,7 +1,7 @@
 'use client';
 import { ParamInput } from 'shared-api/components/playground/param-input';
 import { SendButton } from 'shared-api/components/playground/panels';
-import type { JsonSchema } from '@fumadocs/json-schema';
+import type { JsonSchema } from '@kumodocs/json-schema';
 import { MethodLabel } from '@/ui/components/method-label';
 import type { ParameterObject } from '@/types';
 import { cn } from '@/utils/cn';

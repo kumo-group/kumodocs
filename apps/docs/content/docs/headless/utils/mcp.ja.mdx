@@ -3,7 +3,7 @@ title: MCP
 description: ドキュメントをMCPツールとしてAIエージェントに公開します。
 ---
 
-`fumadocs-core/mcp` は、AIエージェントがドキュメントを読み取り・検索できるように、[MCP](https://modelcontextprotocol.io) サーバーにツールを登録します。
+`kumodocs-core/mcp` は、AIエージェントがドキュメントを読み取り・検索できるように、[MCP](https://modelcontextprotocol.io) サーバーにツールを登録します。
 
 <Callout>
   [MCP Server](/docs/integrations/llms#mcp-server) ガイドに従うと、これらのツールを備えたルートが
@@ -13,15 +13,15 @@ description: ドキュメントをMCPツールとしてAIエージェントに�
 ## 使い方 [#usage]
 
 ```package-install
-fumadocs-core @modelcontextprotocol/server zod
+kumodocs-core @modelcontextprotocol/server zod
 ```
 
 ソース、その [`docsLlms`](/docs/integrations/llms#markdown-for-llms) レンダラー、検索サーバーを指定して、ツールを登録します。
 
 ```ts title="lib/mcp.ts"
 import { McpServer } from '@modelcontextprotocol/server';
-import { registerSearchTool, registerSourceTools } from 'fumadocs-core/mcp';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { registerSearchTool, registerSourceTools } from 'kumodocs-core/mcp';
+import { createFromSource } from 'kumodocs-core/search/server';
 import { source, docsLlms } from '@/lib/source';
 
 export const mcp = new McpServer({ name: 'docs', version: '1.0.0' });

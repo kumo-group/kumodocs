@@ -1,6 +1,6 @@
 ---
 title: Build Your Own
-description: Build your own content source for Fumadocs.
+description: Build your own content source for Kumodocs.
 ---
 
 ## Introduction
@@ -25,7 +25,7 @@ See [Definitions of Page Tree](/docs/headless/page-tree).
 Pass your page tree to `DocsLayout` in your docs layout:
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -59,7 +59,7 @@ You may need table of contents, which can be generated on your own, or using the
 Render it in the docs route of your framework:
 
 ```tsx title="components/docs-page.tsx"
-import { DocsPage, DocsBody } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPage, DocsBody } from 'kumodocs-ui/layouts/docs/page';
 import { getPage } from './my-content-source';
 
 export function Page({ slugs }: { slugs: string[] }) {
@@ -133,4 +133,4 @@ For Markdown and MDX, the built-in [Search API](/docs/headless/search/orama) + s
 Otherwise, you will have to bring your own implementation.
 
 We recommend 3rd party solutions like Orama or Algolia Search. They are more flexible than the built-in Search API, and is easier to integrate with remote sources.
-Fumadocs offers a variant of [Search Integrations](/docs/headless/search).
+Kumodocs offers a variant of [Search Integrations](/docs/headless/search).

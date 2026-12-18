@@ -25,10 +25,10 @@ console.log('Hello World');
 
 ## 使い方 [#usage]
 
-Rehype Code は rehype プラグインで、Fumadocs MDX ではデフォルトで有効になっています。オプションは `rehypeCodeOptions` で指定します。
+Rehype Code は rehype プラグインで、Kumodocs MDX ではデフォルトで有効になっています。オプションは `rehypeCodeOptions` で指定します。
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -43,7 +43,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -64,7 +64,7 @@ export default defineConfig({
 Highlights が対応していない言語のコードブロックがあると、ビルドが失敗します。代わりに別の言語としてハイライトするには、`fallbackLanguage` を設定してください。`langAlias` を使うと、ある言語を別の言語としてハイライトできます。
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -77,7 +77,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -96,8 +96,8 @@ export default defineConfig({
 `transformers` には、`@shikijs/transformers` が提供するものなど、Shiki のトランスフォーマーを指定します。指定するとデフォルトのトランスフォーマー ([記法](/docs/markdown#highlighting-lines)のサポートを追加するもの) が置き換えられるため、それらもリストに含めてください。
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+import { defineConfig } from 'kumodocs-mdx/config';
+import { rehypeCodeDefaultOptions } from 'kumodocs-core/mdx-plugins';
 import { transformerMetaHighlight } from '@shikijs/transformers';
 
 export default defineConfig({
@@ -110,8 +110,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+import { defineConfig } from 'kumodocs-mdx/config';
+import { rehypeCodeDefaultOptions } from 'kumodocs-core/mdx-plugins';
 import { transformerMetaHighlight } from '@shikijs/transformers';
 
 export default defineConfig({
@@ -125,12 +125,12 @@ export default defineConfig({
 
 ### トークン [#tokens]
 
-Fumadocs MDX はコードブロックのトークンを HTML にコンパイルするため、ページサイズが小さくなり、ビルドも高速になります。
+Kumodocs MDX はコードブロックのトークンを HTML にコンパイルするため、ページサイズが小さくなり、ビルドも高速になります。
 
 `span` や `code` の子要素を独自の MDX コンポーネントでカスタマイズしたい場合は、代わりに各トークンを要素としてコンパイルしてください。
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -142,7 +142,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -174,7 +174,7 @@ console.log('Hello');
 `inline` オプションで有効にできます。
 
 ```ts
-import { type RehypeCodeOptions } from 'fumadocs-core/mdx-plugins';
+import { type RehypeCodeOptions } from 'kumodocs-core/mdx-plugins';
 
 const rehypeCodeOptions: RehypeCodeOptions = {
   // [!code ++]

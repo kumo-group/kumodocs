@@ -1,26 +1,26 @@
 ---
 title: Notion
-description: 使用 Fumadocs 發布 Notion 資料庫中的頁面。
+description: 使用 Kumodocs 發布 Notion 資料庫中的頁面。
 staticParams:
   - framework: next
   - framework: waku
 ---
 
-`@fumadocs/notion` 會將 Notion 資料庫中的頁面載入為[內容來源](/docs/headless/source-api)，並在伺服器端以 Fumadocs UI 算繪頁面中的區塊。
+`@kumodocs/notion` 會將 Notion 資料庫中的頁面載入為[內容來源](/docs/headless/source-api)，並在伺服器端以 Kumodocs UI 算繪頁面中的區塊。
 
 ## 設定 [#setup]
 
 ```package-install
-@fumadocs/notion @notionhq/client
+@kumodocs/notion @notionhq/client
 ```
 
-請在 Fumadocs UI 的樣式之後加入其樣式：
+請在 Kumodocs UI 的樣式之後加入其樣式：
 
 ```css title="Tailwind CSS"
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 /* [!code ++] */
-@import '@fumadocs/notion/css/preset.css';
+@import '@kumodocs/notion/css/preset.css';
 ```
 
 ### Notion 資料庫 [step] [#notion-database]
@@ -47,8 +47,8 @@ NOTION_DATA_SOURCE_ID=...
 
 ```ts title="lib/source.ts"
 import { Client } from '@notionhq/client';
-import { dynamicLoader } from 'fumadocs-core/source';
-import { createNotion } from '@fumadocs/notion/source';
+import { dynamicLoader } from 'kumodocs-core/source';
+import { createNotion } from '@kumodocs/notion/source';
 
 export const notion = createNotion({
   client: new Client({ auth: process.env.NOTION_TOKEN }),
@@ -77,7 +77,7 @@ export async function getSource() {
 <show when={props.framework === 'next'}>
   ```tsx tab="app/docs/layout.tsx"
   import { getSource } from '@/lib/source';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
   export default async function Layout({ children }: LayoutProps<'/docs'>) {
     const source = await getSource();
@@ -93,8 +93,8 @@ export async function getSource() {
     NotionRenderer,
     blocksToTableOfContents,
     createNotionFileUrlResolver,
-  } from '@fumadocs/notion';
-  import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  } from '@kumodocs/notion';
+  import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 
   export default async function Page({ params }: PageProps<'/docs/[[...slug]]'>) {
     const { slug = [] } = await params;
@@ -123,7 +123,7 @@ export async function getSource() {
 <show when={props.framework === 'waku'}>
   ```tsx tab="src/pages/docs/_layout.tsx"
   import type { ReactNode } from 'react';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
   import { getSource } from '@/lib/source';
 
   export default async function Layout({ children }: { children: ReactNode }) {
@@ -141,8 +141,8 @@ export async function getSource() {
     NotionRenderer,
     blocksToTableOfContents,
     createNotionFileUrlResolver,
-  } from '@fumadocs/notion';
-  import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  } from '@kumodocs/notion';
+  import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 
   export default async function Page({ slugs }: PageProps<'/docs/[...slugs]'>) {
     const source = await getSource();
@@ -175,7 +175,7 @@ export async function getSource() {
 
 <show when={props.framework === 'next'}>
   ```ts title="app/api/notion/file/route.ts"
-  import { createNotionFileHandler } from '@fumadocs/notion';
+  import { createNotionFileHandler } from '@kumodocs/notion';
   import { notion } from '@/lib/source';
 
   export const GET = createNotionFileHandler(notion);
@@ -184,7 +184,7 @@ export async function getSource() {
 
 <show when={props.framework === 'waku'}>
   ```ts title="src/pages/_api/api/notion/file.ts"
-  import { createNotionFileHandler } from '@fumadocs/notion';
+  import { createNotionFileHandler } from '@kumodocs/notion';
   import { notion } from '@/lib/source';
 
   export const GET = createNotionFileHandler(notion);

@@ -1,6 +1,6 @@
 'use client';
 import type { FC } from 'react';
-import { createHighlights } from 'fumadocs-core/highlight/highlights';
+import { createHighlights } from 'kumodocs-core/highlight/highlights';
 import type { CreateOpenAPIRendererOptions } from '@/utils/create-page';
 import type {
   OpenAPIPageProps,
@@ -13,7 +13,7 @@ export type { OpenAPIPageProps, OpenAPIPageProps_Spec, OpenAPIPageProps_Preloade
 
 export interface CreateOpenAPIPageOptions extends Omit<CreateOpenAPIRendererOptions, 'components'> {
   /**
-   * Replace parts of the UI, e.g. the ones installed with Fumadocs CLI.
+   * Replace parts of the UI, e.g. the ones installed with Kumodocs CLI.
    */
   components?: Partial<CreateOpenAPIRendererOptions['components']>;
 }

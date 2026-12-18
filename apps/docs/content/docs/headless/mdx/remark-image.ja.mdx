@@ -7,7 +7,7 @@ description: 画像にサイズ属性を追加します。
 
 ## 使い方 [#usage]
 
-Fumadocs MDX ではデフォルトで有効になっています。オプションは `remarkImageOptions` で指定します。オプションは unified と Sätteri で共通です。
+Kumodocs MDX ではデフォルトで有効になっています。オプションは `remarkImageOptions` で指定します。オプションは unified と Sätteri で共通です。
 
 サポート対象:
 
@@ -17,7 +17,7 @@ Fumadocs MDX ではデフォルトで有効になっています。オプショ�
 
 ### 仕組み [#how-it-works]
 
-`useImport` を使用すると、ローカル画像は**静的インポート**に変換され、バンドラーによって処理されます。Fumadocs MDX ではデフォルトで有効になっています。
+`useImport` を使用すると、ローカル画像は**静的インポート**に変換され、バンドラーによって処理されます。Kumodocs MDX ではデフォルトで有効になっています。
 Next.js では組み込みの画像ローダーがこれを処理するため、Next.js Image の `placeholder` オプションを利用できます。
 
 それ以外の場合は、ファイルシステムまたは HTTP リクエストを使用して画像をダウンロードし、サイズを取得します。
@@ -53,7 +53,7 @@ import HelloImage from './public/hello.png';
 Next.js では、ローカル画像の静的インポートを無効にできます。
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -65,7 +65,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -105,7 +105,7 @@ public ディレクトリ内の画像は、相対パスを使わずにそのま�
 public ディレクトリのパスをカスタマイズします。
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 import path from 'node:path';
 
 export default defineConfig({
@@ -118,7 +118,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 import path from 'node:path';
 
 export default defineConfig({

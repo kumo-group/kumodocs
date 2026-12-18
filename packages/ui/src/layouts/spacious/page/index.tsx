@@ -1,6 +1,6 @@
 'use client';
 import { type ComponentProps, createContext, type FC, use, useSyncExternalStore } from 'react';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import { useTranslations } from '@fuma-translate/react';
 import { EditIcon, SidebarIcon } from 'lucide-react';
 import { SidebarCollapseTrigger, useSidebar } from '@/components/sidebar/base';
@@ -55,7 +55,7 @@ export function useDocsPage() {
   const context = use(PageContext);
   if (!context)
     throw new Error(
-      'Please use page components under <DocsPage /> (`fumadocs-ui/layouts/spacious/page`).',
+      'Please use page components under <DocsPage /> (`kumodocs-ui/layouts/spacious/page`).',
     );
   return context;
 }

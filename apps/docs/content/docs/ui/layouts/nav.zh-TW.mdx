@@ -14,7 +14,7 @@ description: 導覽列／頁首設定。
 若要讓導覽列背景呈現透明，您可以設定透明模式。
 
 ```tsx tab="All" title="lib/layout.shared.tsx"
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -29,7 +29,7 @@ export function baseOptions(): BaseLayoutProps {
 
 ```tsx tab="Home Layout"
 import { baseOptions } from '@/lib/layout.shared';
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { HomeLayout } from 'kumodocs-ui/layouts/home';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -51,7 +51,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ```tsx tab="Docs Layout"
 import { baseOptions } from '@/lib/layout.shared';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -83,7 +83,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ```tsx tab="Home Layout"
 import { baseOptions } from '@/lib/layout.shared';
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { HomeLayout } from 'kumodocs-ui/layouts/home';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -103,7 +103,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ```tsx tab="Docs Layout"
 import { baseOptions } from '@/lib/layout.shared';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -121,7 +121,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 }
 ```
 
-Fumadocs 使用 **CSS 變數**來共用版面配置元件的尺寸，讓各個版面配置元件能放置在適當的位置。
+Kumodocs 使用 **CSS 變數**來共用版面配置元件的尺寸，讓各個版面配置元件能放置在適當的位置。
 
 您需要將 `--fd-nav-height` 覆寫為自訂導覽列的實際高度，可以透過 CSS 樣式表來設定 (例如在 `global.css` 中) ：
 

@@ -5,7 +5,7 @@ description: 處理文件中的標題
 
 ## Remark Heading [#remark-heading]
 
-為標題加上 ID 的 remark 外掛。Fumadocs MDX 預設會啟用此外掛，您可以透過 `remarkHeadingOptions` 傳入選項。
+為標題加上 ID 的 remark 外掛。Kumodocs MDX 預設會啟用此外掛，您可以透過 `remarkHeadingOptions` 傳入選項。
 
 ### 自訂 ID [#custom-heading-id]
 
@@ -18,7 +18,7 @@ description: 處理文件中的標題
 若要停用此功能：
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -30,7 +30,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -44,13 +44,13 @@ export default defineConfig({
 ### 擷取目錄 [#extract-toc]
 
 預設情況下，它也會將文件的標題 (目錄) 擷取至檔案資料中的 `toc`，格式為 `TOCItemType` 陣列。
-Fumadocs MDX 會透過 `generateToc: false` 關閉此功能，改用 [Rehype 目錄](#rehype-toc) 匯出目錄。
+Kumodocs MDX 會透過 `generateToc: false` 關閉此功能，改用 [Rehype 目錄](#rehype-toc) 匯出目錄。
 
 <auto-type-table path="../props.ts" name="TOCItemType" />
 
 ### 含有表達式的標題 [#headings-with-expressions]
 
-在 Fumadocs MDX 中，若標題含有表達式，或位於 [`<show>`](/docs/markdown#show) 內，標題的 ID 會依據其已渲染的文字產生：
+在 Kumodocs MDX 中，若標題含有表達式，或位於 [`<show>`](/docs/markdown#show) 內，標題的 ID 會依據其已渲染的文字產生：
 
 ```mdx
 ## Deploy on {props.framework}
@@ -58,14 +58,14 @@ Fumadocs MDX 會透過 `generateToc: false` 關閉此功能，改用 [Rehype 目
 
 當設定 `framework: 'astro'` 時，ID 為 `deploy-on-astro`。重複的 ID 會加上 `-1` 之類的後綴，而未經算繪的標題不會被視為重複。
 
-這需要 `rehypeHeading` 外掛，Fumadocs MDX 會將它加在您的 rehype 外掛之後。若沒有這個外掛，Remark Heading 會根據原始文字產生 ID，例如 `deploy-on-propsframework`。
+這需要 `rehypeHeading` 外掛，Kumodocs MDX 會將它加在您的 rehype 外掛之後。若沒有這個外掛，Remark Heading 會根據原始文字產生 ID，例如 `deploy-on-propsframework`。
 
 ### 自訂 Slug [#custom-slugs]
 
 自訂的 `slug` 函式會根據原始文字產生 ID，即使標題中含有表達式也是如此。若要讓您自己的 slugger 使用已渲染的文字，請從模組匯出 `createHeadingIds()`：
 
 ```ts title="lib/heading.ts"
-import { createHeadingIds as create } from 'fumadocs-core/mdx-plugins/remark-heading.runtime';
+import { createHeadingIds as create } from 'kumodocs-core/mdx-plugins/remark-heading.runtime';
 
 export const createHeadingIds: typeof create = (ids) =>
   // 每個頁面都會呼叫一次，讓 slugger 能計算重複的標題
@@ -75,7 +75,7 @@ export const createHeadingIds: typeof create = (ids) =>
 接著將 `slugImportSource` 設定為該模組。編譯後的頁面會匯入此模組，就如同 MDX 中 `jsxImportSource` 所指定的 JSX 執行階段，因此請使用套件名稱或匯入別名：
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -88,7 +88,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -109,7 +109,7 @@ export default defineConfig({
 請在外掛掛載時註冊 hook，這樣無論外掛的順序為何，hook 都會執行：
 
 ```ts tab="unified" title="lib/remark-new-badge.ts"
-import type { HeadingHook } from 'fumadocs-core/mdx-plugins/remark-heading';
+import type { HeadingHook } from 'kumodocs-core/mdx-plugins/remark-heading';
 import type { Nodes } from 'mdast';
 import type { Processor } from 'unified';
 
@@ -131,7 +131,7 @@ export function remarkNewBadge(this: Processor) {
 ```
 
 ```ts tab="Sätteri" title="lib/remark-new-badge.ts"
-import type { HeadingHook } from '@fumadocs/satteri';
+import type { HeadingHook } from '@kumodocs/satteri';
 import type { MdastNode, MdastPluginInput, PluginFactoryContext } from 'satteri';
 
 /** `## Title [new]` 會為標題加上 `data-new` 屬性 */
@@ -160,7 +160,7 @@ export function remarkNewBadge(): MdastPluginInput {
 
 用於匯出目錄的 rehype 外掛。與 Remark Heading 不同，它會保留標題中的 JSX 節點。
 
-Fumadocs MDX 預設會啟用此外掛。若使用 Sätteri，請透過 `rehypeTocOptions` 傳入選項。
+Kumodocs MDX 預設會啟用此外掛。若使用 Sätteri，請透過 `rehypeTocOptions` 傳入選項。
 
 ### 輸出 [#output]
 
@@ -186,4 +186,4 @@ export const toc = [
 ];
 ```
 
-在 Fumadocs MDX 中，頁面的 `toc` 只會列出透過頁面 props 算繪的標題。自訂內容來源也能透過[執行階段輸出](/docs/headless/source-api/source#runtime-outputs)做到這點。
+在 Kumodocs MDX 中，頁面的 `toc` 只會列出透過頁面 props 算繪的標題。自訂內容來源也能透過[執行階段輸出](/docs/headless/source-api/source#runtime-outputs)做到這點。

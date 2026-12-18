@@ -6,15 +6,15 @@ description: 著者、タグ、記事間のナビゲーションを備えたブ�
 ## インストール [#installation]
 
 ```npm
-npx @fumadocs/cli@latest add blog
+npx @kumodocs/cli@latest add blog
 ```
 
 `blogPageSchema` を使ってコレクションを定義し、著者を登録します:
 
 <show when={props.framework !== 'astro'}>
   ```ts title="lib/source.ts"
-  import { defineCollections } from 'fumadocs-mdx/macro';
-  import { loader } from 'fumadocs-core/source';
+  import { defineCollections } from 'kumodocs-mdx/macro';
+  import { loader } from 'kumodocs-core/source';
   import { type BlogAuthor, blogPageSchema } from './blog';
 
   const blog = defineCollections({
@@ -23,15 +23,15 @@ npx @fumadocs/cli@latest add blog
     schema: blogPageSchema,
   });
 
-  export const blogSource = loader(blog.toFumadocsSource(), {
+  export const blogSource = loader(blog.toKumodocsSource(), {
     baseUrl: '/blog',
   });
 
   export const blogAuthors: Record<string, BlogAuthor> = {
-    fuma: {
+    kumo: {
       name: 'Fuma Nama',
       title: 'Maintainer',
-      url: 'https://fuma-nama.dev',
+      url: 'https://kumo-group.dev',
       image: 'https://avatars.githubusercontent.com/u/76240755',
     },
   };
@@ -41,11 +41,11 @@ npx @fumadocs/cli@latest add blog
 <show when={props.framework === 'astro'}>
   ```js tab="astro.config.mjs"
   import { defineConfig } from 'astro/config';
-  import fumadocs from '@fumadocs/astro';
+  import kumodocs from '@kumodocs/astro';
 
   export default defineConfig({
     integrations: [
-      fumadocs({
+      kumodocs({
         components: './src/components/mdx.tsx',
         // [!code ++:4]
         collections: {
@@ -59,7 +59,7 @@ npx @fumadocs/cli@latest add blog
 
   ```ts tab="src/content.config.ts"
   import { defineCollection } from 'astro:content';
-  import { metaLoader, pageLoader } from '@fumadocs/astro/loaders';
+  import { metaLoader, pageLoader } from '@kumodocs/astro/loaders';
   import { blogPageSchema } from '@/lib/blog'; // [!code ++]
 
   export const collections = {
@@ -71,19 +71,19 @@ npx @fumadocs/cli@latest add blog
 
   ```ts tab="src/lib/source.ts"
   import { getCollection } from 'astro:content';
-  import { loader } from 'fumadocs-core/source';
-  import { toFumadocsSource } from '@fumadocs/astro/source';
+  import { loader } from 'kumodocs-core/source';
+  import { toKumodocsSource } from '@kumodocs/astro/source';
   import type { BlogAuthor } from './blog';
 
-  export const blogSource = loader(toFumadocsSource(await getCollection('blog')), {
+  export const blogSource = loader(toKumodocsSource(await getCollection('blog')), {
     baseUrl: '/blog',
   });
 
   export const blogAuthors: Record<string, BlogAuthor> = {
-    fuma: {
+    kumo: {
       name: 'Fuma Nama',
       title: 'Maintainer',
-      url: 'https://fuma-nama.dev',
+      url: 'https://kumo-group.dev',
       image: 'https://avatars.githubusercontent.com/u/76240755',
     },
   };
@@ -100,7 +100,7 @@ title: Hello World
 description: My first post.
 date: 2026-10-12 # 投稿は日付の新しい順に並びます
 tags: [Announcement] # タグごとに /blog/tags 配下のページが作成されます
-authors: [fuma] # blogAuthors のキーを指定。それ以外の値はそのまま名前として表示されます
+authors: [kumo] # blogAuthors のキーを指定。それ以外の値はそのまま名前として表示されます
 image: /blog/hello-world.png # 投稿カードのカバー画像
 ---
 ```
@@ -139,7 +139,7 @@ image: /blog/hello-world.png # 投稿カードのカバー画像
 <show when={props.framework === 'react-router'}>
   ```tsx tab="app/routes/blog.tsx"
   import type { Route } from './+types/blog';
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
   import { baseOptions } from '@/lib/layout.shared';
   import { blogAuthors, blogSource } from '@/lib/source';
   import { getPosts } from '@/lib/blog';
@@ -177,7 +177,7 @@ image: /blog/hello-world.png # 投稿カードのカバー画像
   ```tsx title="src/routes/blog/index.tsx"
   import { createFileRoute } from '@tanstack/react-router';
   import { createServerFn } from '@tanstack/react-start';
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
   import { baseOptions } from '@/lib/layout.shared';
   import { blogAuthors, blogSource } from '@/lib/source';
   import { getPosts } from '@/lib/blog';
@@ -242,7 +242,7 @@ image: /blog/hello-world.png # 投稿カードのカバー画像
   ```
 
   ```tsx tab="src/components/blog-posts.tsx"
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
   import { baseOptions } from '@/lib/layout.shared';
   import { Provider, type ProviderProps } from '@/components/provider';
   import type { BlogPost } from '@/lib/blog';
@@ -326,7 +326,7 @@ image: /blog/hello-world.png # 投稿カードのカバー画像
   ```tsx title="app/routes/blog.post.tsx"
   import { use } from 'react';
   import type { Route } from './+types/blog.post';
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
   import { baseOptions } from '@/lib/layout.shared';
   import { blogAuthors, blogClient, blogSource } from '@/lib/source';
   import { findPost, getPosts } from '@/lib/blog';
@@ -385,7 +385,7 @@ image: /blog/hello-world.png # 投稿カードのカバー画像
   import { use } from 'react';
   import { createFileRoute, notFound } from '@tanstack/react-router';
   import { createServerFn } from '@tanstack/react-start';
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
   import { baseOptions } from '@/lib/layout.shared';
   import { blogAuthors, blogClient, blogSource } from '@/lib/source';
   import { findPost, getPosts } from '@/lib/blog';
@@ -546,8 +546,8 @@ image: /blog/hello-world.png # 投稿カードのカバー画像
   ```
 
   ```tsx tab="src/components/blog-post.tsx"
-  import type { TOCItemType } from 'fumadocs-core/toc';
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
+  import type { TOCItemType } from 'kumodocs-core/toc';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
   import { baseOptions } from '@/lib/layout.shared';
   import { Provider, type ProviderProps } from '@/components/provider';
   import type { BlogPost } from '@/lib/blog';
@@ -623,7 +623,7 @@ image: /blog/hello-world.png # 投稿カードのカバー画像
 <show when={props.framework === 'react-router'}>
   ```tsx title="app/routes/blog.tags.tsx"
   import type { Route } from './+types/blog.tags';
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
   import { baseOptions } from '@/lib/layout.shared';
   import { blogSource } from '@/lib/source';
   import { getPosts, getTags } from '@/lib/blog';
@@ -652,7 +652,7 @@ image: /blog/hello-world.png # 投稿カードのカバー画像
   ```tsx title="src/routes/blog/tags/index.tsx"
   import { createFileRoute } from '@tanstack/react-router';
   import { createServerFn } from '@tanstack/react-start';
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
   import { baseOptions } from '@/lib/layout.shared';
   import { blogSource } from '@/lib/source';
   import { getPosts, getTags } from '@/lib/blog';
@@ -725,7 +725,7 @@ image: /blog/hello-world.png # 投稿カードのカバー画像
   ```
 
   ```tsx tab="src/components/blog-tags.tsx"
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
   import { baseOptions } from '@/lib/layout.shared';
   import { Provider, type ProviderProps } from '@/components/provider';
   import type { BlogTag } from '@/lib/blog';
@@ -786,7 +786,7 @@ image: /blog/hello-world.png # 投稿カードのカバー画像
 <show when={props.framework === 'react-router'}>
   ```tsx title="app/routes/blog.tag.tsx"
   import type { Route } from './+types/blog.tag';
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
   import { baseOptions } from '@/lib/layout.shared';
   import { blogAuthors, blogSource } from '@/lib/source';
   import { getPosts, getTagPosts } from '@/lib/blog';
@@ -818,7 +818,7 @@ image: /blog/hello-world.png # 投稿カードのカバー画像
   ```tsx title="src/routes/blog/tags/$tag.tsx"
   import { createFileRoute, notFound } from '@tanstack/react-router';
   import { createServerFn } from '@tanstack/react-start';
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
   import { baseOptions } from '@/lib/layout.shared';
   import { blogAuthors, blogSource } from '@/lib/source';
   import { getPosts, getTagPosts } from '@/lib/blog';
@@ -921,7 +921,7 @@ image: /blog/hello-world.png # 投稿カードのカバー画像
   ```
 
   ```tsx tab="src/components/blog-tag.tsx"
-  import { HomeLayout } from 'fumadocs-ui/layouts/home';
+  import { HomeLayout } from 'kumodocs-ui/layouts/home';
   import { baseOptions } from '@/lib/layout.shared';
   import { Provider, type ProviderProps } from '@/components/provider';
   import type { BlogPost, BlogTag } from '@/lib/blog';

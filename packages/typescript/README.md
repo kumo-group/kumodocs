@@ -1,3 +1,3 @@
-# Fumadocs Typescript
+# Kumodocs Typescript
 
-Typescript Integration for Fumadocs.
+Typescript Integration for Kumodocs.

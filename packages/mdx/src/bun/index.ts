@@ -18,7 +18,7 @@ import {
 
 export interface MdxPluginOptions extends Pick<CoreOptions, 'configPath' | 'outDir' | 'plugins'> {
   /**
-   * Configure the macro API (`fumadocs-mdx/macro`), or `false` to disable it.
+   * Configure the macro API (`kumodocs-mdx/macro`), or `false` to disable it.
    */
   macro?: MacroPluginOption;
 
@@ -72,7 +72,7 @@ export function createMdxPlugin(options: MdxPluginOptions = {}): BunPlugin {
   const macroOptions = resolveMacroOptions(options.macro);
 
   return {
-    name: 'bun-plugin-fumadocs-mdx',
+    name: 'bun-plugin-kumodocs-mdx',
     async setup(build) {
       const core = createCore({
         environment: 'bun',
@@ -90,7 +90,7 @@ export function createMdxPlugin(options: MdxPluginOptions = {}): BunPlugin {
         // `Bun.build` doesn't load the `import()` of the evaluator, the runtime does
         runtimeEvalHook = true;
         Bun.plugin({
-          name: 'bun-plugin-fumadocs-mdx:eval',
+          name: 'bun-plugin-kumodocs-mdx:eval',
           setup(runtime) {
             runtime.onLoad({ filter: evalFilter }, loadEvaluated);
           },

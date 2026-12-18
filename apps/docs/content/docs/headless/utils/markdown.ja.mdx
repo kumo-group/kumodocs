@@ -5,10 +5,10 @@ description: React 要素を Markdown としてレンダリングします。
 
 ## 概要 [#overview]
 
-`fumadocs-core/server` は、React サーバーコンポーネントを Markdown ドキュメントとしてレンダリングします。
+`kumodocs-core/server` は、React サーバーコンポーネントを Markdown ドキュメントとしてレンダリングします。
 
 ```tsx tab="Input"
-import { renderToMarkdown } from 'fumadocs-core/server';
+import { renderToMarkdown } from 'kumodocs-core/server';
 
 const text = await renderToMarkdown(
   <div>
@@ -35,7 +35,7 @@ Some **rich** content.
 各コンポーネントは、それぞれ独自の Markdown 表現を定義します。レンダリング中に `asMarkdown()` を呼び出すことで、この機能を有効化 (オプトイン) できます。`asMarkdown()` は、コンポーネントが Markdown にレンダリングされている場合に[ターゲット](#targets)を返し、そのときコンポーネントが返す HTML 要素は Markdown に変換されます。
 
 ```tsx
-import { asMarkdown, md } from 'fumadocs-core/server';
+import { asMarkdown, md } from 'kumodocs-core/server';
 
 function Callout({ title, children }) {
   if (asMarkdown()) return md.linePrefix('> ')`**${title}**\n${children}`;
@@ -64,7 +64,7 @@ function Callout({ title, children }) {
 `asMarkdown()` はターゲットを返すため、コンポーネントは検索インデックス向けよりも多くの情報をエージェントに提供できます。
 
 ```tsx
-import { asMarkdown, md } from 'fumadocs-core/server';
+import { asMarkdown, md } from 'kumodocs-core/server';
 
 function Version({ name, released }) {
   const target = asMarkdown();
@@ -89,7 +89,7 @@ Markdown 出力用のタグ付きテンプレートです。埋め込む値に�
 ページ要素を Markdown にレンダリングします。そのコンポーネントが `asMarkdown()` を呼び出していない場合は `undefined` を返します。
 
 ```tsx
-import { renderRoute } from 'fumadocs-core/server';
+import { renderRoute } from 'kumodocs-core/server';
 
 const text = await renderRoute(<Page params={params} />);
 ```

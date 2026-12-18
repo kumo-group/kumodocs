@@ -1,18 +1,18 @@
 {
-  "name": "fumadocs-core",
+  "name": "kumodocs-core",
   "version": "17.0.1",
   "description": "The React.js library for building a documentation website",
   "keywords": [
     "Docs",
-    "Fumadocs"
+    "Kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "bugs": {
-    "url": "https://github.com/fuma-nama/fumadocs/issues"
+    "url": "https://github.com/fuma-cli/issues"
   },
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "dist"
   ],

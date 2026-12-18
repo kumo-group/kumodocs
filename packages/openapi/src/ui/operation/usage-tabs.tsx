@@ -97,7 +97,7 @@ function UsageTabsSelector() {
   );
 }
 
-const storageKey = 'fumadocs_openapi_requests';
+const storageKey = 'kumodocs_openapi_requests';
 
 /** the code usages of the selected example request, with a select of their languages */
 export function CodeUsages({

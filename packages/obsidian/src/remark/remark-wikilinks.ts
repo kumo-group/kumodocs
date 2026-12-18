@@ -1,7 +1,7 @@
 import type { Nodes, Paragraph, Parent, PhrasingContent, Root, RootContent } from 'mdast';
 import type { Transformer } from 'unified';
 import type { MdxJsxFlowElement } from 'mdast-util-mdx';
-import { replaceSource } from 'fumadocs-core/mdx-plugins/stringifier';
+import { replaceSource } from 'kumodocs-core/mdx-plugins/stringifier';
 import { getFileHref, getFilePath, getHeadingHash } from '@/utils/get-refs';
 import { ParsedFile } from '@/build-storage';
 import { VaultResolver } from '@/build-resolver';

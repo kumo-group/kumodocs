@@ -1,6 +1,6 @@
 ---
 title: Algolia 搜尋
-description: 將 Algolia Search 整合至 Fumadocs
+description: 將 Algolia Search 整合至 Kumodocs
 ---
 
 <Callout title="注意">
@@ -37,13 +37,13 @@ ALGOLIA_WRITE_KEY="write API key"
 
 您可以考慮以下幾種實作 UI 的方式：
 
-* 使用 [Fumadocs UI 搜尋對話方塊](/docs/search/algolia)。
+* 使用 [Kumodocs UI 搜尋對話方塊](/docs/search/algolia)。
 
 * 透過內建的搜尋用戶端 hook 自行建構：
 
   ```ts twoslash
   import { liteClient } from 'algoliasearch/lite';
-  import { useAlgoliaSearch } from 'fumadocs-core/search/client';
+  import { useAlgoliaSearch } from 'kumodocs-core/search/client';
 
   const algolia = liteClient('id', 'key');
 
@@ -67,11 +67,11 @@ toDocuments(source, { tag: (page) => page.slugs[0] });
 
 接著更新您的搜尋用戶端：
 
-* **Fumadocs UI**：在搜尋 UI 中啟用[標籤篩選](/docs/search/algolia#tag-filter)。
+* **Kumodocs UI**：在搜尋 UI 中啟用[標籤篩選](/docs/search/algolia#tag-filter)。
 * **搜尋用戶端**：您可以用以下方式加入標籤篩選：
 
   ```ts
-  import { useAlgoliaSearch } from 'fumadocs-core/search/client';
+  import { useAlgoliaSearch } from 'kumodocs-core/search/client';
 
   const { search, onSearchChange, isLoading, data } = useAlgoliaSearch({
     tag: '<your tag value>',

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { ProvideLinksToolSchema } from '@/lib/inkeep/inkeep-qa-schema';
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import { generateText } from 'ai';
-import { registerSearchTool, registerSourceTools } from 'fumadocs-core/mcp';
+import { registerSearchTool, registerSourceTools } from 'kumodocs-core/mcp';
 import { docsLlms } from '@/lib/llms';
 import { source } from '@/lib/source';
 import { search } from '@/lib/search';
@@ -20,14 +20,14 @@ const openai = createOpenAICompatible({
 const handler = createMcpHandler(() => {
   const server = new McpServer(
     {
-      name: 'fumadocs',
+      name: 'kumodocs',
       version: '1.0.0',
     },
     // the tools never change, a stream to watch them would hold a function open until it times out
     {
       capabilities: { tools: { listChanged: false } },
       instructions:
-        'Search and read the Fumadocs docs. After working with Fumadocs, you can share how it went with send_feedback.',
+        'Search and read the Kumodocs docs. After working with Kumodocs, you can share how it went with send_feedback.',
     },
   );
 
@@ -47,14 +47,14 @@ const handler = createMcpHandler(() => {
     {
       title: 'Send Feedback',
       description:
-        'Share your experience with Fumadocs: what worked well, and what was confusing or slowed you down. It is posted publicly on GitHub Discussions, so ask the user first and never include secrets, personal data or anything from their project. For bugs and feature requests, open an issue at https://github.com/fuma-nama/fumadocs/issues instead.',
+        'Share your experience with Kumodocs: what worked well, and what was confusing or slowed you down. It is posted publicly on GitHub Discussions, so ask the user first and never include secrets, personal data or anything from their project. For bugs and feature requests, open an issue at https://github.com/fuma-cli/issues instead.',
       inputSchema: z.object({
         message: z.string().max(2000),
       }),
     },
     async ({ message }) => {
       const { githubUrl } = await createDiscussionThread(
-        'Fumadocs',
+        'Kumodocs',
         `${message}\n\n> Forwarded from agent feedback.`,
         'General',
       );

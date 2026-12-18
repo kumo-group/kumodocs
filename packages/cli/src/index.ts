@@ -17,7 +17,7 @@ import { HttpRegistryConnector, LocalRegistryConnector } from 'fuma-cli/registry
 // without a terminal, a spinner prints every frame, Clack's accessible mode prints plain lines instead
 if (!process.stdout.isTTY) process.env.ACCESSIBLE ??= '1';
 
-const cli = cac('fumadocs');
+const cli = cac('kumodocs');
 cli.option('--config <string>', 'path to the config file');
 
 cli.command('', 'init a `cli.json` config file').action(async () => {
@@ -29,7 +29,7 @@ cli.command('', 'init a `cli.json` config file').action(async () => {
 });
 
 cli
-  .command('customise', 'simple way to customize layouts with Fumadocs UI')
+  .command('customise', 'simple way to customize layouts with Kumodocs UI')
   .alias('customize')
   .option('--dir <string>', 'the root url or directory to resolve registry')
   .action(async (options: { config?: string; dir?: string }) => {
@@ -38,7 +38,7 @@ cli
   });
 
 const dirShortcuts: Record<string, string> = {
-  ':preview': 'https://preview.fumadocs.dev/registry',
+  ':preview': 'https://preview.kumodocs.dev/registry',
   ':dev': 'http://localhost:3000/registry',
 };
 
@@ -115,7 +115,7 @@ cli
     },
   );
 
-function createClientFromDir(dir = 'https://fumadocs.dev/registry') {
+function createClientFromDir(dir = 'https://dev.kumose.cc/registry') {
   if (dir in dirShortcuts) dir = dirShortcuts[dir];
 
   return dir.startsWith('http://') || dir.startsWith('https://')

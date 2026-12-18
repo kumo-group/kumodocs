@@ -1,5 +1,5 @@
 import { source } from '@/lib/source';
-import { DocsLayout } from 'fumadocs-ui/layouts/glass';
+import { DocsLayout } from 'kumodocs-ui/layouts/glass';
 import type { ReactNode } from 'react';
 import { baseOptions } from '@/lib/layout.shared';
 

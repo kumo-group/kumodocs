@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { loader, type MetaData, type PageData } from 'fumadocs-core/source';
+import { loader, type MetaData, type PageData } from 'kumodocs-core/source';
 import { createLocalSource, type ContentIntegration } from '@/index';
 
 let dir: string;

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { AnchorProvider } from 'fumadocs-core/toc';
+import { AnchorProvider } from 'kumodocs-core/toc';
 import { blogAuthors, blogLoader } from '@/lib/source';
 import { type BlogPost, findPost, getPosts } from '@/lib/blog';
 import { cn } from '@/lib/cn';

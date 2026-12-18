@@ -14,7 +14,7 @@ import { typeTable } from '@/features/type-table';
 import { twoslash } from '@/features/twoslash';
 
 async function project(files: Record<string, string>) {
-  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'fumadocs-cli-'));
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'kumodocs-cli-'));
   for (const [file, content] of Object.entries(files)) {
     await fs.mkdir(path.dirname(path.join(cwd, file)), { recursive: true });
     await fs.writeFile(path.join(cwd, file), content);
@@ -56,7 +56,7 @@ test('project: macro collections in lib/source.ts', async () => {
     'package.json': pkg,
     'app/layout.tsx': '',
     'lib/source.ts': `export const docs = defineDocs({ dir: 'docs' });
-export const source = loader(docs.toFumadocsSource(), { baseUrl: '/' });`,
+export const source = loader(docs.toKumodocsSource(), { baseUrl: '/' });`,
   });
   expect(baseDir).toBe('');
   expect(source).toEqual({
@@ -78,7 +78,7 @@ test('project: config API with src dir & baseUrl from lib/shared.ts', async () =
     'source.config.ts': `export const docs = defineDocs({ dir: 'content/docs', docs: { async: false } });`,
     'src/lib/shared.ts': `export const docsRoute = '/guide';`,
     'src/lib/source.ts': `import { docsRoute } from './shared';
-export const source = loader(docs.toFumadocsSource(), { baseUrl: docsRoute });`,
+export const source = loader(docs.toKumodocsSource(), { baseUrl: docsRoute });`,
   });
   expect(baseDir).toBe('src');
   expect(source.collections).toBe('source.config.ts');
@@ -93,7 +93,7 @@ test('project: options of the collection `source` uses', async () => {
     'source.config.ts': `export const docs = defineDocs({ dir: 'content/docs' });
 export const blog = defineCollections({ type: 'doc', dir: 'content/blog', async: false, postprocess: { includeProcessedMarkdown: false } });`,
     'lib/source.ts': `import { docs } from 'collections/server';
-export const source = loader(docs.toFumadocsSource(), { baseUrl: '/docs' });`,
+export const source = loader(docs.toKumodocsSource(), { baseUrl: '/docs' });`,
   };
   const app = await project(files);
   expect(app.source).toMatchObject({ async: true, processedMarkdown: true, dir: 'content/docs' });
@@ -113,14 +113,14 @@ export const source = loader(docs.toFumadocsSource(), { baseUrl: '/docs' });`,
 test('project: Astro', async () => {
   const files = {
     'package.json': JSON.stringify({ dependencies: { astro: '7.4.2' } }),
-    'astro.config.mjs': `export default defineConfig({ integrations: [fumadocs({ collections: { docs: { dir: 'content/guide' } } })] });`,
+    'astro.config.mjs': `export default defineConfig({ integrations: [kumodocs({ collections: { docs: { dir: 'content/guide' } } })] });`,
     'src/pages/index.astro': '',
     'src/lib/shared.ts': `export const docsRoute = '/guide';`,
-    'src/lib/source.ts': `import { toFumadocsSource } from '@fumadocs/astro/source';
+    'src/lib/source.ts': `import { toKumodocsSource } from '@kumodocs/astro/source';
 import { docsRoute } from './shared';
 
 export const source = loader(
-  toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
+  toKumodocsSource(await getCollection('docs'), await getCollection('meta')),
   { baseUrl: docsRoute },
 );`,
   };
@@ -141,13 +141,13 @@ export const source = loader(
 
   const server = await project({
     ...files,
-    'astro.config.mjs': `export default defineConfig({ output: 'server', integrations: [fumadocs()] });`,
+    'astro.config.mjs': `export default defineConfig({ output: 'server', integrations: [kumodocs()] });`,
   });
   expect(server.static).toBe(false);
 
   const adapter = await project({
     ...files,
-    'astro.config.mjs': `export default defineConfig({ adapter: node(), integrations: [fumadocs()] });`,
+    'astro.config.mjs': `export default defineConfig({ adapter: node(), integrations: [kumodocs()] });`,
   });
   expect(adapter.static).toBe(false);
 });
@@ -165,12 +165,12 @@ test('project: other content sources', async () => {
 const nextDocs = {
   'package.json': JSON.stringify({ dependencies: { next: '16.0.0' } }),
   'app/layout.tsx': '',
-  'source.config.ts': `import { defineDocs } from 'fumadocs-mdx/config';
+  'source.config.ts': `import { defineDocs } from 'kumodocs-mdx/config';
 
 export const docs = defineDocs({ dir: 'content/docs' });
 `,
   'lib/source.ts': `import { docs } from 'collections/server';
-export const source = loader(docs.toFumadocsSource(), { baseUrl: '/docs' });`,
+export const source = loader(docs.toKumodocsSource(), { baseUrl: '/docs' });`,
 };
 
 test('llms: required by mcp, detected by `docsLlms`', async () => {
@@ -188,12 +188,12 @@ test('llms: required by mcp, detected by `docsLlms`', async () => {
 test('llms: files at their paths on Astro', async () => {
   const app = await project({
     'package.json': JSON.stringify({ dependencies: { astro: '7.4.2' } }),
-    'astro.config.mjs': `import fumadocs from '@fumadocs/astro';
+    'astro.config.mjs': `import kumodocs from '@kumodocs/astro';
 
-export default defineConfig({ integrations: [fumadocs()] });
+export default defineConfig({ integrations: [kumodocs()] });
 `,
-    'src/lib/source.ts': `import { toFumadocsSource } from '@fumadocs/astro/source';
-export const source = loader(toFumadocsSource([], []), { baseUrl: '/docs' });`,
+    'src/lib/source.ts': `import { toKumodocsSource } from '@kumodocs/astro/source';
+export const source = loader(toKumodocsSource([], []), { baseUrl: '/docs' });`,
   });
   await run(llms, {}, app);
 
@@ -238,12 +238,12 @@ test('llms: React Router serves files under `/llms.mdx`, and at their paths from
 test('mcp & epub: Astro routes render on request with static output and an adapter', async () => {
   const app = await project({
     'package.json': JSON.stringify({ dependencies: { astro: '7.4.2' } }),
-    'astro.config.mjs': `import fumadocs from '@fumadocs/astro';
+    'astro.config.mjs': `import kumodocs from '@kumodocs/astro';
 
-export default defineConfig({ output: 'static', adapter: node(), integrations: [fumadocs()] });
+export default defineConfig({ output: 'static', adapter: node(), integrations: [kumodocs()] });
 `,
-    'src/lib/source.ts': `import { toFumadocsSource } from '@fumadocs/astro/source';
-export const source = loader(toFumadocsSource([], []), { baseUrl: '/docs' });`,
+    'src/lib/source.ts': `import { toKumodocsSource } from '@kumodocs/astro/source';
+export const source = loader(toKumodocsSource([], []), { baseUrl: '/docs' });`,
   });
   expect(app.static).toBe(false);
   await run(llms, {}, app);
@@ -263,7 +263,7 @@ test('detects Fumapress sites, and only UI is for them', async () => {
   expect(astro).toMatchObject({ framework: 'astro', fumapress: true });
 });
 
-const mdx = `import defaultMdxComponents from 'fumadocs-ui/mdx';
+const mdx = `import defaultMdxComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -275,24 +275,24 @@ export function getMDXComponents(components?: MDXComponents) {
 `;
 
 const css = `@import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/neutral.css';
 
 html {
   scrollbar-gutter: stable;
 }
 `;
 
-const macroSource = `import { defineDocs } from 'fumadocs-mdx/macro';
+const macroSource = `import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({ dir: 'content/docs' });
-export const source = loader(docs.toFumadocsSource(), { baseUrl: '/docs' });
+export const source = loader(docs.toKumodocsSource(), { baseUrl: '/docs' });
 `;
 
 /** the files of a docs site on each framework, as the `docs` feature writes them */
 const sites: Record<string, Record<string, string>> = {
   next: {
     'package.json': pkg,
-    'next.config.mjs': `import { createMDX } from 'fumadocs-mdx/next';
+    'next.config.mjs': `import { createMDX } from 'kumodocs-mdx/next';
 
 const config = {
   reactStrictMode: true,
@@ -307,7 +307,7 @@ export default createMDX()(config);
   },
   'react-router': {
     'package.json': JSON.stringify({ dependencies: { 'react-router': '8.5.1' } }),
-    'vite.config.ts': `export default defineConfig({ plugins: [fumadocsMdx(), reactRouter()] });\n`,
+    'vite.config.ts': `export default defineConfig({ plugins: [kumodocsMdx(), reactRouter()] });\n`,
     'app/root.tsx': `import './app.css';\n`,
     'app/app.css': css,
     'app/components/mdx.tsx': mdx,
@@ -315,7 +315,7 @@ export default createMDX()(config);
   },
   'tanstack-start': {
     'package.json': JSON.stringify({ dependencies: { '@tanstack/react-start': '2.0.0' } }),
-    'vite.config.ts': `export default defineConfig({ plugins: [fumadocsMdx(), tanstackStart()] });\n`,
+    'vite.config.ts': `export default defineConfig({ plugins: [kumodocsMdx(), tanstackStart()] });\n`,
     'src/routes/__root.tsx': `import appCss from '@/styles/app.css?url';\n`,
     'src/styles/app.css': css,
     'src/components/mdx.tsx': mdx,
@@ -323,7 +323,7 @@ export default createMDX()(config);
   },
   waku: {
     'package.json': JSON.stringify({ dependencies: { waku: '1.0.0' } }),
-    'waku.config.ts': `export default defineConfig({ vite: { plugins: [fumadocsMdx()] } });\n`,
+    'waku.config.ts': `export default defineConfig({ vite: { plugins: [kumodocsMdx()] } });\n`,
     'src/pages/_root.tsx': `import '../styles/globals.css';\n`,
     'src/styles/globals.css': css,
     'src/components/mdx.tsx': mdx,
@@ -332,11 +332,11 @@ export default createMDX()(config);
   astro: {
     'package.json': JSON.stringify({ dependencies: { astro: '7.4.2' } }),
     'astro.config.mjs': `import { defineConfig } from 'astro/config';
-import fumadocs from '@fumadocs/astro';
+import kumodocs from '@kumodocs/astro';
 
 export default defineConfig({
   integrations: [
-    fumadocs({
+    kumodocs({
       components: './src/components/mdx.tsx',
     }),
   ],
@@ -345,8 +345,8 @@ export default defineConfig({
     'src/layouts/Layout.astro': `---\nimport '../styles/global.css';\n---\n`,
     'src/styles/global.css': css,
     'src/components/mdx.tsx': mdx,
-    'src/lib/source.ts': `import { toFumadocsSource } from '@fumadocs/astro/source';
-export const source = loader(toFumadocsSource([], []), { baseUrl: '/docs' });`,
+    'src/lib/source.ts': `import { toKumodocsSource } from '@kumodocs/astro/source';
+export const source = loader(toKumodocsSource([], []), { baseUrl: '/docs' });`,
   },
 };
 
@@ -400,7 +400,7 @@ for (const [framework, files] of Object.entries(sites)) {
 test('type-table & twoslash: Sätteri collections in `source.config.ts`', async () => {
   const app = await project({
     ...nextDocs,
-    'source.config.ts': `import { defineDocs } from 'fumadocs-mdx/config';
+    'source.config.ts': `import { defineDocs } from 'kumodocs-mdx/config';
 
 export const docs = defineDocs({ dir: 'content/docs', docs: { compiler: 'satteri' } });
 `,
@@ -409,17 +409,17 @@ export const docs = defineDocs({ dir: 'content/docs', docs: { compiler: 'satteri
   await run(typeTable, {}, app);
   await run(twoslash, {}, app);
   expect(await read(app, 'source.config.ts')).toMatchInlineSnapshot(`
-    "import { defineDocs, defineConfig } from 'fumadocs-mdx/config';
-    import { createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
-    import { remarkAutoTypeTable } from '@fumadocs/satteri/remark-auto-type-table';
-    import { transformerTwoslash } from 'fumadocs-twoslash';
-    import { createFileSystemTypesCache } from 'fumadocs-twoslash/cache-fs';
-    import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+    "import { defineDocs, defineConfig } from 'kumodocs-mdx/config';
+    import { createGenerator, createFileSystemGeneratorCache } from 'kumodocs-typescript';
+    import { remarkAutoTypeTable } from '@kumodocs/satteri/remark-auto-type-table';
+    import { transformerTwoslash } from 'kumodocs-twoslash';
+    import { createFileSystemTypesCache } from 'kumodocs-twoslash/cache-fs';
+    import { rehypeCodeDefaultOptions } from 'kumodocs-core/mdx-plugins';
 
     export const docs = defineDocs({ dir: 'content/docs', docs: { compiler: 'satteri' } });
 
     const generator = createGenerator({
-      cache: createFileSystemGeneratorCache('.cache/fumadocs-typescript'),
+      cache: createFileSystemGeneratorCache('.cache/kumodocs-typescript'),
     });
 
     export default defineConfig({
@@ -440,7 +440,7 @@ export const docs = defineDocs({ dir: 'content/docs', docs: { compiler: 'satteri
 test('type-table & twoslash: merge into existing MDX options', async () => {
   const app = await project({
     ...nextDocs,
-    'source.config.ts': `import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
+    'source.config.ts': `import { defineConfig, defineDocs } from 'kumodocs-mdx/config';
 import remarkMath from 'remark-math';
 
 export const docs = defineDocs({ dir: 'content/docs' });
@@ -459,16 +459,16 @@ export default defineConfig({
   await run(typeTable, {}, app);
   await run(twoslash, {}, app);
   expect(await read(app, 'source.config.ts')).toMatchInlineSnapshot(`
-    "import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
+    "import { defineConfig, defineDocs } from 'kumodocs-mdx/config';
     import remarkMath from 'remark-math';
-    import { remarkAutoTypeTable, createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
-    import { transformerTwoslash } from 'fumadocs-twoslash';
-    import { createFileSystemTypesCache } from 'fumadocs-twoslash/cache-fs';
+    import { remarkAutoTypeTable, createGenerator, createFileSystemGeneratorCache } from 'kumodocs-typescript';
+    import { transformerTwoslash } from 'kumodocs-twoslash';
+    import { createFileSystemTypesCache } from 'kumodocs-twoslash/cache-fs';
 
     export const docs = defineDocs({ dir: 'content/docs' });
 
     const generator = createGenerator({
-      cache: createFileSystemGeneratorCache('.cache/fumadocs-typescript'),
+      cache: createFileSystemGeneratorCache('.cache/kumodocs-typescript'),
     });
 
     export default defineConfig({
@@ -485,7 +485,7 @@ export default defineConfig({
 });
 
 test('type-table & twoslash: leave MDX options it cannot edit to the user', async () => {
-  const config = `import { defineConfig } from 'fumadocs-mdx/config';
+  const config = `import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: async () => ({ remarkPlugins: [] }),
@@ -496,17 +496,17 @@ export default defineConfig({
   expect(await read(app, 'source.config.ts')).toBe(config);
   expect(notes[0]).toMatchInlineSnapshot(`
     "Add \`[remarkAutoTypeTable, { generator }]\` to \`mdxOptions.remarkPlugins\` of \`defineConfig()\` in source.config.ts:
-    import { remarkAutoTypeTable, createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
+    import { remarkAutoTypeTable, createGenerator, createFileSystemGeneratorCache } from 'kumodocs-typescript';
 
     const generator = createGenerator({
-      cache: createFileSystemGeneratorCache('.cache/fumadocs-typescript'),
+      cache: createFileSystemGeneratorCache('.cache/kumodocs-typescript'),
     });"
   `);
   expect((await run(twoslash, {}, app)).notes[0]).toMatchInlineSnapshot(`
     "Add \`transformerTwoslash({ typesCache: createFileSystemTypesCache({ dir: '.cache/twoslash' }) })\` to \`mdxOptions.rehypeCodeOptions.transformers\` of \`defineConfig()\` in source.config.ts, after \`...(rehypeCodeDefaultOptions.transformers ?? [])\`:
-    import { transformerTwoslash } from 'fumadocs-twoslash';
-    import { createFileSystemTypesCache } from 'fumadocs-twoslash/cache-fs';
-    import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';"
+    import { transformerTwoslash } from 'kumodocs-twoslash';
+    import { createFileSystemTypesCache } from 'kumodocs-twoslash/cache-fs';
+    import { rehypeCodeDefaultOptions } from 'kumodocs-core/mdx-plugins';"
   `);
 
   const other = await project({
@@ -514,5 +514,5 @@ export default defineConfig({
     'app/layout.tsx': '',
     'lib/source.ts': `export const source = loader(createMDXSource(allDocs, allMetas), { baseUrl: '/docs' });`,
   });
-  await expect(run(typeTable, {}, other)).rejects.toThrow('requires Fumadocs MDX');
+  await expect(run(typeTable, {}, other)).rejects.toThrow('requires Kumodocs MDX');
 });

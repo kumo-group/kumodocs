@@ -16,7 +16,7 @@ import { createMacroMatcher, resolveMacroOptions, type MacroPluginOption } from 
 
 export interface CreateMDXOptions extends Pick<CoreOptions, 'configPath' | 'outDir'> {
   /**
-   * Configure the macro API (`fumadocs-mdx/macro`), or `false` to disable it.
+   * Configure the macro API (`kumodocs-mdx/macro`), or `false` to disable it.
    *
    * `macro.include` is a list of glob patterns.
    */
@@ -31,7 +31,7 @@ export function createMDX(options: CreateMDXOptions = {}) {
 
   return (nextConfig: NextConfig = {}): NextConfig => {
     // Turbopack compiles a file once per layer, in any of its loader processes: they share the outputs of this build
-    const sharedDir = path.resolve(nextConfig.distDir ?? '.next', 'fumadocs-mdx');
+    const sharedDir = path.resolve(nextConfig.distDir ?? '.next', 'kumodocs-mdx');
     const clear = () => rmSync(sharedDir, { recursive: true, force: true });
     clear();
     process.once('exit', clear);
@@ -51,13 +51,13 @@ export function createMDX(options: CreateMDXOptions = {}) {
         all: [
           // `foreign` is code in node_modules, which the macro never runs on
           { not: 'foreign' },
-          { content: /['"]fumadocs-mdx\/macro['"]/ },
+          { content: /['"]kumodocs-mdx\/macro['"]/ },
           browser ? 'browser' : { not: 'browser' },
         ],
       },
       loaders: [
         {
-          loader: 'fumadocs-mdx/webpack/macro',
+          loader: 'kumodocs-mdx/webpack/macro',
           options: {
             ...turbopackLoaderOptions,
             browser,
@@ -82,7 +82,7 @@ export function createMDX(options: CreateMDXOptions = {}) {
         '*.{md,mdx}': {
           loaders: [
             {
-              loader: 'fumadocs-mdx/webpack/mdx',
+              loader: 'kumodocs-mdx/webpack/mdx',
               options: turbopackLoaderOptions as unknown as TurbopackLoaderOptions,
             },
           ],
@@ -94,7 +94,7 @@ export function createMDX(options: CreateMDXOptions = {}) {
           },
           loaders: [
             {
-              loader: 'fumadocs-mdx/webpack/meta',
+              loader: 'kumodocs-mdx/webpack/meta',
               options: turbopackLoaderOptions as unknown as TurbopackLoaderOptions,
             },
           ],
@@ -107,7 +107,7 @@ export function createMDX(options: CreateMDXOptions = {}) {
           },
           loaders: [
             {
-              loader: 'fumadocs-mdx/webpack/meta',
+              loader: 'kumodocs-mdx/webpack/meta',
               options: turbopackLoaderOptions as unknown as TurbopackLoaderOptions,
             },
           ],
@@ -124,7 +124,7 @@ export function createMDX(options: CreateMDXOptions = {}) {
           },
           loaders: [
             {
-              loader: 'fumadocs-mdx/webpack/meta',
+              loader: 'kumodocs-mdx/webpack/meta',
               options: turbopackLoaderOptions as unknown as TurbopackLoaderOptions,
             },
           ],
@@ -151,7 +151,7 @@ export function createMDX(options: CreateMDXOptions = {}) {
             enforce: 'pre',
             use: [
               {
-                loader: 'fumadocs-mdx/webpack/macro',
+                loader: 'kumodocs-mdx/webpack/macro',
                 options: {
                   ...loaderOptions,
                   browser: !options.isServer,
@@ -167,7 +167,7 @@ export function createMDX(options: CreateMDXOptions = {}) {
             use: [
               options.defaultLoaders.babel,
               {
-                loader: 'fumadocs-mdx/webpack/mdx',
+                loader: 'kumodocs-mdx/webpack/mdx',
                 options: loaderOptions,
               },
             ],
@@ -178,7 +178,7 @@ export function createMDX(options: CreateMDXOptions = {}) {
             enforce: 'pre',
             use: [
               {
-                loader: 'fumadocs-mdx/webpack/meta',
+                loader: 'kumodocs-mdx/webpack/meta',
                 options: loaderOptions,
               },
             ],

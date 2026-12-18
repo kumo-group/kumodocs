@@ -26,10 +26,10 @@ export type Node = Item | Folder | Separator;
  *
  * @example
  * ```tsx
- * import { loader } from 'fumadocs-core/source';
- * import { statusBadgesPlugin } from 'fumadocs-core/source/plugins/status-badges';
+ * import { loader } from 'kumodocs-core/source';
+ * import { statusBadgesPlugin } from 'kumodocs-core/source/plugins/status-badges';
  *
- * export const source = loader(docs.toFumadocsSource(), {
+ * export const source = loader(docs.toKumodocsSource(), {
  *   plugins: [
  *     statusBadgesPlugin({
  *       renderBadge: (status) => <span>{status}</span>,
@@ -56,7 +56,7 @@ export function statusBadgesPlugin(
   const { renderBadge = (status) => <span data-status={status}>{status}</span> } = options;
 
   return {
-    name: 'fumadocs:status-badges',
+    name: 'kumodocs:status-badges',
     transformPageTree: {
       file(node, filePath) {
         if (!filePath) return node;

@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   translate:
-    if: github.repository == 'fuma-nama/fumadocs'
+    if: github.repository == 'kumo-group/kumodocs'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -41,11 +41,11 @@ jobs:
 
       # the builds of UI packages compile their translations with `packages/shared`
       - name: Install Dependencies
-        run: pnpm i --frozen-lockfile --filter docs... --filter @fumadocs/language... --filter shared
+        run: pnpm i --frozen-lockfile --filter docs... --filter @kumodocs/language... --filter shared
 
       # the builds of UI packages write their keys for the language presets
       - name: Build packages
-        run: pnpm run build --filter=@fumadocs/satteri --filter=@fumadocs/language^...
+        run: pnpm run build --filter=@kumodocs/satteri --filter=@kumodocs/language^...
 
       - name: Translate docs
         working-directory: apps/docs
@@ -64,7 +64,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           if [ -n "$(git status --porcelain packages/language/src)" ]; then
-            printf -- "---\npackages:\n  '@fumadocs/language': patch\n---\n\n### Update language presets\n\n- Translate the new UI strings in every preset.\n" > ".tegami/$(date +%F)-language-presets.md"
+            printf -- "---\npackages:\n  '@kumodocs/language': patch\n---\n\n### Update language presets\n\n- Translate the new UI strings in every preset.\n" > ".tegami/$(date +%F)-language-presets.md"
           fi
 
       # the files that failed are translated again in the next run

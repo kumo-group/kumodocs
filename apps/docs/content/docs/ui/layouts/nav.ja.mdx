@@ -14,7 +14,7 @@ description: ナビゲーションバー/ヘッダーの設定。
 ナビゲーションバーの背景を透過させるには、透過モードを設定します。
 
 ```tsx tab="All" title="lib/layout.shared.tsx"
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -29,7 +29,7 @@ export function baseOptions(): BaseLayoutProps {
 
 ```tsx tab="Home Layout"
 import { baseOptions } from '@/lib/layout.shared';
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { HomeLayout } from 'kumodocs-ui/layouts/home';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -51,7 +51,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ```tsx tab="Docs Layout"
 import { baseOptions } from '@/lib/layout.shared';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -83,7 +83,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ```tsx tab="Home Layout"
 import { baseOptions } from '@/lib/layout.shared';
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { HomeLayout } from 'kumodocs-ui/layouts/home';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -103,7 +103,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ```tsx tab="Docs Layout"
 import { baseOptions } from '@/lib/layout.shared';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -121,7 +121,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 }
 ```
 
-Fumadocs は **CSS 変数**を使ってレイアウトコンポーネントのサイズを共有し、各レイアウトコンポーネントを適切な位置に配置しています。
+Kumodocs は **CSS 変数**を使ってレイアウトコンポーネントのサイズを共有し、各レイアウトコンポーネントを適切な位置に配置しています。
 
 `--fd-nav-height` を、カスタムナビゲーションバーの実際の高さに合わせて上書きする必要があります。これは CSS スタイルシート(例: `global.css`)で設定できます。
 

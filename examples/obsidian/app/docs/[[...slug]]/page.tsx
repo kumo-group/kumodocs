@@ -1,9 +1,9 @@
 import { getSource } from '@/lib/source';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
-import * as ObsidianComponents from 'fumadocs-obsidian/ui';
+import defaultMdxComponents, { createRelativeLink } from 'kumodocs-ui/mdx';
+import * as ObsidianComponents from 'kumodocs-obsidian/ui';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;

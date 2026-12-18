@@ -3,7 +3,7 @@ import type { DocCollectionItem } from '@/macro/eval';
 import type { GlobalConfig } from '@/config/define';
 import type { Core } from '@/core';
 import { createProcessor, type ProcessorOptions } from '@mdx-js/mdx';
-import { remarkInclude } from 'fumadocs-core/mdx-plugins/remark-include';
+import { remarkInclude } from 'kumodocs-core/mdx-plugins/remark-include';
 import { VFile } from 'vfile';
 import type { Transformer } from 'unified';
 import type { Nodes, Root, RootContent } from 'mdast';
@@ -13,14 +13,14 @@ import type { BuildMDXOptions, ParseMDXOptions } from './build';
 
 type Processor = ReturnType<typeof createProcessor>;
 
-export interface FumadocsDataMap {
+export interface KumodocsDataMap {
   /**
-   * [Fumadocs MDX] raw frontmatter, you can modify it
+   * [Kumodocs MDX] raw frontmatter, you can modify it
    */
   frontmatter?: Record<string, unknown>;
 
   /**
-   * [Fumadocs MDX] additional ESM exports to write
+   * [Kumodocs MDX] additional ESM exports to write
    */
   'mdx-export'?: { name: string; value: unknown }[];
 
@@ -30,7 +30,7 @@ export interface FumadocsDataMap {
 
 declare module 'vfile' {
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- extend data map
-  interface DataMap extends FumadocsDataMap {}
+  interface DataMap extends KumodocsDataMap {}
 }
 
 export async function buildJSMDX(

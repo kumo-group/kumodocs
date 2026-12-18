@@ -4,8 +4,8 @@ import { ArrowLeft, ChevronRight, type LucideIcon, SendHorizontal } from 'lucide
 import { useDataEngine } from '@fumari/stf';
 import { stringifyFieldKey } from '@fumari/stf/lib/utils';
 import { useTranslations } from '@fuma-translate/react';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
-import type { CodeBlockProps } from 'fumadocs-ui/components/codeblock';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
+import type { CodeBlockProps } from 'kumodocs-ui/components/codeblock';
 import { titleBarClassName } from '../example';
 import { Segmented, SegmentedList } from '../segmented';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../select';

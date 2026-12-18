@@ -1,4 +1,4 @@
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 import { expect, test } from 'vitest';
 import { exportEpub } from '../src';
 

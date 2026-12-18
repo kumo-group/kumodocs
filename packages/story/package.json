@@ -1,11 +1,11 @@
 {
-  "name": "@fumadocs/story",
+  "name": "@kumodocs/story",
   "version": "1.5.7",
-  "description": "Story integration to Fumadocs.",
+  "description": "Story integration to Kumodocs.",
   "keywords": [],
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "css",
     "dist"
@@ -57,8 +57,8 @@
     "@types/ungap__structured-clone": "^1.2.0",
     "@ungap/structured-clone": "^1.4.0",
     "fuma-cli": "^0.3.4",
-    "fumadocs-core": "workspace:*",
-    "fumadocs-ui": "workspace:*",
+    "kumodocs-core": "workspace:*",
+    "kumodocs-ui": "workspace:*",
     "lucide-react": "^1.87.0",
     "next": "^16.5.0",
     "react": "^19.3.1",
@@ -72,8 +72,8 @@
   },
   "peerDependencies": {
     "@types/react": "*",
-    "fumadocs-core": "^16.10.0 || ^17.0.0",
-    "fumadocs-ui": "^16.10.0 || ^17.0.0",
+    "kumodocs-core": "^16.10.0 || ^17.0.0",
+    "kumodocs-ui": "^16.10.0 || ^17.0.0",
     "next": "^15.3.0 || ^16.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

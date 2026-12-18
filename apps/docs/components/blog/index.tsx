@@ -1,7 +1,7 @@
-import Link from 'fumadocs-core/link';
-import { Image } from 'fumadocs-core/framework';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import { TOCProvider } from 'fumadocs-ui/components/toc';
+import Link from 'kumodocs-core/link';
+import { Image } from 'kumodocs-core/framework';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import { TOCProvider } from 'kumodocs-ui/components/toc';
 import { ChevronLeftIcon, ChevronRightIcon, CornerLeftUpIcon, TagIcon } from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/cn';

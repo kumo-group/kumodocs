@@ -5,14 +5,14 @@ description: The state and logic of GraphQL pages, without UI.
 
 ## Overview
 
-Everything outside `@fumadocs/graphql/ui` is headless.
+Everything outside `@kumodocs/graphql/ui` is headless.
 
 | Path                           | Module                                                               |
 | ------------------------------ | -------------------------------------------------------------------- |
-| `@fumadocs/graphql`            | the page: the schema built from SDL, cross-links and your components |
-| `@fumadocs/graphql/operation`  | an operation: its field, title, directives and examples              |
-| `@fumadocs/graphql/type-docs`  | a named type: its kind, directives, relations and usages             |
-| `@fumadocs/graphql/playground` | the state of playground, sending operations and subscriptions        |
+| `@kumodocs/graphql`            | the page: the schema built from SDL, cross-links and your components |
+| `@kumodocs/graphql/operation`  | an operation: its field, title, directives and examples              |
+| `@kumodocs/graphql/type-docs`  | a named type: its kind, directives, relations and usages             |
+| `@kumodocs/graphql/playground` | the state of playground, sending operations and subscriptions        |
 
 ## Page
 
@@ -20,7 +20,7 @@ Everything outside `@fumadocs/graphql/ui` is headless.
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { type CodeBlockProps, createGraphQLRenderer } from '@fumadocs/graphql';
+import { type CodeBlockProps, createGraphQLRenderer } from '@kumodocs/graphql';
 import { Operation } from '@/components/my-operation';
 import { TypeDocs } from '@/components/my-type';
 
@@ -72,12 +72,12 @@ To render operations yourself, mount `<GraphQLProvider sdl={sdl} components={...
 
 ```tsx title="components/my-operation.tsx"
 'use client';
-import { useComponents } from '@fumadocs/graphql';
+import { useComponents } from '@kumodocs/graphql';
 import {
   OperationProvider,
   type PageOperationProps,
   useOperation,
-} from '@fumadocs/graphql/operation';
+} from '@kumodocs/graphql/operation';
 
 export function Operation({ kind, name }: PageOperationProps) {
   return (
@@ -125,8 +125,8 @@ function Content() {
 
 ```tsx title="components/my-type.tsx"
 'use client';
-import { useComponents } from '@fumadocs/graphql';
-import { type PageTypeProps, TypeProvider, useNamedType } from '@fumadocs/graphql/type-docs';
+import { useComponents } from '@kumodocs/graphql';
+import { type PageTypeProps, TypeProvider, useNamedType } from '@kumodocs/graphql/type-docs';
 
 export function TypeDocs({ name }: PageTypeProps) {
   return (
@@ -175,8 +175,8 @@ function Content() {
 ```tsx title="components/my-playground.tsx"
 'use client';
 import { StfProvider, useFieldValue } from '@fumari/stf';
-import { useOperation } from '@fumadocs/graphql/operation';
-import { usePlayground } from '@fumadocs/graphql/playground';
+import { useOperation } from '@kumodocs/graphql/operation';
+import { usePlayground } from '@kumodocs/graphql/playground';
 
 export function MyPlayground() {
   const { field } = useOperation();
@@ -228,7 +228,7 @@ Subscriptions use `subscribe()`, `stop()`, `status` and `log` in place of `send(
 `subscribeGraphQL()` picks the protocol by the URL scheme, like [`subscriptionUrl`](/docs/integrations/graphql/api-page#subscriptions).
 
 ```ts
-import { subscribeGraphQL } from '@fumadocs/graphql/playground';
+import { subscribeGraphQL } from '@kumodocs/graphql/playground';
 
 const stop = subscribeGraphQL(
   {

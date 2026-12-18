@@ -1,8 +1,8 @@
 import type { Document, HttpMethods, OperationObject, PathItemObject, TagObject } from '@/types';
 import { getTagDisplayName, methodKeys } from '@/utils/schema';
 import { idToTitle } from 'shared-api/utils/id-to-title';
-import { dereference } from '@fumadocs/json-schema';
-import type { DereferencedShallow } from '@fumadocs/json-schema';
+import { dereference } from '@kumodocs/json-schema';
+import type { DereferencedShallow } from '@kumodocs/json-schema';
 import { dereferenceBundledDocument } from '@/utils/document/dereference';
 
 interface BaseEntry {

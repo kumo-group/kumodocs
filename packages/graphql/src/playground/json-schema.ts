@@ -9,7 +9,7 @@ import {
   isRequiredInputField,
   isScalarType,
 } from 'graphql';
-import type { JsonSchema } from '@fumadocs/json-schema';
+import type { JsonSchema } from '@kumodocs/json-schema';
 
 type Schema = Exclude<JsonSchema, boolean>;
 

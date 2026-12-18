@@ -12,16 +12,16 @@ description: ローダー API で使用するソースを設定します
 代わりに、ソースオブジェクトの Record を渡します。
 
 ```ts title="lib/source.ts"
-import { loader } from 'fumadocs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 const docs = defineDocs({ dir: 'content/docs' });
 const blog = defineDocs({ dir: 'content/blog' });
 
 export const source = loader(
   {
-    docs: docs.toFumadocsSource(),
-    blog: blog.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
+    blog: blog.toKumodocsSource(),
   },
   {
     baseUrl: '/docs',
@@ -48,7 +48,7 @@ if (page.type === 'docs') {
 ローダー API はファイルシステムに依存しないため、ファイルパスには `file.mdx` や `content/file.mdx` のような仮想パスのみを指定できます。`./file.mdx` や `D://content/file.mdx` は使用できません。
 
 ```ts twoslash
-import type { StaticSource } from 'fumadocs-core/source';
+import type { StaticSource } from 'kumodocs-core/source';
 
 export function createMySource(): StaticSource<{
   metaData: { title: string; pages: string[] }; // カスタム型
@@ -85,7 +85,7 @@ export function createMySource(): StaticSource<{
 再検証に対応したコンテンツソースでは、代わりに `DynamicSource` を返してください。
 
 ```ts
-import type { DynamicSource } from 'fumadocs-core/source';
+import type { DynamicSource } from 'kumodocs-core/source';
 
 export function createMySource(): DynamicSource<{
   metaData: { title: string; pages: string[] };
@@ -128,7 +128,7 @@ export function createMySource(): DynamicSource<{
 ソースで[パスパラメーター](/docs/headless/page-conventions#path-params)をサポートするには、`[framework]/deploy.mdx` のようなファイルを1つの仮想ファイルとして渡します。ローダーは値ごとにページを生成し、`dataAt()` があればそのデータを、なければ `data` を使用します。メタファイルも同じように扱われます:
 
 ```ts twoslash
-import type { StaticSource } from 'fumadocs-core/source';
+import type { StaticSource } from 'kumodocs-core/source';
 
 const files: StaticSource['files'] = [
   {
@@ -154,7 +154,7 @@ const files: StaticSource['files'] = [
 * `getFolderParams()` は、各動的フォルダーのパラメーターを、そのフォルダー内のページのパラメーターから列挙します。フォルダー内のコードで記述されたメタファイルを、各パラメーターごとに実行します。
 
 ```ts twoslash
-import { getFolderParams, getStaticParams, type Params } from 'fumadocs-core/source';
+import { getFolderParams, getStaticParams, type Params } from 'kumodocs-core/source';
 
 // ページパスごとのフロントマター(例: `[framework]/deploy.mdx`)
 declare const pages: Map<string, { staticParams?: Params[] }>;
@@ -183,7 +183,7 @@ const folderParams = getFolderParams(pageParams);
 [カスタム props](/docs/headless/source-api#custom-props) に対応するため、`dataAt()` はカスタム props を第 2 引数として受け取ります。このとき、ローダープラグイン適用後のページデータも一緒に渡されます。params とカスタム props に応じてレンダリングしたデータを返してください：
 
 ```tsx twoslash
-import type { StaticSource } from 'fumadocs-core/source';
+import type { StaticSource } from 'kumodocs-core/source';
 
 declare function pageAt(props: object): { title: string };
 // ---cut---
@@ -220,10 +220,10 @@ const file = new VFile({
 この場合、プラグインは値ではなく関数をエクスポートします。たとえば、[Rehype TOC](/docs/headless/mdx/headings#rehype-toc) の `toc` や [Remark LLMs](/docs/headless/mdx/remark-llms) の `_markdown` コンポーネントがこれにあたります。各ページの props を渡して呼び出してください:
 
 ```tsx twoslash
-import type { StaticSource } from 'fumadocs-core/source';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import { renderToMarkdown } from 'fumadocs-core/server';
+import type { StaticSource } from 'kumodocs-core/source';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import { renderToMarkdown } from 'kumodocs-core/server';
 import type { MDXContent, MDXProps } from 'mdx/types';
 
 declare const compiled: {

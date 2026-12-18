@@ -1,6 +1,6 @@
 import { isPlainObject } from '@fumari/stf/lib/utils';
 
-const StorageKey = 'fumadocs-graphql-playground';
+const StorageKey = 'kumodocs-graphql-playground';
 
 export interface StoredState {
   url?: string;

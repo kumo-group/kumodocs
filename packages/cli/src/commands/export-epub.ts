@@ -48,7 +48,7 @@ export async function exportEpub(options: { output?: string; framework: string }
   }
 
   const pkg = await readPackageJson(cwd);
-  // Check for fumadocs-epub dependency
+  // Check for kumodocs-epub dependency
   if (!pkg) {
     console.error(
       styleText('red', 'Cannot read or parse package.json. Ensure it exists and is valid JSON.'),
@@ -56,14 +56,14 @@ export async function exportEpub(options: { output?: string; framework: string }
     process.exit(1);
   }
   const deps = { ...pkg.dependencies, ...pkg.devDependencies };
-  if (!deps['fumadocs-epub']) {
-    console.log(styleText('yellow', '\nInstalling fumadocs-epub...'));
+  if (!deps['kumodocs-epub']) {
+    console.log(styleText('yellow', '\nInstalling kumodocs-epub...'));
     const packageManager = process.env.npm_execpath?.includes('pnpm')
       ? 'pnpm'
       : process.env.npm_execpath?.includes('bun')
         ? 'bun'
         : 'npm';
-    const installCmd = `${packageManager} add fumadocs-epub`;
+    const installCmd = `${packageManager} add kumodocs-epub`;
     try {
       await execAsync(installCmd, { cwd });
     } catch (err: unknown) {
@@ -71,7 +71,7 @@ export async function exportEpub(options: { output?: string; framework: string }
         err && typeof err === 'object' && 'stderr' in err
           ? String((err as { stderr?: string }).stderr)
           : '';
-      console.error(styleText('red', `Failed to install fumadocs-epub. Command: ${installCmd}`));
+      console.error(styleText('red', `Failed to install kumodocs-epub. Command: ${installCmd}`));
       if (stderr) console.error(stderr);
       process.exit(1);
     }
@@ -108,7 +108,7 @@ export async function exportEpub(options: { output?: string; framework: string }
           );
         } else if (res.status === 404) {
           console.error(
-            styleText('red', 'Export route not found, run `fumadocs feature epub` to create it.'),
+            styleText('red', 'Export route not found, run `kumodocs feature epub` to create it.'),
           );
         } else {
           console.error(

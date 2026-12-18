@@ -13,7 +13,7 @@ import {
 } from 'react';
 import { DataEngine, type FieldKey, type Stf, useListener } from '@fumari/stf';
 import { arrayStartsWith, objectGet } from '@fumari/stf/lib/utils';
-import type { JsonSchema } from '@fumadocs/json-schema';
+import type { JsonSchema } from '@kumodocs/json-schema';
 import type { OAuthFlows, OperationObject, SecuritySchemeObject } from '@/types';
 import type { RawRequestData } from '@/requests/types';
 import { useOperation } from '@/operation';
@@ -48,12 +48,12 @@ interface PendingFlow {
   oauth?: true;
 }
 
-const pendingFlowKey = 'fumadocs-openapi-flow';
+const pendingFlowKey = 'kumodocs-openapi-flow';
 
 function leavePage(url: string | URL, flow: PendingFlow, redirectUrl?: string) {
   sessionStorage.setItem(pendingFlowKey, JSON.stringify(flow));
   // where `createOAuthHandler()` sends users back to
-  if (redirectUrl) sessionStorage.setItem('fumadocs-openapi-oauth', window.location.pathname);
+  if (redirectUrl) sessionStorage.setItem('kumodocs-openapi-oauth', window.location.pathname);
   window.location.replace(url);
 }
 
@@ -436,9 +436,9 @@ function getReturnedFlow(): ReturnedFlow | undefined {
     try {
       const stored = sessionStorage.getItem(pendingFlowKey);
       // the URL `createOAuthHandler()` returned to, otherwise the flow returned to the page
-      const returnedUrl = sessionStorage.getItem('fumadocs-openapi-oauth-returned');
+      const returnedUrl = sessionStorage.getItem('kumodocs-openapi-oauth-returned');
       sessionStorage.removeItem(pendingFlowKey);
-      sessionStorage.removeItem('fumadocs-openapi-oauth-returned');
+      sessionStorage.removeItem('kumodocs-openapi-oauth-returned');
       returnedFlow = stored
         ? {
             ...(JSON.parse(stored) as PendingFlow),

@@ -12,10 +12,10 @@ description: ローダー API の拡張
 * **Lucide Icons**：[Lucide React](https://lucide.dev) のアイコンを使用します (`lucide-react` のインストールが必要です) 。
 
   ```ts
-  import { loader } from 'fumadocs-core/source';
-  import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
+  import { loader } from 'kumodocs-core/source';
+  import { lucideIconsPlugin } from 'kumodocs-core/source/lucide-icons';
 
-  export const source = loader(docs.toFumadocsSource(), {
+  export const source = loader(docs.toKumodocsSource(), {
     // ...
     plugins: [lucideIconsPlugin()],
   });
@@ -26,9 +26,9 @@ description: ローダー API の拡張
 各プラグインは、次のようなオブジェクトです。
 
 ```ts tab="Strictly Typed"
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   plugins: ({ typedPlugin }) => [
     typedPlugin({
@@ -39,9 +39,9 @@ export const source = loader(docs.toFumadocsSource(), {
 ```
 
 ```ts tab="Simple"
-import { loader, type LoaderPlugin } from 'fumadocs-core/source';
+import { loader, type LoaderPlugin } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   plugins: [myPlugin()],
 });
@@ -66,9 +66,9 @@ function myPlugin(): LoaderPlugin {
 処理の前に仮想ファイルシステム操作を行うには、`transformStorage` をフックできます。
 
 ```ts
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   plugins: ({ typedPlugin }) => [
     typedPlugin({
@@ -87,9 +87,9 @@ export const source = loader(docs.toFumadocsSource(), {
 `transformPageTree` を使うと、ノードにカスタムプロパティを付与したり、ページの表示名を変更したりと、ページツリーをカスタマイズできます。
 
 ```tsx
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   plugins: ({ typedPlugin }) => [
     typedPlugin({

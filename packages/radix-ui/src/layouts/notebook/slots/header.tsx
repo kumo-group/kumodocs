@@ -15,8 +15,8 @@ import { LinkItem, type LinkItemType, type MenuItemType } from '@/layouts/shared
 import { useNotebookLayout } from '../client';
 import { type LayoutTab, isLayoutTabActive } from '@/layouts/shared';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
-import { usePathname } from 'fumadocs-core/framework';
-import Link from 'fumadocs-core/link';
+import { usePathname } from 'kumodocs-core/framework';
+import Link from 'kumodocs-core/link';
 import { useTabsGroups } from '@/contexts/tree';
 import { SidebarTabsDropdown } from '@/components/sidebar/tabs/dropdown';
 

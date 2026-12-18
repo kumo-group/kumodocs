@@ -41,7 +41,7 @@ export function OperationProvider({ id, children }: OperationProviderProps) {
   const { doc, storageKeyPrefix } = useAsyncAPI();
   const { info, servers } = useMemo(() => {
     const info = resolveOperation(doc.dereferenced, id);
-    if (!info) throw new Error(`[Fumadocs AsyncAPI] Operation not found in schema: ${id}`);
+    if (!info) throw new Error(`[Kumodocs AsyncAPI] Operation not found in schema: ${id}`);
     const { channel } = info;
 
     return {

@@ -1,13 +1,13 @@
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/generated/spacious.css';
-@import 'fumadocs-ui/css/preset.css';
-@import 'fumadocs-twoslash/twoslash.css';
-@import 'fumadocs-openapi/css/preset.css';
-@import '@fumadocs/story/css/preset.css';
-@import '@fumadocs/ai-chat/css/preset.css';
-@import '@fumadocs/asyncapi/css/preset.css';
-@import '@fumadocs/graphql/css/preset.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/generated/spacious.css';
+@import 'kumodocs-ui/css/preset.css';
+@import 'kumodocs-twoslash/twoslash.css';
+@import 'kumodocs-openapi/css/preset.css';
+@import '@kumodocs/story/css/preset.css';
+@import '@kumodocs/ai-chat/css/preset.css';
+@import '@kumodocs/asyncapi/css/preset.css';
+@import '@kumodocs/graphql/css/preset.css';
 @import '@fumari/sponsors/style.css';
 @plugin 'tailwindcss-animate';
 

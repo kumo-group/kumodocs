@@ -1,15 +1,15 @@
 {
-  "name": "@fumadocs/asyncapi",
+  "name": "@kumodocs/asyncapi",
   "version": "0.7.0",
   "description": "Generate docs for your AsyncAPI spec",
   "keywords": [
     "Docs",
-    "Fumadocs"
+    "Kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "css",
     "dist"
@@ -46,7 +46,7 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@fuma-translate/react": "^1.0.2",
-    "@fumadocs/json-schema": "workspace:^",
+    "@kumodocs/json-schema": "workspace:^",
     "@fumari/json-schema-ts": "^1.0.2",
     "@fumari/stf": "workspace:^",
     "@scalar/helpers": "^0.21.1",
@@ -67,8 +67,8 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "fuma-cli": "^0.3.4",
-    "fumadocs-core": "workspace:*",
-    "fumadocs-ui": "workspace:*",
+    "kumodocs-core": "workspace:*",
+    "kumodocs-ui": "workspace:*",
     "json-schema-typed": "^9.0.0",
     "lucide-react": "^1.87.0",
     "shared-api": "workspace:*",
@@ -78,8 +78,8 @@
   },
   "peerDependencies": {
     "@types/react": "*",
-    "fumadocs-core": "^17.0.0",
-    "fumadocs-ui": "^17.0.0",
+    "kumodocs-core": "^17.0.0",
+    "kumodocs-ui": "^17.0.0",
     "json-schema-typed": "*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

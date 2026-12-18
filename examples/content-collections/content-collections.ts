@@ -3,7 +3,7 @@ import {
   frontmatterSchema,
   metaSchema,
   transformMDX,
-} from '@fumadocs/content-collections/configuration';
+} from '@kumodocs/content-collections/configuration';
 
 const docs = defineCollection({
   name: 'docs',

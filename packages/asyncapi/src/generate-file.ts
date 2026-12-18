@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import * as path from 'node:path';
 import { generateDocument, type PagesToTextOptions, toText } from './utils/pages/to-text';
 import type { AsyncAPIServer } from '@/server';
-import { createGetUrl, getSlugs, PathUtils } from 'fumadocs-core/source';
+import { createGetUrl, getSlugs, PathUtils } from 'kumodocs-core/source';
 import { createAutoPreset, type SchemaToPagesOptions } from '@/utils/pages/preset-auto';
 import { fromSchema, type OutputEntry } from '@/utils/pages/builder';
 import { toMetaFiles } from 'shared-api/source';
@@ -64,7 +64,7 @@ export async function generateFiles(options: Config): Promise<void> {
     const targets = Object.values(input).filter(
       (value): value is string => typeof value === 'string' && existsSync(value),
     );
-    console.log(`[Fumadocs AsyncAPI] watching ${targets.join(', ')}`);
+    console.log(`[Kumodocs AsyncAPI] watching ${targets.join(', ')}`);
     watch(targets, {
       ignoreInitial: true,
     }).on('all', () => generateFiles(subOptions));

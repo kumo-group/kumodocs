@@ -1,31 +1,31 @@
 ---
-title: Fumadocs 17
-description: Fumadocs UI on Base UI, Highlights for code blocks, and deprecated APIs removed.
-authors: [fuma]
+title: Kumodocs 17
+description: Kumodocs UI on Base UI, Highlights for code blocks, and deprecated APIs removed.
+authors: [kumo]
 tags: [Release]
 date: 2026-12-11
 ogImage: /blog/v17.png
 ---
 
-Fumadocs 17 moves Fumadocs UI to Base UI, switches syntax highlighting from Shiki to [Highlights](https://diffs.com/highlights), and removes deprecated v16 APIs.
+Kumodocs 17 moves Kumodocs UI to Base UI, switches syntax highlighting from Shiki to [Highlights](https://diffs.com/highlights), and removes deprecated v16 APIs.
 
-Upgrade all Fumadocs packages together. See [Upgrading](/docs/upgrade).
+Upgrade all Kumodocs packages together. See [Upgrading](/docs/upgrade).
 
-## Fumadocs UI on Base UI
+## Kumodocs UI on Base UI
 
-`fumadocs-ui` now runs on [Base UI](https://base-ui.com) by default. If you used `@fumadocs/base-ui`, switch back to `fumadocs-ui` directly.
+`kumodocs-ui` now runs on [Base UI](https://base-ui.com) by default. If you used `@kumodocs/base-ui`, switch back to `kumodocs-ui` directly.
 
-The Radix UI version moved to `@fumadocs/radix-ui`. Alias it in `package.json` to stay on Radix UI:
+The Radix UI version moved to `@kumodocs/radix-ui`. Alias it in `package.json` to stay on Radix UI:
 
 ```json title="package.json"
 {
   "dependencies": {
-    "fumadocs-ui": "npm:@fumadocs/radix-ui"
+    "kumodocs-ui": "npm:@kumodocs/radix-ui"
   }
 }
 ```
 
-`@fumadocs/radix-ui` stays compatible with `fumadocs-core`, without new features or the Spacious layout.
+`@kumodocs/radix-ui` stays compatible with `kumodocs-core`, without new features or the Spacious layout.
 
 ### Moving from Radix UI
 
@@ -70,7 +70,7 @@ Under a strict CSP, allow `'wasm-unsafe-eval'` in `script-src` for client-side `
 Use `createHighlights()` for manual highlighting:
 
 ```ts title="lib/highlighter.ts"
-import { createHighlights } from 'fumadocs-core/highlight/highlights';
+import { createHighlights } from 'kumodocs-core/highlight/highlights';
 
 const highlighter = createHighlights({
   themes: { light: 'github-light', dark: 'github-dark' },
@@ -84,8 +84,8 @@ const hast = highlighter.codeToHast(code, { lang: 'ts' });
 To keep Shiki for TextMate grammars or themes, install `shiki` and pass your own instance to [`createShikiHighlighter()`](/docs/headless/utils/shiki#shiki):
 
 ```ts title="lib/highlighter.ts"
-import { createShikiHighlighter } from 'fumadocs-core/highlight/shiki';
-import { defaultShikiFactory } from 'fumadocs-core/highlight/shiki/full'; // [!code --]
+import { createShikiHighlighter } from 'kumodocs-core/highlight/shiki';
+import { defaultShikiFactory } from 'kumodocs-core/highlight/shiki/full'; // [!code --]
 import { createHighlighter } from 'shiki'; // [!code ++]
 
 export const highlighter = createShikiHighlighter(
@@ -113,13 +113,13 @@ export const highlighter = createShikiHighlighter(
 
 ## Breaking Changes
 
-### Fumadocs UI
+### Kumodocs UI
 
 Import page components from your layout:
 
 ```tsx title="page.tsx"
-import { DocsPage, DocsBody } from 'fumadocs-ui/page'; // [!code --]
-import { DocsPage, DocsBody } from 'fumadocs-ui/layouts/docs/page'; // [!code ++]
+import { DocsPage, DocsBody } from 'kumodocs-ui/page'; // [!code --]
+import { DocsPage, DocsBody } from 'kumodocs-ui/layouts/docs/page'; // [!code ++]
 ```
 
 Use `slots` for layout overrides, and pass `tabs` / `tabMode` on the layout directly:
@@ -138,15 +138,15 @@ Use `slots` for layout overrides, and pass `tabs` / `tabMode` on the layout dire
 | Layout `i18n` option                              | Shown automatically for multi-locale sites        |
 | Default search dialog `type: 'static'`            | [`useStaticSearch()`](/docs/search/orama)         |
 | `isLayoutTabActive(tab, pathname)`                | `isLayoutTabActive(tab, useTreePath(), pathname)` |
-| `@fumadocs/radix-ui` `legacy/*` & `tabs.unstyled` | Standard components and `preset.css`              |
+| `@kumodocs/radix-ui` `legacy/*` & `tabs.unstyled` | Standard components and `preset.css`              |
 
-### Fumadocs Core
+### Kumodocs Core
 
 Use per-provider search hooks instead of `useDocsSearch()` and search client factories:
 
 ```tsx title="components/search.tsx"
-import { useDocsSearch } from 'fumadocs-core/search/client'; // [!code --]
-import { useFetchSearch } from 'fumadocs-core/search/client'; // [!code ++]
+import { useDocsSearch } from 'kumodocs-core/search/client'; // [!code --]
+import { useFetchSearch } from 'kumodocs-core/search/client'; // [!code ++]
 
 export default function CustomSearchDialog(props: SharedProps) {
   const { search, setSearch, query } = useDocsSearch({ type: 'fetch' }); // [!code --]
@@ -171,7 +171,7 @@ export default function CustomSearchDialog(props: SharedProps) {
 | Removed                                                   | Replacement                                                                                            |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | `Source`, `configure`, `multiple()`                       | `StaticSource`, `configureDynamic`, [source record](/docs/headless/source-api/source#multiple-sources) |
-| `fumadocs-core/source/plugins/slugs`                      | `slugs` and `baseSlugs` in `loader()`                                                                  |
+| `kumodocs-core/source/plugins/slugs`                      | `slugs` and `baseSlugs` in `loader()`                                                                  |
 | `remarkAdmonition`                                        | `remarkDirectiveAdmonition`                                                                            |
 | `remarkFeedbackBlock`                                     | `remarkBlockId` (`addDataAttribute: 'feedback'`)                                                       |
 | `createRehypeCode`                                        | `rehypeCodeFromHighlighter()` + `createHighlights()`                                                   |
@@ -190,17 +190,17 @@ export default function CustomSearchDialog(props: SharedProps) {
 | TypeScript                 | `shiki`                                                              | `highlighter`                                |
 | Sätteri                    | `remarkAdmonition`, `remarkFeedbackBlock`, `HighlightCompileOptions` | `remarkDirectiveAdmonition`, `remarkBlockId` |
 
-`fumadocs-python` now defaults to Highlights and requires `fumadocs-core` 17.
+`kumodocs-python` now defaults to Highlights and requires `kumodocs-core` 17.
 
 ### Docgen
 
-`fumadocs-docgen` is discontinued, as Fumadocs Core covers its features. Remove it from your dependencies:
+`kumodocs-docgen` is discontinued, as Kumodocs Core covers its features. Remove it from your dependencies:
 
 | Removed                           | Replacement                                                                                         |
 | --------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `fumadocs-docgen/remark-ts2js`    | [`fumadocs-core/mdx-plugins/remark-ts2js`](/docs/headless/mdx/remark-ts2js) with `@fumari/oxc-wasm` |
+| `kumodocs-docgen/remark-ts2js`    | [`kumodocs-core/mdx-plugins/remark-ts2js`](/docs/headless/mdx/remark-ts2js) with `@fumari/oxc-wasm` |
 | `remarkDocGen`, `fileGenerator()` | [`<include>`](/docs/mdx/include)                                                                    |
 | `remarkInstall`                   | [`remarkNpm`](/docs/headless/mdx/remark-npm)                                                        |
 | `remarkShow`                      | [`<show when>`](/docs/headless/mdx/remark-show)                                                     |
 
-If you run into issues after upgrading, please open an issue on [GitHub](https://github.com/fuma-nama/fumadocs).
+If you run into issues after upgrading, please open an issue on [GitHub](https://github.com/fuma-cli).

@@ -1,6 +1,6 @@
 ---
 title: 静的ビルド
-description: Fumadocs で静的サイトを出力します。
+description: Kumodocs で静的サイトを出力します。
 ---
 
 import { frameworkName } from '@/lib/framework';
@@ -8,7 +8,7 @@ import { frameworkName } from '@/lib/framework';
 ## セットアップ [#setup]
 
 <show when={props.framework !== 'astro'}>
-  Fumadocs はデフォルトでサーバーファーストのアプローチを採用しているため、稼働中のサーバーが必要です。
+  Kumodocs はデフォルトでサーバーファーストのアプローチを採用しているため、稼働中のサーバーが必要です。
   {frameworkName(props.framework)} を設定すれば、静的ビルドを出力できます。
 </show>
 
@@ -78,7 +78,7 @@ import { frameworkName } from '@/lib/framework';
   ```ts title="react-router.config.ts"
   import type { Config } from '@react-router/dev/config';
   import { glob } from 'node:fs/promises';
-  import { createGetUrl, getSlugs } from 'fumadocs-core/source';
+  import { createGetUrl, getSlugs } from 'kumodocs-core/source';
 
   const getUrl = createGetUrl('/docs');
 

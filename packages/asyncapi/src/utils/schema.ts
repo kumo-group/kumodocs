@@ -12,7 +12,7 @@ import type {
   ServerObject,
   TagObject,
 } from '@/types';
-import { dereference, type JsonSchema } from '@fumadocs/json-schema';
+import { dereference, type JsonSchema } from '@kumodocs/json-schema';
 import { getRaw } from '@scalar/json-magic/magic-proxy';
 import { decodeUriFragment } from '@scalar/helpers/json/decode-uri-fragment';
 import { unescapeJsonPointerSegment } from '@scalar/helpers/json/unescape-json-pointer-segment';

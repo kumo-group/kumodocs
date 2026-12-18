@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Հայերեն',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'Հարցրեք ԱԲ-ին',
   'Back to Home(404 not found page)': 'Վերադառնալ գլխավոր էջ',
   'Choose a language(language switcher)': 'Ընտրեք լեզուն',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Փոփոխականներ',
   '{count} items(playground)': '{count} տարր',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'Ավելացրեք սա Ձեր OAuth հավելվածի վերահղման թույլատրված URI-ների ցանկում։',
   'Authenticate using username and password.(OAuth dialog)':
@@ -262,7 +262,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Դուք կստանաք կոդ՝ ստուգման էջում մուտքագրելու համար։',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API բանալի',
   'Address Parameters(operation page)': 'Հասցեի պարամետրեր',
   'Asymmetric encryption(security scheme)': 'Անհամաչափ գաղտնագրում',
@@ -347,7 +347,7 @@ const translations = {
     '{app}-ն այս հաղորդագրություններն ուղարկում է ձեզ',
   '{length} bytes(playground)': '{length} բայթ',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '+{count} հավելյալ',
   'Argument of(type page)': 'Որպես արգումենտ օգտագործվում է՝',
   'Arguments(graphql schema ui)': 'Արգումենտներ',
@@ -406,7 +406,7 @@ const translations = {
   'Variables(operation page)': 'Փոփոխականներ',
   'Waiting for events.(graphql playground)': 'Սպասում է իրադարձությունների։',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 տարր',
   'Add Item(story arguments form)': 'Ավելացնել տարր',
   'Back(story controls)': 'Հետ',
@@ -429,7 +429,7 @@ const translations = {
   'Variant(story controls)': 'Տարբերակ',
   '{count} items(story arguments form)': '{count} տարր',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 արդյունք',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Պատասխանները հիմնված են փաստաթղթերի վրա, AI-ը կարող է սխալվել։',

@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'ⵜⴰⵎⴰⵣⵉⵖⵜ',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'ⵙⵇⵙⴰⵜ ⴰⵏⵍⵍⵉ ⴰⵎⵙⵏⵓⵄ',
   'Back to Home(404 not found page)': 'ⵓⵖⴰⵍⴰⵜ ⵖⵔ ⵜⴰⵙⵏⴰ ⵜⴰⵎⵣⵡⴰⵔⵓⵜ',
   'Choose a language(language switcher)': 'ⴼⵔⵏⴰⵜ ⵢⴰⵜ ⵜⵓⵜⵍⴰⵢⵜ',
@@ -163,7 +163,7 @@ const translations = {
   'Variables(playground server select)': 'ⵉⵎⵙⵏⴼⴰⵍ',
   '{count} items(playground)': '{count} ⵏ ⵉⴼⵔⴷⵉⵙⵏ',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'ⵔⵏⵓⵜ ⴰⵢⴰ ⵖⵔ URIs ⵏ ⵡⴰⵍⵓⵙ ⵏ ⵓⵡⵊⵊⵉⵀ ⵉⵜⵜⵓⵙⵓⵔⴼⵏ ⵏ ⵓⵙⵏⵙⵉ ⵏⵏⵓⵏ OAuth.',
   'Authenticate using username and password.(OAuth dialog)':
@@ -256,7 +256,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'ⵔⴰⴷ ⵜⴰⵎⵥⵎ ⴰⵏⴳⴰⵍ ⴰⴷ ⵜ ⵜⵙⴽⵛⵎⵎ ⴳ ⵜⴰⵙⵏⴰ ⵏ ⵓⵙⵏⵜⵎ.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'ⵜⴰⵙⴰⵔⵓⵜ ⵏ API',
   'Address Parameters(operation page)': 'ⵉⵎⵙⵙⴳⴰⴷⵏ ⵏ ⵜⴰⵏⵙⴰ',
   'Asymmetric encryption(security scheme)': 'ⴰⵙⴷⵔⴳⵍ ⴰⵔⴰⵎⵙⴰⵙⴰ',
@@ -337,7 +337,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} ⴰⵔ ⴰⵡⵏ ⵉⵜⵜⴰⵣⵏ ⵜⵉⴱⵔⴰⵜⵉⵏ ⴰⴷ',
   '{length} bytes(playground)': '{length} ⵉⴱⴰⵢⵜⵏ',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '+{count} ⵏⵏⵉⴹⵏ',
   'Argument of(type page)': 'ⴰⵎⵙⴽⵍ ⵏ',
   'Arguments(graphql schema ui)': 'ⵉⵎⵙⴽⵍⵏ',
@@ -395,7 +395,7 @@ const translations = {
   'Variables(operation page)': 'ⵉⵎⵜⵜⵉⵢⵏ',
   'Waiting for events.(graphql playground)': 'ⴰⵔⴰⵊⵓ ⵏ ⵜⵎⵙⴰⵔⵉⵏ.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 ⵓⴼⵔⴷⵉⵙ',
   'Add Item(story arguments form)': 'ⵔⵏⵓⵜ ⴰⴼⵔⴷⵉⵙ',
   'Back(story controls)': 'ⵖⵔ ⴹⴰⵕ',
@@ -418,7 +418,7 @@ const translations = {
   'Variant(story controls)': 'ⵜⴰⵍⵖⴰ',
   '{count} items(story arguments form)': '{count} ⵏ ⵉⴼⵔⴷⵉⵙⵏ',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 ⵏ ⵜⴳⵎⵓⴹⵜ',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'ⵜⵜⴰⵙⵏⵜ ⵜⵔⴰⵔⵉⵏ ⵙⴳ ⵉⵎⵍⵉⵍⵏ ⵏ ⵓⵙⵏⵎⵍ, ⵉⵣⵎⵔ AI ⴰⴷ ⵉⵣⴳⵍ.',

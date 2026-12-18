@@ -5,7 +5,7 @@ description: AsyncAPI のサーバーインスタンスです。
 
 ## AsyncAPI Server [#asyncapi-server]
 
-Fumadocs AsyncAPI のメイン設定です。
+Kumodocs AsyncAPI のメイン設定です。
 
 > ブラウザ環境では参照しないでください。
 
@@ -24,7 +24,7 @@ Fumadocs AsyncAPI のメイン設定です。
 </Callout>
 
 ```ts tab="Basic"
-import { createAsyncAPI } from '@fumadocs/asyncapi/server';
+import { createAsyncAPI } from '@kumodocs/asyncapi/server';
 
 export const asyncapi = createAsyncAPI({
   input: ['./streetlights.yaml'],
@@ -32,7 +32,7 @@ export const asyncapi = createAsyncAPI({
 ```
 
 ```ts tab="Functions"
-import { createAsyncAPI } from '@fumadocs/asyncapi/server';
+import { createAsyncAPI } from '@kumodocs/asyncapi/server';
 
 export const asyncapi = createAsyncAPI({
   input: {
@@ -50,7 +50,7 @@ export const asyncapi = createAsyncAPI({
 読み込んだスキーマのキャッシュを無効にします。スキーマを頻繁に変更する開発時に便利です。
 
 ```ts
-import { createAsyncAPI } from '@fumadocs/asyncapi/server';
+import { createAsyncAPI } from '@kumodocs/asyncapi/server';
 
 export const asyncapi = createAsyncAPI({
   input: ['./asyncapi.yaml'],
@@ -63,7 +63,7 @@ export const asyncapi = createAsyncAPI({
 ページは props としてドキュメント全体を受け取るため、ページの読み込み、ナビゲーション、プリフェッチのたびにドキュメントが毎回送信されます。大きなドキュメントの場合は、props に含めないようにしてください。
 
 ```ts title="lib/asyncapi.ts"
-import { createAsyncAPI } from '@fumadocs/asyncapi/server';
+import { createAsyncAPI } from '@kumodocs/asyncapi/server';
 
 export const asyncapi = createAsyncAPI({
   // ID は URL に含まれるため、URL セーフにしてください
@@ -80,7 +80,7 @@ export const asyncapi = createAsyncAPI({
   ```tsx title="components/api-page.tsx"
   'use client';
   import { preload } from 'react-dom';
-  import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+  import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
   export const AsyncAPIPage = createAsyncAPIPage({
     async loadDocument(id) {
@@ -100,7 +100,7 @@ export const asyncapi = createAsyncAPI({
   ```tsx title="components/api-page.tsx"
   'use client';
   import { preload } from 'react-dom';
-  import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+  import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
   export const AsyncAPIPage = createAsyncAPIPage({
     async loadDocument(id) {
@@ -189,7 +189,7 @@ export const asyncapi = createAsyncAPI({
 
   ```tsx title="src/routes/docs/$.tsx"
   import { createServerFn } from '@tanstack/react-start';
-  import type { AsyncAPI } from '@fumadocs/asyncapi';
+  import type { AsyncAPI } from '@kumodocs/asyncapi';
   import { asyncapi } from '@/lib/asyncapi';
 
   // ブラウザで読み込み済みのドキュメント
@@ -212,7 +212,7 @@ export const asyncapi = createAsyncAPI({
   });
 
   function Page() {
-    const page = useFumadocsLoader(Route.useLoaderData());
+    const page = useKumodocsLoader(Route.useLoaderData());
     // 最初のページのドキュメントも保持する
     if (page.type === 'asyncapi' && typeof window !== 'undefined')
       documents.set(page.props.document, page.props.payload.bundled!);
@@ -223,7 +223,7 @@ export const asyncapi = createAsyncAPI({
 
 <show when={props.framework !== 'tanstack-start'}>
   * `loadDocument` は生成された MDX ファイルでも使用できます。
-  * [Fumadocs CLI でインストールした UI](/docs/integrations/asyncapi/api-page#full-ui) の場合は、`loadDocument` を `createAsyncAPIRenderer()` に渡してください。
+  * [Kumodocs CLI でインストールした UI](/docs/integrations/asyncapi/api-page#full-ui) の場合は、`loadDocument` を `createAsyncAPIRenderer()` に渡してください。
   * ブラウザは各ドキュメントをリロードまで保持します。[`disableCache`](#disablecache) を使用する場合は、`includeDocument` を有効にしたままにしてください。
 </show>
 

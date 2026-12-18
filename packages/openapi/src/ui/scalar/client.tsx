@@ -1,9 +1,9 @@
 'use client';
 import { cn } from '@/utils/cn';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
 import { useApiClient } from '@scalar/api-client-react';
 import { MethodLabel } from '@/ui/components/method-label';
-import { useTheme } from 'fumadocs-ui/provider/base';
+import { useTheme } from 'kumodocs-ui/provider/base';
 import { useEffect } from 'react';
 import type { HttpMethods } from '@/types';
 import { useTranslations } from '@fuma-translate/react';

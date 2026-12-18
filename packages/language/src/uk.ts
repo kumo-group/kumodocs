@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Українська',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'Запитати ШІ',
   'Back to Home(404 not found page)': 'На головну',
   'Choose a language(language switcher)': 'Виберіть мову',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Змінні',
   '{count} items(playground)': 'Елементів: {count}',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'Додайте цей URI до дозволених URI перенаправлення вашого застосунку OAuth.',
   'Authenticate using username and password.(OAuth dialog)':
@@ -263,7 +263,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Ви отримаєте код, який потрібно ввести на сторінці перевірки.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'Ключ API',
   'Address Parameters(operation page)': 'Параметри адреси',
   'Asymmetric encryption(security scheme)': 'Асиметричне шифрування',
@@ -345,7 +345,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} надсилає вам ці повідомлення',
   '{length} bytes(playground)': '{length} байт',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': 'Ще +{count}',
   'Argument of(type page)': 'Аргумент для',
   'Arguments(graphql schema ui)': 'Аргументи',
@@ -405,7 +405,7 @@ const translations = {
   'Variables(operation page)': 'Змінні',
   'Waiting for events.(graphql playground)': 'Очікування подій.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 елемент',
   'Add Item(story arguments form)': 'Додати елемент',
   'Back(story controls)': 'Назад',
@@ -428,7 +428,7 @@ const translations = {
   'Variant(story controls)': 'Варіант',
   '{count} items(story arguments form)': 'Елементів: {count}',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 результат',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Відповіді ґрунтуються на документації, AI може помилятися.',

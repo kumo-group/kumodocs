@@ -32,7 +32,7 @@ export function getPageImageUrl(page: { slugs: string[]; locale?: string }) {
 }`;
 
 const imports = (engine: Engine) =>
-  `import { generateOGImage } from 'fumadocs-ui/og${engine === 'takumi' ? '/takumi' : ''}';`;
+  `import { generateOGImage } from 'kumodocs-ui/og${engine === 'takumi' ? '/takumi' : ''}';`;
 
 const image = (engine: Engine) => `generateOGImage({
     title: page.data.title,
@@ -203,7 +203,7 @@ export const og: Feature<{ engine: Engine }> = {
       );
     } else if (ctx.project.static && framework === 'tanstack-start') {
       ctx.note(
-        'TanStack Start prerenders responses as text, which breaks images. Prerender the image routes with Nitro instead, see https://fumadocs.dev/docs/integrations/og/takumi.',
+        'TanStack Start prerenders responses as text, which breaks images. Prerender the image routes with Nitro instead, see https://dev.kumose.cc/docs/integrations/og/takumi.',
       );
     }
 

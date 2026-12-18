@@ -69,9 +69,9 @@ bun ./scripts/export-pdf.ts
 若手風琴／頁籤中有隱藏的內容，您可能需要暫時覆寫 MDX 元件。例如：
 
 ```tsx title="components/mdx.tsx"
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
-import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
+import { Accordion, Accordions } from 'kumodocs-ui/components/accordion';
 
 // 您可以在此使用環境變數 [!code highlight:2]
 const isPrinting = true;

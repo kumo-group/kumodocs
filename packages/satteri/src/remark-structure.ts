@@ -1,6 +1,6 @@
 import type { MdastPluginDefinition, MdastVisitorContext } from 'satteri';
 import type { Nodes } from 'mdast';
-import { tableRowToStructuredData } from 'fumadocs-core/search';
+import { tableRowToStructuredData } from 'kumodocs-core/search';
 import type { ExtraPluginHooks } from './compile';
 import { createCodeOutput, esmScope } from './utils';
 import { isStaticOutput, showConditions } from '../../shared/show';
@@ -121,4 +121,4 @@ export function remarkStructure({
   return plugin;
 }
 
-export type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
+export type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';

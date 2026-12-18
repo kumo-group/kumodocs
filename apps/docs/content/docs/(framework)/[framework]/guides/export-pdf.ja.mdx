@@ -69,9 +69,9 @@ bun ./scripts/export-pdf.ts
 アコーディオンやタブ内の非表示のコンテンツについては、MDX コンポーネントを一時的にオーバーライドする必要がある場合があります。例えば次のようにします。
 
 ```tsx title="components/mdx.tsx"
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
-import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
+import { Accordion, Accordions } from 'kumodocs-ui/components/accordion';
 
 // ここで環境変数を使うこともできます [!code highlight:2]
 const isPrinting = true;

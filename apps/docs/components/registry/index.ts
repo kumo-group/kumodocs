@@ -14,7 +14,7 @@ const baseDir = path.join(import.meta.dirname, '../../');
 
 export const registry: Registry = {
   dir: baseDir,
-  name: 'fumadocs',
+  name: 'kumodocs',
   // source object & MDX components are external
   external: ['lib/source', 'components/mdx.tsx'],
   subRegistries: [
@@ -89,8 +89,8 @@ export const registry: Registry = {
     'lib/cn.ts': { alias: '../../packages/ui/src/utils/cn' },
   },
   dependencies: {
-    'fumadocs-core': null,
-    'fumadocs-ui': null,
-    '@fumadocs/changelog': null,
+    'kumodocs-core': null,
+    'kumodocs-ui': null,
+    '@kumodocs/changelog': null,
   },
 };

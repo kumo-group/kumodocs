@@ -1,5 +1,5 @@
 import type { LayoutTab } from '@/layouts/shared';
-import type * as PageTree from 'fumadocs-core/page-tree';
+import type * as PageTree from 'kumodocs-core/page-tree';
 
 export type SidebarTab = LayoutTab;
 

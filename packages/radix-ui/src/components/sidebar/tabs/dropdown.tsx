@@ -1,8 +1,8 @@
 'use client';
 import { Check, ChevronsUpDown } from 'lucide-react';
 import { type ComponentProps, type ReactNode, useMemo, useState } from 'react';
-import Link from 'fumadocs-core/link';
-import { usePathname } from 'fumadocs-core/framework';
+import Link from 'kumodocs-core/link';
+import { usePathname } from 'kumodocs-core/framework';
 import { cn } from '@/utils/cn';
 import { useSidebar } from '@/components/sidebar/base';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';

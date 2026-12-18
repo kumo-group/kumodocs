@@ -1,6 +1,6 @@
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 import { openapi } from './openapi';
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 const docs = defineDocs({
   dir: 'content/docs',
@@ -8,7 +8,7 @@ const docs = defineDocs({
 
 export const source = loader(
   {
-    docs: docs.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
     openapi: await openapi.staticSource({
       groupBy: 'tag',
     }),

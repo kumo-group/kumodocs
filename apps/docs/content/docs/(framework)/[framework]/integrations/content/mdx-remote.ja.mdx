@@ -5,14 +5,14 @@ description: Markdown/MDX コンテンツをリクエスト時にコンパイル
 
 ## はじめに [#introduction]
 
-Fumadocs は **MDX Remote** パッケージを提供しています。これは Markdown/MDX のコンテンツソースを Fumadocs と統合するためのヘルパーです。
-Fumadocs 向けのプラグインを組み込んだ `next-mdx-remote` のようなものと考えてください。
+Kumodocs は **MDX Remote** パッケージを提供しています。これは Markdown/MDX のコンテンツソースを Kumodocs と統合するためのヘルパーです。
+Kumodocs 向けのプラグインを組み込んだ `next-mdx-remote` のようなものと考えてください。
 
 <Callout type="warn">
   信頼できない MDX をコンパイラに渡さないでください。MDX はアプリ内で JavaScript として実行されます。信頼できないコンテンツは、代わりに Markdown としてコンパイルしてください。Markdown では JavaScript や生の HTML は実行されません。
 
   ```ts
-  import { createCompiler } from '@fumadocs/mdx-remote';
+  import { createCompiler } from '@kumodocs/mdx-remote';
 
   const compiler = createCompiler({
     format: 'md',
@@ -25,7 +25,7 @@ Fumadocs 向けのプラグインを組み込んだ `next-mdx-remote` のよう�
 ## セットアップ [#setup]
 
 ```package-install
-@fumadocs/mdx-remote
+@kumodocs/mdx-remote
 ```
 
 主な機能は MDX コンパイラで、MDX コンテンツを JSX ノードにコンパイルします。
@@ -39,7 +39,7 @@ Fumadocs 向けのプラグインを組み込んだ `next-mdx-remote` のよう�
 コンパイラを作成します。
 
 ```ts title="lib/compiler.ts"
-import { createCompiler } from '@fumadocs/mdx-remote';
+import { createCompiler } from '@kumodocs/mdx-remote';
 
 export const compiler = createCompiler({
   // オプション
@@ -62,7 +62,7 @@ export const compiler = createCompiler({
 
 <show when={props.framework === 'next'}>
   ```tsx title="app/docs/[[...slug]]/page.tsx"
-  import { DocsBody, DocsPage } from 'fumadocs-ui/layouts/docs/page';
+  import { DocsBody, DocsPage } from 'kumodocs-ui/layouts/docs/page';
   import { compiler } from '@/lib/compiler';
   import { getPage } from '@/lib/source';
   import { getMDXComponents } from '@/components/mdx';
@@ -89,10 +89,10 @@ export const compiler = createCompiler({
   ```tsx title="app/routes/docs.tsx"
   import type { Route } from './+types/docs';
   import { useMemo } from 'react';
-  import { executeMdxSync } from '@fumadocs/mdx-remote/client';
-  import { useFumadocsLoader } from 'fumadocs-core/source/client';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-  import { DocsBody, DocsPage } from 'fumadocs-ui/layouts/docs/page';
+  import { executeMdxSync } from '@kumodocs/mdx-remote/client';
+  import { useKumodocsLoader } from 'kumodocs-core/source/client';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+  import { DocsBody, DocsPage } from 'kumodocs-ui/layouts/docs/page';
   import { compiler } from '@/lib/compiler';
   import { getPage, source } from '@/lib/source';
   import { getMDXComponents } from '@/components/mdx';
@@ -108,7 +108,7 @@ export const compiler = createCompiler({
   }
 
   export default function Page({ loaderData }: Route.ComponentProps) {
-    const { compiled, pageTree } = useFumadocsLoader(loaderData);
+    const { compiled, pageTree } = useKumodocsLoader(loaderData);
     const { default: MdxContent, toc } = useMemo(() => executeMdxSync(compiled), [compiled]);
 
     return (
@@ -129,8 +129,8 @@ export const compiler = createCompiler({
   import { createFileRoute } from '@tanstack/react-router';
   import { createServerFn } from '@tanstack/react-start';
   import { useMemo } from 'react';
-  import { executeMdxSync } from '@fumadocs/mdx-remote/client';
-  import { DocsBody, DocsPage } from 'fumadocs-ui/layouts/docs/page';
+  import { executeMdxSync } from '@kumodocs/mdx-remote/client';
+  import { DocsBody, DocsPage } from 'kumodocs-ui/layouts/docs/page';
   import { compiler } from '@/lib/compiler';
   import { getPage } from '@/lib/source';
   import { getMDXComponents } from '@/components/mdx';
@@ -173,7 +173,7 @@ export const compiler = createCompiler({
 <show when={props.framework === 'waku'}>
   ```tsx title="src/pages/docs/[...slugs].tsx"
   import type { PageProps } from 'waku/router';
-  import { DocsBody, DocsPage } from 'fumadocs-ui/layouts/docs/page';
+  import { DocsBody, DocsPage } from 'kumodocs-ui/layouts/docs/page';
   import { compiler } from '@/lib/compiler';
   import { getPage } from '@/lib/source';
   import { getMDXComponents } from '@/components/mdx';
@@ -242,10 +242,10 @@ export const compiler = createCompiler({
 
   ```tsx tab="src/components/docs.tsx"
   import { useMemo } from 'react';
-  import { executeMdxSync } from '@fumadocs/mdx-remote/client';
-  import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-  import { DocsBody, DocsPage } from 'fumadocs-ui/layouts/docs/page';
+  import { executeMdxSync } from '@kumodocs/mdx-remote/client';
+  import { type SerializedPageTree, useKumodocsLoader } from 'kumodocs-core/source/client';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+  import { DocsBody, DocsPage } from 'kumodocs-ui/layouts/docs/page';
   import { Provider, type ProviderProps } from '@/components/provider';
   import { getMDXComponents } from '@/components/mdx';
 
@@ -255,7 +255,7 @@ export const compiler = createCompiler({
   }
 
   export function Docs({ tree, compiled, ...props }: DocsProps) {
-    const data = useFumadocsLoader({ tree });
+    const data = useKumodocsLoader({ tree });
     const { default: MdxContent, toc } = useMemo(() => executeMdxSync(compiled), [compiled]);
 
     return (

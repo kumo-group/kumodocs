@@ -19,13 +19,13 @@ import {
 import { parse } from '@fumari/oxc-wasm';
 import type { ImportDeclaration } from '@oxc-project/types';
 import { frontmatterModule, hasFrontmatterCode } from '../../shared/frontmatter-code';
-import { applySatteriPreset, type DefaultSatteriOptions } from '@fumadocs/satteri/preset';
-import { remarkInclude } from '@fumadocs/satteri/remark-include';
-import { remarkLlms, type LLMsOptions } from '@fumadocs/satteri/remark-llms';
+import { applySatteriPreset, type DefaultSatteriOptions } from '@kumodocs/satteri/preset';
+import { remarkInclude } from '@kumodocs/satteri/remark-include';
+import { remarkLlms, type LLMsOptions } from '@kumodocs/satteri/remark-llms';
 import { islandPlugin } from './island-plugin';
 import { dataKey, frontmatterQuery, metaQuery } from './shared';
 import { output } from './sitemap';
-import type * as RuntimeConfig from 'virtual:fumadocs/config';
+import type * as RuntimeConfig from 'virtual:kumodocs/config';
 
 export { serializeSitemap } from './sitemap';
 
@@ -72,13 +72,13 @@ export interface CollectionOptions extends Pick<
 }
 
 export interface CollectionConfig extends CollectionOptions {
-  /** content directory, relative to the project root. Fumadocs only processes the MDX files in it */
+  /** content directory, relative to the project root. Kumodocs only processes the MDX files in it */
   dir: string;
 }
 
-export interface FumadocsOptions extends CollectionOptions {
+export interface KumodocsOptions extends CollectionOptions {
   /**
-   * The content collections of Fumadocs, `pageLoader()` and `metaLoader()` load them by name.
+   * The content collections of Kumodocs, `pageLoader()` and `metaLoader()` load them by name.
    *
    * The other options of the integration are the defaults of collections.
    *
@@ -88,10 +88,10 @@ export interface FumadocsOptions extends CollectionOptions {
 }
 
 /** the `<code>` of code blocks is renamed in mdast, so the syntax highlighter of Astro skips them */
-const hiddenCode = 'fumadocs-code';
+const hiddenCode = 'kumodocs-code';
 
 const hideCode: MdastPluginDefinition = {
-  name: 'fumadocs-astro-hide-code',
+  name: 'kumodocs-astro-hide-code',
   code(node, ctx) {
     // `hName` of mdast-util-to-hast, not in the types of Sätteri
     const data = node.data as { hName?: string } | undefined;
@@ -100,7 +100,7 @@ const hideCode: MdastPluginDefinition = {
 };
 
 const restoreCode: HastPluginDefinition = {
-  name: 'fumadocs-astro-restore-code',
+  name: 'kumodocs-astro-restore-code',
   element: {
     filter: [hiddenCode],
     visit(node, ctx) {
@@ -112,7 +112,7 @@ const restoreCode: HastPluginDefinition = {
 
 /**
  * The frontmatter in the code of a page, `export const frontmatter = {...}`, leaves the content, which has the
- * frontmatter export of Astro. Like Fumadocs MDX, it is a function of the params of a page as `props`.
+ * frontmatter export of Astro. Like Kumodocs MDX, it is a function of the params of a page as `props`.
  *
  * @param onModule - receives the module of the function
  */
@@ -123,7 +123,7 @@ function frontmatterCode(onModule?: (module: string) => void): MdastPluginInput 
     let done = false;
 
     return {
-      name: 'fumadocs-astro-frontmatter-code',
+      name: 'kumodocs-astro-frontmatter-code',
       mdxjsEsm(node, ctx) {
         if (done) return;
         const { value } = node;
@@ -151,7 +151,7 @@ function frontmatterCode(onModule?: (module: string) => void): MdastPluginInput 
 function outputsPlugin(root: string, markdown: boolean, island?: string): HastPluginInput {
   return ({ fileURL }) =>
     fileURL && {
-      name: 'fumadocs-astro-outputs',
+      name: 'kumodocs-astro-outputs',
       after(tree, ctx) {
         const key = path.relative(root, fileURLToPath(fileURL)).replaceAll(path.sep, '/');
         ctx.data.astro!.frontmatter[dataKey] = key;
@@ -166,7 +166,7 @@ function outputsPlugin(root: string, markdown: boolean, island?: string): HastPl
         ctx.appendChild(tree, {
           type: 'mdxjsEsm',
           value: `import { pageOutputs as _pageOutputs } from ${JSON.stringify(internalModule('mdx-runtime'))};
-${island ? `import { components as _components } from ${JSON.stringify(island)};\n` : ''}export const _fumadocs = void _pageOutputs.set(${JSON.stringify(key)}, { ${outputs.join(', ')} });`,
+${island ? `import { components as _components } from ${JSON.stringify(island)};\n` : ''}export const _kumodocs = void _pageOutputs.set(${JSON.stringify(key)}, { ${outputs.join(', ')} });`,
         });
       },
     };
@@ -192,19 +192,19 @@ interface SetupContext {
 }
 
 /**
- * The Astro integration of Fumadocs, it runs the MDX features of Fumadocs on the Sätteri processor of Astro.
+ * The Astro integration of Kumodocs, it runs the MDX features of Kumodocs on the Sätteri processor of Astro.
  *
  * It adds the React and MDX integrations of Astro, unless they are already configured.
  */
-export default function fumadocs({
+export default function kumodocs({
   collections = { docs: { dir: 'content/docs' } },
   ...defaults
-}: FumadocsOptions = {}): AstroIntegration {
+}: KumodocsOptions = {}): AstroIntegration {
   // kept across the config reloads of dev
   const includes = createIncludeTracker();
 
   return {
-    name: '@fumadocs/astro',
+    name: '@kumodocs/astro',
     hooks: {
       async 'astro:config:setup'({ config, injectScript, updateConfig }) {
         const root = fileURLToPath(config.root);
@@ -222,7 +222,7 @@ export default function fumadocs({
           resolved.push(await resolveCollection(name, { ...defaults, ...collection }, context));
         }
         const { modules, runtime } = context;
-        modules['virtual:fumadocs/config'] = runtimeConfigModule(runtime);
+        modules['virtual:kumodocs/config'] = runtimeConfigModule(runtime);
         addCollectionPlugins(context.satteri, resolved, includes);
 
         // on every page, as persisted islands can move to pages without content
@@ -239,8 +239,8 @@ document.addEventListener('astro:before-swap', onBeforeSwap);`,
               frontmatterPlugin(context.satteri.features),
               includes.plugin(),
             ],
-            optimizeDeps: { exclude: ['@fumadocs/astro'] },
-            ssr: { noExternal: ['@fumadocs/astro'] },
+            optimizeDeps: { exclude: ['@kumodocs/astro'] },
+            ssr: { noExternal: ['@kumodocs/astro'] },
           },
         });
       },
@@ -255,11 +255,11 @@ document.addEventListener('astro:before-swap', onBeforeSwap);`,
   };
 }
 
-/** Fumadocs runs on the Sätteri processor of Astro */
+/** Kumodocs runs on the Sätteri processor of Astro */
 function getSatteriOptions({ markdown: { processor } }: AstroConfig): SatteriResolvedOptions {
   if (processor.name !== 'satteri')
     throw new Error(
-      `Fumadocs needs the Sätteri Markdown processor of Astro, but \`markdown.processor\` is "${processor.name}".`,
+      `Kumodocs needs the Sätteri Markdown processor of Astro, but \`markdown.processor\` is "${processor.name}".`,
     );
   return processor.options as SatteriResolvedOptions;
 }
@@ -287,7 +287,7 @@ async function resolveCollection(
   runtime.loaders[name] = { dir, extractLinkReferences, lastModified };
   let island: string | undefined;
   if (components) {
-    island = `virtual:fumadocs/island/${name}`;
+    island = `virtual:kumodocs/island/${name}`;
     modules[island] = islandModule(root, components);
   }
   const llms = includeProcessedMarkdown === true ? {} : includeProcessedMarkdown || undefined;
@@ -352,7 +352,7 @@ function addCollectionPlugins(
   satteri.hastPlugins.push((ctx) => collectionOf(ctx)?.collection.hastPlugins);
 }
 
-/** `virtual:fumadocs/config` */
+/** `virtual:kumodocs/config` */
 function runtimeConfigModule(runtime: typeof RuntimeConfig): string {
   let code = '';
   for (const [key, value] of Object.entries(runtime)) {
@@ -364,7 +364,7 @@ function runtimeConfigModule(runtime: typeof RuntimeConfig): string {
 /** the frontmatter in code of an MDX file as a module, `frontmatter` is `undefined` without it */
 function frontmatterPlugin(features: SatteriResolvedOptions['features']): Plugin {
   return {
-    name: '@fumadocs/astro:frontmatter',
+    name: '@kumodocs/astro:frontmatter',
     load: {
       filter: { id: new RegExp(`${frontmatterQuery.replace(/[?.]/g, '\\$&')}$`) },
       async handler(id) {
@@ -394,7 +394,7 @@ function frontmatterPlugin(features: SatteriResolvedOptions['features']): Plugin
 function islandModule(root: string, components: string): string {
   return `import components from ${userModule(root, components)};
 import { createIsland } from ${JSON.stringify(internalModule('island'))};
-export const FumadocsIsland = createIsland(components);
+export const KumodocsIsland = createIsland(components);
 export { components };`;
 }
 
@@ -416,7 +416,7 @@ function createIncludeTracker() {
     },
     plugin(): Plugin {
       return {
-        name: '@fumadocs/astro:include',
+        name: '@kumodocs/astro:include',
         configureServer(server) {
           watcher = server.watcher;
           watcher.add([...dependents.keys()]);
@@ -469,10 +469,10 @@ function internalModule(name: string): string {
 
 /** the islands are hydrated by their IDs, Astro doesn't support the `\0` prefix of virtual modules there */
 function virtualPlugin(modules: Record<string, string>): Plugin {
-  const filter = { id: /^virtual:fumadocs\// };
+  const filter = { id: /^virtual:kumodocs\// };
 
   return {
-    name: '@fumadocs/astro:virtual',
+    name: '@kumodocs/astro:virtual',
     resolveId: {
       filter,
       handler: (id) => (id in modules ? id : undefined),

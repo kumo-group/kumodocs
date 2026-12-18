@@ -1,5 +1,5 @@
-import type { Plugin } from 'fumadocs-core/framework/plugin';
-import type { PageData } from 'fumadocs-core/source';
+import type { Plugin } from 'kumodocs-core/framework/plugin';
+import type { PageData } from 'kumodocs-core/source';
 import type { ComponentType } from 'react';
 import { asyncapiTranslations } from '@/i18n';
 import type { AsyncAPIPageData, AsyncAPIServer } from '@/server';
@@ -36,7 +36,7 @@ export default function asyncapiPlugin({
   const { includeDocument = true } = server.options;
   if (!includeDocument && !ClientAPIPage)
     throw new Error(
-      '[Fumadocs AsyncAPI] `includeDocument: false` leaves documents out of page props, pass a `ClientAPIPage` made with `createAsyncAPIPage({ loadDocument })` to `asyncapiPlugin()`.',
+      '[Kumodocs AsyncAPI] `includeDocument: false` leaves documents out of page props, pass a `ClientAPIPage` made with `createAsyncAPIPage({ loadDocument })` to `asyncapiPlugin()`.',
     );
   const Page = ClientAPIPage ?? AsyncAPIPage;
 

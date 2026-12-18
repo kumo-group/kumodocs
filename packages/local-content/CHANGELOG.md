@@ -1,40 +1,40 @@
-## @fumadocs/local-content@0.3.4
+## @kumodocs/local-content@0.3.4
 
-### Fumadocs 17 support
+### Kumodocs 17 support
 
-- Support Fumadocs 17 in `peerDependencies`.
+- Support Kumodocs 17 in `peerDependencies`.
 
-## @fumadocs/local-content@0.3.3
+## @kumodocs/local-content@0.3.3
 
 ### Smaller installs
 
-- `fumadocs-preview` no longer bundles three copies of Shiki's languages and themes, about 30 MB less.
-- `fumadocs-preview` no longer depends on `dotenv`.
-- `@fumadocs/language` and the content source packages no longer ship source maps.
-- `create-fumadocs-app` is 28 KB smaller.
+- `kumodocs-preview` no longer bundles three copies of Shiki's languages and themes, about 30 MB less.
+- `kumodocs-preview` no longer depends on `dotenv`.
+- `@kumodocs/language` and the content source packages no longer ship source maps.
+- `create-kumodocs-app` is 28 KB smaller.
 
 ### Faster preview
 
-- `fumadocs-preview` highlights code blocks 5 to 8 times faster with `@pierre/highlights`.
+- `kumodocs-preview` highlights code blocks 5 to 8 times faster with `@pierre/highlights`.
 
 ### Nearest `staticParams` of path params
 
-- `fumadocs-core`: refactored path params: each `[name]` takes its values from the nearest list, so a page's own `staticParams` replace the list of its folder instead of narrowing it.
-- `fumadocs-core`: the `staticParams` of shared meta files (`meta.$.json`) apply to path params.
-- `fumadocs-core`: a shared `meta.$.json` next to a localized meta file like `meta.cn.json` no longer throws in a dynamic folder, and works like in a normal folder.
-- `fumadocs-core`: refactored file priority with i18n: a file of the locale takes priority over a shared file (`$`), and a shared file over a file of the fallback locale, regardless of their order in the source.
-- `fumadocs-core`: added `getFolderParams()`, which lists the params of dynamic folders for content sources that run meta files ahead of the loader.
-- `fumadocs-mdx`: meta files in code run for each folder generated for the pages of their folder.
-- `@fumadocs/local-content`: meta files in code run for each folder generated for the pages of their folder.
-- `@fumadocs/astro`: meta files in code run for each folder generated for the pages of their folder, and outside dynamic folders like in Fumadocs MDX.
+- `kumodocs-core`: refactored path params: each `[name]` takes its values from the nearest list, so a page's own `staticParams` replace the list of its folder instead of narrowing it.
+- `kumodocs-core`: the `staticParams` of shared meta files (`meta.$.json`) apply to path params.
+- `kumodocs-core`: a shared `meta.$.json` next to a localized meta file like `meta.cn.json` no longer throws in a dynamic folder, and works like in a normal folder.
+- `kumodocs-core`: refactored file priority with i18n: a file of the locale takes priority over a shared file (`$`), and a shared file over a file of the fallback locale, regardless of their order in the source.
+- `kumodocs-core`: added `getFolderParams()`, which lists the params of dynamic folders for content sources that run meta files ahead of the loader.
+- `kumodocs-mdx`: meta files in code run for each folder generated for the pages of their folder.
+- `@kumodocs/local-content`: meta files in code run for each folder generated for the pages of their folder.
+- `@kumodocs/astro`: meta files in code run for each folder generated for the pages of their folder, and outside dynamic folders like in Kumodocs MDX.
 
-## @fumadocs/local-content@0.3.2
+## @kumodocs/local-content@0.3.2
 
 ### Fix `baseDir` with the `dir` parser
 
 - A source with `baseDir` keeps its languages with `parser: 'dir'`.
 
-## @fumadocs/local-content@0.3.1
+## @kumodocs/local-content@0.3.1
 
 ### Frontmatter and Meta Files in Code
 
@@ -49,7 +49,7 @@
 - The `define` option of Remark Show sets the values resolved at build time, like Vite's `define`, also per page.
 - Custom sources give a dynamic file `dataAt()`, and `getStaticParams()` lists its params from any storage.
 
-## @fumadocs/local-content@0.3.0
+## @kumodocs/local-content@0.3.0
 
 ### Watch the dependencies of local content
 
@@ -57,17 +57,17 @@
 - `invalidateFile()` returns whether the source uses the file, `onDependency()` listens to the dependencies. Custom sources passed to the watchers need both.
 - `watchWithVite()` called after the Vite server started now watches content directories outside of Vite's root.
 
-## @fumadocs/local-content@0.2.2
+## @kumodocs/local-content@0.2.2
 
 ### Mark packages side-effect free
 
 All packages now declare `sideEffects` in `package.json`, so bundlers can tree-shake unused modules. Packages shipping stylesheets list them as side effects to keep CSS imports.
 
-## @fumadocs/local-content@0.2.1
+## @kumodocs/local-content@0.2.1
 
 ### Simplify cache
 
-## @fumadocs/local-content@0.2.0
+## @kumodocs/local-content@0.2.0
 
 ### Redesign source API
 
@@ -106,14 +106,14 @@ Sanity now uses `cache: 'custom'` when given a `sanityFetch` from `next-sanity/l
 
 `getFiles()` awaits each chunk before starting the next, instead of starting the entire tree concurrently.
 
-## @fumadocs/local-content@0.1.2
+## @kumodocs/local-content@0.1.2
 
 ### Obsidian content source v1
 
-Render Obsidian vaults directly through static or dynamic Fumadocs sources, with lazy in-memory compilation and local content hot reload. Remove the old generated-file and remark-plugin integrations.
+Render Obsidian vaults directly through static or dynamic Kumodocs sources, with lazy in-memory compilation and local content hot reload. Remove the old generated-file and remark-plugin integrations.
 
 Resolve URL-encoded relative file links against their decoded source paths.
 
-## @fumadocs/local-content@0.1.1
+## @kumodocs/local-content@0.1.1
 
-### Extract shared local content source logic to `@fumadocs/local-content`
+### Extract shared local content source logic to `@kumodocs/local-content`

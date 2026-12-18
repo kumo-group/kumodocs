@@ -1,5 +1,5 @@
 'use client';
-import type * as PageTree from 'fumadocs-core/page-tree';
+import type * as PageTree from 'kumodocs-core/page-tree';
 import { type ComponentProps, createContext, type FC, use, useMemo } from 'react';
 import {
   type AIChatOptions,
@@ -63,7 +63,7 @@ export function useSpaciousLayout() {
   const context = use(LayoutContext);
   if (!context)
     throw new Error(
-      'Please use Spacious layout components under <DocsLayout /> (`fumadocs-ui/layouts/spacious`).',
+      'Please use Spacious layout components under <DocsLayout /> (`kumodocs-ui/layouts/spacious`).',
     );
   return context;
 }

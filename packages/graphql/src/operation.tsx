@@ -51,7 +51,7 @@ export function OperationProvider({ kind, name, children }: OperationProviderPro
   const base = useMemo(() => {
     const field = schema.getRootType(kind)?.getFields()[name];
     if (!field)
-      throw new Error(`[Fumadocs GraphQL] Operation not found in schema: ${kind} ${name}`);
+      throw new Error(`[Kumodocs GraphQL] Operation not found in schema: ${kind} ${name}`);
 
     let examples = custom;
     if (!examples?.length) {

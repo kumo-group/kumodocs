@@ -54,7 +54,7 @@ const framework: Framework = {
 };
 
 /**
- * Fumadocs adapter for Tanstack Router/Start
+ * Kumodocs adapter for Tanstack Router/Start
  */
 export function TanstackProvider({
   children,

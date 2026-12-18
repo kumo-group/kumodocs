@@ -17,7 +17,7 @@ export interface MacroOptions {
  */
 export type MacroPluginOption = MacroOptions | false;
 
-export const MacroModuleId = 'fumadocs-mdx/macro';
+export const MacroModuleId = 'kumodocs-mdx/macro';
 
 export interface ResolvedMacroOptions {
   include: string[];

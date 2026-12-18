@@ -5,7 +5,7 @@ description: The OpenAPI server instance.
 
 ## OpenAPI Server
 
-The main config for Fumadocs OpenAPI.
+The main config for Kumodocs OpenAPI.
 
 > It should not be referenced in browser environments.
 
@@ -26,7 +26,7 @@ Do not pass untrusted schemas to `input`, their `$ref`s can read local files and
 </Callout>
 
 ```ts tab="Basic"
-import { createOpenAPI } from 'fumadocs-openapi/server';
+import { createOpenAPI } from 'kumodocs-openapi/server';
 
 export const openapi = createOpenAPI({
   input: ['./unkey.json'],
@@ -34,7 +34,7 @@ export const openapi = createOpenAPI({
 ```
 
 ```ts tab="Functions"
-import { createOpenAPI } from 'fumadocs-openapi/server';
+import { createOpenAPI } from 'kumodocs-openapi/server';
 
 export const openapi = createOpenAPI({
   input: {
@@ -52,7 +52,7 @@ export const openapi = createOpenAPI({
 Pages receive the whole document in their props, so every page load, navigation and prefetch sends it again. For large documents, leave it out:
 
 ```ts title="lib/openapi.ts"
-import { createOpenAPI } from 'fumadocs-openapi/server';
+import { createOpenAPI } from 'kumodocs-openapi/server';
 
 export const openapi = createOpenAPI({
   // IDs end up in URLs, keep them URL-safe
@@ -72,7 +72,7 @@ Pass `loadDocument` to load each document once per browser session. It also runs
 ```tsx title="components/api-page.tsx"
 'use client';
 import { preload } from 'react-dom';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 
 export const OpenAPIPage = createOpenAPIPage({
   async loadDocument(id) {
@@ -94,7 +94,7 @@ export const OpenAPIPage = createOpenAPIPage({
 ```tsx title="components/api-page.tsx"
 'use client';
 import { preload } from 'react-dom';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 
 export const OpenAPIPage = createOpenAPIPage({
   async loadDocument(id) {
@@ -195,7 +195,7 @@ TanStack Start route loaders run on both the server and the browser, so your doc
 
 ```tsx title="src/routes/docs/$.tsx"
 import { createServerFn } from '@tanstack/react-start';
-import type { Document } from 'fumadocs-openapi';
+import type { Document } from 'kumodocs-openapi';
 import { openapi } from '@/lib/openapi';
 
 // documents the browser has loaded
@@ -218,7 +218,7 @@ export const Route = createFileRoute('/docs/$')({
 });
 
 function Page() {
-  const page = useFumadocsLoader(Route.useLoaderData());
+  const page = useKumodocsLoader(Route.useLoaderData());
   // the document of the first page too
   if (page.type === 'openapi' && typeof window !== 'undefined')
     documents.set(page.props.document, page.props.payload.bundled!);
@@ -231,7 +231,7 @@ function Page() {
 <show when={props.framework !== 'tanstack-start'}>
 
 - `loadDocument` works with generated MDX files too.
-- For the [UI installed by Fumadocs CLI](/docs/integrations/openapi/api-page#full-ui), pass `loadDocument` to `createOpenAPIRenderer()`.
+- For the [UI installed by Kumodocs CLI](/docs/integrations/openapi/api-page#full-ui), pass `loadDocument` to `createOpenAPIRenderer()`.
 - Browsers keep each document until a reload. With `disableCache`, leave `includeDocument` on.
 
 </show>
@@ -342,7 +342,7 @@ The route runs on demand, so your project needs an [adapter](https://docs.astro.
 Then set its URL in `createOpenAPI()`:
 
 ```ts title="lib/openapi.ts"
-import { createOpenAPI } from 'fumadocs-openapi/server';
+import { createOpenAPI } from 'kumodocs-openapi/server';
 
 export const openapi = createOpenAPI({
   proxyUrl: '/api/proxy', // [!code ++]

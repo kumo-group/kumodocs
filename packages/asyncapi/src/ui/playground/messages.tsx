@@ -2,8 +2,8 @@
 import { memo, type ReactNode, useState } from 'react';
 import { ArrowDownLeft, ArrowUpRight, Radio, SendHorizontal, Trash2 } from 'lucide-react';
 import { useTranslations } from '@fuma-translate/react';
-import { type JsonSchema, matches } from '@fumadocs/json-schema';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { type JsonSchema, matches } from '@kumodocs/json-schema';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
 import {
   Select,
   SelectContent,

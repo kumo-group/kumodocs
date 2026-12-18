@@ -1,4 +1,4 @@
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   docs: {
@@ -9,7 +9,7 @@ export const docs = defineDocs({
 });
 
 // Config evaluation must not execute consumers of the macro result.
-export const source = docs.toFumadocsSource();
+export const source = docs.toKumodocsSource();
 
 const _unused = () => {
   throw new Error('must not run during config evaluation');

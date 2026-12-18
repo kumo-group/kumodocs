@@ -3,11 +3,11 @@ title: Page Slugs & Page Tree
 description: Customize generated page slugs and page tree.
 ---
 
-> This guide only applies for content sources that uses `loader()` API, such as **Fumadocs MDX**.
+> This guide only applies for content sources that uses `loader()` API, such as **Kumodocs MDX**.
 
 ## Overview
 
-Fumadocs generates **page slugs** and **page tree** (sidebar items) from your content directory using [`loader()`](/docs/headless/source-api),
+Kumodocs generates **page slugs** and **page tree** (sidebar items) from your content directory using [`loader()`](/docs/headless/source-api),
 the routing functionality will be handled by your React framework.
 
 You can define folders and pages similar to file-system based routing.
@@ -35,7 +35,7 @@ icon: House
 ## Learn More
 ```
 
-Fumadocs detects from the following properties to construct page trees.
+Kumodocs detects from the following properties to construct page trees.
 
 | name          | description                                                              |
 | ------------- | ------------------------------------------------------------------------ |
@@ -45,9 +45,9 @@ Fumadocs detects from the following properties to construct page trees.
 
 <Callout title='Good to Know'>
 
-Page information is supplied by the content source such as **Fumadocs MDX**.
+Page information is supplied by the content source such as **Kumodocs MDX**.
 
-On Fumadocs MDX, you can specify a [`schema`](/docs/mdx/collections#schema) option to customize frontmatter schema.
+On Kumodocs MDX, you can specify a [`schema`](/docs/mdx/collections#schema) option to customize frontmatter schema.
 
 </Callout>
 
@@ -101,9 +101,9 @@ For example, when you are opening root folder `framework`, the other folders (e.
   </Folder>
 </Files>
 
-<Callout title='Fumadocs UI'>
+<Callout title='Kumodocs UI'>
 
-Fumadocs UI renders root folders as [Layout Tabs](/docs/ui/layouts/docs#layout-tabs), which allows users to switch between them.
+Kumodocs UI renders root folders as [Layout Tabs](/docs/ui/layouts/docs#layout-tabs), which allows users to switch between them.
 
 </Callout>
 
@@ -148,9 +148,9 @@ Switching to another root folder of the same type maps a page to its **structura
 | `v1/guide.mdx`        | `v2/guide.mdx`                                      |
 | `v1/python/guide.mdx` | `v2/python/guide.mdx`, nested root folders are kept |
 
-<Callout title='Fumadocs UI'>
+<Callout title='Kumodocs UI'>
 
-Fumadocs UI renders a [dropdown](/docs/ui/layouts/docs#tabs-groups) for each root folder on the current page's path to switch between root folders of its type, see [Versioning](/docs/navigation#versioning) for a complete example.
+Kumodocs UI renders a [dropdown](/docs/ui/layouts/docs#tabs-groups) for each root folder on the current page's path to switch between root folders of its type, see [Versioning](/docs/navigation#versioning) for a complete example.
 
 </Callout>
 
@@ -229,7 +229,7 @@ Folder items are sorted alphabetically by default, you can add or control the or
 The same page URL must not appear more than once in the entire page tree.
 Duplicated page items are not allowed for the same reason.
 
-This is intentional, such that Fumadocs can locate the active tree item purely based on current pathname.
+This is intentional, such that Kumodocs can locate the active tree item purely based on current pathname.
 
 </Callout>
 
@@ -254,9 +254,9 @@ By default, it is the `index` file under each folder. You can specify the index 
 
 ## Icons
 
-`icon` takes an icon name or a React element. Fumadocs doesn't include an icon library: to render icon names, add an [`icon` handler](/docs/headless/source-api#icons) or [`lucideIconsPlugin()`](/docs/headless/source-api/plugins) to `loader()`.
+`icon` takes an icon name or a React element. Kumodocs doesn't include an icon library: to render icon names, add an [`icon` handler](/docs/headless/source-api#icons) or [`lucideIconsPlugin()`](/docs/headless/source-api/plugins) to `loader()`.
 
-On Fumadocs MDX, [frontmatter in code](/docs/mdx#customize-frontmatter) and meta files in code can set an element directly:
+On Kumodocs MDX, [frontmatter in code](/docs/mdx#customize-frontmatter) and meta files in code can set an element directly:
 
 ```mdx tab="page.mdx"
 ---
@@ -279,7 +279,7 @@ export default { title: 'Guide', icon: <BookIcon /> };
 You can define different style for i18n routing.
 
 ```ts title="lib/i18n.ts"
-import type { I18nConfig } from 'fumadocs-core/i18n';
+import type { I18nConfig } from 'kumodocs-core/i18n';
 
 export const i18n: I18nConfig = {
   // default
@@ -378,9 +378,9 @@ A `[name]` folder stays a normal folder when nothing lists its values.
 
 A page can list `staticParams` in its frontmatter, which replace the list of its folder. This page is only generated for `waku`:
 
-```mdx title="[framework]/fumadocs-mdx.mdx"
+```mdx title="[framework]/kumodocs-mdx.mdx"
 ---
-title: Fumadocs MDX
+title: Kumodocs MDX
 staticParams:
   - framework: waku
 ---

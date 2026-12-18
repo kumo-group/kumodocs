@@ -1,6 +1,6 @@
 'use client';
 import { useTranslations } from '@fuma-translate/react';
-import { dereference, type JsonSchema } from '@fumadocs/json-schema';
+import { dereference, type JsonSchema } from '@kumodocs/json-schema';
 import { CopyTypeScript } from 'shared-api/components/copy-typescript';
 import {
   AccordionContent,

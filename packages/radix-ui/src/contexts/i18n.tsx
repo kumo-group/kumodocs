@@ -1,7 +1,7 @@
 'use client';
 import { createContext, type ReactNode, use, useMemo, useRef } from 'react';
-import { usePathname, useRouter } from 'fumadocs-core/framework';
-import type { I18nConfig } from 'fumadocs-core/i18n';
+import { usePathname, useRouter } from 'kumodocs-core/framework';
+import type { I18nConfig } from 'kumodocs-core/i18n';
 import { TranslationProvider } from '@fuma-translate/react';
 
 interface LocaleItem {

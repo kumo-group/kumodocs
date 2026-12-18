@@ -9,7 +9,7 @@ preview: dynamicCodeBlock
 ### Client Component
 
 ```tsx
-import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
+import { DynamicCodeBlock } from 'kumodocs-ui/components/dynamic-codeblock';
 
 export function MyComp() {
   const code = `console.log("Hello World")`;
@@ -34,7 +34,7 @@ If your site uses a strict Content Security Policy, allow `'wasm-unsafe-eval'` i
 `options` takes the [options of the highlighter](/docs/headless/utils/shiki#options), read on the first render:
 
 ```tsx
-import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
+import { DynamicCodeBlock } from 'kumodocs-ui/components/dynamic-codeblock';
 
 <DynamicCodeBlock
   lang="ts"
@@ -56,7 +56,7 @@ import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
 For a server component equivalent, use the RSC version. It takes [highlighter options](/docs/headless/utils/shiki#options) like `themes`, or a `highlighter` of your own:
 
 ```tsx
-import { ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
+import { ServerCodeBlock } from 'kumodocs-ui/components/codeblock.rsc';
 
 <ServerCodeBlock
   lang="ts"

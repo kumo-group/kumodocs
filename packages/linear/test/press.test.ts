@@ -1,5 +1,5 @@
-import type { ApiRoute, PluginContext } from 'fumadocs-core/framework/plugin';
-import { dynamicLoader } from 'fumadocs-core/source/dynamic';
+import type { ApiRoute, PluginContext } from 'kumodocs-core/framework/plugin';
+import { dynamicLoader } from 'kumodocs-core/source/dynamic';
 import type { ReactNode } from 'react';
 import { renderToReadableStream } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -44,7 +44,7 @@ function requestFile(GET: (request: Request) => Response | Promise<Response>, pa
 }
 
 function signingCalls(site: ReturnType<typeof createSite>) {
-  return site.rawRequest.mock.calls.filter(([query]) => query.includes('FumadocsDocument('));
+  return site.rawRequest.mock.calls.filter(([query]) => query.includes('KumodocsDocument('));
 }
 
 async function renderHtml(node: ReactNode): Promise<string> {

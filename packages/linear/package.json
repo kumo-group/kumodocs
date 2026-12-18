@@ -1,16 +1,16 @@
 {
-  "name": "@fumadocs/linear",
+  "name": "@kumodocs/linear",
   "version": "0.1.1",
-  "description": "The official Linear integration for Fumadocs",
+  "description": "The official Linear integration for Kumodocs",
   "keywords": [
     "Docs",
-    "Fumadocs",
+    "Kumodocs",
     "Linear"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "dist"
   ],
@@ -50,8 +50,8 @@
     "@types/node": "26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "fumadocs-core": "workspace:*",
-    "fumadocs-ui": "workspace:*",
+    "kumodocs-core": "workspace:*",
+    "kumodocs-ui": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tsconfig": "workspace:*",
@@ -63,8 +63,8 @@
   "peerDependencies": {
     "@linear/sdk": ">=104.0.0",
     "@types/react": "*",
-    "fumadocs-core": "^16.19.10 || ^17.0.0",
-    "fumadocs-ui": "^16.19.10 || ^17.0.0",
+    "kumodocs-core": "^16.19.10 || ^17.0.0",
+    "kumodocs-ui": "^16.19.10 || ^17.0.0",
     "react": "^19.2.0",
     "unified": "*"
   },

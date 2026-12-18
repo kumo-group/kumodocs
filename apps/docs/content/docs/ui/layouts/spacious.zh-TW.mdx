@@ -10,17 +10,17 @@ import { spacious } from './layouts.story';
 <spacious.WithControl />
 
 <Callout title="Radix UI 版本不支援">
-  Fumadocs UI 的 [Radix UI 版本](/docs/ui/component-library)不提供 Spacious 版面配置。
+  Kumodocs UI 的 [Radix UI 版本](/docs/ui/component-library)不提供 Spacious 版面配置。
 </Callout>
 
 <Customization />
 
 ## 使用方式 [#usage]
 
-透過 `fumadocs-ui/layouts/spacious` 啟用 Spacious 版面配置。
+透過 `kumodocs-ui/layouts/spacious` 啟用 Spacious 版面配置。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious'; // [!code highlight]
+import { DocsLayout } from 'kumodocs-ui/layouts/spacious'; // [!code highlight]
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -37,8 +37,8 @@ export default function Layout({ children }: { children: ReactNode }) {
 請記得一併更新頁面中的匯入：
 
 ```tsx title="page.tsx"
-import { ... } from 'fumadocs-ui/layouts/docs/page'; // [!code --]
-import { ... } from 'fumadocs-ui/layouts/spacious/page'; // [!code ++]
+import { ... } from 'kumodocs-ui/layouts/docs/page'; // [!code --]
+import { ... } from 'kumodocs-ui/layouts/spacious/page'; // [!code ++]
 ```
 
 ### 樣式 [#styles]
@@ -48,9 +48,9 @@ import { ... } from 'fumadocs-ui/layouts/spacious/page'; // [!code ++]
 ```css title="Tailwind CSS"
 @import 'tailwindcss';
 /* [!code ++] */
-@import 'fumadocs-ui/css/generated/spacious.css';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/generated/spacious.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 ```
 
 <Callout title="注意事項">
@@ -70,7 +70,7 @@ import { ... } from 'fumadocs-ui/layouts/spacious/page'; // [!code ++]
 使用 `tabs` prop 設定[版面配置頁籤](/docs/ui/layouts/docs#layout-tabs)，新增方式請參閱連結的文件。頁籤會以下拉選單的形式顯示在側邊欄頂端。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
+import { DocsLayout } from 'kumodocs-ui/layouts/spacious';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -100,7 +100,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ```tsx title="layout.tsx"
 'use client';
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
+import { DocsLayout } from 'kumodocs-ui/layouts/spacious';
 import { useState } from 'react';
 
 export function Layout({ children }) {
@@ -133,7 +133,7 @@ export function Layout({ children }) {
 | `actions` | 頁面右上角的操作項目，例如語言切換器與選項選單。                         |
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
+import { DocsLayout } from 'kumodocs-ui/layouts/spacious';
 
 <DocsLayout
   slots={{

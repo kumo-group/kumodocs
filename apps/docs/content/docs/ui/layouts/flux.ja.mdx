@@ -13,10 +13,10 @@ import { flux } from './layouts.story';
 
 ## 使い方 [#usage]
 
-`fumadocs-ui/layouts/flux` を使用して Flux レイアウトを有効にします。
+`kumodocs-ui/layouts/flux` を使用して Flux レイアウトを有効にします。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/flux'; // [!code highlight]
+import { DocsLayout } from 'kumodocs-ui/layouts/flux'; // [!code highlight]
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -33,14 +33,14 @@ export default function Layout({ children }: { children: ReactNode }) {
 ページ側の import も忘れずに更新してください:
 
 ```tsx title="page.tsx"
-import { ... } from 'fumadocs-ui/layouts/docs/page'; // [!code --]
-import { ... } from 'fumadocs-ui/layouts/flux/page'; // [!code ++]
+import { ... } from 'kumodocs-ui/layouts/docs/page'; // [!code --]
+import { ... } from 'kumodocs-ui/layouts/flux/page'; // [!code ++]
 ```
 
 <Callout title="注意事項">
   * [静的/ローカル検索](/docs/search/orama#static)と組み合わせて使うのがおすすめです。ドキュメント検索を使うほうが効率よくナビゲーションできます。
   * ユーザー体験よりも主観的な見た目の美しさを優先しています。
-  * 独自の設計方針に基づいているため、カスタマイズしたい場合は Fumadocs CLI を使用してください。
+  * 独自の設計方針に基づいているため、カスタマイズしたい場合は Kumodocs CLI を使用してください。
 </Callout>
 
 ## 設定 [#configurations]

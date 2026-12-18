@@ -5,11 +5,11 @@ import { createUIRegistry } from '../../shared/registry.ts';
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
 
 export const registry = createUIRegistry({
-  name: 'fumadocs/base-ui',
+  name: 'kumodocs/base-ui',
   dir,
   dependencies: {
-    'fumadocs-core': null,
-    'fumadocs-ui': null,
+    'kumodocs-core': null,
+    'kumodocs-ui': null,
     react: null,
   },
   components: {

@@ -14,9 +14,9 @@ description: 画面上部に表示されるナビゲーションコンポーネ�
 ```ts twoslash
 declare const tree: any;
 // ---cut---
-import { useBreadcrumb } from 'fumadocs-core/breadcrumb';
+import { useBreadcrumb } from 'kumodocs-core/breadcrumb';
 // または、お使いの React フレームワークが提供するフック
-import { usePathname } from 'fumadocs-core/framework';
+import { usePathname } from 'kumodocs-core/framework';
 
 const pathname = usePathname();
 const items = useBreadcrumb(pathname, tree);
@@ -25,16 +25,16 @@ const items = useBreadcrumb(pathname, tree);
 
 ### 例 [#example]
 
-スタイルを適用した例です。Fumadocs の `usePathname()` と `Link` は、各フレームワークの[フレームワークプロバイダー](/docs/headless#installation)を使用することで、どのフレームワークでも動作します。
+スタイルを適用した例です。Kumodocs の `usePathname()` と `Link` は、各フレームワークの[フレームワークプロバイダー](/docs/headless#installation)を使用することで、どのフレームワークでも動作します。
 
 ```tsx
 'use client';
-import { usePathname } from 'fumadocs-core/framework';
-import { useBreadcrumb } from 'fumadocs-core/breadcrumb';
-import type { PageTree } from 'fumadocs-core/page-tree';
+import { usePathname } from 'kumodocs-core/framework';
+import { useBreadcrumb } from 'kumodocs-core/breadcrumb';
+import type { PageTree } from 'kumodocs-core/page-tree';
 import { Fragment } from 'react';
 import { ChevronRight } from 'lucide-react';
-import Link from 'fumadocs-core/link';
+import Link from 'kumodocs-core/link';
 
 export function Breadcrumb({ tree }: { tree: PageTree.Root }) {
   const pathname = usePathname();

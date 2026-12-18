@@ -1,12 +1,12 @@
 'use client';
-import type * as PageTree from 'fumadocs-core/page-tree';
+import type * as PageTree from 'kumodocs-core/page-tree';
 import { type ComponentProps, createContext, type ReactNode, use, useMemo, useState } from 'react';
 import { cn } from '@/lib/cn';
-import { TreeContextProvider, useTreeContext } from 'fumadocs-ui/contexts/tree';
-import Link from 'fumadocs-core/link';
-import { useSearchContext } from 'fumadocs-ui/contexts/search';
+import { TreeContextProvider, useTreeContext } from 'kumodocs-ui/contexts/tree';
+import Link from 'kumodocs-core/link';
+import { useSearchContext } from 'kumodocs-ui/contexts/search';
 import { cva } from 'class-variance-authority';
-import { usePathname } from 'fumadocs-core/framework';
+import { usePathname } from 'kumodocs-core/framework';
 
 interface SidebarContext {
   open: boolean;

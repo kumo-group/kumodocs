@@ -30,9 +30,9 @@ export const registry: Registry = {
     'utils/cn.ts': { alias: '../../ui/src/utils/cn' },
   },
   dependencies: {
-    'fumadocs-core': null,
-    'fumadocs-ui': null,
-    '@fumadocs/json-schema': null,
+    'kumodocs-core': null,
+    'kumodocs-ui': null,
+    '@kumodocs/json-schema': null,
     '@fumari/stf': null,
     react: null,
   },

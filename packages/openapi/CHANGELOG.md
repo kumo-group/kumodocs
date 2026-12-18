@@ -1,4 +1,4 @@
-## fumadocs-openapi@13.0.0
+## kumodocs-openapi@13.0.0
 
 ### Removed deprecated APIs
 
@@ -11,29 +11,29 @@
 - Code is highlighted with [Highlights](https://diffs.com/highlights) instead of Shiki, which is no longer installed.
 - `rehypeCode` keeps its options, including `theme`, `themes`, `defaultColor`, `fallbackLanguage`, `langAlias`, and Shiki `transformers`.
 - Removed `lazy` and `engine` from `rehypeCode`, along with Shiki TextMate themes and grammars (`langs` now takes custom Highlights `Language` objects): use Shiki through `createShikiHighlighter()` to keep TextMate themes or grammars.
-- `createShikiHighlighter()` from `fumadocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
+- `createShikiHighlighter()` from `kumodocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
 - Removed `getHighlighter()`, `createShikiFactory()`, `highlight/shiki/full`, `highlight/shiki/react` and `highlight/client`: use `createHighlights()`, or Shiki's `createHighlighter()` with `createShikiHighlighter()`.
 - `createHighlights()` loads only the languages in use, also in the browser: call `loadLanguage()` before `codeToHast()`.
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
 - `highlight()`, `highlightHast()` and `ServerCodeBlock` accept `HighlightsOptions` directly or a `highlighter` instance, removing Shiki-only options like `engine`.
 - Refactored `DynamicCodeBlock` of `dynamic-codeblock.core` to take a `highlighter` and `components`.
-- `fumadocs-python` highlights with Highlights by default and requires `fumadocs-core` 17.
-- `@fumadocs/local-html` and `fumadocs-twoslash` no longer need `shiki`.
+- `kumodocs-python` highlights with Highlights by default and requires `kumodocs-core` 17.
+- `@kumodocs/local-html` and `kumodocs-twoslash` no longer need `shiki`.
 
-## fumadocs-openapi@12.6.14
+## kumodocs-openapi@12.6.14
 
 ### Description under the title on API pages
 
 - The description of an operation follows its title, before the endpoint bar. It applies to pages that group several operations too.
 - Fixed the missing space between an operation title and the endpoint bar on grouped OpenAPI pages.
 
-## fumadocs-openapi@12.6.13
+## kumodocs-openapi@12.6.13
 
 ### Consistent generated page paths on Windows
 
 - Grouped OpenAPI pages use the same relative paths on Windows and Unix.
 
-## fumadocs-openapi@12.6.12
+## kumodocs-openapi@12.6.12
 
 ### Smaller API pages
 
@@ -42,9 +42,9 @@
 ### Bundled icons
 
 - The UI packages and integrations ship the Lucide icons they use, so `lucide-react` is no longer a dependency. Add it to your app if you import it.
-- A `<LucideProvider>` in the app no longer changes the icons of Fumadocs.
+- A `<LucideProvider>` in the app no longer changes the icons of Kumodocs.
 
-## fumadocs-openapi@12.6.11
+## kumodocs-openapi@12.6.11
 
 ### Join `spaceDelimited` and `pipeDelimited` query parameters by default
 
@@ -66,7 +66,7 @@ A query parameter with `style: spaceDelimited` or `pipeDelimited` and no `explod
 
 - Code examples and the playground send the same NDJSON body, one compact record per line.
 
-## fumadocs-openapi@12.6.10
+## kumodocs-openapi@12.6.10
 
 ### List parameters described with `content`
 
@@ -101,19 +101,19 @@ Generating a page per operation with the default names no longer throws for a pa
 - `SchemaData` of primitives keeps their JSON Schema type in `primitive`.
 - Type labels of the Schema UI have a `data-type` attribute, like `string` or `object`, for styling them by type.
 
-## fumadocs-openapi@12.6.9
+## kumodocs-openapi@12.6.9
 
 ### Don't send a JSON body that doesn't parse
 
 - When the playground's JSON editor holds invalid JSON, Send (and Cmd/Ctrl+Enter) stops and shows the parse error, instead of sending the last valid body, which is often the example.
 
-## fumadocs-openapi@12.6.8
+## kumodocs-openapi@12.6.8
 
 ### Playgrounds with blocked storage
 
 - The playground and its server selector work where `localStorage` and `sessionStorage` are blocked, like with site data blocked, instead of throwing.
 
-## fumadocs-openapi@12.6.7
+## kumodocs-openapi@12.6.7
 
 ### Fix playground crash on free-form JSON request bodies
 
@@ -136,7 +136,7 @@ Generating a page per operation with the default names no longer throws for a pa
 - Opening a sidebar tab menu in the Spacious layout no longer shifts its trigger content.
 - The "Show Property" row of playground and story fields no longer draws an extra bottom border.
 
-## fumadocs-openapi@12.6.6
+## kumodocs-openapi@12.6.6
 
 ### Support the HTTP QUERY method
 
@@ -147,14 +147,14 @@ Generating a page per operation with the default names no longer throws for a pa
 - Example request bodies leave out read-only properties for every method.
 - The playground centers its empty parameters message, and response descriptions replace "No example available.".
 
-## fumadocs-openapi@12.6.5
+## kumodocs-openapi@12.6.5
 
 ### Long paths and strings in API pages
 
 - A long field path in the playground truncates its middle crumbs and keeps Unset and Remove in reach, instead of widening the form under the request panel.
 - Long unbroken strings in descriptions wrap inside property cards, security scheme cards, playground panels and field info popovers.
 
-## fumadocs-openapi@12.6.4
+## kumodocs-openapi@12.6.4
 
 ### Cookie parameters
 
@@ -183,9 +183,9 @@ Generating a page per operation with the default names no longer throws for a pa
 ### Ruby code usages
 
 - Operation pages and the playground show a Ruby code usage, with `Net::HTTP` from the standard library. Every body media type is supported, multipart bodies are sent with `set_form`.
-- `fumadocs-openapi/requests/generators/ruby` exports the generator.
+- `kumodocs-openapi/requests/generators/ruby` exports the generator.
 
-## fumadocs-openapi@12.6.3
+## kumodocs-openapi@12.6.3
 
 ### Credentials in the playground
 
@@ -199,13 +199,13 @@ Generating a page per operation with the default names no longer throws for a pa
 - Boolean fields use a select, like enums.
 - The connection URL is one line as tall as a field row, and the message composer shows only while connected.
 
-## fumadocs-openapi@12.6.2
+## kumodocs-openapi@12.6.2
 
 ### Keep OAuth answers out of the page address
 
 - `createOAuthHandler()` hands the authorization code or token to the playground through `sessionStorage`, so scripts on the docs page no longer see it in the address.
 
-## fumadocs-openapi@12.6.1
+## kumodocs-openapi@12.6.1
 
 ### OAuth redirect on static sites
 
@@ -215,11 +215,11 @@ Generating a page per operation with the default names no longer throws for a pa
 
 - When the OAuth provider refuses a flow (e.g. `access_denied`), the playground shows its error instead of returning silently.
 
-## fumadocs-openapi@12.6.0
+## kumodocs-openapi@12.6.0
 
 ### Framework plugins
 
-- Added `fumadocs-core/framework/plugin`: the plugin API for integrations to add routes and page content to frameworks.
+- Added `kumodocs-core/framework/plugin`: the plugin API for integrations to add routes and page content to frameworks.
 - Integrations export their plugin as the default export of `/press`: `openapiPlugin()`, `asyncapiPlugin()`, `graphqlPlugin()`, `notionPlugin()`, `obsidianPlugin()` and `sanityPlugin()`.
 - The pages of `staticSource()` and `dynamicSource()` of OpenAPI, AsyncAPI and GraphQL have `full: true` in their page data, like generated files.
 
@@ -227,13 +227,13 @@ Generating a page per operation with the default names no longer throws for a pa
 
 - Deprecated `openapiPlugin()`, `asyncapiPlugin()` and `graphqlPlugin()` of `/server`: use `loaderPlugin()` of `createOpenAPI()`, `createAsyncAPI()` and `createGraphQL()` instead.
 
-## fumadocs-openapi@12.5.8
+## kumodocs-openapi@12.5.8
 
 ### Unions of `const` members and `string` suggest their values
 
 - In the playground, a `oneOf`/`anyOf` of `const` strings and `string` is one input that suggests the `const` members, labelled by their `title` and filtered as you type, while it still takes any string, instead of a switch between members.
 
-## fumadocs-openapi@12.5.7
+## kumodocs-openapi@12.5.7
 
 ### Fix OAuth handler redirects that other subdomains could control
 
@@ -241,7 +241,7 @@ Generating a page per operation with the default names no longer throws for a pa
 
 It loads its script from the same route, Content Security Policies need to allow `'self'` scripts there (without `'strict-dynamic'`), or leave the route out.
 
-## fumadocs-openapi@12.5.6
+## kumodocs-openapi@12.5.6
 
 ### Unions of `const` members render as a labelled select
 
@@ -265,7 +265,7 @@ The selects that switch the code language, the example request, the response sta
 - Without `allowedOrigins`, the proxy imports undici, which replaced the dispatcher of the built-in `fetch()`. Afterwards, `fetch()` rejected requests setting `content-length`, and ignored configured dispatchers like `NODE_USE_ENV_PROXY`. The dispatcher is now restored.
 - The proxy no longer forwards `content-length`, `fetch()` sets it from the body.
 
-## fumadocs-openapi@12.5.5
+## kumodocs-openapi@12.5.5
 
 ### `Value` rows of auth providers accept `end`
 
@@ -283,30 +283,30 @@ When `renderParameterField` returns `undefined` for a parameter, the playground 
 
 Shiki stays the default, and isn't loaded when you highlight code with another highlighter.
 
-- `fumadocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `fumadocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `fumadocs-core/highlight/shiki`, `override()` creates one with other options.
-- `rehypeCodeFromHighlighter` from `fumadocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Fumadocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@fumadocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
-- `createServerCodeBlock()` and `createDynamicCodeBlock()` in Fumadocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
-- `toJsx()` from `fumadocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Fumadocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
+- `kumodocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `kumodocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `kumodocs-core/highlight/shiki`, `override()` creates one with other options.
+- `rehypeCodeFromHighlighter` from `kumodocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Kumodocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@kumodocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
+- `createServerCodeBlock()` and `createDynamicCodeBlock()` in Kumodocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
+- `toJsx()` from `kumodocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Kumodocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
 - Twoslash loads the languages of code blocks in popups before highlighting, an unknown language there no longer fails the code block.
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
 - Deprecated `shiki` and `shikiOptions` of the API pages and `shiki` of type tables, pass a `highlighter` instead.
-- Integrations require `fumadocs-core` 16.17.8, the API pages and shadcn also require `fumadocs-ui` 16.17.8.
+- Integrations require `kumodocs-core` 16.17.8, the API pages and shadcn also require `kumodocs-ui` 16.17.8.
 
-## fumadocs-openapi@12.5.4
+## kumodocs-openapi@12.5.4
 
 ### Load documents once
 
 - `includeDocument: false` of `createOpenAPI()` and `createAsyncAPI()` leaves documents out of page props, pages load each one once per browser session with `loadDocument` of `createOpenAPIPage()` and `createAsyncAPIPage()`.
 - Same for GraphQL schemas: `includeSchema: false` of `createGraphQL()` with `loadSchema` of `createGraphQLPage()`.
 
-## fumadocs-openapi@12.5.3
+## kumodocs-openapi@12.5.3
 
 ### Smaller bundles
 
-- `fumadocs-openapi/ui/base` and `createOpenAPIBaseRenderer()` no longer bundle the full Shiki bundle.
+- `kumodocs-openapi/ui/base` and `createOpenAPIBaseRenderer()` no longer bundle the full Shiki bundle.
 
-Fix [#3714](https://github.com/fuma-nama/fumadocs/issues/3714)
+Fix [#3714](https://github.com/fuma-cli/issues/3714)
 
 ### Code samples
 
@@ -328,16 +328,16 @@ Fix [#3714](https://github.com/fuma-nama/fumadocs/issues/3714)
 - Undeclared tags get pages too, untagged operations are listed in `unknown`.
 - Index cards of `generateFiles()` include pages in folders.
 
-Fix [#3719](https://github.com/fuma-nama/fumadocs/issues/3719)
+Fix [#3719](https://github.com/fuma-cli/issues/3719)
 
 ### Generated pages in every language
 
 - Virtual files accept a `locale`, `$` for every language, instead of parsing it from their path.
 - Pages from `staticSource()` and `dynamicSource()` of OpenAPI, AsyncAPI and GraphQL are shared with every language of `loader()`.
 
-Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
+Fix [#3720](https://github.com/fuma-cli/issues/3720)
 
-## fumadocs-openapi@12.5.2
+## kumodocs-openapi@12.5.2
 
 ### Generated files
 
@@ -353,7 +353,7 @@ Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
 - Edits of server variables no longer apply to the next selected server.
 - Boolean fields line up with the values of other fields.
 
-## fumadocs-openapi@12.5.1
+## kumodocs-openapi@12.5.1
 
 ### Faster API pages and search indexes
 
@@ -372,7 +372,7 @@ Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
 
 - `getSchema()` and page preloads throw for schema IDs not listed in `input`, instead of loading them as file paths or URLs.
 
-## fumadocs-openapi@12.5.0
+## kumodocs-openapi@12.5.0
 
 ### All security schemes in the API playground
 
@@ -384,11 +384,11 @@ Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
 - Playgrounds on a page share their auth values, `useAuthFields().mapValues()` reads them from the page.
 - The playground reopens after OAuth flows return in client-rendered sites.
 - Returning OAuth flows no longer switch the security requirement of other playgrounds.
-- Added translation keys to `@fumadocs/language`.
+- Added translation keys to `@kumodocs/language`.
 
-### Share `@fumari/stf` and `@fumadocs/json-schema` with installed UI
+### Share `@fumari/stf` and `@kumodocs/json-schema` with installed UI
 
-They are depended on with a caret range instead of an exact version, so UI installed with Fumadocs CLI can share one copy with the package.
+They are depended on with a caret range instead of an exact version, so UI installed with Kumodocs CLI can share one copy with the package.
 
 ### Redesign the example request and response
 
@@ -397,7 +397,7 @@ They are depended on with a caret range instead of an exact version, so UI insta
 - Webhook examples show their body and parameters in sections instead of accordions.
 - The playground shows its code usages under a Request header, in the language selected on the page.
 - The playground shows response descriptions in full, in the Response header.
-- Added translation keys to `@fumadocs/language`.
+- Added translation keys to `@kumodocs/language`.
 
 ### Fix inline code samples with a function `source`
 
@@ -409,11 +409,11 @@ The example column sat under the header of Notebook layouts, and could be taller
 
 ### Hide internal APIs
 
-- `generatePythonObject()` of `fumadocs-openapi/requests/generators/python`.
-- `InternalOpenAPIMeta` of `fumadocs-openapi/server`, and `_getWatchPaths()` of the OpenAPI server.
+- `generatePythonObject()` of `kumodocs-openapi/requests/generators/python`.
+- `InternalOpenAPIMeta` of `kumodocs-openapi/server`, and `_getWatchPaths()` of the OpenAPI server.
 - The `Awaitable` and `DistributiveOmit` types.
 - `subscribe()` of `usePlaygroundAuth()`, listen to the auth values in its `stf` instead.
-- Files under `fumadocs-openapi/css/` other than `preset.css`.
+- Files under `kumodocs-openapi/css/` other than `preset.css`.
 
 ### Optional `allowedOrigins` in `createProxy()`
 
@@ -430,21 +430,21 @@ The example column sat under the header of Notebook layouts, and could be taller
 
 Small prose in TOC items, type tables, API descriptions and AI chat scales its code and headings with the text.
 
-## fumadocs-openapi@12.4.2
+## kumodocs-openapi@12.4.2
 
 ### Playground focus
 
 - Focused fields highlight their own border, instead of a ring inside the column borders.
 
-## fumadocs-openapi@12.4.1
+## kumodocs-openapi@12.4.1
 
 ### Write `imports` of `generateFiles()` as import lines
 
 The `imports` option of `generateFiles()` no longer splits the generated imports into one character per line. Each entry is written as one `import { ... } from '...';` line.
 
-Fix [#3676](https://github.com/fuma-nama/fumadocs/issues/3676)
+Fix [#3676](https://github.com/fuma-cli/issues/3676)
 
-## fumadocs-openapi@12.4.0
+## kumodocs-openapi@12.4.0
 
 ### Fix images in descriptions, show the OAuth redirect URI
 
@@ -452,7 +452,7 @@ Fix [#3676](https://github.com/fuma-nama/fumadocs/issues/3676)
 - The OAuth panel of the playground shows the `redirect_uri` of the authorization code and implicit flows, with a button to copy it: the `oauthRedirectUrl` route when set, otherwise the current page.
 - The Authorize row of OAuth schemes in the playground is one button, filling the row.
 
-Fix [#3661](https://github.com/fuma-nama/fumadocs/issues/3661), [#3663](https://github.com/fuma-nama/fumadocs/issues/3663)
+Fix [#3661](https://github.com/fuma-cli/issues/3661), [#3663](https://github.com/fuma-cli/issues/3663)
 
 ### Auth providers in the API playground
 
@@ -462,7 +462,7 @@ Fix [#3661](https://github.com/fuma-nama/fumadocs/issues/3661), [#3663](https://
 - The username and password of HTTP Basic auth are remembered.
 - OpenID Connect schemes default to a `Bearer` token.
 
-Fix [#3671](https://github.com/fuma-nama/fumadocs/issues/3671)
+Fix [#3671](https://github.com/fuma-cli/issues/3671)
 
 ### Fix code samples and matrix parameters
 
@@ -471,9 +471,9 @@ Fix [#3671](https://github.com/fuma-nama/fumadocs/issues/3671)
 - Go, Java, C# and Rust samples compile for every HTTP method.
 - Serialize `style: matrix` arrays according to `explode`.
 
-Fix [#3673](https://github.com/fuma-nama/fumadocs/issues/3673)
+Fix [#3673](https://github.com/fuma-cli/issues/3673)
 
-## fumadocs-openapi@12.3.0
+## kumodocs-openapi@12.3.0
 
 ### Schema UI in cards
 
@@ -495,7 +495,7 @@ On API pages:
 - Runtime expressions in routes, like `{$request.body#/url}`, are highlighted as a whole.
 - TypeScript definitions are copied from a button in the top of the body and response cards.
 
-## fumadocs-openapi@12.2.0
+## kumodocs-openapi@12.2.0
 
 ### Redesigned API playground
 
@@ -508,20 +508,20 @@ The playground moves into a dialog, opened from **Try in Playground** on the end
 - The response shows beside the code usages with its status, duration, size and headers. Until a request is sent, the documented response examples are shown instead.
 - Send requests with <kbd>Cmd/Ctrl</kbd> + <kbd>Enter</kbd>.
 
-`components.CollapsiblePanel` of the playground options is removed, with the `DefaultCollapsiblePanel` and `CollapsiblePanelProps` exports of `fumadocs-openapi/ui/playground/client`.
+`components.CollapsiblePanel` of the playground options is removed, with the `DefaultCollapsiblePanel` and `CollapsiblePanelProps` exports of `kumodocs-openapi/ui/playground/client`.
 
 Extra props of `<PlaygroundClient />` like `className` now go to its endpoint bar instead of a form, so form props like `onSubmit` are no longer accepted.
 
 ### Headless API playground
 
-`usePlayground()` from `fumadocs-openapi/playground` holds the state of an API playground: its form, auth and the request it sends. The playground installed with Fumadocs CLI is built on it, so the installed code is only UI.
+`usePlayground()` from `kumodocs-openapi/playground` holds the state of an API playground: its form, auth and the request it sends. The playground installed with Kumodocs CLI is built on it, so the installed code is only UI.
 
 - Responses of `createBrowserFetcher()` carry `duration`, `mediaType`, `fileName` and `text()`.
 - Parameters of `useOperation()` are typed as `OperationParameter`, with the `name` and `in` required by OpenAPI. Parameters without a name are skipped.
 - `writeOnly` and `readOnly` of `<PlaygroundClient />` are deprecated, they default to the values for requests.
-- `FormValues` of `fumadocs-openapi/ui/playground/client` is deprecated.
+- `FormValues` of `kumodocs-openapi/ui/playground/client` is deprecated.
 
-## fumadocs-openapi@12.1.1
+## kumodocs-openapi@12.1.1
 
 ### Download response bodies from the playground
 
@@ -529,7 +529,7 @@ The result panel of the API playground has a **Download** button for non-empty r
 
 For the browser to read `Content-Disposition`, cross-origin APIs have to list it in `Access-Control-Expose-Headers`, or be requested through the proxy.
 
-Fix [#3625](https://github.com/fuma-nama/fumadocs/issues/3625)
+Fix [#3625](https://github.com/fuma-cli/issues/3625)
 
 ### Send OAuth client credentials as HTTP Basic by default
 
@@ -539,13 +539,13 @@ Token requests of the playground default to **Send as Basic Auth header**, which
 - The password flow no longer requires client credentials with either method.
 - Without a client secret, the `client_id` is sent in the body instead, as public clients do.
 
-Fix [#3629](https://github.com/fuma-nama/fumadocs/issues/3629)
+Fix [#3629](https://github.com/fuma-cli/issues/3629)
 
-## fumadocs-openapi@12.1.0
+## kumodocs-openapi@12.1.0
 
 ### Render security scheme descriptions as Markdown in the playground
 
-Fix [#3607](https://github.com/fuma-nama/fumadocs/issues/3607)
+Fix [#3607](https://github.com/fuma-cli/issues/3607)
 
 ### Render request bodies of unsupported media types read-only
 
@@ -555,7 +555,7 @@ A request body with a media type that has no adapter no longer throws. It is sho
 
 `isMediaTypeSupported()` is removed, use `resolveMediaAdapter()` instead.
 
-Fix [#3615](https://github.com/fuma-nama/fumadocs/issues/3615)
+Fix [#3615](https://github.com/fuma-cli/issues/3615)
 
 ### Add `createOAuthHandler()`
 
@@ -567,12 +567,12 @@ import { openapi } from '@/lib/openapi';
 export const GET = openapi.createOAuthHandler();
 ```
 
-Fix [#3611](https://github.com/fuma-nama/fumadocs/issues/3611)
+Fix [#3611](https://github.com/fuma-cli/issues/3611)
 
 ### Fix OAuth flows of the API playground
 
-- The client credentials flow can send the client credentials in an HTTP Basic `Authorization` header, like the password flow ([#3609](https://github.com/fuma-nama/fumadocs/issues/3609)).
-- Relative `authorizationUrl` and `tokenUrl` are resolved against the selected server, `requestOAuthToken()` requires a `serverUrl` for it ([#3610](https://github.com/fuma-nama/fumadocs/issues/3610)).
+- The client credentials flow can send the client credentials in an HTTP Basic `Authorization` header, like the password flow ([#3609](https://github.com/fuma-cli/issues/3609)).
+- Relative `authorizationUrl` and `tokenUrl` are resolved against the selected server, `requestOAuthToken()` requires a `serverUrl` for it ([#3610](https://github.com/fuma-cli/issues/3610)).
 - The `redirect_uri` leaves out the fragment and query of the page, a fragment is not allowed in redirect URIs.
 - Multiple scopes are space-delimited, they were sent as a single scope joined by `+`.
 - Query params of `authorizationUrl`, like `audience`, are kept.
@@ -585,22 +585,22 @@ An Example Object can omit `value`, like when it uses `externalValue`, which cra
 
 Examples with the OpenAPI 3.2 `dataValue` are rendered too.
 
-Fix [#3608](https://github.com/fuma-nama/fumadocs/issues/3608)
+Fix [#3608](https://github.com/fuma-cli/issues/3608)
 
-## fumadocs-openapi@12.0.4
+## kumodocs-openapi@12.0.4
 
 ### Name schema property link buttons for screen readers
 
 Give the icon-only property link button a translated label and announce when its link has been copied.
 Include Simplified and Traditional Chinese translations for both labels.
 
-## fumadocs-openapi@12.0.3
+## kumodocs-openapi@12.0.3
 
 ### Send uppercase HTTP methods from the playground
 
 The Fetch API only normalizes the case of some methods, so PATCH requests were sent as `patch`, which servers and edges like Vercel reject.
 
-## fumadocs-openapi@12.0.2
+## kumodocs-openapi@12.0.2
 
 ### Subscribe with `useSyncExternalStore`
 
@@ -608,40 +608,40 @@ The Fetch API only normalizes the case of some methods, so PATCH requests were s
 
 Use `useSyncExternalStore()` from React.
 
-## fumadocs-openapi@12.0.1
+## kumodocs-openapi@12.0.1
 
 ### Fix the installed API playground
 
-The playground installed by `npx @fumadocs/cli add openapi/playground` imported `useAuthFields`, `requestOAuthToken` and their types from `fumadocs-openapi/playground`, which did not export them. They are now exported.
+The playground installed by `npx @kumodocs/cli add openapi/playground` imported `useAuthFields`, `requestOAuthToken` and their types from `kumodocs-openapi/playground`, which did not export them. They are now exported.
 
-## fumadocs-openapi@12.0.0
+## kumodocs-openapi@12.0.0
 
-### Fumadocs OpenAPI v12
+### Kumodocs OpenAPI v12
 
 #### Headless API pages
 
 API pages are now built on a headless layer, use it to build your own UI:
 
-- `fumadocs-openapi`: `createOpenAPIRenderer()` with your own components, and the hooks of a page: `useOpenAPI()`, `useComponents()`, `useServer()` and `useRenderContext()`. `createOpenAPIBaseRenderer()` is the same with nothing built in: pass `shiki`, `codeUsages` and `generateTypeScriptDefinitions` yourself.
-- `fumadocs-openapi/operation`: `<OperationProvider />` and the hooks of an operation, like `useOperation()` and `useExampleRequests()`.
-- `fumadocs-openapi/playground`: `useAuthFields()` turns the security requirements of an operation into form fields, the ones the API playground renders and encodes into request data. `requestOAuthToken()` runs an OAuth flow of a security scheme.
-- the Schema UI, installed with `npx @fumadocs/cli add fumadocs/api-docs/schema`: its generation and navigation state (`generateSchemaUI()`, `useSchemaTabs()`) come with the copy.
+- `kumodocs-openapi`: `createOpenAPIRenderer()` with your own components, and the hooks of a page: `useOpenAPI()`, `useComponents()`, `useServer()` and `useRenderContext()`. `createOpenAPIBaseRenderer()` is the same with nothing built in: pass `shiki`, `codeUsages` and `generateTypeScriptDefinitions` yourself.
+- `kumodocs-openapi/operation`: `<OperationProvider />` and the hooks of an operation, like `useOperation()` and `useExampleRequests()`.
+- `kumodocs-openapi/playground`: `useAuthFields()` turns the security requirements of an operation into form fields, the ones the API playground renders and encodes into request data. `requestOAuthToken()` runs an OAuth flow of a security scheme.
+- the Schema UI, installed with `npx @kumodocs/cli add kumodocs/api-docs/schema`: its generation and navigation state (`generateSchemaUI()`, `useSchemaTabs()`) come with the copy.
 
 `useServer()` also resolves the URL of a request: `resolveUrl(pathname)` fills in the variables of the selected server, against the page origin.
 
-See [Headless](https://fumadocs.dev/docs/integrations/openapi/headless).
+See [Headless](https://dev.kumose.cc/docs/integrations/openapi/headless).
 
 #### Install the full UI
 
-The entire UI of API pages can be installed with Fumadocs CLI:
+The entire UI of API pages can be installed with Kumodocs CLI:
 
 ```npm
-npx @fumadocs/cli add fumadocs/openapi/page
+npx @kumodocs/cli add kumodocs/openapi/page
 ```
 
 It installs `<OpenAPIPage />` itself, import it from `@/components/openapi/page` in place of your `components/api-page.tsx`.
 
-To customise parts of it, install `fumadocs/openapi/operation` or `fumadocs/api-docs/schema`, and pass them to the new `components` options:
+To customise parts of it, install `kumodocs/openapi/operation` or `kumodocs/api-docs/schema`, and pass them to the new `components` options:
 
 ```tsx
 export const OpenAPIPage = createOpenAPIPage({
@@ -673,13 +673,13 @@ Pass components to the `components` option:
 
 - `playground.provider` is removed, the page provides the auth state of API playground.
 - `playground.render` and `generateTypeScriptDefinitions` no longer receive `ctx`, read the document from `useOpenAPI().doc`, or the `doc` passed to `generateTypeScriptDefinitions`.
-- `operation.APIExampleSelector` is removed, install `fumadocs/openapi/operation` and edit the selector in `usage-tabs.tsx`.
+- `operation.APIExampleSelector` is removed, install `kumodocs/openapi/operation` and edit the selector in `usage-tabs.tsx`.
 - `<PlaygroundClient />` reads the operation from `useOperation()`, its `route`, `method`, `operation` and `pathItem` props are gone: `playground.render` becomes `() => <PlaygroundClient writeOnly readOnly={false} />`.
 - The `ctx` of `content` render options is the render options of the page, what `useRenderContext()` returns: `shiki`, `content`, `playground`, `showResponseSchema` and `schemaUI`. `ctx.schema`, `ctx.SchemaUI` and `ctx._default_processMarkdown` are removed, read the document from `useOpenAPI().doc` and the components from `useComponents()`.
 
 #### Migrate hooks
 
-The hooks of `fumadocs-openapi/ui` are replaced by the headless ones:
+The hooks of `kumodocs-openapi/ui` are replaced by the headless ones:
 
 | v11                     | v12                                                                                                                    |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -695,15 +695,15 @@ The hooks of `fumadocs-openapi/ui` are replaced by the headless ones:
 + const data = useExampleRequest();
 ```
 
-Components installed from v11 with Fumadocs CLI (e.g. the API playground) use the old hooks, reinstall them.
+Components installed from v11 with Kumodocs CLI (e.g. the API playground) use the old hooks, reinstall them.
 
 #### Remove deprecated APIs
 
 | Removed                                                    | Use                                                 |
 | ---------------------------------------------------------- | --------------------------------------------------- |
-| `fumadocs-openapi/ui/create-client`                        | `createOpenAPIPage()` from `fumadocs-openapi/ui`    |
+| `kumodocs-openapi/ui/create-client`                        | `createOpenAPIPage()` from `kumodocs-openapi/ui`    |
 | `ApiPageProps`                                             | `OpenAPIPageProps`                                  |
-| `OperationItem` and `WebhookItem` of `fumadocs-openapi/ui` | import them from `fumadocs-openapi`                 |
+| `OperationItem` and `WebhookItem` of `kumodocs-openapi/ui` | import them from `kumodocs-openapi`                 |
 | `getAPIPageProps()` and `getClientAPIPageProps()`          | `getOpenAPIPageProps()`                             |
 | `defineI18nOpenAPI()`                                      | `i18n.translations().extend(openapiTranslations())` |
 | `APIPage` of MDX components                                | `OpenAPIPage`, generated files only render it       |
@@ -714,8 +714,8 @@ Everything that renders sits under `/ui`:
 
 | Was                                  | Now                                     |
 | ------------------------------------ | --------------------------------------- |
-| `fumadocs-openapi/playground/client` | `fumadocs-openapi/ui/playground/client` |
-| `fumadocs-openapi/scalar`            | `fumadocs-openapi/ui/scalar`            |
+| `kumodocs-openapi/playground/client` | `kumodocs-openapi/ui/playground/client` |
+| `kumodocs-openapi/scalar`            | `kumodocs-openapi/ui/scalar`            |
 
 `GenerateTypeScriptDefinitionsContext` now comes from the package entry, next to the runtime option it types.
 
@@ -747,30 +747,30 @@ The UI an API page renders through is now part of the installation, instead of b
 | `Accordion`, `Collapsible`, `Dialog`, `Popover`, `Spinner`, `SelectTabs`, playground inputs | `components/api/ui`                        |
 | anchor IDs of deep-linkable sections                                                        | `components/api/ui/auto-anchor`            |
 
-`Select` and `Input` follow the Shadcn UI API, so a project that already has them keeps its own. `@fumadocs/story` no longer ships a second copy of either.
+`Select` and `Input` follow the Shadcn UI API, so a project that already has them keeps its own. `@kumodocs/story` no longer ships a second copy of either.
 
 `labelVariants` moved to the installed `label` component, leaving the input a plain Shadcn-compatible primitive.
 
 The integrations share one implementation of these internally, instead of each keeping a copy: the selected server and its variables, the state of an async request, the coloured label of methods and kinds, and the plain-object check of both schema layers.
 
-The request pipeline of the playground stays in the package too, so an installed playground drives it instead of copying it: `encodeRequestData()`, `resolveMediaAdapter()`, `isMediaTypeSupported()` and the request data types come from `fumadocs-openapi/requests`, and `createBrowserFetcher()` with `usePlaygroundAuth()` from `fumadocs-openapi/playground`.
+The request pipeline of the playground stays in the package too, so an installed playground drives it instead of copying it: `encodeRequestData()`, `resolveMediaAdapter()`, `isMediaTypeSupported()` and the request data types come from `kumodocs-openapi/requests`, and `createBrowserFetcher()` with `usePlaygroundAuth()` from `kumodocs-openapi/playground`.
 
 ### JSON Schema toolkit
 
-#### `@fumadocs/json-schema`
+#### `@kumodocs/json-schema`
 
-The JSON Schema utilities of API pages are now their own package, with no Fumadocs dependencies:
+The JSON Schema utilities of API pages are now their own package, with no Kumodocs dependencies:
 
 ```ts
-import { dereference, matches, mergeAllOf, sample, stringify } from '@fumadocs/json-schema';
-import { bundle } from '@fumadocs/json-schema/bundle';
+import { dereference, matches, mergeAllOf, sample, stringify } from '@kumodocs/json-schema';
+import { bundle } from '@kumodocs/json-schema/bundle';
 ```
 
 `bundle()` is a separate entry because it reads files and URLs, everything else runs in the browser.
 
-`@fumadocs/json-schema/react` renders a schema into the data an API page draws: `generateSchemaUI()` with the `SchemaData` and `InfoTag` types. It was in the Schema UI before, where every install copied it. A labelled tag can be `prose`, for values like a Markdown deprecation reason.
+`@kumodocs/json-schema/react` renders a schema into the data an API page draws: `generateSchemaUI()` with the `SchemaData` and `InfoTag` types. It was in the Schema UI before, where every install copied it. A labelled tag can be `prose`, for values like a Markdown deprecation reason.
 
-They were `@fumadocs/api-docs/schema/*` before, and the API was cleaned up while moving:
+They were `@kumodocs/api-docs/schema/*` before, and the API was cleaned up while moving:
 
 | Before                                         | Now                                    |
 | ---------------------------------------------- | -------------------------------------- |
@@ -783,11 +783,11 @@ They were `@fumadocs/api-docs/schema/*` before, and the API was cleaned up while
 
 #### Trim code usages and TypeScript definitions
 
-`createOpenAPIBaseRenderer()` from `fumadocs-openapi` registers no code usage generators and no TypeScript definitions, so a page built on it bundles only what you pass:
+`createOpenAPIBaseRenderer()` from `kumodocs-openapi` registers no code usage generators and no TypeScript definitions, so a page built on it bundles only what you pass:
 
 ```tsx
-import { createCodeUsageGeneratorRegistry } from 'fumadocs-openapi/requests/generators';
-import { curl } from 'fumadocs-openapi/requests/generators/curl';
+import { createCodeUsageGeneratorRegistry } from 'kumodocs-openapi/requests/generators';
+import { curl } from 'kumodocs-openapi/requests/generators/curl';
 
 createOpenAPIBaseRenderer({
   shiki,
@@ -796,7 +796,7 @@ createOpenAPIBaseRenderer({
 });
 ```
 
-`createOpenAPIRenderer()` and `fumadocs-openapi/ui` register every language and TypeScript definitions for you.
+`createOpenAPIRenderer()` and `kumodocs-openapi/ui` register every language and TypeScript definitions for you.
 
 #### Remove `useStorageKey()`
 
@@ -809,27 +809,27 @@ localStorage.getItem(`${storageKeyPrefix}my-key`);
 
 `useAsyncAPI()` works the same way.
 
-#### `@fumadocs/api-docs` is no longer published
+#### `@kumodocs/api-docs` is no longer published
 
-It held the UI the integrations share, and that UI is now either bundled into them or installed with Fumadocs CLI, so nothing imports it by name any more. If you imported it directly:
+It held the UI the integrations share, and that UI is now either bundled into them or installed with Kumodocs CLI, so nothing imports it by name any more. If you imported it directly:
 
 | Before                                     | Now                                                  |
 | ------------------------------------------ | ---------------------------------------------------- |
-| `@fumadocs/api-docs/schema/*`              | `@fumadocs/json-schema`                              |
-| `@fumadocs/api-docs/components/schema*`    | `npx @fumadocs/cli add fumadocs/api-docs/schema`     |
-| `@fumadocs/api-docs/components/*` (the UI) | installed with the component that uses it            |
-| `@fumadocs/api-docs/i18n`                  | the integration's own `Translations` covers its keys |
-| `@fumadocs/api-docs/css/preset.css`        | already included by the integration's preset         |
+| `@kumodocs/api-docs/schema/*`              | `@kumodocs/json-schema`                              |
+| `@kumodocs/api-docs/components/schema*`    | `npx @kumodocs/cli add kumodocs/api-docs/schema`     |
+| `@kumodocs/api-docs/components/*` (the UI) | installed with the component that uses it            |
+| `@kumodocs/api-docs/i18n`                  | the integration's own `Translations` covers its keys |
+| `@kumodocs/api-docs/css/preset.css`        | already included by the integration's preset         |
 
-The CLI namespace is unchanged, `fumadocs/api-docs/schema` still installs the Schema UI.
+The CLI namespace is unchanged, `kumodocs/api-docs/schema` still installs the Schema UI.
 
-## fumadocs-openapi@11.4.3
+## kumodocs-openapi@11.4.3
 
 ### Mark packages side-effect free
 
 All packages now declare `sideEffects` in `package.json`, so bundlers can tree-shake unused modules. Packages shipping stylesheets list them as side effects to keep CSS imports.
 
-## fumadocs-openapi@11.4.2
+## kumodocs-openapi@11.4.2
 
 ### `path` in operation renderers
 
@@ -846,21 +846,21 @@ renderOperationLayout: (slots, { path, method }) => (
 );
 ```
 
-## fumadocs-openapi@11.4.1
+## kumodocs-openapi@11.4.1
 
 ### Replace `cnfast` with `cn`
 
 Internal refactor only.
 
-## fumadocs-openapi@11.4.0
+## kumodocs-openapi@11.4.0
 
-### Support installing the API playground via Fumadocs CLI
+### Support installing the API playground via Kumodocs CLI
 
 ```npm
-npx @fumadocs/cli add fumadocs/openapi/playground
+npx @kumodocs/cli add kumodocs/openapi/playground
 ```
 
-Use it with the `playground.provider` and `playground.render` options, see [Customise UI](https://fumadocs.dev/docs/integrations/openapi/api-page#customise-ui).
+Use it with the `playground.provider` and `playground.render` options, see [Customise UI](https://dev.kumose.cc/docs/integrations/openapi/api-page#customise-ui).
 
 ### Pass full props to `schemaUI.render`
 
@@ -874,10 +874,10 @@ schemaUI: {
 
 ### New exports
 
-- OpenAPI schema types from `fumadocs-openapi` (e.g. `OperationObject`, `HttpMethods`).
-- `useRenderContext`, `useServerContext` and `useOperationContext` from `fumadocs-openapi/ui`.
+- OpenAPI schema types from `kumodocs-openapi` (e.g. `OperationObject`, `HttpMethods`).
+- `useRenderContext`, `useServerContext` and `useOperationContext` from `kumodocs-openapi/ui`.
 
-## fumadocs-openapi@11.3.5
+## kumodocs-openapi@11.3.5
 
 ### Fix OpenAPI 3.0 `example` in external files crashing `OpenAPIPage`
 
@@ -891,19 +891,19 @@ Each document is now upgraded before bundling embeds it. This also honors the ex
 
 Operations referencing undeclared tags or having no tags are no longer dropped silently, which previously could produce an empty output directory. Undeclared tags now form their own group, and untagged operations are grouped under an `unknown` folder with a warning.
 
-## fumadocs-openapi@11.3.4
+## kumodocs-openapi@11.3.4
 
 ### Support HTTP Basic client authentication in OAuth password flow
 
 Some OAuth servers require client credentials in an HTTP Basic `Authorization` header instead of the request body. The password flow dialog now offers a Client Authentication select to choose between the two methods, as described in [RFC 6749, section 2.3.1](https://www.rfc-editor.org/rfc/rfc6749#section-2.3.1).
 
-Fix [#3506](https://github.com/fuma-nama/fumadocs/issues/3506)
+Fix [#3506](https://github.com/fuma-cli/issues/3506)
 
-## fumadocs-openapi@11.3.3
+## kumodocs-openapi@11.3.3
 
 ### Fix playground result URL
 
-## fumadocs-openapi@11.3.2
+## kumodocs-openapi@11.3.2
 
 ### Improve OAuth Password Flow
 
@@ -921,13 +921,13 @@ Client-side errors also show the request URL, making issues like a wrong server 
 
 For custom `ResultDisplay` components, `FetchResult` now carries a `url` field.
 
-`@fumadocs/language` includes translations for the new UI.
+`@kumodocs/language` includes translations for the new UI.
 
-## fumadocs-openapi@11.3.1
+## kumodocs-openapi@11.3.1
 
 ### Simplify cache
 
-## fumadocs-openapi@11.3.0
+## kumodocs-openapi@11.3.0
 
 ### Redesign source API
 
@@ -962,13 +962,13 @@ GraphQL cross-links are generated from the attached loader instead of a `baseUrl
 
 Sanity now uses `cache: 'custom'` when given a `sanityFetch` from `next-sanity/live`, calling `invalidate()` in draft mode is no longer needed.
 
-## fumadocs-openapi@11.2.4
+## kumodocs-openapi@11.2.4
 
 ### Improve OpenAPI source generation performance
 
 Reuse the JSON Magic proxy while generating static data for pages from the same OpenAPI document.
 
-## fumadocs-openapi@11.2.2
+## kumodocs-openapi@11.2.2
 
 ### Harden `createProxy()` against SSRF
 
@@ -983,13 +983,13 @@ Reuse the JSON Magic proxy while generating static data for pages from the same 
 
 Fix `ERR_CONTENT_DECODING_FAILED` for compressed upstream responses: the stale `content-encoding`/`content-length` headers are now dropped, since `fetch()` already decodes the body before it is proxied back.
 
-## fumadocs-openapi@11.2.1
+## kumodocs-openapi@11.2.1
 
 ### Fix invalid data in generated request examples
 
 Remove invalid data from generated request body example.
 
-## fumadocs-openapi@11.2.0
+## kumodocs-openapi@11.2.0
 
 ### Use `@scalar/json-magic` for dereferencing
 
@@ -997,13 +997,13 @@ This will affect all raw access to OpenAPI/AsyncAPI documents, ensure to use `de
 
 ### Migrate from `js-yaml` to `yaml`
 
-## fumadocs-openapi@11.1.1
+## kumodocs-openapi@11.1.1
 
 ### Fix minor UI inconsistencies
 
 More aligned with original styles.
 
-## fumadocs-openapi@11.1.0
+## kumodocs-openapi@11.1.0
 
 ### Add Rust codegen for OpenAPI examples
 
@@ -1013,19 +1013,19 @@ More aligned with original styles.
 
 Internal packages & templates now use Base UI rather than Radix UI.
 
-## fumadocs-openapi@11.0.6
+## kumodocs-openapi@11.0.6
 
 ### Migrate to `cnfast`
 
 Drop `tailwind-merge`.
 
-## fumadocs-openapi@11.0.4
+## kumodocs-openapi@11.0.4
 
 ### Improve Schema UI tag rendering
 
 Change behaviour for multi-line value in schema tags.
 
-## fumadocs-openapi@11.0.3
+## kumodocs-openapi@11.0.3
 
 ### Fix style warning in usage tabs
 
@@ -1035,7 +1035,7 @@ Change behaviour for multi-line value in schema tags.
 
 The type name now reflect on the actual meaning.
 
-# @fuma-docs/openapi
+# @kumo-docs/openapi
 
 ## 11.0.2
 
@@ -1050,9 +1050,9 @@ The type name now reflect on the actual meaning.
 - 5017289: Use stable `fuma-translate`
 - Updated dependencies [5017289]
 - Updated dependencies [7a77722]
-  - @fumadocs/api-docs@0.0.2
-  - fumadocs-ui@16.10.1
-  - fumadocs-core@16.10.1
+  - @kumodocs/api-docs@0.0.2
+  - kumodocs-ui@16.10.1
+  - kumodocs-core@16.10.1
 
 ## 11.0.0
 
@@ -1098,8 +1098,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [9b9545f]
 - Updated dependencies [0cc1fac]
 - Updated dependencies [779efff]
-  - fumadocs-core@16.10.0
-  - fumadocs-ui@16.10.0
+  - kumodocs-core@16.10.0
+  - kumodocs-ui@16.10.0
 
 ## 10.10.3
 
@@ -1137,8 +1137,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [5d579bd]
 - Updated dependencies [84ce691]
 - Updated dependencies [5836093]
-  - fumadocs-core@16.9.2
-  - fumadocs-ui@16.9.2
+  - kumodocs-core@16.9.2
+  - kumodocs-ui@16.9.2
 
 ## 10.9.0
 
@@ -1151,8 +1151,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [818ed21]
 - Updated dependencies [214d5b0]
 - Updated dependencies [3b66725]
-  - fumadocs-core@16.9.0
-  - fumadocs-ui@16.9.0
+  - kumodocs-core@16.9.0
+  - kumodocs-ui@16.9.0
 
 ## 10.8.6
 
@@ -1160,8 +1160,8 @@ The type name now reflect on the actual meaning.
 
 - 975b530: Add Source API methods & Dynamic Source support to OpenAPI server
 - Updated dependencies [768b676]
-  - fumadocs-core@16.8.12
-  - fumadocs-ui@16.8.12
+  - kumodocs-core@16.8.12
+  - kumodocs-ui@16.8.12
 
 ## 10.8.5
 
@@ -1181,8 +1181,8 @@ The type name now reflect on the actual meaning.
 
 - d4c78e4: OpenAPI: display a "Deprecated" badge for operations marked as `deprecated: true` in the spec, next to the operation heading and the method/path bar.
 - Updated dependencies [1dc86c7]
-  - fumadocs-core@16.8.11
-  - fumadocs-ui@16.8.11
+  - kumodocs-core@16.8.11
+  - kumodocs-ui@16.8.11
 
 ## 10.8.2
 
@@ -1190,8 +1190,8 @@ The type name now reflect on the actual meaning.
 
 - e89fd74: fix hydration errors
 - Updated dependencies [2ca3eab]
-  - fumadocs-core@16.8.9
-  - fumadocs-ui@16.8.9
+  - kumodocs-core@16.8.9
+  - kumodocs-ui@16.8.9
 
 ## 10.8.1
 
@@ -1199,8 +1199,8 @@ The type name now reflect on the actual meaning.
 
 - 970b1bf: fix inconsistency in option names
 - Updated dependencies [79d3209]
-  - fumadocs-core@16.8.5
-  - fumadocs-ui@16.8.5
+  - kumodocs-core@16.8.5
+  - kumodocs-ui@16.8.5
 
 ## 10.8.0
 
@@ -1211,21 +1211,21 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - Updated dependencies [3ae8809]
-  - fumadocs-ui@16.8.1
-  - fumadocs-core@16.8.1
+  - kumodocs-ui@16.8.1
+  - kumodocs-core@16.8.1
 
 ## 10.7.1
 
 ### Patch Changes
 
 - 1ecb7ae: expose more types
-  - fumadocs-ui@16.7.16
+  - kumodocs-ui@16.7.16
 
 ## 10.7.0
 
 ### Minor Changes
 
-- ccad791: Update min Fumadocs versions requirements
+- ccad791: Update min Kumodocs versions requirements
 
 ### Patch Changes
 
@@ -1234,8 +1234,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [c731a92]
 - Updated dependencies [ccad791]
 - Updated dependencies [a4189ce]
-  - fumadocs-core@16.7.15
-  - fumadocs-ui@16.7.15
+  - kumodocs-core@16.7.15
+  - kumodocs-ui@16.7.15
 
 ## 10.6.8
 
@@ -1244,8 +1244,8 @@ The type name now reflect on the actual meaning.
 - 9518cc8: Reduce deps
 - 690ddb9: bundle more deps
 - Updated dependencies [690ddb9]
-  - fumadocs-ui@16.7.13
-  - fumadocs-core@16.7.13
+  - kumodocs-ui@16.7.13
+  - kumodocs-core@16.7.13
   - @fumari/stf@1.0.5
 
 ## 10.6.7
@@ -1255,8 +1255,8 @@ The type name now reflect on the actual meaning.
 - 8462aa6: Support displaying response results of different mime types
 - Updated dependencies [5524927]
 - Updated dependencies [d47c4f1]
-  - fumadocs-core@16.7.11
-  - fumadocs-ui@16.7.11
+  - kumodocs-core@16.7.11
+  - kumodocs-ui@16.7.11
 
 ## 10.6.6
 
@@ -1277,8 +1277,8 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - 9b88a56: Avoid re-serialization on non-RSC mode
-  - fumadocs-core@16.7.10
-  - fumadocs-ui@16.7.10
+  - kumodocs-core@16.7.10
+  - kumodocs-ui@16.7.10
 
 ## 10.6.3
 
@@ -1286,8 +1286,8 @@ The type name now reflect on the actual meaning.
 
 - b9dd611: Improve pre-render layout shift
 - Updated dependencies [f580ef6]
-  - fumadocs-ui@16.7.9
-  - fumadocs-core@16.7.9
+  - kumodocs-ui@16.7.9
+  - kumodocs-core@16.7.9
 
 ## 10.6.2
 
@@ -1296,8 +1296,8 @@ The type name now reflect on the actual meaning.
 - 9b350d7: Support sync loading components on client mode
 - f1962ec: [Schema UI] prefer alias name for display names
 - Updated dependencies [f7e69a6]
-  - fumadocs-ui@16.7.8
-  - fumadocs-core@16.7.8
+  - kumodocs-ui@16.7.8
+  - kumodocs-core@16.7.8
 
 ## 10.6.1
 
@@ -1318,8 +1318,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [9eb3c84]
 - Updated dependencies [0f39a9f]
 - Updated dependencies [0a6507b]
-  - fumadocs-ui@16.7.7
-  - fumadocs-core@16.7.7
+  - kumodocs-ui@16.7.7
+  - kumodocs-core@16.7.7
 
 ## 10.5.0
 
@@ -1330,8 +1330,8 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - Updated dependencies [6849807]
-  - fumadocs-ui@16.7.6
-  - fumadocs-core@16.7.6
+  - kumodocs-ui@16.7.6
+  - kumodocs-core@16.7.6
 
 ## 10.4.1
 
@@ -1340,8 +1340,8 @@ The type name now reflect on the actual meaning.
 - 440b954: support unsetting auth fields in playground
 - Updated dependencies [11b8691]
 - Updated dependencies [75b0b94]
-  - fumadocs-ui@16.7.1
-  - fumadocs-core@16.7.1
+  - kumodocs-ui@16.7.1
+  - kumodocs-core@16.7.1
 
 ## 10.4.0
 
@@ -1358,8 +1358,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [3d17757]
 - Updated dependencies [f45d703]
 - Updated dependencies [45aa454]
-  - fumadocs-ui@16.7.0
-  - fumadocs-core@16.7.0
+  - kumodocs-ui@16.7.0
+  - kumodocs-core@16.7.0
 
 ## 10.3.18
 
@@ -1367,8 +1367,8 @@ The type name now reflect on the actual meaning.
 
 - c1c954d: fix schema intersection
 - Updated dependencies [86d3abb]
-  - fumadocs-ui@16.6.15
-  - fumadocs-core@16.6.15
+  - kumodocs-ui@16.6.15
+  - kumodocs-core@16.6.15
 
 ## 10.3.17
 
@@ -1378,8 +1378,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [d35f30c]
 - Updated dependencies [ae3e742]
 - Updated dependencies [269dfb3]
-  - fumadocs-core@16.6.11
-  - fumadocs-ui@16.6.11
+  - kumodocs-core@16.6.11
+  - kumodocs-ui@16.6.11
 
 ## 10.3.16
 
@@ -1387,8 +1387,8 @@ The type name now reflect on the actual meaning.
 
 - 1f4ccb4: expose heading & codeblock renderer
 - Updated dependencies [9b5c2dd]
-  - fumadocs-core@16.6.10
-  - fumadocs-ui@16.6.10
+  - kumodocs-core@16.6.10
+  - kumodocs-ui@16.6.10
 
 ## 10.3.15
 
@@ -1404,8 +1404,8 @@ The type name now reflect on the actual meaning.
 - 53856d2: Improve dereference & TypeScript generation
 - 5453502: use Shiki.js v4
 - Updated dependencies [5453502]
-  - fumadocs-ui@16.6.8
-  - fumadocs-core@16.6.8
+  - kumodocs-ui@16.6.8
+  - kumodocs-core@16.6.8
   - @fumari/stf@1.0.3
 
 ## 10.3.13
@@ -1415,8 +1415,8 @@ The type name now reflect on the actual meaning.
 - 825f401: enable Typescript definition generation for request body
 - 146bb4b: Support code usage generator registry
 - Updated dependencies [8faa2e4]
-  - fumadocs-ui@16.6.7
-  - fumadocs-core@16.6.7
+  - kumodocs-ui@16.6.7
+  - kumodocs-core@16.6.7
 
 ## 10.3.12
 
@@ -1429,9 +1429,9 @@ The type name now reflect on the actual meaning.
 - 9013195: fix typescript schema generation
 - Updated dependencies [38bd784]
 - Updated dependencies [bd8c33a]
-  - fumadocs-ui@16.6.6
+  - kumodocs-ui@16.6.6
   - @fumari/stf@1.0.2
-  - fumadocs-core@16.6.6
+  - kumodocs-core@16.6.6
 
 ## 10.3.11
 
@@ -1464,8 +1464,8 @@ The type name now reflect on the actual meaning.
 - f5e7993: improve edge case handling
 - Updated dependencies [1a614de]
 - Updated dependencies [6ab6692]
-  - fumadocs-core@16.6.5
-  - fumadocs-ui@16.6.5
+  - kumodocs-core@16.6.5
+  - kumodocs-ui@16.6.5
 
 ## 10.3.7
 
@@ -1473,8 +1473,8 @@ The type name now reflect on the actual meaning.
 
 - 3f8c9b0: Support OpenAPI 3.2 security scheme deprecation
 - Updated dependencies [8f8e7f0]
-  - fumadocs-ui@16.6.4
-  - fumadocs-core@16.6.4
+  - kumodocs-ui@16.6.4
+  - kumodocs-core@16.6.4
 
 ## 10.3.6
 
@@ -1482,8 +1482,8 @@ The type name now reflect on the actual meaning.
 
 - 6ded66b: Improve server selector UI
 - Updated dependencies [1c26656]
-  - fumadocs-ui@16.6.3
-  - fumadocs-core@16.6.3
+  - kumodocs-ui@16.6.3
+  - kumodocs-core@16.6.3
 
 ## 10.3.5
 
@@ -1492,8 +1492,8 @@ The type name now reflect on the actual meaning.
 - 013bba7: support servers override
 - Updated dependencies [9241992]
 - Updated dependencies [64a0057]
-  - fumadocs-ui@16.6.0
-  - fumadocs-core@16.6.0
+  - kumodocs-ui@16.6.0
+  - kumodocs-core@16.6.0
 
 ## 10.3.4
 
@@ -1504,8 +1504,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [1ad8a38]
 - Updated dependencies [3e8efb0]
   - @fumari/stf@0.0.3
-  - fumadocs-core@16.5.4
-  - fumadocs-ui@16.5.4
+  - kumodocs-core@16.5.4
+  - kumodocs-ui@16.5.4
 
 ## 10.3.3
 
@@ -1513,8 +1513,8 @@ The type name now reflect on the actual meaning.
 
 - c22f6ee: bump tsdown
 - Updated dependencies [c22f6ee]
-  - fumadocs-ui@16.5.2
-  - fumadocs-core@16.5.2
+  - kumodocs-ui@16.5.2
+  - kumodocs-core@16.5.2
   - @fumari/stf@0.0.2
 
 ## 10.3.2
@@ -1524,8 +1524,8 @@ The type name now reflect on the actual meaning.
 - 53ad20b: Pre-scan class names to optimize Tailwind CSS compilation performance
 - Updated dependencies [c08364a]
 - Updated dependencies [53ad20b]
-  - fumadocs-ui@16.5.1
-  - fumadocs-core@16.5.1
+  - kumodocs-ui@16.5.1
+  - kumodocs-core@16.5.1
 
 ## 10.3.1
 
@@ -1536,8 +1536,8 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - Updated dependencies [9ba1250]
-  - fumadocs-ui@16.5.0
-  - fumadocs-core@16.5.0
+  - kumodocs-ui@16.5.0
+  - kumodocs-core@16.5.0
 
 ## 10.2.7
 
@@ -1548,8 +1548,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [430a5f1]
 - Updated dependencies [099fde7]
 - Updated dependencies [6fd7e63]
-  - fumadocs-ui@16.4.10
-  - fumadocs-core@16.4.10
+  - kumodocs-ui@16.4.10
+  - kumodocs-core@16.4.10
 
 ## 10.2.6
 
@@ -1572,8 +1572,8 @@ The type name now reflect on the actual meaning.
 
 - e55510b: fix unknown parameter encoding
 - Updated dependencies [9f06196]
-  - fumadocs-ui@16.4.5
-  - fumadocs-core@16.4.5
+  - kumodocs-ui@16.4.5
+  - kumodocs-core@16.4.5
 
 ## 10.2.3
 
@@ -1585,8 +1585,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [98d38ff]
 - Updated dependencies [446631d]
 - Updated dependencies [b16a32f]
-  - fumadocs-core@16.4.2
-  - fumadocs-ui@16.4.2
+  - kumodocs-core@16.4.2
+  - kumodocs-ui@16.4.2
 
 ## 10.2.2
 
@@ -1595,8 +1595,8 @@ The type name now reflect on the actual meaning.
 - b752aff: Add `getSchema()` to virtual pages
 - Updated dependencies [da98fe2]
 - Updated dependencies [a3b7919]
-  - fumadocs-ui@16.4.0
-  - fumadocs-core@16.4.0
+  - kumodocs-ui@16.4.0
+  - kumodocs-core@16.4.0
 
 ## 10.2.1
 
@@ -1614,9 +1614,9 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - Updated dependencies [a69b060]
-  - fumadocs-ui@16.3.0
-  - fumadocs-core@16.3.0
-  - @fumadocs/ui@16.3.0
+  - kumodocs-ui@16.3.0
+  - kumodocs-core@16.3.0
+  - @kumodocs/ui@16.3.0
 
 ## 10.1.4
 
@@ -1632,8 +1632,8 @@ The type name now reflect on the actual meaning.
 - fb3440c: fix possible hydration errors
 - Updated dependencies [8469c6d]
 - Updated dependencies [7292424]
-  - fumadocs-ui@16.2.5
-  - fumadocs-core@16.2.5
+  - kumodocs-ui@16.2.5
+  - kumodocs-core@16.2.5
 
 ## 10.1.2
 
@@ -1652,7 +1652,7 @@ The type name now reflect on the actual meaning.
 
 ### Minor Changes
 
-- 4b2a7e4: Require peer dep of Fumadocs 16.2.0
+- 4b2a7e4: Require peer dep of Kumodocs 16.2.0
 - e5c9f7f: Display webhook request examples
 
 ### Patch Changes
@@ -1670,8 +1670,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [5d65002]
 - Updated dependencies [9a39883]
 - Updated dependencies [12d3f78]
-  - fumadocs-ui@16.2.0
-  - fumadocs-core@16.2.0
+  - kumodocs-ui@16.2.0
+  - kumodocs-core@16.2.0
 
 ## 10.0.11
 
@@ -1681,8 +1681,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [2e01720]
 - Updated dependencies [15bd183]
 - Updated dependencies [42ad84c]
-  - fumadocs-core@16.1.0
-  - fumadocs-ui@16.1.0
+  - kumodocs-core@16.1.0
+  - kumodocs-ui@16.1.0
 
 ## 10.0.10
 
@@ -1692,32 +1692,32 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [fe380da]
 - Updated dependencies [40d9b75]
 - Updated dependencies [ade44d0]
-  - fumadocs-core@16.0.15
-  - fumadocs-ui@16.0.15
+  - kumodocs-core@16.0.15
+  - kumodocs-ui@16.0.15
 
 ## 10.0.9
 
 ### Patch Changes
 
 - Updated dependencies [c3b8474]
-  - fumadocs-core@16.0.14
-  - fumadocs-ui@16.0.14
+  - kumodocs-core@16.0.14
+  - kumodocs-ui@16.0.14
 
 ## 10.0.8
 
 ### Patch Changes
 
 - Updated dependencies [88dae4d]
-  - fumadocs-ui@16.0.13
-  - fumadocs-core@16.0.13
+  - kumodocs-ui@16.0.13
+  - kumodocs-core@16.0.13
 
 ## 10.0.7
 
 ### Patch Changes
 
 - Updated dependencies [c5c00e9]
-  - fumadocs-core@16.0.12
-  - fumadocs-ui@16.0.12
+  - kumodocs-core@16.0.12
+  - kumodocs-ui@16.0.12
 
 ## 10.0.6
 
@@ -1731,8 +1731,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [ff68f69]
 - Updated dependencies [00058c8]
-  - fumadocs-core@16.0.11
-  - fumadocs-ui@16.0.11
+  - kumodocs-core@16.0.11
+  - kumodocs-ui@16.0.11
 
 ## 10.0.4
 
@@ -1741,8 +1741,8 @@ The type name now reflect on the actual meaning.
 - 0ada792: Enhance Schema UI to display inherited properties for `oneOf`.
 - Updated dependencies [112e8d9]
 - Updated dependencies [733b01e]
-  - fumadocs-ui@16.0.10
-  - fumadocs-core@16.0.10
+  - kumodocs-ui@16.0.10
+  - kumodocs-core@16.0.10
 
 ## 10.0.3
 
@@ -1750,8 +1750,8 @@ The type name now reflect on the actual meaning.
 
 - 9a7fd08: Improve integer fields handling
 - Updated dependencies [2eef888]
-  - fumadocs-ui@16.0.9
-  - fumadocs-core@16.0.9
+  - kumodocs-ui@16.0.9
+  - kumodocs-core@16.0.9
 
 ## 10.0.2
 
@@ -1772,12 +1772,12 @@ The type name now reflect on the actual meaning.
 - ccae0ac: Rename option `content.showExampleInFields` to `schemaUI.showExample`.
 - 87cdffa: **Drop `renderer` & `fields` API**
 
-  Fumadocs OpenAPI now expects per-feature customizations, dropping the old centralized `renderer` API.
+  Kumodocs OpenAPI now expects per-feature customizations, dropping the old centralized `renderer` API.
 
   ```ts
   // components/api-page.tsx
   import { openapi } from "@/lib/openapi";
-  import { createAPIPage } from "fumadocs-openapi/ui";
+  import { createAPIPage } from "kumodocs-openapi/ui";
 
   export const APIPage = createAPIPage(openapi, {
     // e.g. customize render functions
@@ -1794,7 +1794,7 @@ The type name now reflect on the actual meaning.
   ```ts
   // components/api-page.client.tsx
   'use client';
-  import { defineClientConfig } from 'fumadocs-openapi/ui/client';
+  import { defineClientConfig } from 'kumodocs-openapi/ui/client';
 
   export default defineClientConfig({
     playground: {
@@ -1808,7 +1808,7 @@ The type name now reflect on the actual meaning.
   ```tsx
   // components/api-page.tsx
   import { openapi } from "@/lib/openapi";
-  import { createAPIPage } from "fumadocs-openapi/ui";
+  import { createAPIPage } from "kumodocs-openapi/ui";
 
   export const APIPage = createAPIPage(openapi, {
     content: {
@@ -1849,7 +1849,7 @@ The type name now reflect on the actual meaning.
   After:
 
   ```ts
-  import { generateFiles } from "fumadocs-openapi";
+  import { generateFiles } from "kumodocs-openapi";
   import { openapi } from "@/lib/openapi";
 
   void generateFiles({
@@ -1865,7 +1865,7 @@ The type name now reflect on the actual meaning.
 
   ```ts
   // lib/openapi.ts
-  import { createOpenAPI } from 'fumadocs-openapi/server';
+  import { createOpenAPI } from 'kumodocs-openapi/server';
   import path from 'node:path';
 
   export const openapi = createOpenAPI({
@@ -1886,7 +1886,7 @@ The type name now reflect on the actual meaning.
 
   ```ts
   // lib/openapi.ts
-  import { createOpenAPI } from "fumadocs-openapi/server";
+  import { createOpenAPI } from "kumodocs-openapi/server";
   import path from "node:path";
 
   export const openapi = createOpenAPI({
@@ -1898,7 +1898,7 @@ The type name now reflect on the actual meaning.
   ```ts
   // components/api-page.tsx
   import { openapi } from '@/lib/openapi';
-  import { createAPIPage } from 'fumadocs-openapi/ui';
+  import { createAPIPage } from 'kumodocs-openapi/ui';
 
   export const APIPage = createAPIPage(openapi, {
     mediaAdapters: { ... },
@@ -1916,7 +1916,7 @@ The type name now reflect on the actual meaning.
   ```ts
   // components/api-page.tsx
   import { openapi } from "@/lib/openapi";
-  import { createAPIPage } from "fumadocs-openapi/ui";
+  import { createAPIPage } from "kumodocs-openapi/ui";
 
   export const APIPage = createAPIPage(openapi, {
     playground: {
@@ -1930,7 +1930,7 @@ The type name now reflect on the actual meaning.
   ```tsx
   // components/api-page.tsx
   import { openapi } from "@/lib/openapi";
-  import { createAPIPage } from "fumadocs-openapi/ui";
+  import { createAPIPage } from "kumodocs-openapi/ui";
   import client from "./api-page.client";
 
   export const APIPage = createAPIPage(openapi, {
@@ -1941,7 +1941,7 @@ The type name now reflect on the actual meaning.
   ```tsx
   // components/api-page.client.tsx
   "use client";
-  import { defineClientConfig } from "fumadocs-openapi/ui/client";
+  import { defineClientConfig } from "kumodocs-openapi/ui/client";
 
   export default defineClientConfig({
     playground: {
@@ -1964,7 +1964,7 @@ The type name now reflect on the actual meaning.
   ```tsx
   // components/api-page.tsx
   import { openapi } from "@/lib/openapi";
-  import { createAPIPage } from "fumadocs-openapi/ui";
+  import { createAPIPage } from "kumodocs-openapi/ui";
   import { adapters } from "./my-media-adapters";
   import client from "./api-page.client";
 
@@ -1977,7 +1977,7 @@ The type name now reflect on the actual meaning.
   ```tsx
   // components/api-page.client.tsx
   "use client";
-  import { defineClientConfig } from "fumadocs-openapi/ui/client";
+  import { defineClientConfig } from "kumodocs-openapi/ui/client";
   import { adapters } from "./my-media-adapters";
 
   export default defineClientConfig({
@@ -1997,10 +1997,10 @@ The type name now reflect on the actual meaning.
   ```tsx
   // components/api-page.client.tsx
   "use client";
-  import { defineClientConfig } from "fumadocs-openapi/ui/client";
+  import { defineClientConfig } from "kumodocs-openapi/ui/client";
 
   export default defineClientConfig({
-    storageKeyPrefix: "fumadocs-openapi-custom-",
+    storageKeyPrefix: "kumodocs-openapi-custom-",
   });
   ```
 
@@ -2010,13 +2010,13 @@ The type name now reflect on the actual meaning.
 
   Note: code formatting has been disabled to improve performance.
 
-- ca09b6a: Core: Support accessing MDX plugins separately at `fumadocs-core/mdx-plugins/*`
+- ca09b6a: Core: Support accessing MDX plugins separately at `kumodocs-core/mdx-plugins/*`
 - Updated dependencies [bc97236]
 - Updated dependencies [ca09b6a]
 - Updated dependencies [c0df2c4]
 - Updated dependencies [117ad86]
-  - fumadocs-core@16.0.8
-  - fumadocs-ui@16.0.8
+  - kumodocs-core@16.0.8
+  - kumodocs-ui@16.0.8
 
 ## 9.7.3
 
@@ -2024,8 +2024,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [f97cd1e]
 - Updated dependencies [f7e15e2]
-  - fumadocs-core@16.0.7
-  - fumadocs-ui@16.0.7
+  - kumodocs-core@16.0.7
+  - kumodocs-ui@16.0.7
 
 ## 9.7.2
 
@@ -2034,16 +2034,16 @@ The type name now reflect on the actual meaning.
 - f0111ba: no longer generate default values for optional params
 - 9845ffc: Support `+variant` media types
 - Updated dependencies [b95b0cf]
-  - fumadocs-core@16.0.6
-  - fumadocs-ui@16.0.6
+  - kumodocs-core@16.0.6
+  - kumodocs-ui@16.0.6
 
 ## 9.7.1
 
 ### Patch Changes
 
 - Updated dependencies [8221785]
-  - fumadocs-core@16.0.5
-  - fumadocs-ui@16.0.5
+  - kumodocs-core@16.0.5
+  - kumodocs-ui@16.0.5
 
 ## 9.7.0
 
@@ -2057,15 +2057,15 @@ The type name now reflect on the actual meaning.
 
 - d9d73f3: Support `groupBy` function value
 - Updated dependencies [99971c7]
-  - fumadocs-core@16.0.4
-  - fumadocs-ui@16.0.4
+  - kumodocs-core@16.0.4
+  - kumodocs-ui@16.0.4
 
 ## 9.6.4
 
 ### Patch Changes
 
-- fumadocs-core@16.0.3
-- fumadocs-ui@16.0.3
+- kumodocs-core@16.0.3
+- kumodocs-ui@16.0.3
 
 ## 9.6.3
 
@@ -2078,16 +2078,16 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - Updated dependencies [d511232]
-  - fumadocs-core@16.0.2
-  - fumadocs-ui@16.0.2
+  - kumodocs-core@16.0.2
+  - kumodocs-ui@16.0.2
 
 ## 9.6.1
 
 ### Patch Changes
 
 - Updated dependencies [45f0c1f]
-  - fumadocs-core@16.0.1
-  - fumadocs-ui@16.0.1
+  - kumodocs-core@16.0.1
+  - kumodocs-ui@16.0.1
 
 ## 9.6.0
 
@@ -2095,7 +2095,7 @@ The type name now reflect on the actual meaning.
 
 - 8ebd28f: _Redesign schema UI to leverage CSR_
 
-  Fumadocs OpenAPI now uses CSR to render recursive components, hugely reducing the size of page for highly nested JSON schemas & improve performance.
+  Kumodocs OpenAPI now uses CSR to render recursive components, hugely reducing the size of page for highly nested JSON schemas & improve performance.
 
 - ef9737d: Add reset value button to non-required fields
 
@@ -2103,7 +2103,7 @@ The type name now reflect on the actual meaning.
 
 - 21fcc0b: Support `content.showExampleInFields` option
 - 4a36701: avoid render-time form modifications
-- 5210f18: Support Fumadocs 16 in `peerDependencies`.
+- 5210f18: Support Kumodocs 16 in `peerDependencies`.
 - Updated dependencies [1494340]
 - Updated dependencies [230c6bf]
 - Updated dependencies [851897c]
@@ -2116,8 +2116,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [42f09c3]
 - Updated dependencies [55afd8a]
 - Updated dependencies [5966e23]
-  - fumadocs-ui@16.0.0
-  - fumadocs-core@16.0.0
+  - kumodocs-ui@16.0.0
+  - kumodocs-core@16.0.0
 
 ## 9.5.0
 
@@ -2129,8 +2129,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [ce2be59]
 - Updated dependencies [31b9494]
-  - fumadocs-core@15.8.4
-  - fumadocs-ui@15.8.4
+  - kumodocs-core@15.8.4
+  - kumodocs-ui@15.8.4
 
 ## 9.4.1
 
@@ -2139,8 +2139,8 @@ The type name now reflect on the actual meaning.
 - a3a14e7: Bump deps
 - Updated dependencies [a3a14e7]
 - Updated dependencies [7b0d839]
-  - fumadocs-core@15.8.3
-  - fumadocs-ui@15.8.3
+  - kumodocs-core@15.8.3
+  - kumodocs-ui@15.8.3
 
 ## 9.4.0
 
@@ -2155,8 +2155,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [90cf1fe]
 - Updated dependencies [6c3bde5]
 - Updated dependencies [747bdbc]
-  - fumadocs-ui@15.8.2
-  - fumadocs-core@15.8.2
+  - kumodocs-ui@15.8.2
+  - kumodocs-core@15.8.2
 
 ## 9.3.13
 
@@ -2165,8 +2165,8 @@ The type name now reflect on the actual meaning.
 - f04547f: Publish `plugins` API on `loader()`
 - Updated dependencies [71bce86]
 - Updated dependencies [f04547f]
-  - fumadocs-core@15.8.1
-  - fumadocs-ui@15.8.1
+  - kumodocs-core@15.8.1
+  - kumodocs-ui@15.8.1
 
 ## 9.3.12
 
@@ -2180,8 +2180,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [6548a59]
 - Updated dependencies [51268ec]
 - Updated dependencies [51268ec]
-  - fumadocs-core@15.8.0
-  - fumadocs-ui@15.8.0
+  - kumodocs-core@15.8.0
+  - kumodocs-ui@15.8.0
 
 ## 9.3.11
 
@@ -2194,8 +2194,8 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - Updated dependencies [982aed6]
-  - fumadocs-core@15.7.13
-  - fumadocs-ui@15.7.13
+  - kumodocs-core@15.7.13
+  - kumodocs-ui@15.7.13
 
 ## 9.3.9
 
@@ -2203,8 +2203,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [846b28a]
 - Updated dependencies [2b30315]
-  - fumadocs-core@15.7.12
-  - fumadocs-ui@15.7.12
+  - kumodocs-core@15.7.12
+  - kumodocs-ui@15.7.12
 
 ## 9.3.8
 
@@ -2213,8 +2213,8 @@ The type name now reflect on the actual meaning.
 - e37b291: Migrate to `@scalar/openapi-parser@0.20.3`
 - Updated dependencies [9304db9]
 - Updated dependencies [dd7338b]
-  - fumadocs-ui@15.7.11
-  - fumadocs-core@15.7.11
+  - kumodocs-ui@15.7.11
+  - kumodocs-core@15.7.11
 
 ## 9.3.7
 
@@ -2223,8 +2223,8 @@ The type name now reflect on the actual meaning.
 - 0146178: include content encoding into proxied response
 - 44a560f: Remove undefined values in generated frontmatter
 - Updated dependencies [c948f59]
-  - fumadocs-core@15.7.10
-  - fumadocs-ui@15.7.10
+  - kumodocs-core@15.7.10
+  - kumodocs-ui@15.7.10
 
 ## 9.3.6
 
@@ -2234,8 +2234,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [d135efd]
 - Updated dependencies [4082acc]
 - Updated dependencies [4082acc]
-  - fumadocs-ui@15.7.9
-  - fumadocs-core@15.7.9
+  - kumodocs-ui@15.7.9
+  - kumodocs-core@15.7.9
 
 ## 9.3.5
 
@@ -2246,8 +2246,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [e4c12a3]
 - Updated dependencies [efba995]
 - Updated dependencies [bec3b36]
-  - fumadocs-core@15.7.8
-  - fumadocs-ui@15.7.8
+  - kumodocs-core@15.7.8
+  - kumodocs-ui@15.7.8
 
 ## 9.3.4
 
@@ -2255,24 +2255,24 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [0b53056]
 - Updated dependencies [3490285]
-  - fumadocs-core@15.7.7
-  - fumadocs-ui@15.7.7
+  - kumodocs-core@15.7.7
+  - kumodocs-ui@15.7.7
 
 ## 9.3.3
 
 ### Patch Changes
 
 - Updated dependencies [dc6d8a0]
-  - fumadocs-ui@15.7.6
-  - fumadocs-core@15.7.6
+  - kumodocs-ui@15.7.6
+  - kumodocs-core@15.7.6
 
 ## 9.3.2
 
 ### Patch Changes
 
 - Updated dependencies [cedc494]
-  - fumadocs-core@15.7.5
-  - fumadocs-ui@15.7.5
+  - kumodocs-core@15.7.5
+  - kumodocs-ui@15.7.5
 
 ## 9.3.1
 
@@ -2282,8 +2282,8 @@ The type name now reflect on the actual meaning.
 - e1b61ea: Unify input id and output documents
 - Updated dependencies [302cdc2]
 - Updated dependencies [02d3453]
-  - fumadocs-ui@15.7.4
-  - fumadocs-core@15.7.4
+  - kumodocs-ui@15.7.4
+  - kumodocs-core@15.7.4
 
 ## 9.3.0
 
@@ -2297,8 +2297,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [f6de900]
 - Updated dependencies [6d97379]
 - Updated dependencies [e776ee5]
-  - fumadocs-ui@15.7.3
-  - fumadocs-core@15.7.3
+  - kumodocs-ui@15.7.3
+  - kumodocs-core@15.7.3
 
 ## 9.2.3
 
@@ -2307,8 +2307,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [88b5a4e]
 - Updated dependencies [039b24b]
 - Updated dependencies [08eee2b]
-  - fumadocs-core@15.7.2
-  - fumadocs-ui@15.7.2
+  - kumodocs-core@15.7.2
+  - kumodocs-ui@15.7.2
 
 ## 9.2.2
 
@@ -2317,8 +2317,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [195b090]
 - Updated dependencies [e1c84a2]
 - Updated dependencies [b4e6147]
-  - fumadocs-core@15.7.1
-  - fumadocs-ui@15.7.1
+  - kumodocs-core@15.7.1
+  - kumodocs-ui@15.7.1
 
 ## 9.2.1
 
@@ -2334,8 +2334,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [67df155]
 - Updated dependencies [b109d06]
 - Updated dependencies [b99cf51]
-  - fumadocs-core@15.7.0
-  - fumadocs-ui@15.7.0
+  - kumodocs-core@15.7.0
+  - kumodocs-ui@15.7.0
 
 ## 9.2.0
 
@@ -2346,7 +2346,7 @@ The type name now reflect on the actual meaning.
   Migration: Move the server object from `lib/source` to `lib/openapi`
 
   ```ts
-  import { createOpenAPI } from "fumadocs-openapi/server";
+  import { createOpenAPI } from "kumodocs-openapi/server";
 
   export const openapi = createOpenAPI({
     input: ["./my-schema.json"],
@@ -2356,7 +2356,7 @@ The type name now reflect on the actual meaning.
   Use the server object for `generateFiles()`:
 
   ```ts
-  import { generateFiles } from "fumadocs-openapi";
+  import { generateFiles } from "kumodocs-openapi";
   import { openapi } from "@/lib/openapi";
 
   void generateFiles({
@@ -2371,8 +2371,8 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - Updated dependencies [fe31a72]
-  - fumadocs-ui@15.6.12
-  - fumadocs-core@15.6.12
+  - kumodocs-ui@15.6.12
+  - kumodocs-core@15.6.12
 
 ## 9.1.13
 
@@ -2380,8 +2380,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [6de6ff3]
 - Updated dependencies [f0b1fee]
-  - fumadocs-ui@15.6.11
-  - fumadocs-core@15.6.11
+  - kumodocs-ui@15.6.11
+  - kumodocs-core@15.6.11
 
 ## 9.1.12
 
@@ -2396,8 +2396,8 @@ The type name now reflect on the actual meaning.
 - c07af6f: Support `serverContext` & `createCodeSample` for custom `generateCodeSamples()` function
 - Updated dependencies [569bc26]
 - Updated dependencies [817c237]
-  - fumadocs-core@15.6.10
-  - fumadocs-ui@15.6.10
+  - kumodocs-core@15.6.10
+  - kumodocs-ui@15.6.10
 
 ## 9.1.10
 
@@ -2418,8 +2418,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [0ab2cdd]
 - Updated dependencies [f2b22ca]
-  - fumadocs-core@15.6.9
-  - fumadocs-ui@15.6.9
+  - kumodocs-core@15.6.9
+  - kumodocs-ui@15.6.9
 
 ## 9.1.7
 
@@ -2427,8 +2427,8 @@ The type name now reflect on the actual meaning.
 
 - 224f259: Make Next.js dependency optional
 - 6e29dd1: Fix Waku compatibility
-  - fumadocs-core@15.6.8
-  - fumadocs-ui@15.6.8
+  - kumodocs-core@15.6.8
+  - kumodocs-ui@15.6.8
 
 ## 9.1.6
 
@@ -2437,8 +2437,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [e9fef34]
 - Updated dependencies [d4a9037]
 - Updated dependencies [6fa1442]
-  - fumadocs-ui@15.6.7
-  - fumadocs-core@15.6.7
+  - kumodocs-ui@15.6.7
+  - kumodocs-core@15.6.7
 
 ## 9.1.5
 
@@ -2449,8 +2449,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [5913cc4]
 - Updated dependencies [1b0e9d5]
 - Updated dependencies [79248f6]
-  - fumadocs-ui@15.6.6
-  - fumadocs-core@15.6.6
+  - kumodocs-ui@15.6.6
+  - kumodocs-core@15.6.6
 
 ## 9.1.4
 
@@ -2459,16 +2459,16 @@ The type name now reflect on the actual meaning.
 - d449bb1: fix `groupBy: route` ignoring curly braces
 - ac33c3c: Add method option and Content-Type header to generated JavaScript code examples
 - Updated dependencies [658fa96]
-  - fumadocs-core@15.6.5
-  - fumadocs-ui@15.6.5
+  - kumodocs-core@15.6.5
+  - kumodocs-ui@15.6.5
 
 ## 9.1.3
 
 ### Patch Changes
 
 - Updated dependencies [dca17d7]
-  - fumadocs-ui@15.6.4
-  - fumadocs-core@15.6.4
+  - kumodocs-ui@15.6.4
+  - kumodocs-core@15.6.4
 
 ## 9.1.2
 
@@ -2482,8 +2482,8 @@ The type name now reflect on the actual meaning.
 
 - dd94271: Fix handling of primitive types in `anyOf`/`allOf`
 - Updated dependencies [a2d7940]
-  - fumadocs-ui@15.6.3
-  - fumadocs-core@15.6.3
+  - kumodocs-ui@15.6.3
+  - kumodocs-core@15.6.3
 
 ## 9.1.0
 
@@ -2498,8 +2498,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [1e50889]
 - Updated dependencies [353c139]
 - Updated dependencies [5844c6f]
-  - fumadocs-ui@15.6.2
-  - fumadocs-core@15.6.2
+  - kumodocs-ui@15.6.2
+  - kumodocs-core@15.6.2
 
 ## 9.0.18
 
@@ -2521,8 +2521,8 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - Updated dependencies [1a902ff]
-  - fumadocs-core@15.6.1
-  - fumadocs-ui@15.6.1
+  - kumodocs-core@15.6.1
+  - kumodocs-ui@15.6.1
 
 ## 9.0.15
 
@@ -2533,8 +2533,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [84918b8]
 - Updated dependencies [bf15617]
 - Updated dependencies [f8d1709]
-  - fumadocs-core@15.6.0
-  - fumadocs-ui@15.6.0
+  - kumodocs-core@15.6.0
+  - kumodocs-ui@15.6.0
 
 ## 9.0.14
 
@@ -2543,8 +2543,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [e9b1c9c]
 - Updated dependencies [d5c9b11]
 - Updated dependencies [0d3f76b]
-  - fumadocs-ui@15.5.5
-  - fumadocs-core@15.5.5
+  - kumodocs-ui@15.5.5
+  - kumodocs-core@15.5.5
 
 ## 9.0.13
 
@@ -2553,8 +2553,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [4a1d3cf]
 - Updated dependencies [35c3c0b]
 - Updated dependencies [58b7596]
-  - fumadocs-ui@15.5.4
-  - fumadocs-core@15.5.4
+  - kumodocs-ui@15.5.4
+  - kumodocs-core@15.5.4
 
 ## 9.0.12
 
@@ -2567,8 +2567,8 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - Updated dependencies [7d1ac21]
-  - fumadocs-core@15.5.3
-  - fumadocs-ui@15.5.3
+  - kumodocs-core@15.5.3
+  - kumodocs-ui@15.5.3
 
 ## 9.0.10
 
@@ -2582,8 +2582,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [7a45921]
 - Updated dependencies [1b7bc4b]
 - Updated dependencies [82fc4c8]
-  - fumadocs-ui@15.5.2
-  - fumadocs-core@15.5.2
+  - kumodocs-ui@15.5.2
+  - kumodocs-core@15.5.2
 
 ## 9.0.9
 
@@ -2612,8 +2612,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [8738b9c]
 - Updated dependencies [68526ea]
 - Updated dependencies [a66886b]
-  - fumadocs-core@15.5.1
-  - fumadocs-ui@15.5.1
+  - kumodocs-core@15.5.1
+  - kumodocs-ui@15.5.1
 
 ## 9.0.5
 
@@ -2623,8 +2623,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [50f8f7f]
 - Updated dependencies [589d101]
 - Updated dependencies [697d5b4]
-  - fumadocs-ui@15.5.0
-  - fumadocs-core@15.5.0
+  - kumodocs-ui@15.5.0
+  - kumodocs-core@15.5.0
 
 ## 9.0.4
 
@@ -2639,8 +2639,8 @@ The type name now reflect on the actual meaning.
 - 5770180: Implement multiple security schemes support
 - d2a2d47: Skip non-required values when generating code examples
 - Updated dependencies [0ab6c7f]
-  - fumadocs-core@15.4.2
-  - fumadocs-ui@15.4.2
+  - kumodocs-core@15.4.2
+  - kumodocs-ui@15.4.2
 
 ## 9.0.2
 
@@ -2648,8 +2648,8 @@ The type name now reflect on the actual meaning.
 
 - 0a90cb9: Improve auth handling
 - Updated dependencies [e72b7b4]
-  - fumadocs-ui@15.4.1
-  - fumadocs-core@15.4.1
+  - kumodocs-ui@15.4.1
+  - kumodocs-core@15.4.1
 
 ## 9.0.1
 
@@ -2666,7 +2666,7 @@ The type name now reflect on the actual meaning.
 
 - bdef238: **Redesign `generateFiles`**
 
-  This redesign will finalize the behaviour of `generateFiles` to make it simpler, consistent across different versions of Fumadocs OpenAPI.
+  This redesign will finalize the behaviour of `generateFiles` to make it simpler, consistent across different versions of Kumodocs OpenAPI.
   - Abandoned `groupByFolder`, it's deprecated long time ago and can be replaced with `groupBy`.
   - Improved type safety, `groupBy` is now only available with `per` set to `operation`.
   - `name` usage changed (see below).
@@ -2692,7 +2692,7 @@ The type name now reflect on the actual meaning.
   });
   ```
 
-  You can set `algorithm` to `v1` to keep the behaviour of Fumadocs OpenAPI v8:
+  You can set `algorithm` to `v1` to keep the behaviour of Kumodocs OpenAPI v8:
 
   ```ts
   generateFiles({
@@ -2739,8 +2739,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [1b999eb]
 - Updated dependencies [961b67e]
 - Updated dependencies [7d78bc5]
-  - fumadocs-ui@15.4.0
-  - fumadocs-core@15.4.0
+  - kumodocs-ui@15.4.0
+  - kumodocs-core@15.4.0
 
 ## 8.1.12
 
@@ -2749,8 +2749,8 @@ The type name now reflect on the actual meaning.
 - a6c909b: Removed unused devDependencies and migrated from `fast-glob` to `tinyglobby`
 - Updated dependencies [e0c2a92]
 - Updated dependencies [71fc1a5]
-  - fumadocs-ui@15.3.4
-  - fumadocs-core@15.3.4
+  - kumodocs-ui@15.3.4
+  - kumodocs-core@15.3.4
 
 ## 8.1.11
 
@@ -2760,8 +2760,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [39bf088]
 - Updated dependencies [4ae7b4a]
 - Updated dependencies [e955a98]
-  - fumadocs-ui@15.3.3
-  - fumadocs-core@15.3.3
+  - kumodocs-ui@15.3.3
+  - kumodocs-core@15.3.3
 
 ## 8.1.10
 
@@ -2773,16 +2773,16 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [8e862e5]
 - Updated dependencies [ac0ab12]
 - Updated dependencies [c25d678]
-  - fumadocs-ui@15.3.2
-  - fumadocs-core@15.3.2
+  - kumodocs-ui@15.3.2
+  - kumodocs-core@15.3.2
 
 ## 8.1.9
 
 ### Patch Changes
 
 - Updated dependencies [3372792]
-  - fumadocs-core@15.3.1
-  - fumadocs-ui@15.3.1
+  - kumodocs-core@15.3.1
+  - kumodocs-ui@15.3.1
 
 ## 8.1.8
 
@@ -2791,8 +2791,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [52b5ad8]
 - Updated dependencies [c05dc03]
 - Updated dependencies [abce713]
-  - fumadocs-ui@15.3.0
-  - fumadocs-core@15.3.0
+  - kumodocs-ui@15.3.0
+  - kumodocs-core@15.3.0
 
 ## 8.1.7
 
@@ -2801,8 +2801,8 @@ The type name now reflect on the actual meaning.
 - 12297de: Lazy load media adapters on client side
 - Updated dependencies [50db874]
 - Updated dependencies [79e75c3]
-  - fumadocs-core@15.2.15
-  - fumadocs-ui@15.2.15
+  - kumodocs-core@15.2.15
+  - kumodocs-ui@15.2.15
 
 ## 8.1.6
 
@@ -2810,8 +2810,8 @@ The type name now reflect on the actual meaning.
 
 - 3e69302: Support media adapter API
 - Updated dependencies [6ea1718]
-  - fumadocs-core@15.2.14
-  - fumadocs-ui@15.2.14
+  - kumodocs-core@15.2.14
+  - kumodocs-ui@15.2.14
 
 ## 8.1.5
 
@@ -2820,8 +2820,8 @@ The type name now reflect on the actual meaning.
 - a7ef446: Fix empty directory detection
 - Updated dependencies [b433d93]
 - Updated dependencies [1e07ed8]
-  - fumadocs-ui@15.2.13
-  - fumadocs-core@15.2.13
+  - kumodocs-ui@15.2.13
+  - kumodocs-core@15.2.13
 
 ## 8.1.4
 
@@ -2839,8 +2839,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [acff667]
 - Updated dependencies [b68bb51]
 - Updated dependencies [127e681]
-  - fumadocs-core@15.2.12
-  - fumadocs-ui@15.2.12
+  - kumodocs-core@15.2.12
+  - kumodocs-ui@15.2.12
 
 ## 8.1.2
 
@@ -2851,8 +2851,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [d4d1ba7]
 - Updated dependencies [4e62b41]
 - Updated dependencies [07cd690]
-  - fumadocs-ui@15.2.11
-  - fumadocs-core@15.2.11
+  - kumodocs-ui@15.2.11
+  - kumodocs-core@15.2.11
 
 ## 8.1.1
 
@@ -2870,22 +2870,22 @@ The type name now reflect on the actual meaning.
 
 ### Patch Changes
 
-- 540027e: **Support `fumadocs-openapi/css/preset.css` for Tailwind CSS**
+- 540027e: **Support `kumodocs-openapi/css/preset.css` for Tailwind CSS**
 
   We highly recommend to use the following instead:
 
   ```css
   @import "tailwindcss";
-  @import "fumadocs-ui/css/neutral.css";
-  @import "fumadocs-ui/css/preset.css";
+  @import "kumodocs-ui/css/neutral.css";
+  @import "kumodocs-ui/css/preset.css";
   /* do this */
-  @import "fumadocs-openapi/css/preset.css";
+  @import "kumodocs-openapi/css/preset.css";
   ```
 
 - Updated dependencies [3a5595a]
 - Updated dependencies [8c9fc1f]
-  - fumadocs-ui@15.2.10
-  - fumadocs-core@15.2.10
+  - kumodocs-ui@15.2.10
+  - kumodocs-core@15.2.10
 
 ## 8.0.3
 
@@ -2894,8 +2894,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [e72af4b]
 - Updated dependencies [ea0f468]
 - Updated dependencies [7f3c30e]
-  - fumadocs-ui@15.2.9
-  - fumadocs-core@15.2.9
+  - kumodocs-ui@15.2.9
+  - kumodocs-core@15.2.9
 
 ## 8.0.2
 
@@ -2903,8 +2903,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [4fad539]
 - Updated dependencies [a673ef4]
-  - fumadocs-ui@15.2.8
-  - fumadocs-core@15.2.8
+  - kumodocs-ui@15.2.8
+  - kumodocs-core@15.2.8
 
 ## 8.0.1
 
@@ -2916,15 +2916,15 @@ The type name now reflect on the actual meaning.
 
 ### Major Changes
 
-- ff12b53: **Move `APIPage` to `fumadocs-openapi/ui`**
+- ff12b53: **Move `APIPage` to `kumodocs-openapi/ui`**
 
   migrate:
 
   in your `mdx-components.tsx` (or where you pass MDX components):
 
   ```tsx
-  import defaultComponents from "fumadocs-ui/mdx";
-  import { APIPage } from "fumadocs-openapi/ui";
+  import defaultComponents from "kumodocs-ui/mdx";
+  import { APIPage } from "kumodocs-openapi/ui";
   import { openapi } from "@/lib/source";
   import type { MDXComponents } from "mdx/types";
 
@@ -2938,7 +2938,7 @@ The type name now reflect on the actual meaning.
   }
   ```
 
-  why: Next.js compiles the same module in different layers: route handlers, pages (which include browser bundle), and middleware (Edge Runtime). It avoids compiling React components of `fumadocs-openapi` twice when you reference the OpenAPI server in a route handler.
+  why: Next.js compiles the same module in different layers: route handlers, pages (which include browser bundle), and middleware (Edge Runtime). It avoids compiling React components of `kumodocs-openapi` twice when you reference the OpenAPI server in a route handler.
 
 ### Patch Changes
 
@@ -2949,8 +2949,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [4d50bcf]
 - Updated dependencies [ec85a6c]
 - Updated dependencies [e1a61bf]
-  - fumadocs-ui@15.2.7
-  - fumadocs-core@15.2.7
+  - kumodocs-ui@15.2.7
+  - kumodocs-core@15.2.7
 
 ## 7.0.14
 
@@ -2960,8 +2960,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [b07e98c]
 - Updated dependencies [b07e98c]
 - Updated dependencies [3a4bd88]
-  - fumadocs-core@15.2.6
-  - fumadocs-ui@15.2.6
+  - kumodocs-core@15.2.6
+  - kumodocs-ui@15.2.6
 
 ## 7.0.13
 
@@ -2969,16 +2969,16 @@ The type name now reflect on the actual meaning.
 
 - 4d89c13: Improve `generateFiles` warnings
 - Updated dependencies [c66ed79]
-  - fumadocs-core@15.2.5
-  - fumadocs-ui@15.2.5
+  - kumodocs-core@15.2.5
+  - kumodocs-ui@15.2.5
 
 ## 7.0.12
 
 ### Patch Changes
 
 - Updated dependencies [1057957]
-  - fumadocs-core@15.2.4
-  - fumadocs-ui@15.2.4
+  - kumodocs-core@15.2.4
+  - kumodocs-ui@15.2.4
 
 ## 7.0.11
 
@@ -2986,8 +2986,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [5e4e9ec]
 - Updated dependencies [293178f]
-  - fumadocs-ui@15.2.3
-  - fumadocs-core@15.2.3
+  - kumodocs-ui@15.2.3
+  - kumodocs-core@15.2.3
 
 ## 7.0.10
 
@@ -2995,23 +2995,23 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [0829544]
 - Updated dependencies [0829544]
-  - fumadocs-ui@15.2.2
-  - fumadocs-core@15.2.2
+  - kumodocs-ui@15.2.2
+  - kumodocs-core@15.2.2
 
 ## 7.0.9
 
 ### Patch Changes
 
 - 70d7ab0: Change playground `localStorage` key for authorization info
-  - fumadocs-ui@15.2.1
+  - kumodocs-ui@15.2.1
 
 ## 7.0.8
 
 ### Patch Changes
 
 - Updated dependencies [22aeafb]
-  - fumadocs-ui@15.2.1
-  - fumadocs-core@15.2.1
+  - kumodocs-ui@15.2.1
+  - kumodocs-core@15.2.1
 
 ## 7.0.7
 
@@ -3021,16 +3021,16 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [c5af09f]
 - Updated dependencies [2fd325c]
 - Updated dependencies [a7cf4fa]
-  - fumadocs-ui@15.2.0
-  - fumadocs-core@15.2.0
+  - kumodocs-ui@15.2.0
+  - kumodocs-core@15.2.0
 
 ## 7.0.6
 
 ### Patch Changes
 
 - Updated dependencies [b734f92]
-  - fumadocs-core@15.1.3
-  - fumadocs-ui@15.1.3
+  - kumodocs-core@15.1.3
+  - kumodocs-ui@15.1.3
 
 ## 7.0.5
 
@@ -3038,8 +3038,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [44d5acf]
 - Updated dependencies [3f580c4]
-  - fumadocs-ui@15.1.2
-  - fumadocs-core@15.1.2
+  - kumodocs-ui@15.1.2
+  - kumodocs-core@15.1.2
 
 ## 7.0.4
 
@@ -3049,8 +3049,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [f3cde4f]
 - Updated dependencies [7c8a690]
 - Updated dependencies [b812457]
-  - fumadocs-core@15.1.1
-  - fumadocs-ui@15.1.1
+  - kumodocs-core@15.1.1
+  - kumodocs-ui@15.1.1
 
 ## 7.0.3
 
@@ -3059,8 +3059,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [f491f6f]
 - Updated dependencies [f491f6f]
 - Updated dependencies [f491f6f]
-  - fumadocs-core@15.1.0
-  - fumadocs-ui@15.1.0
+  - kumodocs-core@15.1.0
+  - kumodocs-ui@15.1.0
 
 ## 7.0.2
 
@@ -3068,8 +3068,8 @@ The type name now reflect on the actual meaning.
 
 - 30b7bd4: Fix codeblock highlight options being ignored
 - Updated dependencies [e7e2a2a]
-  - fumadocs-ui@15.0.18
-  - fumadocs-core@15.0.18
+  - kumodocs-ui@15.0.18
+  - kumodocs-core@15.0.18
 
 ## 7.0.1
 
@@ -3077,8 +3077,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [b790699]
 - Updated dependencies [72f79cf]
-  - fumadocs-ui@15.0.17
-  - fumadocs-core@15.0.17
+  - kumodocs-ui@15.0.17
+  - kumodocs-core@15.0.17
 
 ## 7.0.0
 
@@ -3092,8 +3092,8 @@ The type name now reflect on the actual meaning.
 
 ### Patch Changes
 
-- fumadocs-core@15.0.16
-- fumadocs-ui@15.0.16
+- kumodocs-core@15.0.16
+- kumodocs-ui@15.0.16
 
 ## 7.0.0-beta.0
 
@@ -3112,8 +3112,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [9f6d39a]
 - Updated dependencies [0e5e14d]
 - Updated dependencies [2035cb1]
-  - fumadocs-core@15.0.15
-  - fumadocs-ui@15.0.15
+  - kumodocs-core@15.0.15
+  - kumodocs-ui@15.0.15
 
 ## 6.2.1
 
@@ -3123,8 +3123,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [796cc5e]
 - Updated dependencies [2cc0be5]
 - Updated dependencies [6bc033a]
-  - fumadocs-core@15.0.14
-  - fumadocs-ui@15.0.14
+  - kumodocs-core@15.0.14
+  - kumodocs-ui@15.0.14
 
 ## 6.2.0
 
@@ -3137,19 +3137,19 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [7608f4e]
 - Updated dependencies [89ff3ae]
 - Updated dependencies [16c8944]
-  - fumadocs-ui@15.0.13
-  - fumadocs-core@15.0.13
+  - kumodocs-ui@15.0.13
+  - kumodocs-core@15.0.13
 
 ## 6.1.1
 
 ### Patch Changes
 
-- 3534a10: Move `fumadocs-core` highlighting utils to `fumadocs-core/highlight` and `fumadocs-core/highlight/client`
+- 3534a10: Move `kumodocs-core` highlighting utils to `kumodocs-core/highlight` and `kumodocs-core/highlight/client`
 - Updated dependencies [3534a10]
 - Updated dependencies [ecacb53]
 - Updated dependencies [93952db]
-  - fumadocs-core@15.0.12
-  - fumadocs-ui@15.0.12
+  - kumodocs-core@15.0.12
+  - kumodocs-ui@15.0.12
 
 ## 6.1.0
 
@@ -3162,8 +3162,8 @@ The type name now reflect on the actual meaning.
 - 5730116: Improve experience to customize API Playground
 - Updated dependencies [886da49]
 - Updated dependencies [04e6c6e]
-  - fumadocs-ui@15.0.11
-  - fumadocs-core@15.0.11
+  - kumodocs-ui@15.0.11
+  - kumodocs-core@15.0.11
 
 ## 6.0.11
 
@@ -3172,24 +3172,24 @@ The type name now reflect on the actual meaning.
 - 0a13c45: Support response examples
 - Updated dependencies [e8a3ab7]
 - Updated dependencies [d95c21f]
-  - fumadocs-ui@15.0.10
-  - fumadocs-core@15.0.10
+  - kumodocs-ui@15.0.10
+  - kumodocs-core@15.0.10
 
 ## 6.0.10
 
 ### Patch Changes
 
 - Updated dependencies [fa5b908]
-  - fumadocs-ui@15.0.9
-  - fumadocs-core@15.0.9
+  - kumodocs-ui@15.0.9
+  - kumodocs-core@15.0.9
 
 ## 6.0.9
 
 ### Patch Changes
 
 - Updated dependencies [8f5993b]
-  - fumadocs-ui@15.0.8
-  - fumadocs-core@15.0.8
+  - kumodocs-ui@15.0.8
+  - kumodocs-core@15.0.8
 
 ## 6.0.8
 
@@ -3198,8 +3198,8 @@ The type name now reflect on the actual meaning.
 - f118e24: Fix gaps of property components under parameters section
 - Updated dependencies [5deaf40]
 - Updated dependencies [f782c2c]
-  - fumadocs-core@15.0.7
-  - fumadocs-ui@15.0.7
+  - kumodocs-core@15.0.7
+  - kumodocs-ui@15.0.7
 
 ## 6.0.7
 
@@ -3208,16 +3208,16 @@ The type name now reflect on the actual meaning.
 - e7b6f0a: Support `disablePlayground` option
 - Updated dependencies [08236e1]
 - Updated dependencies [a06af26]
-  - fumadocs-core@15.0.6
-  - fumadocs-ui@15.0.6
+  - kumodocs-core@15.0.6
+  - kumodocs-ui@15.0.6
 
 ## 6.0.6
 
 ### Patch Changes
 
 - Updated dependencies [14b2f95]
-  - fumadocs-ui@15.0.5
-  - fumadocs-core@15.0.5
+  - kumodocs-ui@15.0.5
+  - kumodocs-core@15.0.5
 
 ## 6.0.5
 
@@ -3231,8 +3231,8 @@ The type name now reflect on the actual meaning.
 - 31e7e3e: Improve sample select UI
 - Updated dependencies [c892bd9]
 - Updated dependencies [c892bd9]
-  - fumadocs-ui@15.0.4
-  - fumadocs-core@15.0.4
+  - kumodocs-ui@15.0.4
+  - kumodocs-core@15.0.4
 
 ## 6.0.4
 
@@ -3241,8 +3241,8 @@ The type name now reflect on the actual meaning.
 - f3ccad2: fix: openapi - preserve <> placeholder marker for params with no example value
 - ff9bf0f: Fix: Hide the server select panel, not just the select, if no or only one server is present
 - Updated dependencies [47171db]
-  - fumadocs-ui@15.0.3
-  - fumadocs-core@15.0.3
+  - kumodocs-ui@15.0.3
+  - kumodocs-core@15.0.3
 
 ## 6.0.3
 
@@ -3251,8 +3251,8 @@ The type name now reflect on the actual meaning.
 - a8e9e1f: Bump deps
 - ab44e05: Add file extensions to imports
 - Updated dependencies [a8e9e1f]
-  - fumadocs-ui@15.0.2
-  - fumadocs-core@15.0.2
+  - kumodocs-ui@15.0.2
+  - kumodocs-core@15.0.2
 
 ## 6.0.2
 
@@ -3260,8 +3260,8 @@ The type name now reflect on the actual meaning.
 
 - a127dc4: Move to `tsc` for building package
 - Updated dependencies [421166a]
-  - fumadocs-ui@15.0.1
-  - fumadocs-core@15.0.1
+  - kumodocs-ui@15.0.1
+  - kumodocs-core@15.0.1
 
 ## 6.0.1
 
@@ -3278,8 +3278,8 @@ The type name now reflect on the actual meaning.
   From:
 
   ```tsx
-  import { createOpenAPI } from "fumadocs-openapi/server";
-  import { APIPlayground } from "fumadocs-openapi/scalar";
+  import { createOpenAPI } from "kumodocs-openapi/server";
+  import { APIPlayground } from "kumodocs-openapi/scalar";
 
   export const openapi = createOpenAPI({
     useScalar: true,
@@ -3289,8 +3289,8 @@ The type name now reflect on the actual meaning.
   To:
 
   ```tsx
-  import { createOpenAPI } from "fumadocs-openapi/server";
-  import { APIPlayground } from "fumadocs-openapi/scalar";
+  import { createOpenAPI } from "kumodocs-openapi/server";
+  import { APIPlayground } from "kumodocs-openapi/scalar";
 
   export const openapi = createOpenAPI({
     renderer: {
@@ -3318,8 +3318,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [f2f9c3d]
 - Updated dependencies [a763058]
 - Updated dependencies [581f4a5]
-  - fumadocs-core@15.0.0
-  - fumadocs-ui@15.0.0
+  - kumodocs-core@15.0.0
+  - kumodocs-ui@15.0.0
 
 ## 5.11.8
 
@@ -3328,8 +3328,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [4f2538a]
 - Updated dependencies [191012a]
 - Updated dependencies [fb6b168]
-  - fumadocs-ui@14.7.7
-  - fumadocs-core@14.7.7
+  - kumodocs-ui@14.7.7
+  - kumodocs-core@14.7.7
 
 ## 5.11.7
 
@@ -3337,8 +3337,8 @@ The type name now reflect on the actual meaning.
 
 - b9601fb: Update Shiki
 - Updated dependencies [b9601fb]
-  - fumadocs-core@14.7.6
-  - fumadocs-ui@14.7.6
+  - kumodocs-core@14.7.6
+  - kumodocs-ui@14.7.6
 
 ## 5.11.6
 
@@ -3348,8 +3348,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [777188b]
 - Updated dependencies [900eb6c]
 - Updated dependencies [a959374]
-  - fumadocs-ui@14.7.5
-  - fumadocs-core@14.7.5
+  - kumodocs-ui@14.7.5
+  - kumodocs-core@14.7.5
 
 ## 5.11.5
 
@@ -3359,8 +3359,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [036f8e1]
 - Updated dependencies [bb73a72]
 - Updated dependencies [69bd4fe]
-  - fumadocs-ui@14.7.4
-  - fumadocs-core@14.7.4
+  - kumodocs-ui@14.7.4
+  - kumodocs-core@14.7.4
 
 ## 5.11.4
 
@@ -3369,8 +3369,8 @@ The type name now reflect on the actual meaning.
 - 056ab2c: Add `showResponseSchema` option to show the full response schema
 - Updated dependencies [041f230]
 - Updated dependencies [ca1cf19]
-  - fumadocs-core@14.7.3
-  - fumadocs-ui@14.7.3
+  - kumodocs-core@14.7.3
+  - kumodocs-ui@14.7.3
 
 ## 5.11.3
 
@@ -3384,8 +3384,8 @@ The type name now reflect on the actual meaning.
 
 - 60fe635: Support variable server url
 - Updated dependencies [14b280c]
-  - fumadocs-core@14.7.2
-  - fumadocs-ui@14.7.2
+  - kumodocs-core@14.7.2
+  - kumodocs-ui@14.7.2
 
 ## 5.11.1
 
@@ -3393,8 +3393,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [72dc093]
 - Updated dependencies [18b00c1]
-  - fumadocs-core@14.7.1
-  - fumadocs-ui@14.7.1
+  - kumodocs-core@14.7.1
+  - kumodocs-ui@14.7.1
 
 ## 5.11.0
 
@@ -3407,8 +3407,8 @@ The type name now reflect on the actual meaning.
 - 698b385: Fix switcher default value being ignored
 - Updated dependencies [a557bb4]
 - Updated dependencies [97ed36c]
-  - fumadocs-ui@14.7.0
-  - fumadocs-core@14.7.0
+  - kumodocs-ui@14.7.0
+  - kumodocs-core@14.7.0
 
 ## 5.10.6
 
@@ -3416,32 +3416,32 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [e95be52]
 - Updated dependencies [f3298ea]
-  - fumadocs-ui@14.6.8
-  - fumadocs-core@14.6.8
+  - kumodocs-ui@14.6.8
+  - kumodocs-core@14.6.8
 
 ## 5.10.5
 
 ### Patch Changes
 
 - Updated dependencies [5474343]
-  - fumadocs-core@14.6.7
-  - fumadocs-ui@14.6.7
+  - kumodocs-core@14.6.7
+  - kumodocs-ui@14.6.7
 
 ## 5.10.4
 
 ### Patch Changes
 
 - Updated dependencies [9c930ea]
-  - fumadocs-ui@14.6.6
-  - fumadocs-core@14.6.6
+  - kumodocs-ui@14.6.6
+  - kumodocs-core@14.6.6
 
 ## 5.10.3
 
 ### Patch Changes
 
 - Updated dependencies [969da26]
-  - fumadocs-core@14.6.5
-  - fumadocs-ui@14.6.5
+  - kumodocs-core@14.6.5
+  - kumodocs-ui@14.6.5
 
 ## 5.10.2
 
@@ -3450,16 +3450,16 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [b71064a]
 - Updated dependencies [67124b1]
 - Updated dependencies [1810868]
-  - fumadocs-core@14.6.4
-  - fumadocs-ui@14.6.4
+  - kumodocs-core@14.6.4
+  - kumodocs-ui@14.6.4
 
 ## 5.10.1
 
 ### Patch Changes
 
 - Updated dependencies [abc3677]
-  - fumadocs-ui@14.6.3
-  - fumadocs-core@14.6.3
+  - kumodocs-ui@14.6.3
+  - kumodocs-core@14.6.3
 
 ## 5.10.0
 
@@ -3474,8 +3474,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [2357d40]
 - Updated dependencies [ece734f]
 - Updated dependencies [1a2597a]
-  - fumadocs-ui@14.6.2
-  - fumadocs-core@14.6.2
+  - kumodocs-ui@14.6.2
+  - kumodocs-core@14.6.2
 
 ## 5.9.0
 
@@ -3486,8 +3486,8 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - Updated dependencies [9532855]
-  - fumadocs-ui@14.6.1
-  - fumadocs-core@14.6.1
+  - kumodocs-ui@14.6.1
+  - kumodocs-core@14.6.1
 
 ## 5.8.2
 
@@ -3501,8 +3501,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [bebb16b]
 - Updated dependencies [4766292]
 - Updated dependencies [050b326]
-  - fumadocs-ui@14.6.0
-  - fumadocs-core@14.6.0
+  - kumodocs-ui@14.6.0
+  - kumodocs-core@14.6.0
 
 ## 5.8.1
 
@@ -3510,8 +3510,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [b7745f4]
 - Updated dependencies [9a18c14]
-  - fumadocs-ui@14.5.6
-  - fumadocs-core@14.5.6
+  - kumodocs-ui@14.5.6
+  - kumodocs-core@14.5.6
 
 ## 5.8.0
 
@@ -3524,16 +3524,16 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [06f66d8]
 - Updated dependencies [2d0501f]
-  - fumadocs-ui@14.5.5
-  - fumadocs-core@14.5.5
+  - kumodocs-ui@14.5.5
+  - kumodocs-core@14.5.5
 
 ## 5.7.5
 
 ### Patch Changes
 
 - Updated dependencies [8e2cb31]
-  - fumadocs-ui@14.5.4
-  - fumadocs-core@14.5.4
+  - kumodocs-ui@14.5.4
+  - kumodocs-core@14.5.4
 
 ## 5.7.4
 
@@ -3544,24 +3544,24 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [4c82a3d]
 - Updated dependencies [f8e5157]
 - Updated dependencies [ad00dd3]
-  - fumadocs-ui@14.5.3
-  - fumadocs-core@14.5.3
+  - kumodocs-ui@14.5.3
+  - kumodocs-core@14.5.3
 
 ## 5.7.3
 
 ### Patch Changes
 
 - Updated dependencies [072e349]
-  - fumadocs-ui@14.5.2
-  - fumadocs-core@14.5.2
+  - kumodocs-ui@14.5.2
+  - kumodocs-core@14.5.2
 
 ## 5.7.2
 
 ### Patch Changes
 
 - Updated dependencies [6fd480f]
-  - fumadocs-ui@14.5.1
-  - fumadocs-core@14.5.1
+  - kumodocs-ui@14.5.1
+  - kumodocs-core@14.5.1
 
 ## 5.7.1
 
@@ -3569,8 +3569,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [66c70ec]
 - Updated dependencies [05d224c]
-  - fumadocs-ui@14.5.0
-  - fumadocs-core@14.5.0
+  - kumodocs-ui@14.5.0
+  - kumodocs-core@14.5.0
 
 ## 5.7.0
 
@@ -3584,8 +3584,8 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - Updated dependencies [0f1603a]
-  - fumadocs-ui@14.4.2
-  - fumadocs-core@14.4.2
+  - kumodocs-ui@14.4.2
+  - kumodocs-core@14.4.2
 
 ## 5.6.1
 
@@ -3593,8 +3593,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [07474cb]
 - Updated dependencies [48a2c15]
-  - fumadocs-ui@14.4.1
-  - fumadocs-core@14.4.1
+  - kumodocs-ui@14.4.1
+  - kumodocs-core@14.4.1
 
 ## 5.6.0
 
@@ -3617,16 +3617,16 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [5145123]
 - Updated dependencies [64defe0]
 - Updated dependencies [8a3f5b0]
-  - fumadocs-ui@14.4.0
-  - fumadocs-core@14.4.0
+  - kumodocs-ui@14.4.0
+  - kumodocs-core@14.4.0
 
 ## 5.5.9
 
 ### Patch Changes
 
 - Updated dependencies [e7443d7]
-  - fumadocs-ui@14.3.1
-  - fumadocs-core@14.3.1
+  - kumodocs-ui@14.3.1
+  - kumodocs-core@14.3.1
 
 ## 5.5.8
 
@@ -3635,8 +3635,8 @@ The type name now reflect on the actual meaning.
 - 4e76165: Fix rendering of OpenAPI nullable defined with `allOf`.
 - Updated dependencies [80655b3]
 - Updated dependencies [b8a12ed]
-  - fumadocs-ui@14.3.0
-  - fumadocs-core@14.3.0
+  - kumodocs-ui@14.3.0
+  - kumodocs-core@14.3.0
 
 ## 5.5.7
 
@@ -3644,8 +3644,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [ca94bfd]
 - Updated dependencies [2949da3]
-  - fumadocs-core@14.2.1
-  - fumadocs-ui@14.2.1
+  - kumodocs-core@14.2.1
+  - kumodocs-ui@14.2.1
 
 ## 5.5.6
 
@@ -3653,16 +3653,16 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [e248a0f]
 - Updated dependencies [7a5393b]
-  - fumadocs-core@14.2.0
-  - fumadocs-ui@14.2.0
+  - kumodocs-core@14.2.0
+  - kumodocs-ui@14.2.0
 
 ## 5.5.5
 
 ### Patch Changes
 
 - Updated dependencies [1573d63]
-  - fumadocs-core@14.1.1
-  - fumadocs-ui@14.1.1
+  - kumodocs-core@14.1.1
+  - kumodocs-ui@14.1.1
 
 ## 5.5.4
 
@@ -3675,8 +3675,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [4a643ff]
 - Updated dependencies [b262d99]
 - Updated dependencies [90725c1]
-  - fumadocs-core@14.1.0
-  - fumadocs-ui@14.1.0
+  - kumodocs-core@14.1.0
+  - kumodocs-ui@14.1.0
 
 ## 5.5.3
 
@@ -3689,16 +3689,16 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - Updated dependencies [bfc2bf2]
-  - fumadocs-ui@14.0.2
-  - fumadocs-core@14.0.2
+  - kumodocs-ui@14.0.2
+  - kumodocs-core@14.0.2
 
 ## 5.5.1
 
 ### Patch Changes
 
 - Updated dependencies [1a7d78a]
-  - fumadocs-ui@14.0.1
-  - fumadocs-core@14.0.1
+  - kumodocs-ui@14.0.1
+  - kumodocs-core@14.0.1
 
 ## 5.5.0
 
@@ -3746,8 +3746,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [be820c4]
 - Updated dependencies [be53a0e]
 - Updated dependencies [d9e908e]
-  - fumadocs-core@14.0.0
-  - fumadocs-ui@14.0.0
+  - kumodocs-core@14.0.0
+  - kumodocs-ui@14.0.0
 
 ## 5.4.14
 
@@ -3755,8 +3755,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [6231ad3]
 - Updated dependencies [4cb74d5]
-  - fumadocs-core@13.4.10
-  - fumadocs-ui@13.4.10
+  - kumodocs-core@13.4.10
+  - kumodocs-ui@13.4.10
 
 ## 5.4.13
 
@@ -3764,8 +3764,8 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [083f04a]
 - Updated dependencies [bcf51a6]
-  - fumadocs-core@13.4.9
-  - fumadocs-ui@13.4.9
+  - kumodocs-core@13.4.9
+  - kumodocs-ui@13.4.9
 
 ## 5.4.12
 
@@ -3774,8 +3774,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [5581733]
 - Updated dependencies [78e59e7]
 - Updated dependencies [1a327cc]
-  - fumadocs-ui@13.4.8
-  - fumadocs-core@13.4.8
+  - kumodocs-ui@13.4.8
+  - kumodocs-core@13.4.8
 
 ## 5.4.11
 
@@ -3784,8 +3784,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [6e1923e]
 - Updated dependencies [6e1923e]
 - Updated dependencies [6e1923e]
-  - fumadocs-core@13.4.7
-  - fumadocs-ui@13.4.7
+  - kumodocs-core@13.4.7
+  - kumodocs-ui@13.4.7
 
 ## 5.4.10
 
@@ -3795,8 +3795,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [afb697e]
 - Updated dependencies [6bcd263]
 - Updated dependencies [daa66d2]
-  - fumadocs-ui@13.4.6
-  - fumadocs-core@13.4.6
+  - kumodocs-ui@13.4.6
+  - kumodocs-core@13.4.6
 
 ## 5.4.9
 
@@ -3804,23 +3804,23 @@ The type name now reflect on the actual meaning.
 
 - 5bca46f: Support removing all code samples
 - Updated dependencies [d46a3f1]
-  - fumadocs-ui@13.4.5
-  - fumadocs-core@13.4.5
+  - kumodocs-ui@13.4.5
+  - kumodocs-core@13.4.5
 
 ## 5.4.8
 
 ### Patch Changes
 
 - Updated dependencies [729928e]
-  - fumadocs-core@13.4.4
-  - fumadocs-ui@13.4.4
+  - kumodocs-core@13.4.4
+  - kumodocs-ui@13.4.4
 
 ## 5.4.7
 
 ### Patch Changes
 
-- fumadocs-core@13.4.3
-- fumadocs-ui@13.4.3
+- kumodocs-core@13.4.3
+- kumodocs-ui@13.4.3
 
 ## 5.4.6
 
@@ -3833,32 +3833,32 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [3b56170]
 - Updated dependencies [0c251e5]
 - Updated dependencies [0c251e5]
-  - fumadocs-core@13.4.2
-  - fumadocs-ui@13.4.2
+  - kumodocs-core@13.4.2
+  - kumodocs-ui@13.4.2
 
 ## 5.4.5
 
 ### Patch Changes
 
 - Updated dependencies [95dbba1]
-  - fumadocs-core@13.4.1
-  - fumadocs-ui@13.4.1
+  - kumodocs-core@13.4.1
+  - kumodocs-ui@13.4.1
 
 ## 5.4.4
 
 ### Patch Changes
 
 - Updated dependencies [26f5360]
-  - fumadocs-ui@13.4.0
-  - fumadocs-core@13.4.0
+  - kumodocs-ui@13.4.0
+  - kumodocs-core@13.4.0
 
 ## 5.4.3
 
 ### Patch Changes
 
 - Updated dependencies [f8cc167]
-  - fumadocs-core@13.3.3
-  - fumadocs-ui@13.3.3
+  - kumodocs-core@13.3.3
+  - kumodocs-ui@13.3.3
 
 ## 5.4.2
 
@@ -3904,16 +3904,16 @@ The type name now reflect on the actual meaning.
 - 10f6f39: Fix common parameters
 - Updated dependencies [17746a6]
 - Updated dependencies [0e0ef8c]
-  - fumadocs-ui@13.3.2
-  - fumadocs-core@13.3.2
+  - kumodocs-ui@13.3.2
+  - kumodocs-core@13.3.2
 
 ## 5.2.2
 
 ### Patch Changes
 
 - Updated dependencies [7258c4b]
-  - fumadocs-ui@13.3.1
-  - fumadocs-core@13.3.1
+  - kumodocs-ui@13.3.1
+  - kumodocs-core@13.3.1
 
 ## 5.2.1
 
@@ -3929,8 +3929,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [32ca37a]
 - Updated dependencies [9aae448]
 - Updated dependencies [c542561]
-  - fumadocs-ui@13.3.0
-  - fumadocs-core@13.3.0
+  - kumodocs-ui@13.3.0
+  - kumodocs-core@13.3.0
 
 ## 5.2.0
 
@@ -3940,11 +3940,11 @@ The type name now reflect on the actual meaning.
 
 ### Patch Changes
 
-- 61b91fa: Improve Fumadocs OpenAPI support
+- 61b91fa: Improve Kumodocs OpenAPI support
 - Updated dependencies [36b771b]
 - Updated dependencies [61b91fa]
-  - fumadocs-core@13.2.2
-  - fumadocs-ui@13.2.2
+  - kumodocs-core@13.2.2
+  - kumodocs-ui@13.2.2
 
 ## 5.1.0
 
@@ -3955,8 +3955,8 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - Updated dependencies [17fa173]
-  - fumadocs-core@13.2.1
-  - fumadocs-ui@13.2.1
+  - kumodocs-core@13.2.1
+  - kumodocs-ui@13.2.1
 
 ## 5.0.3
 
@@ -3968,8 +3968,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [ba588a2]
 - Updated dependencies [96c9dda]
 - Updated dependencies [ec983a3]
-  - fumadocs-core@13.2.0
-  - fumadocs-ui@13.2.0
+  - kumodocs-core@13.2.0
+  - kumodocs-ui@13.2.0
 
 ## 5.0.2
 
@@ -4008,7 +4008,7 @@ The type name now reflect on the actual meaning.
   ```
 
   - Markdown/MDX content is still supported, but will be processed in the server component (during runtime) instead.
-  - Your Remark/Rehype plugins (e.g. Rehype Code) configured in Fumadocs MDX or other source providers, will **not** be shared. Fumadocs OpenAPI uses a separate MDX processor instance.
+  - Your Remark/Rehype plugins (e.g. Rehype Code) configured in Kumodocs MDX or other source providers, will **not** be shared. Kumodocs OpenAPI uses a separate MDX processor instance.
   - `APIPage` component will fetch the OpenAPI Schema when being rendered. **On Vercel**, if it relies on the file system, ensure the page **will not** be re-rendered after build.
 
   Please refer to documentation for the new usage.
@@ -4029,8 +4029,8 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [c8910c4]
 - Updated dependencies [c8910c4]
 - Updated dependencies [6c42960]
-  - fumadocs-core@13.1.0
-  - fumadocs-ui@13.1.0
+  - kumodocs-core@13.1.0
+  - kumodocs-ui@13.1.0
 
 ## 4.4.2
 
@@ -4038,16 +4038,16 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [37bbfff]
 - Updated dependencies [e7c52f2]
-  - fumadocs-core@13.0.7
-  - fumadocs-ui@13.0.7
+  - kumodocs-core@13.0.7
+  - kumodocs-ui@13.0.7
 
 ## 4.4.1
 
 ### Patch Changes
 
 - Updated dependencies [1622e36]
-  - fumadocs-ui@13.0.6
-  - fumadocs-core@13.0.6
+  - kumodocs-ui@13.0.6
+  - kumodocs-core@13.0.6
 
 ## 4.4.0
 
@@ -4058,8 +4058,8 @@ The type name now reflect on the actual meaning.
 ### Patch Changes
 
 - Updated dependencies [2cf65f6]
-  - fumadocs-core@13.0.5
-  - fumadocs-ui@13.0.5
+  - kumodocs-core@13.0.5
+  - kumodocs-ui@13.0.5
 
 ## 4.3.1
 
@@ -4074,30 +4074,30 @@ The type name now reflect on the actual meaning.
 
 - 5acebdd: Support grouping output by folders (per operation)
 - 744bd24: Support accessing context information on custom frontmatter
-- 6bb9d2d: Support integration with Fumadocs Source API
+- 6bb9d2d: Support integration with Kumodocs Source API
 
 ### Patch Changes
 
 - 744bd24: Fix generate files on `operation` mode
 - Updated dependencies [5355391]
-  - fumadocs-core@13.0.4
-  - fumadocs-ui@13.0.4
+  - kumodocs-core@13.0.4
+  - kumodocs-ui@13.0.4
 
 ## 4.2.2
 
 ### Patch Changes
 
 - Updated dependencies [978342f]
-  - fumadocs-core@13.0.3
-  - fumadocs-ui@13.0.3
+  - kumodocs-core@13.0.3
+  - kumodocs-ui@13.0.3
 
 ## 4.2.1
 
 ### Patch Changes
 
 - Updated dependencies [4819820]
-  - fumadocs-core@13.0.2
-  - fumadocs-ui@13.0.2
+  - kumodocs-core@13.0.2
+  - kumodocs-ui@13.0.2
 
 ## 4.2.0
 
@@ -4113,8 +4113,8 @@ The type name now reflect on the actual meaning.
 
 ### Patch Changes
 
-- fumadocs-core@13.0.1
-- fumadocs-ui@13.0.1
+- kumodocs-core@13.0.1
+- kumodocs-ui@13.0.1
 
 ## 4.1.0
 
@@ -4142,24 +4142,24 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [b02eebf]
 - Updated dependencies [b02eebf]
 - Updated dependencies [4373231]
-  - fumadocs-ui@13.0.0
-  - fumadocs-core@13.0.0
+  - kumodocs-ui@13.0.0
+  - kumodocs-core@13.0.0
 
 ## 4.0.6
 
 ### Patch Changes
 
 - Updated dependencies [a332bee]
-  - fumadocs-ui@12.5.6
-  - fumadocs-core@12.5.6
+  - kumodocs-ui@12.5.6
+  - kumodocs-core@12.5.6
 
 ## 4.0.5
 
 ### Patch Changes
 
 - Updated dependencies [3519e6c]
-  - fumadocs-ui@12.5.5
-  - fumadocs-core@12.5.5
+  - kumodocs-ui@12.5.5
+  - kumodocs-core@12.5.5
 
 ## 4.0.4
 
@@ -4167,15 +4167,15 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [fccdfdb]
 - Updated dependencies [2ffd5ea]
-  - fumadocs-core@12.5.4
-  - fumadocs-ui@12.5.4
+  - kumodocs-core@12.5.4
+  - kumodocs-ui@12.5.4
 
 ## 4.0.3
 
 ### Patch Changes
 
 - Updated dependencies [5d963f4]
-  - fumadocs-ui@12.5.3
+  - kumodocs-ui@12.5.3
 
 ## 4.0.2
 
@@ -4183,7 +4183,7 @@ The type name now reflect on the actual meaning.
 
 - 0c8eddf: Fix overlap of navbar and api info
 - Updated dependencies [a5c34f0]
-  - fumadocs-ui@12.5.2
+  - kumodocs-ui@12.5.2
 
 ## 4.0.1
 
@@ -4191,13 +4191,13 @@ The type name now reflect on the actual meaning.
 
 - Updated dependencies [c5d20d0]
 - Updated dependencies [3d8f6cf]
-  - fumadocs-ui@12.5.1
+  - kumodocs-ui@12.5.1
 
 ## 4.0.0
 
 ### Major Changes
 
-- ad143e1: Move UI implementation from `fumadocs-ui` to `fumadocs-openapi`.
+- ad143e1: Move UI implementation from `kumodocs-ui` to `kumodocs-openapi`.
 
   **why:** Allow a better organization of packages.
 
@@ -4208,13 +4208,13 @@ The type name now reflect on the actual meaning.
   Add the package to `content` under your Tailwind CSS configuration.
 
   ```js
-  import { createPreset, presets } from "fumadocs-ui/tailwind-plugin";
+  import { createPreset, presets } from "kumodocs-ui/tailwind-plugin";
 
   /** @type {import('tailwindcss').Config} */
   export default {
     content: [
-      "./node_modules/fumadocs-ui/dist/**/*.js",
-      "./node_modules/fumadocs-openapi/dist/**/*.js",
+      "./node_modules/kumodocs-ui/dist/**/*.js",
+      "./node_modules/kumodocs-openapi/dist/**/*.js",
     ],
     presets: [createPreset()],
   };
@@ -4233,7 +4233,7 @@ The type name now reflect on the actual meaning.
 - Updated dependencies [b9fa99d]
 - Updated dependencies [a4bcaa7]
 - Updated dependencies [d1c7405]
-  - fumadocs-ui@12.5.0
+  - kumodocs-ui@12.5.0
 
 ## 3.3.0
 
@@ -4412,7 +4412,7 @@ The type name now reflect on the actual meaning.
   migrate: Create a script named `scripts/generate-docs.mjs`:
 
   ```js
-  import { generateFiles } from "fumadocs-openapi";
+  import { generateFiles } from "kumodocs-openapi";
 
   void generateFiles({
     input: ["./petstore.yaml"],
@@ -4432,23 +4432,23 @@ The type name now reflect on the actual meaning.
 
 ### Patch Changes
 
-- 6c5a39a: Rename Git repository to `fumadocs`
+- 6c5a39a: Rename Git repository to `kumodocs`
 
 ## 1.0.0
 
 ### Major Changes
 
-- 2b11c20: **Rename to Fumadocs**
+- 2b11c20: **Rename to Kumodocs**
 
-  `next-docs-zeta` -> `fumadocs-core`
+  `next-docs-zeta` -> `kumodocs-core`
 
-  `next-docs-ui` -> `fumadocs-ui`
+  `next-docs-ui` -> `kumodocs-ui`
 
-  `next-docs-mdx` -> `fumadocs-mdx`
+  `next-docs-mdx` -> `kumodocs-mdx`
 
-  `@fuma-docs/openapi` -> `fumadocs-openapi`
+  `@kumo-docs/openapi` -> `kumodocs-openapi`
 
-  `create-next-docs-app` -> `create-fumadocs-app`
+  `create-next-docs-app` -> `create-kumodocs-app`
 
 ## 0.1.0
 
@@ -4460,7 +4460,7 @@ The type name now reflect on the actual meaning.
 
   ```js
   /**
-   * @type {import("@fuma-docs/openapi").Config}
+   * @type {import("@kumo-docs/openapi").Config}
    */
   module.exports = {
     input: ["./petstore.yaml"],
@@ -4480,4 +4480,4 @@ The type name now reflect on the actual meaning.
   };
   ```
 
-  Run `fuma-docs-openapi` to generate.
+  Run `kumo-docs-openapi` to generate.

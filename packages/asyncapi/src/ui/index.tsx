@@ -24,7 +24,7 @@ export interface CreateAsyncAPIPageOptions extends Omit<
   'components'
 > {
   /**
-   * Replace parts of the UI, e.g. the ones installed with Fumadocs CLI.
+   * Replace parts of the UI, e.g. the ones installed with Kumodocs CLI.
    */
   components?: Partial<CreateAsyncAPIRendererOptions['components']>;
 }

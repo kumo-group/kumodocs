@@ -1,6 +1,6 @@
 ---
 packages:
-  'fumadocs-core': patch
+  'kumodocs-core': patch
 ---
 
 ### Find pages by encoded URLs

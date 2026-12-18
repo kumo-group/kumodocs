@@ -6,7 +6,7 @@ import {
   matchesType,
   mergeAllOf,
   sample,
-} from '@fumadocs/json-schema';
+} from '@kumodocs/json-schema';
 import { FieldKey, useDataEngine, useFieldValue, useNamespace } from '@fumari/stf';
 import { stringifyFieldKey } from '@fumari/stf/lib/utils';
 

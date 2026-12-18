@@ -1,13 +1,13 @@
-import type { RehypeTOCItemType, StructuredData } from 'fumadocs-core/mdx-plugins';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { RehypeTOCItemType, StructuredData } from 'kumodocs-core/mdx-plugins';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import type { Expression } from 'estree';
 import type { Root } from 'hast';
-import { type Components, type Evaluator, toJsx } from 'fumadocs-core/utils/hast-to-jsx';
+import { type Components, type Evaluator, toJsx } from 'kumodocs-core/utils/hast-to-jsx';
 import type { MDXComponents } from 'mdx/types';
 import type { ReactNode } from 'react';
-import type { Highlighter } from 'fumadocs-core/highlight';
+import type { Highlighter } from 'kumodocs-core/highlight';
 import * as Python from './components';
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 
 const { createPythonComponents, ...PythonComponents } = Python;
 
@@ -30,7 +30,7 @@ export interface PythonRendererResult {
 export interface PythonRenderer {
   structuredData: StructuredData;
   /**
-   * Fumadocs UI's default MDX components and `fumadocs-python/components`
+   * Kumodocs UI's default MDX components and `kumodocs-python/components`
    * are included, pass your own to override them.
    */
   render: (components?: MDXComponents) => Promise<PythonRendererResult>;

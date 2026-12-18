@@ -1,4 +1,4 @@
-import type { DefaultSearchDialogProps } from 'fumadocs-ui/components/dialog/search-default';
+import type { DefaultSearchDialogProps } from 'kumodocs-ui/components/dialog/search-default';
 import {
   SearchDialog,
   SearchDialogClose,
@@ -8,8 +8,8 @@ import {
   SearchDialogInput,
   SearchDialogList,
   SearchDialogOverlay,
-} from 'fumadocs-ui/components/dialog/search';
-import { useStaticSearch } from 'fumadocs-core/search/client/orama-static';
+} from 'kumodocs-ui/components/dialog/search';
+import { useStaticSearch } from 'kumodocs-core/search/client/orama-static';
 
 /** `api` is the URL of the exported search index */
 export default function Search({ api, ...props }: DefaultSearchDialogProps) {

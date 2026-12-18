@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { type DataEngineListener, type Stf, useStf } from '@fumari/stf';
-import { dereference, type JsonSchema, matches } from '@fumadocs/json-schema';
+import { dereference, type JsonSchema, matches } from '@kumodocs/json-schema';
 import { EventSourceParserStream } from 'eventsource-parser/stream';
 import { addLogEntry } from 'shared-api/components/playground/log';
 import {

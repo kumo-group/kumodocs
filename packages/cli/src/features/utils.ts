@@ -65,7 +65,7 @@ export async function addPageUrl(ctx: FeatureContext, name: string, code: string
   if (!(await addExport(ctx, file, name, code))) return false;
 
   await ctx.source(file, (source) =>
-    addImport(source, { from: 'fumadocs-core/source', named: ['createGetUrl'] }),
+    addImport(source, { from: 'kumodocs-core/source', named: ['createGetUrl'] }),
   );
   // a second pass, so the import lands after the one above instead of before it
   if (ctx.project.i18n) {
@@ -114,11 +114,11 @@ export async function registerReactRouterRoutes(
   return added;
 }
 
-/** features reading page Markdown need the collections of Fumadocs MDX or `@fumadocs/astro`, or a runtime source exposing `page.data.content` */
+/** features reading page Markdown need the collections of Kumodocs MDX or `@kumodocs/astro`, or a runtime source exposing `page.data.content` */
 export function requiresMarkdown({ source }: Project): true | string {
   if (source.dynamic) return true;
   if (source.collections === null)
-    return 'requires Fumadocs MDX, `@fumadocs/astro` or a runtime content source';
+    return 'requires Kumodocs MDX, `@kumodocs/astro` or a runtime content source';
   return (
     source.processedMarkdown ||
     `requires processed Markdown, remove \`includeProcessedMarkdown: false\` in ${source.collections}`
@@ -129,7 +129,7 @@ export function requiresMarkdown({ source }: Project): true | string {
 export interface SourceRef {
   /** resolved on demand, `lib/source.ts` exports `getSource()` instead of `source` */
   dynamic: boolean;
-  /** passed to Fumadocs APIs, which accept a loader or a function resolving one */
+  /** passed to Kumodocs APIs, which accept a loader or a function resolving one */
   ref: string;
   /** reads the loader inside an async function */
   resolved: string;
@@ -190,18 +190,18 @@ export async function findCssEntry({ cwd, baseDir, info }: Project): Promise<str
   if (specifier.startsWith('.')) return path.join(path.dirname(rootFile), specifier);
 }
 
-/** features adding MDX plugins edit the config of Fumadocs MDX or `@fumadocs/astro` */
+/** features adding MDX plugins edit the config of Kumodocs MDX or `@kumodocs/astro` */
 export function requiresMdxConfig({ source }: Project): true | string {
   return (
     source.collections !== null ||
-    'requires Fumadocs MDX or `@fumadocs/astro`, other content sources take MDX plugins in their own compile options'
+    'requires Kumodocs MDX or `@kumodocs/astro`, other content sources take MDX plugins in their own compile options'
   );
 }
 
-/** the MDX options of docs: the options of `fumadocs()` in the Astro config, or the global config of Fumadocs MDX */
+/** the MDX options of docs: the options of `kumodocs()` in the Astro config, or the global config of Kumodocs MDX */
 function mdxOptions({ framework, configFile, source }: Project) {
   if (framework === 'astro')
-    return { file: configFile ?? 'astro.config.mjs', path: [], owner: '`fumadocs()`' };
+    return { file: configFile ?? 'astro.config.mjs', path: [], owner: '`kumodocs()`' };
   return {
     file: 'source.config.ts',
     path: [source.satteri ? 'satteriOptions' : 'mdxOptions'],
@@ -240,7 +240,7 @@ export async function addMdxPlugin(ctx: FeatureContext, key: string[], plugin: M
     await ctx.source(options.file, (file) => {
       if (getDefaultExport(file)) return;
       file.s.append(`${file.code.trim() ? '\n' : ''}export default defineConfig({});\n`);
-      addImport(file, { from: 'fumadocs-mdx/config', named: ['defineConfig'] });
+      addImport(file, { from: 'kumodocs-mdx/config', named: ['defineConfig'] });
     });
   }
 
@@ -265,7 +265,7 @@ export async function addMdxPlugin(ctx: FeatureContext, key: string[], plugin: M
   );
 }
 
-/** add MDX components after the defaults of Fumadocs UI in `components/mdx.tsx`, or tell the user */
+/** add MDX components after the defaults of Kumodocs UI in `components/mdx.tsx`, or tell the user */
 export async function addMdxComponents(ctx: FeatureContext, items: string[], spec: ImportSpec) {
   const file = path.join(ctx.project.baseDir, 'components/mdx.tsx');
   await editOrNote(
@@ -273,7 +273,7 @@ export async function addMdxComponents(ctx: FeatureContext, items: string[], spe
     file,
     (source) => {
       if (source.code.includes(`'${spec.from}'`)) return;
-      const defaults = getDefaultImport(source, 'fumadocs-ui/mdx');
+      const defaults = getDefaultImport(source, 'kumodocs-ui/mdx');
       let spread: ObjectExpression['properties'][number] | undefined;
       const components = find(source.program, 'ObjectExpression', ({ properties }) => {
         spread = properties.find(

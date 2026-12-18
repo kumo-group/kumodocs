@@ -1,6 +1,6 @@
 ---
 title: パフォーマンス
-description: Fumadocs MDX のパフォーマンスについて
+description: Kumodocs MDX のパフォーマンスについて
 ---
 
 import { Rocket } from 'lucide-static';
@@ -9,11 +9,11 @@ export const frontmatter = { icon: Rocket };
 
 ## 概要 [#overview]
 
-Fumadocs MDX はバンドラープラグインです。つまり、基盤となるバンドラーによっては、パフォーマンスのボトルネックとなる上限がより高くなります。
+Kumodocs MDX はバンドラープラグインです。つまり、基盤となるバンドラーによっては、パフォーマンスのボトルネックとなる上限がより高くなります。
 
 Turbopack や Vite のような一般的なバンドラーであれば、500 近く、あるいはそれ以上の MDX ファイルを含む大規模なドキュメントサイトにも十分対応できます。これはほぼすべてのユースケースで十分な性能です。
 
-Fumadocs MDX はバンドラーと連携して動作するため、MDX ファイル内でクライアントコンポーネントを含むあらゆるファイルをインポートできます。
+Kumodocs MDX はバンドラーと連携して動作するため、MDX ファイル内でクライアントコンポーネントを含むあらゆるファイルをインポートできます。
 これにより高い柔軟性が得られ、デフォルトですべてが最適化されます。
 
 ### 開発サーバー [#development-server]
@@ -30,7 +30,7 @@ Fumadocs MDX はバンドラーと連携して動作するため、MDX ファイ
 
 ### 画像の最適化 [#image-optimization]
 
-Fumadocs MDX は [Remark Image](/docs/headless/mdx/remark-image) を使用して、画像を静的インポートに解決します。
+Kumodocs MDX は [Remark Image](/docs/headless/mdx/remark-image) を使用して、画像を静的インポートに解決します。
 そのため、画像は使用している React フレームワークに応じて自動的に最適化されます(例: Next.js の Image API)。
 
 ```mdx

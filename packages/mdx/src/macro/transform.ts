@@ -591,9 +591,9 @@ export async function transformMacroModule({
   }
 
   const banner = [
-    `import * as ${runtimeName} from "fumadocs-mdx/runtime/macro${browser ? '.browser' : ''}";`,
+    `import * as ${runtimeName} from "kumodocs-mdx/runtime/macro${browser ? '.browser' : ''}";`,
     ...(usesDefaultSchemas
-      ? [`import * as ${defaultSchemas} from "fumadocs-core/source/schema";`]
+      ? [`import * as ${defaultSchemas} from "kumodocs-core/source/schema";`]
       : []),
     // hoisted glob imports (target: 'import')
     ...codegen.imports.flat(),

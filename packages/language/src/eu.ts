@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Euskara',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'Galdetu AAri',
   'Back to Home(404 not found page)': 'Itzuli hasierara',
   'Choose a language(language switcher)': 'Aukeratu hizkuntza',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Aldagaiak',
   '{count} items(playground)': '{count} elementu',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'Gehitu hau zure OAuth aplikazioaren baimendutako birbideratze-URIei.',
   'Authenticate using username and password.(OAuth dialog)':
@@ -260,7 +260,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Egiaztapen-orrian sartzeko kode bat jasoko duzu.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API gakoa',
   'Address Parameters(operation page)': 'Helbidearen parametroak',
   'Asymmetric encryption(security scheme)': 'Zifratze asimetrikoa',
@@ -344,7 +344,7 @@ const translations = {
     '{app} aplikazioak mezu hauek bidaltzen dizkizu',
   '{length} bytes(playground)': '{length} byte',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '+{count} gehiago',
   'Argument of(type page)': 'Honen argumentua',
   'Arguments(graphql schema ui)': 'Argumentuak',
@@ -404,7 +404,7 @@ const translations = {
   'Variables(operation page)': 'Aldagaiak',
   'Waiting for events.(graphql playground)': 'Gertaeren zain.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 elementu',
   'Add Item(story arguments form)': 'Gehitu elementua',
   'Back(story controls)': 'Atzera',
@@ -427,7 +427,7 @@ const translations = {
   'Variant(story controls)': 'Aldaera',
   '{count} items(story arguments form)': '{count} elementu',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 emaitza',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Erantzunak dokumentaziotik datoz; AIak akatsak egin ditzake.',

@@ -1,8 +1,8 @@
 // only this origin can set the page, `sessionStorage` is not shared with subdomains.
 // The answer of the provider goes through it too, because scripts on the page can read its address.
-const script = `const page = sessionStorage.getItem('fumadocs-openapi-oauth');
+const script = `const page = sessionStorage.getItem('kumodocs-openapi-oauth');
 if (page) {
-  sessionStorage.setItem('fumadocs-openapi-oauth-returned', location.href);
+  sessionStorage.setItem('kumodocs-openapi-oauth-returned', location.href);
   location.replace(location.origin + page);
 }`;
 

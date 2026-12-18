@@ -5,7 +5,7 @@ import { afterAll, afterEach, expect, test, vi } from 'vitest';
 import { getConfig } from '../src';
 
 // realpath: the crawl resolves symlinks, and macOS keeps its temp dir behind one
-const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'fumadocs-vite-')));
+const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'kumodocs-vite-')));
 
 afterAll(() => fs.rm(root, { recursive: true, force: true }));
 afterEach(() => vi.restoreAllMocks());
@@ -18,10 +18,10 @@ async function writePkg(dir: string, pkgJson: object) {
 
 await writePkg('.', {
   name: 'app',
-  dependencies: { 'fumadocs-fixture': '*' },
+  dependencies: { 'kumodocs-fixture': '*' },
 });
-await writePkg('node_modules/fumadocs-fixture', {
-  name: 'fumadocs-fixture',
+await writePkg('node_modules/kumodocs-fixture', {
+  name: 'kumodocs-fixture',
   type: 'module',
   exports: { '.': './index.js' },
   dependencies: { 'mdx-lib': '*', 'cjs-lib': '*', 'mixed-lib': '*', 'shared-lib': '*' },
@@ -83,14 +83,14 @@ test('pre-bundles CJS runtime entries only, never declaration files (#3492)', as
 
   expect(config.optimizeDeps).toEqual({
     include: [
-      'fumadocs-fixture > cjs-lib',
-      'fumadocs-fixture > cjs-lib/shim',
-      'fumadocs-fixture > mixed-lib',
-      'fumadocs-fixture > shared-lib',
+      'kumodocs-fixture > cjs-lib',
+      'kumodocs-fixture > cjs-lib/shim',
+      'kumodocs-fixture > mixed-lib',
+      'kumodocs-fixture > shared-lib',
     ],
-    exclude: ['fumadocs-fixture'],
+    exclude: ['kumodocs-fixture'],
   });
-  expect(config.ssr.noExternal).toEqual(['fumadocs-fixture']);
+  expect(config.ssr.noExternal).toEqual(['kumodocs-fixture']);
 });
 
 test('reads each package.json once, whatever the number of chains reaching it (#3599)', async () => {
@@ -106,7 +106,7 @@ test('reads each package.json once, whatever the number of chains reaching it (#
     'node_modules/@types/mdx/package.json',
     'node_modules/cjs-lib/package.json',
     'node_modules/cycle-lib/package.json',
-    'node_modules/fumadocs-fixture/package.json',
+    'node_modules/kumodocs-fixture/package.json',
     'node_modules/mdx-lib/package.json',
     'node_modules/mixed-lib/package.json',
     'node_modules/shared-lib/package.json',
@@ -116,14 +116,14 @@ test('reads each package.json once, whatever the number of chains reaching it (#
 
 test('memoizes the crawl until the installed packages change', async () => {
   const memoRoot = path.join(root, 'memo');
-  await writePkg('memo', { name: 'memo-app', dependencies: { 'fumadocs-fixture': '*' } });
+  await writePkg('memo', { name: 'memo-app', dependencies: { 'kumodocs-fixture': '*' } });
   const installState = path.join(memoRoot, 'node_modules/.pnpm/lock.yaml');
   await fs.mkdir(path.dirname(installState), { recursive: true });
   await fs.writeFile(installState, 'lockfileVersion: 1');
 
   const readFile = vi.spyOn(fs, 'readFile');
   const first = await getConfig({ root: memoRoot, isBuild: false });
-  expect(first.optimizeDeps.include).toContain('fumadocs-fixture > shared-lib');
+  expect(first.optimizeDeps.include).toContain('kumodocs-fixture > shared-lib');
   const readsOnFirstCall = readFile.mock.calls.length;
   expect(readsOnFirstCall).toBeGreaterThan(0);
 

@@ -7,13 +7,13 @@ import { Wrench } from 'lucide-static';
 
 export const frontmatter = {
   icon: Wrench,
-  description: `既存の${frameworks.find((item) => item.value === props.framework)?.name}プロジェクトにFumadocsを追加します。`,
+  description: `既存の${frameworks.find((item) => item.value === props.framework)?.name}プロジェクトにKumodocsを追加します。`,
 };
 
-[Fumadocs CLI](/docs/cli#init) にセットアップを任せることもできます。
+[Kumodocs CLI](/docs/cli#init) にセットアップを任せることもできます。
 
 ```npm
-npx @fumadocs/cli init
+npx @kumodocs/cli init
 ```
 
 ## 前提条件 [#prerequisites]
@@ -24,19 +24,19 @@ npx @fumadocs/cli init
   * Next.js 16
   * Tailwind CSS 4
 
-  このガイドでは、コンテンツソースとして [Fumadocs MDX](/docs/mdx) を使用します。まずはこれを設定してください。
+  このガイドでは、コンテンツソースとして [Kumodocs MDX](/docs/mdx) を使用します。まずはこれを設定してください。
 
   <include cwd>content/docs/mdx/(integrations)/next.mdx#setup-section</include>
 </show>
 
 <show when={props.framework === 'react-router' || props.framework === 'tanstack-start' || props.framework === 'waku'}>
   * Tailwind CSS 4
-  * Fumadocs MDX：[Vite セットアップガイド](/docs/mdx/vite)に従って、`lib/source.ts` などの必須ファイルを作成してください。
+  * Kumodocs MDX：[Vite セットアップガイド](/docs/mdx/vite)に従って、`lib/source.ts` などの必須ファイルを作成してください。
 </show>
 
 <show when={props.framework !== 'astro'}>
   <Callout title="補足">
-    Fumadocs は、[Content Collections](/docs/headless/content-collections) やヘッドレス CMS など、他のコンテンツソースにも対応しています。
+    Kumodocs は、[Content Collections](/docs/headless/content-collections) やヘッドレス CMS など、他のコンテンツソースにも対応しています。
   </Callout>
 </show>
 
@@ -44,7 +44,7 @@ npx @fumadocs/cli init
   * Node.js 22.23.4 以降 (Astro の要件) 
   * Tailwind CSS 4
 
-  このガイドでは、コンテンツソースとして Astro の content collections を使用します。`@fumadocs/astro` は、これらを Fumadocs でコンパイルし、MDX を React アイランドとしてレンダリングします。
+  このガイドでは、コンテンツソースとして Astro の content collections を使用します。`@kumodocs/astro` は、これらを Kumodocs でコンパイルし、MDX を React アイランドとしてレンダリングします。
 </show>
 
 ## はじめに [#getting-started]
@@ -53,13 +53,13 @@ npx @fumadocs/cli init
 
 <show when={props.framework !== 'astro'}>
   ```npm
-  npm i fumadocs-core fumadocs-ui
+  npm i kumodocs-core kumodocs-ui
   ```
 </show>
 
 <show when={props.framework === 'astro'}>
   ```npm
-  npm i fumadocs-core fumadocs-ui @fumadocs/astro @astrojs/react react react-dom @types/mdx
+  npm i kumodocs-core kumodocs-ui @kumodocs/astro @astrojs/react react react-dom @types/mdx
   ```
 </show>
 
@@ -72,12 +72,12 @@ Tailwind CSS ファイルに以下を追加してください。
 ```css
 @import 'tailwindcss';
 /* [!code ++:2] */
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 ```
 
 <show when={props.framework === 'next'}>
-  > Fumadocs UI にはデフォルトのフォントが設定されていません。`next/font` からフォントを選んでください。
+  > Kumodocs UI にはデフォルトのフォントが設定されていません。`next/font` からフォントを選んでください。
 </show>
 
 <show when={props.framework !== 'astro'}>
@@ -90,7 +90,7 @@ Tailwind CSS ファイルに以下を追加してください。
 
 <show when={props.framework === 'next'}>
   ```tsx title="app/layout.tsx"
-  import { RootProvider } from 'fumadocs-ui/provider/next';
+  import { RootProvider } from 'kumodocs-ui/provider/next';
   import type { ReactNode } from 'react';
 
   export default function Layout({ children }: { children: ReactNode }) {
@@ -111,7 +111,7 @@ Tailwind CSS ファイルに以下を追加してください。
 <show when={props.framework === 'react-router'}>
   ```tsx title="app/root.tsx"
   import { Links, Meta, Scripts, ScrollRestoration } from 'react-router';
-  import { RootProvider } from 'fumadocs-ui/provider/react-router';
+  import { RootProvider } from 'kumodocs-ui/provider/react-router';
   import './app.css';
 
   export function Layout({ children }: { children: React.ReactNode }) {
@@ -139,7 +139,7 @@ Tailwind CSS ファイルに以下を追加してください。
   ```tsx title="src/routes/__root.tsx"
   import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
   import * as React from 'react';
-  import { RootProvider } from 'fumadocs-ui/provider/tanstack';
+  import { RootProvider } from 'kumodocs-ui/provider/tanstack';
 
   export const Route = createRootRoute({
     component: RootComponent,
@@ -198,15 +198,15 @@ Tailwind CSS ファイルに以下を追加してください。
 <show when={props.framework === 'astro'}>
   ### インテグレーション [#integration]
 
-  Astro の設定に Fumadocs インテグレーションを追加します。
+  Astro の設定に Kumodocs インテグレーションを追加します。
 
   ```js title="astro.config.mjs"
   import { defineConfig } from 'astro/config';
   import tailwindcss from '@tailwindcss/vite';
-  import fumadocs from '@fumadocs/astro';
+  import kumodocs from '@kumodocs/astro';
 
   export default defineConfig({
-    integrations: [fumadocs({ components: './src/components/mdx.tsx' })],
+    integrations: [kumodocs({ components: './src/components/mdx.tsx' })],
     vite: {
       plugins: [tailwindcss()],
     },
@@ -221,13 +221,13 @@ Tailwind CSS ファイルに以下を追加してください。
     ../../examples/astro-min/src/content.config.ts
   </include>
 
-  コレクションから Fumadocs のソースを作成します。
+  コレクションから Kumodocs のソースを作成します。
 
   <include cwd meta="title=&#x22;src/lib/source.ts&#x22;">
     ../../examples/astro-min/src/lib/source.ts
   </include>
 
-  1つの `loader()` で他のソースと組み合わせる場合は、`toFumadocsSource()` の第3引数に `{ baseDir }` を渡すと、そのファイルを特定のディレクトリ配下に配置できます。
+  1つの `loader()` で他のソースと組み合わせる場合は、`toKumodocsSource()` の第3引数に `{ baseDir }` を渡すと、そのファイルを特定のディレクトリ配下に配置できます。
 </show>
 
 ### ルート [#routes]
@@ -396,5 +396,5 @@ title: Hello World
 
 ## Introduction
 
-I love Fumadocs.
+I love Kumodocs.
 ```

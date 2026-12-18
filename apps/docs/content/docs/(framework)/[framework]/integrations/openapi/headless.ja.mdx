@@ -5,17 +5,17 @@ description: UI を含まない、API ページの状態とロジックです。
 
 ## 概要 [#overview]
 
-`fumadocs-openapi/ui` 以外はすべてヘッドレスです。
+`kumodocs-openapi/ui` 以外はすべてヘッドレスです。
 
 | パス                                     | モジュール                             |
 | -------------------------------------- | --------------------------------- |
-| `fumadocs-openapi`                     | ページ: ドキュメント、そのサーバー、独自のコンポーネント     |
-| `fumadocs-openapi/operation`           | オペレーション: 詳細、リクエスト例、コード例           |
-| `fumadocs-openapi/playground`          | API プレイグラウンド: フォーム、認証、リクエスト       |
-| `fumadocs-openapi/requests`            | 例のデータを実際のリクエストにエンコード              |
-| `fumadocs-openapi/requests/generators` | そのリクエストをコード例に変換                   |
-| `@fumadocs/json-schema/react`          | スキーマ UI: UI 向けにフラット化された JSON スキーマ |
-| `@fumadocs/json-schema/react/client`   | スキーマ UI の状態                       |
+| `kumodocs-openapi`                     | ページ: ドキュメント、そのサーバー、独自のコンポーネント     |
+| `kumodocs-openapi/operation`           | オペレーション: 詳細、リクエスト例、コード例           |
+| `kumodocs-openapi/playground`          | API プレイグラウンド: フォーム、認証、リクエスト       |
+| `kumodocs-openapi/requests`            | 例のデータを実際のリクエストにエンコード              |
+| `kumodocs-openapi/requests/generators` | そのリクエストをコード例に変換                   |
+| `@kumodocs/json-schema/react`          | スキーマ UI: UI 向けにフラット化された JSON スキーマ |
+| `@kumodocs/json-schema/react/client`   | スキーマ UI の状態                       |
 
 ## ページ [#page]
 
@@ -23,7 +23,7 @@ description: UI を含まない、API ページの状態とロジックです。
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { type CodeBlockProps, createOpenAPIRenderer } from 'fumadocs-openapi';
+import { type CodeBlockProps, createOpenAPIRenderer } from 'kumodocs-openapi';
 import { Operation } from '@/components/my-operation';
 import { SchemaUI } from '@/components/my-schema';
 
@@ -72,7 +72,7 @@ import {
   useCodeUsage,
   useOperation,
   useResponseExamples,
-} from 'fumadocs-openapi/operation';
+} from 'kumodocs-openapi/operation';
 
 export function Operation(props: PageOperationProps) {
   return (
@@ -127,9 +127,9 @@ function CodeUsage({ id }: { id: string }) {
 ```tsx title="components/my-schema.tsx"
 'use client';
 import { useMemo } from 'react';
-import { generateSchemaUI } from '@fumadocs/json-schema/react';
-import { SchemaUIProvider, useSchemaUI } from '@fumadocs/json-schema/react/client';
-import type { OpenAPIComponents } from 'fumadocs-openapi';
+import { generateSchemaUI } from '@kumodocs/json-schema/react';
+import { SchemaUIProvider, useSchemaUI } from '@kumodocs/json-schema/react/client';
+import type { OpenAPIComponents } from 'kumodocs-openapi';
 
 export const SchemaUI: OpenAPIComponents['SchemaUI'] = ({ client, ...options }) => {
   const generated = useMemo(() => generateSchemaUI(options), [options.root]);
@@ -198,8 +198,8 @@ function Schema() {
 ```tsx title="components/my-playground.tsx"
 'use client';
 import { StfProvider, useFieldValue } from '@fumari/stf';
-import { useOperation } from 'fumadocs-openapi/operation';
-import { usePlayground } from 'fumadocs-openapi/playground';
+import { useOperation } from 'kumodocs-openapi/operation';
+import { usePlayground } from 'kumodocs-openapi/playground';
 
 export function MyPlayground() {
   const { parameters } = useOperation();
@@ -249,7 +249,7 @@ function ParameterInput({ location, name }: { location: string; name: string }) 
 | エクスポート                    | 機能                                                                                                         |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `createBrowserFetcher()`  | ブラウザからリクエストを送信します。`proxyUrl` が設定されている場合はそれを経由します。レスポンスには `duration`、`mediaType`、`fileName`、`text()` が含まれます |
-| `encodeRequestData()`     | サンプルのデータをボディ、ヘッダー、クエリに変換します。`fumadocs-openapi/requests` からインポートします                                         |
+| `encodeRequestData()`     | サンプルのデータをボディ、ヘッダー、クエリに変換します。`kumodocs-openapi/requests` からインポートします                                         |
 | `resolveMediaAdapter()`   | メディアタイプに対応するアダプターを返します。サポートされていない場合は `undefined` を返します                                                     |
 | `useAuthFields()`         | オペレーションの認証フィールドと、それらから生成されるリクエストデータを返します                                                                   |
 | `usePlaygroundAuth()`     | ページの認証値を `stf` で、ページに戻ってきたフローを `returned` で返します                                                            |

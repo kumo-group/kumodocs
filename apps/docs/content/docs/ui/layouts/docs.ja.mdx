@@ -16,7 +16,7 @@ import { docs } from './layouts.story';
 ページツリーをコンポーネントに渡します。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
 import type { ReactNode } from 'react';
 
@@ -38,7 +38,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 ## サイドバー [#sidebar]
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
 <DocsLayout
   sidebar={{
@@ -60,7 +60,7 @@ import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 [`loader()`](/docs/headless/source-api) で生成したページツリーの場合は、ファイル構造からツリーが作られます。詳しくは[利用可能なパターン](/docs/page-conventions)を参照してください。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
 
@@ -79,7 +79,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 ハードコードすることもできます。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -120,7 +120,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 または、明示的に指定することもできます。
 
 ```tsx title="/app/docs/layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
 <DocsLayout
   tabs={[
@@ -140,7 +140,7 @@ import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 無効にするには、`false` に設定します。
 
 ```tsx
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
 <DocsLayout tabs={false} />;
 ```
@@ -149,7 +149,7 @@ import { DocsLayout } from 'fumadocs-ui/layouts/docs';
   [Docs レイアウト](/docs/ui/layouts/docs)コンポーネントに `banner` を指定することもできます。
 
   ```tsx
-  import { DocsLayout, type DocsLayoutProps } from 'fumadocs-ui/layouts/docs';
+  import { DocsLayout, type DocsLayoutProps } from 'kumodocs-ui/layouts/docs';
   import type { ReactNode } from 'react';
   import { baseOptions } from '@/lib/layout.shared';
   import { source } from '@/lib/source';
@@ -176,7 +176,7 @@ import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 レイアウトタブのアイコンやスタイルを変更します。
 
 ```tsx
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
 <DocsLayout
   tabs={{
@@ -223,7 +223,7 @@ import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 ページツリーのレンダリングに使われる一部のコンポーネントは、置き換えることができます。
 
 ```tsx tab="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import { SidebarSeparator } from './layout.client';
 
 <DocsLayout
@@ -238,7 +238,7 @@ import { SidebarSeparator } from './layout.client';
 
 ```tsx tab="layout.client.tsx"
 'use client';
-import * as Base from 'fumadocs-ui/components/sidebar/base';
+import * as Base from 'kumodocs-ui/components/sidebar/base';
 
 export function SidebarSeparator({ className, style, children, ...props }: ComponentProps<'p'>) {
   const depth = Base.useFolderDepth();
@@ -278,7 +278,7 @@ export function SidebarSeparator({ className, style, children, ...props }: Compo
 
 ### プリフェッチ [#prefetching]
 
-Fumadocs は、使用している React フレームワークの `<Link />` コンポーネントを利用しており、そのデフォルトのプリフェッチ動作をそのまま維持しています。
+Kumodocs は、使用している React フレームワークの `<Link />` コンポーネントを利用しており、そのデフォルトのプリフェッチ動作をそのまま維持しています。
 
 Vercel では、プリフェッチリクエストによってサーバーレス関数や Data Cache の使用量が増える場合があります。
 また、他のホスティングプラットフォームでも上限に達する可能性があります。
@@ -286,14 +286,14 @@ Vercel では、プリフェッチリクエストによってサーバーレス�
 プリフェッチを無効にしてリクエスト数を減らすことも、明示的に有効にすることもできます。
 
 ```tsx
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
 <DocsLayout sidebar={{ prefetch: false }} />;
 ```
 
 ### レイアウトシステム [#the-layout-system]
 
-レイアウトの扱いは難しく、Fumadocs UI には次の条件を満たすアプローチが必要でした。
+レイアウトの扱いは難しく、Kumodocs UI には次の条件を満たすアプローチが必要でした。
 
 * **コンポーザブル：** レイアウトコンポーネントは、自身の位置とサイズを手間なく、できればその場で管理できる必要があります。
 * **柔軟性：** 固定値や固定の高さに依存せず、AI チャットインターフェースなどの外部コンポーネントをスムーズに組み込めるようにする必要があります。
@@ -301,7 +301,7 @@ import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 * **予測可能性：** レイアウトのプロパティを一元管理し、ソースコードから最終的な結果を容易に予測できるようにする必要があります。
 * **互換性：** Baseline Widely Available の CSS 機能のみを使用し、古いブラウザでも動作する必要があります。
 
-Fumadocs UI は、これらをグリッドシステムで実現しています。
+Kumodocs UI は、これらをグリッドシステムで実現しています。
 
 ```css
 #nd-docs-layout {

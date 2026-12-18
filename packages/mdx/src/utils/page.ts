@@ -1,7 +1,7 @@
 import { createElement, use, type FC, type ReactPromise } from 'react';
 import type { MDXContent, MDXProps } from 'mdx/types';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import type { CompiledMDXProperties } from '@/loaders/mdx/build';
 import type { ExtractedReference } from '@/loaders/mdx/remark-postprocess';
 import type { DocData } from '@/runtime/macro';

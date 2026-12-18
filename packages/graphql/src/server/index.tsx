@@ -6,9 +6,9 @@ import type {
   StaticSource,
   VirtualFile,
   LoaderOutput,
-} from 'fumadocs-core/source';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import type { TOCItemType } from 'fumadocs-core/toc';
+} from 'kumodocs-core/source';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import { loadSchema, type GraphQLSchemaInput, type LoadedSchema } from '@/utils/load-schema';
 import type { Awaitable } from '@/types';
 import {
@@ -96,7 +96,7 @@ export function createGraphQL(options: GraphQLOptions = {}): GraphQLServer {
   async function getSchema(schemaId: string): Promise<LoadedSchema> {
     if (!Object.hasOwn(resolvedInput, schemaId)) {
       throw new Error(
-        `[Fumadocs GraphQL] the schema "${schemaId}" is not listed in "input", only schemas from "input" can be loaded.`,
+        `[Kumodocs GraphQL] the schema "${schemaId}" is not listed in "input", only schemas from "input" can be loaded.`,
       );
     }
 
@@ -260,7 +260,7 @@ const OperationKindSet = new Set(['query', 'mutation', 'subscription']);
 
 function loaderPlugin(): LoaderPlugin {
   return {
-    name: 'fumadocs:graphql',
+    name: 'kumodocs:graphql',
     enforce: 'pre',
     transformPageTree: {
       file(node, filePath) {

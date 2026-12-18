@@ -1,11 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-import fumadocs from '@fumadocs/astro';
+import kumodocs from '@kumodocs/astro';
 
 export default defineConfig({
   integrations: [
-    fumadocs({
+    kumodocs({
       components: './src/components/mdx.tsx',
     }),
   ],

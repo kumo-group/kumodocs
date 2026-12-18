@@ -109,7 +109,7 @@ test('flows leaving the page without `redirect` are finished by the page', async
 
   await requestOAuthToken(scheme, 'implicit', { ...input, origin: 'get /me' });
   expect(replace).toHaveBeenCalledOnce();
-  expect(JSON.parse(storage.get('fumadocs-openapi-flow')!)).toMatchObject({
+  expect(JSON.parse(storage.get('kumodocs-openapi-flow')!)).toMatchObject({
     scheme: 'auth',
     origin: 'get /me',
     oauth: true,

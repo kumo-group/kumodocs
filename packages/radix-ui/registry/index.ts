@@ -5,12 +5,12 @@ import { createUIRegistry } from '../../shared/registry.ts';
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
 
 export const registry = createUIRegistry({
-  name: 'fumadocs/radix-ui',
+  name: 'kumodocs/radix-ui',
   dir,
   dependencies: {
-    'fumadocs-core': null,
-    '@fumadocs/radix-ui': null,
-    'fumadocs-ui': 'npm:@fumadocs/radix-ui',
+    'kumodocs-core': null,
+    '@kumodocs/radix-ui': null,
+    'kumodocs-ui': 'npm:@kumodocs/radix-ui',
     react: null,
   },
 });

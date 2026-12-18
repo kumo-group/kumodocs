@@ -5,7 +5,7 @@ description: ドキュメント内でのダイアグラムのレンダリング
 
 ## セットアップ [#setup]
 
-Fumadocs には Mermaid 用のラッパーが組み込まれていないため、`mermaid` を直接使用することをおすすめします。
+Kumodocs には Mermaid 用のラッパーが組み込まれていないため、`mermaid` を直接使用することをおすすめします。
 
 設定する Mermaid レンダラーは、次のいずれかから選択できます。
 
@@ -95,7 +95,7 @@ npm install pele
   ./components/mdx/mermaid.tsx
 </include>
 
-ダイアグラムがライト/ダークモードに追従するように、フォントと色を Fumadocs のものに対応付けます。
+ダイアグラムがライト/ダークモードに追従するように、フォントと色を Kumodocs のものに対応付けます。
 
 <include cwd meta="title=&#x22;global.css&#x22;">
   ./app/global.css#pele
@@ -110,7 +110,7 @@ npm install beautiful-mermaid
 ```
 
 ```tsx title="components/mdx/mermaid.tsx"
-import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock';
+import { CodeBlock, Pre } from 'kumodocs-ui/components/codeblock';
 import { renderMermaidSVG } from 'beautiful-mermaid';
 
 export function Mermaid({ chart }: { chart: string }) {
@@ -138,7 +138,7 @@ export function Mermaid({ chart }: { chart: string }) {
 このコンポーネントを MDX コンポーネントとして追加します。
 
 ```tsx title="components/mdx.tsx"
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 import { Mermaid } from '@/components/mdx/mermaid'; // [!code ++]
 import type { MDXComponents } from 'mdx/types';
 
@@ -226,8 +226,8 @@ Sit down: 5: Me
 remark プラグインの `remarkMdxMermaid` を使うと、`mermaid` コードブロックを MDX での記法に変換できます。
 
 ```ts tab="unified" title="source.config.ts"
-import { remarkMdxMermaid } from 'fumadocs-core/mdx-plugins';
-import { defineConfig } from 'fumadocs-mdx/config';
+import { remarkMdxMermaid } from 'kumodocs-core/mdx-plugins';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -237,8 +237,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { remarkMdxMermaid } from '@fumadocs/satteri/remark-mdx-mermaid';
-import { defineConfig } from 'fumadocs-mdx/config';
+import { remarkMdxMermaid } from '@kumodocs/satteri/remark-mdx-mermaid';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {

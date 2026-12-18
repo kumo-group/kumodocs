@@ -1,7 +1,7 @@
 import { defineMdastPlugin } from 'satteri';
 import convert from 'npm-to-yarn';
-import { generateCodeBlockTabs } from 'fumadocs-core/mdx-plugins/codeblock-utils';
-import type { CodeBlockTabsOptions } from 'fumadocs-core/mdx-plugins/codeblock-utils';
+import { generateCodeBlockTabs } from 'kumodocs-core/mdx-plugins/codeblock-utils';
+import type { CodeBlockTabsOptions } from 'kumodocs-core/mdx-plugins/codeblock-utils';
 import { replaceNode } from './stringifier';
 
 interface PackageManager {

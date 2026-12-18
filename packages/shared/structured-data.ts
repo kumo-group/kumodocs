@@ -2,7 +2,7 @@ import { isValidElement, type ElementType, type ReactNode } from 'react';
 import type {
   StructuredData,
   StructuredDataContent,
-} from 'fumadocs-core/mdx-plugins/remark-structure';
+} from 'kumodocs-core/mdx-plugins/remark-structure';
 import { toHtmlTag } from './code-output';
 import { toStructuredData } from './structured-records';
 
@@ -20,7 +20,7 @@ export async function renderStructuredData(
   records: StructuredRecords,
   props: Record<string, unknown>,
 ): Promise<StructuredData> {
-  const { jsxComponents, renderToMarkdown } = await import('fumadocs-core/server');
+  const { jsxComponents, renderToMarkdown } = await import('kumodocs-core/server');
   const list = records({
     ...props,
     // missing components are kept as JSX syntax

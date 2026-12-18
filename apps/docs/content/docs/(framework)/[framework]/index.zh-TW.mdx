@@ -1,6 +1,6 @@
 ---
 title: 快速入門
-description: 開始使用 Fumadocs
+description: 開始使用 Kumodocs
 ---
 
 import { frameworkName } from '@/lib/framework';
@@ -12,7 +12,7 @@ export const frontmatter = { icon: Rocket };
 
 ## 術語 [#terminology]
 
-**Markdown/MDX：** Markdown 是一種用來建立格式化文字的標記語言。Fumadocs 原生支援 Markdown 與 MDX (Markdown 的超集) 。
+**Markdown/MDX：** Markdown 是一種用來建立格式化文字的標記語言。Kumodocs 原生支援 Markdown 與 MDX (Markdown 的超集) 。
 
 **[Bun](https://bun.sh)：** 一種 JavaScript 執行階段環境，我們的指南會用它來執行指令碼。如果您偏好使用 Node.js，可以改用 [unrun](https://gugustinette.github.io/unrun/guide/getting-started.html#cli)。
 
@@ -23,15 +23,15 @@ export const frontmatter = { icon: Rocket };
 需要 Node.js 22 以上版本。
 
 ```npm
-npm create fumadocs-app
+npm create kumodocs-app
 ```
 
 接著會詢問您要使用哪個內建範本：
 
 * **框架**：Next.js、React Router、TanStack Start、Waku 和 Astro。
-* **內容來源**：Fumadocs MDX 或 Astro 內容集合。
+* **內容來源**：Kumodocs MDX 或 Astro 內容集合。
 
-完成後會初始化一個新的 Fumadocs 應用程式，並預設設定好以下功能：
+完成後會初始化一個新的 Kumodocs 應用程式，並預設設定好以下功能：
 
 * [LLM 整合](/docs/integrations/llms)。
 * [動態中繼資料圖片](/docs/integrations/og)。
@@ -75,8 +75,8 @@ npm run dev
 以下是您可能會遇到的一些常見問題。
 
 <Accordions>
-  <Accordion id="upgrade-fumadocs" title="遇到 API 缺漏的錯誤或其他 bug？">
-    該 API 或修正可能已包含在較新的版本中。請[升級 Fumadocs](/docs/upgrade) 後再試一次。
+  <Accordion id="upgrade-kumodocs" title="遇到 API 缺漏的錯誤或其他 bug？">
+    該 API 或修正可能已包含在較新的版本中。請[升級 Kumodocs](/docs/upgrade) 後再試一次。
   </Accordion>
 
   <Accordion id="change-base-url" title="如何變更文件的基礎路由？">
@@ -126,9 +126,9 @@ npm run dev
     最後，請在 `source.ts` 中更新頁面的 base URL：
 
     ```ts title="lib/source.ts"
-    import { loader } from 'fumadocs-core/source';
+    import { loader } from 'kumodocs-core/source';
 
-    export const source = loader(docs.toFumadocsSource(), {
+    export const source = loader(docs.toKumodocsSource(), {
       baseUrl: '/info', // 改為新的值 [!code highlight]
     });
     ```
@@ -182,15 +182,15 @@ npm run dev
   <show when={props.framework === 'react-router' || props.framework === 'tanstack-start' || props.framework === 'waku'}>
     <Accordion id="vite-context-error" title="使用 React context 時發生錯誤？">
       Vite 的預先打包 (pre-bundling) 機制有一些奇怪的問題：[#3910](https://github.com/vitejs/vite/issues/3910)。
-      請務必將 Fumadocs 排除在預先打包之外，並將其加入 `noExternal`：
+      請務必將 Kumodocs 排除在預先打包之外，並將其加入 `noExternal`：
 
       ```ts title="vite.config.ts"
       import { defineConfig } from 'vite';
 
       export default defineConfig({
         resolve: {
-          // 視需要加入其他 Fumadocs 相依套件
-          noExternal: ['fumadocs-core', 'fumadocs-ui', 'fumadocs-openapi'],
+          // 視需要加入其他 Kumodocs 相依套件
+          noExternal: ['kumodocs-core', 'kumodocs-ui', 'kumodocs-openapi'],
         },
       });
       ```
@@ -205,7 +205,7 @@ npm run dev
       JSON file not found: FileSystemPath { ... path: "lib/locales/sources/file.json.json" }
       ```
 
-      這通常是因為不支援 `require(esm)` ([#3312](https://github.com/fuma-nama/fumadocs/issues/3312)) ，請升級至 Node.js 22+。
+      這通常是因為不支援 `require(esm)` ([#3312](https://github.com/fuma-cli/issues/3312)) ，請升級至 Node.js 22+。
 
       在 Node.js 23.1 上，如果您在正式環境建置時遇到以下錯誤：
 
@@ -213,7 +213,7 @@ npm run dev
       Could not find a production build in the '.next' directory.
       ```
 
-      這是已知問題 (請參閱 [#1021](https://github.com/fuma-nama/fumadocs/issues/1021)) ，您可以將 Node.js 升級至 23.6.0+ 版本。
+      這是已知問題 (請參閱 [#1021](https://github.com/fuma-cli/issues/1021)) ，您可以將 Node.js 升級至 23.6.0+ 版本。
     </Accordion>
 
     <Accordion id="dynamic-route" title="使用動態路由會影響效能嗎？">
@@ -229,7 +229,7 @@ npm run dev
 
 第一次來嗎？別擔心，我們非常歡迎您提問。
 
-如果有任何令您困惑的地方，歡迎到 [Github Discussion](https://github.com/fuma-nama/fumadocs/discussions) 提供您的意見回饋！
+如果有任何令您困惑的地方，歡迎到 [Github Discussion](https://github.com/fuma-cli/discussions) 提供您的意見回饋！
 
 ### 撰寫內容 [#writing-content]
 
@@ -237,7 +237,7 @@ npm run dev
 
 <Cards>
   <Card href="/docs/markdown" title="Markdown">
-    Fumadocs 提供了一些額外功能，協助您撰寫內容。
+    Kumodocs 提供了一些額外功能，協助您撰寫內容。
   </Card>
 
   <Card href="/docs/navigation" title="導覽">
@@ -258,7 +258,7 @@ npm run dev
 
   <Card href="/docs/internationalization" title="國際化" description="了解如何啟用 i18n" />
 
-  <Card href="/docs/ui/theme" title="色彩主題" description="為 Fumadocs UI 加入主題" />
+  <Card href="/docs/ui/theme" title="色彩主題" description="為 Kumodocs UI 加入主題" />
 
-  <Card href="/docs/ui/layouts" title="版面配置" description="自訂您的 Fumadocs UI 版面配置" />
+  <Card href="/docs/ui/layouts" title="版面配置" description="自訂您的 Kumodocs UI 版面配置" />
 </Cards>

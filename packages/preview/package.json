@@ -1,17 +1,17 @@
 {
-  "name": "fumadocs-preview",
+  "name": "kumodocs-preview",
   "version": "0.2.9",
-  "description": "Opinionated Fumadocs for fast content preview",
+  "description": "Opinionated Kumodocs for fast content preview",
   "keywords": [
     "Docs",
-    "Fumadocs"
+    "Kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "bin": {
-    "fumadocs-preview": "./dist/lib/cli/index.mjs"
+    "kumodocs-preview": "./dist/lib/cli/index.mjs"
   },
   "files": [
     "dist",
@@ -39,8 +39,8 @@
   },
   "devDependencies": {
     "@ai-sdk/react": "^4.0.195",
-    "@fumadocs/ai-chat": "workspace:*",
-    "@fumadocs/vite": "workspace:*",
+    "@kumodocs/ai-chat": "workspace:*",
+    "@kumodocs/vite": "workspace:*",
     "@hono/node-server": "^2.1.11",
     "@openrouter/ai-sdk-provider": "^3.1.0",
     "@pierre/highlights": "^0.7.0",
@@ -60,8 +60,8 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "flexsearch": "^0.8.212",
-    "fumadocs-core": "workspace:*",
-    "fumadocs-ui": "workspace:*",
+    "kumodocs-core": "workspace:*",
+    "kumodocs-ui": "workspace:*",
     "hono": "^4.13.23",
     "ignore": "^7.0.17",
     "katex": "0.19.1",

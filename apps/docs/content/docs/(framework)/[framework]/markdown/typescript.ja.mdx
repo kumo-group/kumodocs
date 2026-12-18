@@ -6,7 +6,7 @@ description: TypeScript の型定義からドキュメントを生成します
 ## 使い方 [#usage]
 
 ```package-install
-fumadocs-typescript
+kumodocs-typescript
 ```
 
 ### UI との統合 [#ui-integration]
@@ -22,12 +22,12 @@ import {
   remarkAutoTypeTable,
   createGenerator,
   createFileSystemGeneratorCache,
-} from 'fumadocs-typescript';
-import { defineConfig } from 'fumadocs-mdx/config';
+} from 'kumodocs-typescript';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 const generator = createGenerator({
   // 推奨: キャッシュ用のディレクトリを指定します
-  cache: createFileSystemGeneratorCache('.cache/fumadocs-typescript'),
+  cache: createFileSystemGeneratorCache('.cache/kumodocs-typescript'),
 });
 
 export default defineConfig({
@@ -38,13 +38,13 @@ export default defineConfig({
 ```
 
 ```ts title="source.config.ts" tab="Sätteri"
-import { createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
-import { remarkAutoTypeTable } from '@fumadocs/satteri/remark-auto-type-table';
-import { defineConfig } from 'fumadocs-mdx/config';
+import { createGenerator, createFileSystemGeneratorCache } from 'kumodocs-typescript';
+import { remarkAutoTypeTable } from '@kumodocs/satteri/remark-auto-type-table';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 const generator = createGenerator({
   // 推奨: キャッシュ用のディレクトリを指定します
-  cache: createFileSystemGeneratorCache('.cache/fumadocs-typescript'),
+  cache: createFileSystemGeneratorCache('.cache/kumodocs-typescript'),
 });
 
 export default defineConfig({
@@ -108,12 +108,12 @@ interface MyInterface {
 
 ### 完全な型 [#full-type]
 
-`@fumadocsType` TSDoc タグを使うと、型の完全な名前を指定できます。
+`@kumodocsType` TSDoc タグを使うと、型の完全な名前を指定できます。
 
 ```ts
 interface MyInterface {
   /**
-   * @fumadocsType `MyBeautifulClient` // [!code highlight]
+   * @kumodocsType `MyBeautifulClient` // [!code highlight]
    */
   client: MyClient;
 }
@@ -128,7 +128,7 @@ interface MyInterface {
 ```ts
 interface MyInterface {
   /**
-   * @fumadocsHref #type-table-temp.ts-MyClass-test
+   * @kumodocsHref #type-table-temp.ts-MyClass-test
    */
   client: MyClient;
 }

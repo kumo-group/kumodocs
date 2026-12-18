@@ -1,24 +1,24 @@
 ---
 title: Next.js
-description: Next.js で Fumadocs MDX を使用する
+description: Next.js で Kumodocs MDX を使用する
 ---
 
 ## セットアップ [#setup]
 
-Next.js アプリケーションに Fumadocs MDX をセットアップします。
+Next.js アプリケーションに Kumodocs MDX をセットアップします。
 
 <section id="setup-section">
   <div className="fd-steps [&_h3]:fd-step">
     ### インストール [#installation]
 
     ```npm
-    npm i fumadocs-mdx fumadocs-core @types/mdx
+    npm i kumodocs-mdx kumodocs-core @types/mdx
     ```
 
     Next.js の設定にプラグインを追加します。
 
     ```js title="next.config.mjs"
-    import { createMDX } from 'fumadocs-mdx/next';
+    import { createMDX } from 'kumodocs-mdx/next';
 
     /** @type {import('next').NextConfig} */
     const config = {
@@ -33,24 +33,24 @@ Next.js アプリケーションに Fumadocs MDX をセットアップします�
     ```
 
     <Callout title="ESM のみ" type="warn">
-      Fumadocs MDX は ESM のみに対応しています。ESM を正しく解決するため、`next.config.mjs` の使用をおすすめします。
+      Kumodocs MDX は ESM のみに対応しています。ESM を正しく解決するため、`next.config.mjs` の使用をおすすめします。
 
       TypeScript の設定ファイルを使用する場合は、Node.js ネイティブの TypeScript リゾルバーが必要です。詳しくは [Next.js のドキュメント](https://nextjs.org/docs/app/api-reference/config/typescript#using-nodejs-native-typescript-resolver-for-nextconfigts)を参照してください。
     </Callout>
 
-    ### Fumadocs との統合 [#integrate-with-fumadocs]
+    ### Kumodocs との統合 [#integrate-with-kumodocs]
 
     `lib/source.ts` ファイルを作成します。
 
     ```ts title="lib/source.ts"
-    import { defineDocs } from 'fumadocs-mdx/macro';
-    import { loader } from 'fumadocs-core/source';
+    import { defineDocs } from 'kumodocs-mdx/macro';
+    import { loader } from 'kumodocs-core/source';
 
     const docs = defineDocs({
       dir: 'content/docs',
     });
 
-    export const source = loader(docs.toFumadocsSource(), {
+    export const source = loader(docs.toKumodocsSource(), {
       baseUrl: '/docs',
     });
     ```
@@ -65,7 +65,7 @@ Next.js アプリケーションに Fumadocs MDX をセットアップします�
 
 <Cards>
   <Card title="Macro API" href="/docs/mdx/macro">
-    `fumadocs-mdx/macro` を使って、アプリのモジュール内でコレクションを定義します。
+    `kumodocs-mdx/macro` を使って、アプリのモジュール内でコレクションを定義します。
   </Card>
 
   <Card title="コレクション" href="/docs/mdx/collections">

@@ -1,4 +1,4 @@
 export const UIRegistries = {
-  'base-ui': 'fumadocs/base-ui',
-  'radix-ui': 'fumadocs/radix-ui',
+  'base-ui': 'kumodocs/base-ui',
+  'radix-ui': 'kumodocs/radix-ui',
 };

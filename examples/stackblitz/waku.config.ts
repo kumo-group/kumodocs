@@ -1,5 +1,5 @@
 import { defineConfig } from 'waku/config';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -8,6 +8,6 @@ export default defineConfig({
       tsconfigPaths: true,
     },
 
-    plugins: [tailwindcss(), fumadocsMdx()],
+    plugins: [tailwindcss(), kumodocsMdx()],
   },
 });

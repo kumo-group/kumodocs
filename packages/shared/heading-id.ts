@@ -64,7 +64,7 @@ export function applyHeadingHooks<N extends object>(
 export type HeadingIds = Record<string, string | undefined>;
 
 /** the default runtime of ID code, function bodies read it from `arguments[0]` like the JSX runtime */
-export const headingRuntime = 'fumadocs-core/mdx-plugins/remark-heading.runtime';
+export const headingRuntime = 'kumodocs-core/mdx-plugins/remark-heading.runtime';
 
 /**
  * The text of inline content as code, the items of an array of its parts: authored expressions are values, the

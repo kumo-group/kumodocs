@@ -1,6 +1,6 @@
 import type { SanityClient } from '@sanity/client';
-import type { PluginContext } from 'fumadocs-core/framework/plugin';
-import { dynamicLoader } from 'fumadocs-core/source';
+import type { PluginContext } from 'kumodocs-core/framework/plugin';
+import { dynamicLoader } from 'kumodocs-core/source';
 import { PortableText } from '@portabletext/react';
 import { describe, expect, it, vi } from 'vitest';
 import { createSanitySource } from '@/index';

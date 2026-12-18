@@ -3,7 +3,7 @@ import path from 'node:path';
 import { crawlFrameworkPkgs, type CrawlResult } from '../vitefu';
 
 /**
- * Vite config for a project using Fumadocs, derived from its installed dependencies.
+ * Vite config for a project using Kumodocs, derived from its installed dependencies.
  *
  * Our packages are served as source rather than pre-bundled, which means Vite also serves their
  * dependencies raw and no longer discovers the CommonJS ones on its own. The crawl walks the
@@ -35,7 +35,7 @@ async function crawlCached(root: string) {
   if (cached && cached.key === key) return cached.result;
 
   const result = crawlFrameworkPkgs(root, (name) => {
-    if (name.startsWith('@fumadocs/') || name.startsWith('fumadocs-')) return true;
+    if (name.startsWith('@kumodocs/') || name.startsWith('kumodocs-')) return true;
 
     // no CommonJS below these, crawling them is wasted work
     switch (name) {

@@ -1,15 +1,15 @@
 {
-  "name": "@fumadocs/local-md",
+  "name": "@kumodocs/local-md",
   "version": "0.5.3",
-  "description": "The local Markdown files content source for Fumadocs",
+  "description": "The local Markdown files content source for Kumodocs",
   "keywords": [
     "Docs",
-    "fumadocs"
+    "kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "bin": {
     "local-md": "./dist/bin.js"
   },
@@ -40,7 +40,7 @@
     "types:check": "tsc --noEmit"
   },
   "dependencies": {
-    "@fumadocs/local-content": "workspace:*",
+    "@kumodocs/local-content": "workspace:*",
     "@mdx-js/mdx": "^3.1.1",
     "@standard-schema/spec": "^1.1.0",
     "estree-util-build-jsx": "^3.0.1",
@@ -58,7 +58,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/unist": "^3.0.3",
-    "fumadocs-core": "workspace:*",
+    "kumodocs-core": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tsconfig": "workspace:*",
@@ -72,7 +72,7 @@
     "@types/hast": "*",
     "@types/mdx": "*",
     "@types/react": "*",
-    "fumadocs-core": "^16.17.8 || ^17.0.0",
+    "kumodocs-core": "^16.17.8 || ^17.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "unified": "*"

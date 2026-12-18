@@ -2,7 +2,7 @@
 import { memo, useMemo, useState } from 'react';
 import { Info, KeyRound, Route, SlidersHorizontal } from 'lucide-react';
 import { useTranslations } from '@fuma-translate/react';
-import { dereference, type JsonSchema } from '@fumadocs/json-schema';
+import { dereference, type JsonSchema } from '@kumodocs/json-schema';
 import { useDataEngine } from '@fumari/stf';
 import {
   type FieldEntry,

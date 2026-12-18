@@ -1,5 +1,5 @@
-import { llms, loader } from 'fumadocs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { llms, loader } from 'kumodocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
 import { docsRoute } from './shared';
 
 const docs = defineDocs({
@@ -8,7 +8,7 @@ const docs = defineDocs({
 
 export const docsClient = docs.client();
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: docsRoute,
 });
 

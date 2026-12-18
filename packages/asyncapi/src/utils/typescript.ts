@@ -1,6 +1,6 @@
 import { generate } from '@fumari/json-schema-ts';
 import { getRaw } from '@scalar/json-magic/magic-proxy';
-import type { JsonSchema } from '@fumadocs/json-schema';
+import type { JsonSchema } from '@kumodocs/json-schema';
 import type { AsyncAPIObject } from '@/types';
 
 export interface GenerateTypeScriptDefinitionsContext {

@@ -16,7 +16,7 @@ import design from '@/guides/design.md?raw';
 import configure from '@/guides/features.md?raw';
 
 const guides: Record<string, string> = { plan, write, design, features: configure };
-const cli = 'npx @fumadocs/cli@latest';
+const cli = 'npx @kumodocs/cli@latest';
 const [docs, ...optional] = features;
 
 /** print a guide for AI agents, with facts and hints read from the project */
@@ -38,7 +38,7 @@ export async function agent(guide?: string, configFile = './cli.json') {
   }
   if (project.fumapress)
     throw new Error(
-      'Fumapress sets up the site in its `press.config`, the guides are for Fumadocs.',
+      'Fumapress sets up the site in its `press.config`, the guides are for Kumodocs.',
     );
 
   const out = [
@@ -213,9 +213,9 @@ async function findHints(project: Project): Promise<string[]> {
   const templateName = /appName = '(My App|Astro|React Router|Tanstack Start|Waku)'/.exec(shared);
   if (templateName) hints.push(`\`${sharedFile}\` still names the site "${templateName[1]}".`);
   const repo = /user:\s*['"]([^'"]+)['"],\s*repo:\s*['"]([^'"]+)['"]/.exec(shared);
-  if (/user:\s*'fuma-nama'/.test(shared))
+  if (/user:\s*'kumo-group'/.test(shared))
     hints.push(
-      `\`gitConfig\` in \`${sharedFile}\` still points to the repository of Fumadocs: the navbar links to it, and so do the links to edit a page.`,
+      `\`gitConfig\` in \`${sharedFile}\` still points to the repository of Kumodocs: the navbar links to it, and so do the links to edit a page.`,
     );
   else if (repo) {
     const name = `${repo[1]}/${repo[2]}`;

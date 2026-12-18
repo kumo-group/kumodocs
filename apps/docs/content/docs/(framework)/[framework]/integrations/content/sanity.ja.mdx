@@ -5,13 +5,13 @@ description: Sanity 向けの公式インテグレーションです。
 
 ## 概要 [#overview]
 
-Fumadocs は、Sanity CMS のセットアップを簡単にする公式インテグレーションを提供しています。
+Kumodocs は、Sanity CMS のセットアップを簡単にする公式インテグレーションを提供しています。
 
 <show when={props.framework === 'next'}>
   パフォーマンスを損なうことなく、ネイティブなライブプレビューを利用できます。
 </show>
 
-> [Sanity のサンプル](https://github.com/fuma-nama/fumadocs-sanity)は GitHub で公開しています。
+> [Sanity のサンプル](https://github.com/fuma-cli-sanity)は GitHub で公開しています。
 
 ## セットアップ [#setup]
 
@@ -22,10 +22,10 @@ Fumadocs は、Sanity CMS のセットアップを簡単にする公式インテ
 次のコマンドを実行して、コンテンツタイプを初期化します。
 
 ```npm
-npx @fumadocs/cli add sanity/base
+npx @kumodocs/cli add sanity/base
 ```
 
-> または、`npx @fumadocs/cli add` を実行して、ほかの Sanity プリセットを一覧から選んでインストールすることもできます。
+> または、`npx @kumodocs/cli add` を実行して、ほかの Sanity プリセットを一覧から選んでインストールすることもできます。
 
 インストールした型を登録します。
 
@@ -70,15 +70,15 @@ export function CustomPortableText(props: PortableTextProps) {
 インテグレーションをインストールします。
 
 ```npm
-npm i @fumadocs/sanity
+npm i @kumodocs/sanity
 ```
 
 <show when={props.framework === 'next'}>
   ライブプレビューを使う場合は `next-sanity/live` の `sanityFetch` で、それ以外の場合は Sanity クライアントでソースを作成します:
 
   ```ts title="lib/source.ts" tab="Live Preview"
-  import { dynamicLoader } from 'fumadocs-core/source';
-  import { createSanitySource } from '@fumadocs/sanity';
+  import { dynamicLoader } from 'kumodocs-core/source';
+  import { createSanitySource } from '@kumodocs/sanity';
   // ライブプレビュー用クライアント
   import { sanityFetch } from '@/sanity/lib/live';
   // 生成された型
@@ -100,8 +100,8 @@ npm i @fumadocs/sanity
   ```
 
   ```ts title="lib/source.ts" tab="Client"
-  import { dynamicLoader } from 'fumadocs-core/source';
-  import { createSanitySource } from '@fumadocs/sanity';
+  import { dynamicLoader } from 'kumodocs-core/source';
+  import { createSanitySource } from '@kumodocs/sanity';
   // Sanity クライアント
   import { client } from '@/sanity/lib/client';
   // 生成された型
@@ -131,8 +131,8 @@ npm i @fumadocs/sanity
   Sanity クライアントでソースを作成します:
 
   ```ts title="lib/source.ts"
-  import { dynamicLoader } from 'fumadocs-core/source';
-  import { createSanitySource } from '@fumadocs/sanity';
+  import { dynamicLoader } from 'kumodocs-core/source';
+  import { createSanitySource } from '@kumodocs/sanity';
   // Sanity クライアント
   import { client } from '@/sanity/lib/client';
   // 生成された型
@@ -159,7 +159,7 @@ npm i @fumadocs/sanity
 <show when={props.framework === 'next'}>
   ```tsx title="app/docs/[[...slug]]/page.tsx"
   import { notFound } from 'next/navigation';
-  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
   import { getSource } from '@/lib/source';
   import { CustomPortableText } from '@/components/sanity';
 
@@ -187,10 +187,10 @@ npm i @fumadocs/sanity
 <show when={props.framework === 'react-router'}>
   ```tsx title="app/routes/docs.tsx"
   import type { Route } from './+types/docs';
-  import { useFumadocsLoader } from 'fumadocs-core/source/client';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
-  import { renderToc } from '@fumadocs/sanity/client';
+  import { useKumodocsLoader } from 'kumodocs-core/source/client';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
+  import { renderToc } from '@kumodocs/sanity/client';
   import { getSource } from '@/lib/source';
   import { CustomPortableText } from '@/components/sanity';
 
@@ -210,7 +210,7 @@ npm i @fumadocs/sanity
   }
 
   export default function Page({ loaderData }: Route.ComponentProps) {
-    const { title, description, toc, body, pageTree } = useFumadocsLoader(loaderData);
+    const { title, description, toc, body, pageTree } = useKumodocsLoader(loaderData);
 
     return (
       <DocsLayout tree={pageTree}>
@@ -231,10 +231,10 @@ npm i @fumadocs/sanity
   ```tsx title="src/routes/docs/$.tsx"
   import { createFileRoute, notFound } from '@tanstack/react-router';
   import { createServerFn } from '@tanstack/react-start';
-  import { useFumadocsLoader } from 'fumadocs-core/source/client';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
-  import { renderToc } from '@fumadocs/sanity/client';
+  import { useKumodocsLoader } from 'kumodocs-core/source/client';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
+  import { renderToc } from '@kumodocs/sanity/client';
   import { getSource } from '@/lib/source';
   import { CustomPortableText } from '@/components/sanity';
   import type { PortableTextBlock } from '@portabletext/react';
@@ -272,7 +272,7 @@ npm i @fumadocs/sanity
     });
 
   function Page() {
-    const { title, description, toc, body, pageTree } = useFumadocsLoader(Route.useLoaderData());
+    const { title, description, toc, body, pageTree } = useKumodocsLoader(Route.useLoaderData());
 
     return (
       <DocsLayout tree={pageTree}>
@@ -293,7 +293,7 @@ npm i @fumadocs/sanity
   ```tsx title="src/pages/docs/[...slugs].tsx"
   import type { PageProps } from 'waku/router';
   import { unstable_notFound } from 'waku/router/server';
-  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
   import { getSource } from '@/lib/source';
   import { CustomPortableText } from '@/components/sanity';
 
@@ -366,10 +366,10 @@ npm i @fumadocs/sanity
   ```
 
   ```tsx tab="src/components/docs.tsx"
-  import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
-  import { renderToc } from '@fumadocs/sanity/client';
+  import { type SerializedPageTree, useKumodocsLoader } from 'kumodocs-core/source/client';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
+  import { renderToc } from '@kumodocs/sanity/client';
   import type { PortableTextBlock, PortableTextProps } from '@portabletext/react';
   import { Provider, type ProviderProps } from '@/components/provider';
   import { CustomPortableText } from '@/components/sanity';
@@ -383,7 +383,7 @@ npm i @fumadocs/sanity
   }
 
   export function Docs({ tree, title, description, toc, body, ...props }: DocsProps) {
-    const data = useFumadocsLoader({ tree });
+    const data = useKumodocsLoader({ tree });
 
     return (
       <Provider {...props}>

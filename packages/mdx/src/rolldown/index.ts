@@ -20,7 +20,7 @@ import type { RolldownPlugin } from 'rolldown';
 
 export interface PluginOptions extends Pick<CoreOptions, 'configPath' | 'outDir' | 'plugins'> {
   /**
-   * Configure the macro API (`fumadocs-mdx/macro`), or `false` to disable it.
+   * Configure the macro API (`kumodocs-mdx/macro`), or `false` to disable it.
    */
   macro?: MacroPluginOption;
 
@@ -60,7 +60,7 @@ export default async function mdx(
     const matcher = createMacroMatcher(root, macroOptions);
 
     plugins.push({
-      name: 'fumadocs-mdx:macro',
+      name: 'kumodocs-mdx:macro',
       transform: {
         filter: {
           id: { exclude: NodeModulesRegex },
@@ -101,7 +101,7 @@ export default async function mdx(
 
   plugins.push(
     {
-      name: 'fumadocs-mdx',
+      name: 'kumodocs-mdx',
       load: {
         filter: { id: [metaLoaderGlob, mdxLoaderGlob] },
         // Rolldown couldn't read the correct file path when query params exist.
@@ -114,14 +114,14 @@ export default async function mdx(
       },
     },
     {
-      name: 'fumadocs-mdx:mdx',
+      name: 'kumodocs-mdx:mdx',
       transform: {
         filter: { id: mdxLoaderGlob },
         handler: mdxLoader.transform,
       },
     },
     {
-      name: 'fumadocs-mdx:meta',
+      name: 'kumodocs-mdx:meta',
       transform: {
         filter: { id: metaLoaderGlob },
         handler: metaLoader.transform,

@@ -20,50 +20,50 @@ test('config: align with shadcn aliases', async () => {
 });
 
 test('config: detect the framework and UI library', async () => {
-  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'fumadocs-cli-'));
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'kumodocs-cli-'));
   await fs.writeFile(path.join(cwd, 'package.json'), '{}');
   await expect(getDefaultConfig(cwd)).rejects.toThrow('No supported framework');
 
   await fs.writeFile(
     path.join(cwd, 'package.json'),
-    '{"dependencies":{"next":"*","fumadocs-ui":"^17.0.0"}}',
+    '{"dependencies":{"next":"*","kumodocs-ui":"^17.0.0"}}',
   );
   expect(await getDefaultConfig(cwd)).toMatchObject({ framework: 'next', uiLibrary: 'base-ui' });
 
   await fs.writeFile(
     path.join(cwd, 'package.json'),
-    '{"dependencies":{"next":"*","fumadocs-ui":"npm:@fumadocs/radix-ui@^17.0.0"}}',
+    '{"dependencies":{"next":"*","kumodocs-ui":"npm:@kumodocs/radix-ui@^17.0.0"}}',
   );
   expect(await getDefaultConfig(cwd)).toMatchObject({ uiLibrary: 'radix-ui' });
 
   await fs.writeFile(
     path.join(cwd, 'package.json'),
-    '{"dependencies":{"next":"*","fumadocs-ui":"^16.20.6"}}',
+    '{"dependencies":{"next":"*","kumodocs-ui":"^16.20.6"}}',
   );
   expect(await getDefaultConfig(cwd)).toMatchObject({ uiLibrary: 'radix-ui' });
 
   await fs.writeFile(
     path.join(cwd, 'package.json'),
-    '{"dependencies":{"next":"*","fumadocs-ui":"npm:@fumadocs/base-ui@^16.20.6"}}',
+    '{"dependencies":{"next":"*","kumodocs-ui":"npm:@kumodocs/base-ui@^16.20.6"}}',
   );
   expect(await getDefaultConfig(cwd)).toMatchObject({ uiLibrary: 'base-ui' });
 });
 
 test('customise: rewrite layout imports of route files', async () => {
-  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'fumadocs-cli-'));
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'kumodocs-cli-'));
   const file = path.join(cwd, 'app/(docs)/layout.tsx');
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(path.join(cwd, 'package.json'), '{"dependencies":{"next":"*"}}');
   await fs.writeFile(
     file,
-    "import { DocsLayout } from 'fumadocs-ui/layouts/docs';\nimport { baseOptions } from '@/lib/layout.shared';\n",
+    "import { DocsLayout } from 'kumodocs-ui/layouts/docs';\nimport { baseOptions } from '@/lib/layout.shared';\n",
   );
   const config = await getDefaultConfig(cwd);
   const prev = process.cwd();
   process.chdir(cwd);
   const updated = await rewriteLayoutImports(
     config,
-    new Map([['fumadocs-ui/layouts/docs', '@/layouts/docs']]),
+    new Map([['kumodocs-ui/layouts/docs', '@/layouts/docs']]),
   ).finally(() => process.chdir(prev));
   expect(updated).toEqual(['app/(docs)/layout.tsx']);
   expect(await fs.readFile(file, 'utf-8')).toBe(
@@ -72,17 +72,17 @@ test('customise: rewrite layout imports of route files', async () => {
 });
 
 test('customise: rewrite layout imports of React components on Astro', async () => {
-  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'fumadocs-cli-'));
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'kumodocs-cli-'));
   const file = path.join(cwd, 'src/components/docs.tsx');
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(path.join(cwd, 'package.json'), '{"dependencies":{"astro":"*"}}');
   await fs.writeFile(path.join(cwd, 'astro.config.mjs'), 'export default {};');
-  await fs.writeFile(file, "import { DocsLayout } from 'fumadocs-ui/layouts/docs';\n");
+  await fs.writeFile(file, "import { DocsLayout } from 'kumodocs-ui/layouts/docs';\n");
   const prev = process.cwd();
   process.chdir(cwd);
   const updated = await getDefaultConfig(cwd)
     .then((config) =>
-      rewriteLayoutImports(config, new Map([['fumadocs-ui/layouts/docs', '@/layouts/docs']])),
+      rewriteLayoutImports(config, new Map([['kumodocs-ui/layouts/docs', '@/layouts/docs']])),
     )
     .finally(() => process.chdir(prev));
   expect(updated).toEqual(['src/components/docs.tsx']);

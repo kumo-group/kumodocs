@@ -5,11 +5,11 @@ description: The component for rendering OpenAPI docs content
 
 ## Overview
 
-Fumadocs OpenAPI uses a `<OpenAPIPage />` component to render page contents, it should be a client component.
+Kumodocs OpenAPI uses a `<OpenAPIPage />` component to render page contents, it should be a client component.
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 
 export const OpenAPIPage = createOpenAPIPage({
   // config
@@ -22,12 +22,12 @@ Generate code usage examples for each API endpoint.
 
 ```tsx title="components/api-page.tsx" twoslash
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import {
   createCodeUsageGeneratorRegistry,
   type CodeUsageGenerator,
-} from 'fumadocs-openapi/requests/generators';
-import { registerDefault } from 'fumadocs-openapi/requests/generators/all';
+} from 'kumodocs-openapi/requests/generators';
+import { registerDefault } from 'kumodocs-openapi/requests/generators/all';
 
 const codeUsages = createCodeUsageGeneratorRegistry();
 
@@ -71,9 +71,9 @@ paths:
 Assuming you have configured [Internationalization](/docs/internationalization) at UI level:
 
 ```tsx title="layout.shared.tsx"
-import { defineI18n } from 'fumadocs-core/i18n';
-import { uiTranslations } from 'fumadocs-ui/i18n';
-import { openapiTranslations } from 'fumadocs-openapi/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
+import { uiTranslations } from 'kumodocs-ui/i18n';
+import { openapiTranslations } from 'kumodocs-openapi/i18n';
 
 const i18n = defineI18n({
   languages: ['en', 'cn'],
@@ -107,8 +107,8 @@ Request bodies of other media types are read-only: they are left out of code usa
 
 ```tsx title="components/api-page.tsx" twoslash
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
-import type { MediaAdapter } from 'fumadocs-openapi';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
+import type { MediaAdapter } from 'kumodocs-openapi';
 
 const mediaAdapters: Record<string, MediaAdapter> = {
   // example: custom `application/json
@@ -147,9 +147,9 @@ Auth providers handle the security schemes of the playground: the rows of their 
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
-import { Custom } from 'fumadocs-openapi/ui/playground/client';
-import type { AuthPanelProps } from 'fumadocs-openapi/playground';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
+import { Custom } from 'kumodocs-openapi/ui/playground/client';
+import type { AuthPanelProps } from 'kumodocs-openapi/playground';
 
 export const OpenAPIPage = createOpenAPIPage({
   playground: {
@@ -200,12 +200,12 @@ Rows and panels hold their own state, `Custom.useController(field.fieldName)` re
     Leave the page with the function from `useAuthRedirect()`. When the page loads again, the playground reopens, and the rows get the data back in `onReturn`.
 
     ```tsx
-    import { Custom } from 'fumadocs-openapi/ui/playground/client';
+    import { Custom } from 'kumodocs-openapi/ui/playground/client';
     import {
       type AuthPanelProps,
       type AuthRenderProps,
       useAuthRedirect,
-    } from 'fumadocs-openapi/playground';
+    } from 'kumodocs-openapi/playground';
 
     function Rows({ field, Value, Panel }: AuthRenderProps) {
       const { setValue } = Custom.useController(field.fieldName);
@@ -244,14 +244,14 @@ Rows and panels hold their own state, `Custom.useController(field.fieldName)` re
 
 ## Customise UI
 
-For customisations beyond the available options, you can install the UI into your codebase with [Fumadocs CLI](/docs/cli).
+For customisations beyond the available options, you can install the UI into your codebase with [Kumodocs CLI](/docs/cli).
 
 ### Full UI
 
 The entire UI of API pages, built on [the headless layer](/docs/integrations/openapi/headless).
 
 ```npm
-npx @fumadocs/cli add openapi/page
+npx @kumodocs/cli add openapi/page
 ```
 
 It installs `<OpenAPIPage />` itself, so `components/api-page.tsx` is no longer needed. Update the imports of `<OpenAPIPage />`:
@@ -266,12 +266,12 @@ import { OpenAPIPage } from '@/components/openapi/page'; // [!code ++]
 The UI of the playground, its state comes from [`usePlayground()`](/docs/integrations/openapi/headless#playground).
 
 ```npm
-npx @fumadocs/cli add openapi/playground
+npx @kumodocs/cli add openapi/playground
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import PlaygroundClient from '@/components/openapi/playground';
 
 export const OpenAPIPage = createOpenAPIPage({
@@ -286,12 +286,12 @@ export const OpenAPIPage = createOpenAPIPage({
 The UI of operations and webhooks.
 
 ```npm
-npx @fumadocs/cli add openapi/operation
+npx @kumodocs/cli add openapi/operation
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import { Operation } from '@/components/openapi/operation';
 
 export const OpenAPIPage = createOpenAPIPage({
@@ -306,12 +306,12 @@ export const OpenAPIPage = createOpenAPIPage({
 The UI of JSON schemas, its state comes from [`<SchemaUIProvider />`](/docs/integrations/openapi/headless#schema-ui).
 
 ```npm
-npx @fumadocs/cli add api-docs/schema
+npx @kumodocs/cli add api-docs/schema
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import { Schema } from '@/components/api/schema';
 
 export const OpenAPIPage = createOpenAPIPage({

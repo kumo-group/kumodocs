@@ -3,16 +3,16 @@ title: Standalone
 description: API docs from your OpenAPI documents, without a docs site.
 ---
 
-`@fumadocs/openapi-standalone` renders your OpenAPI documents with Fumadocs UI, as static HTML files or a [Hono](https://hono.dev) server.
+`@kumodocs/openapi-standalone` renders your OpenAPI documents with Kumodocs UI, as static HTML files or a [Hono](https://hono.dev) server.
 
 ## CLI
 
 ```bash
-npx @fumadocs/openapi-standalone build ./openapi.yaml
+npx @kumodocs/openapi-standalone build ./openapi.yaml
 ```
 
 ```bash
-npx @fumadocs/openapi-standalone serve ./openapi.yaml --port 8080
+npx @kumodocs/openapi-standalone serve ./openapi.yaml --port 8080
 ```
 
 | Option                | Description                                 |
@@ -27,10 +27,10 @@ npx @fumadocs/openapi-standalone serve ./openapi.yaml --port 8080
 
 ### Config File
 
-Without inputs, the CLI reads `fumadocs-openapi.config.ts` (or `.mts`, `.js`, `.mjs`), flags override it.
+Without inputs, the CLI reads `kumodocs-openapi.config.ts` (or `.mts`, `.js`, `.mjs`), flags override it.
 
-```ts title="fumadocs-openapi.config.ts"
-import type { Config } from '@fumadocs/openapi-standalone';
+```ts title="kumodocs-openapi.config.ts"
+import type { Config } from '@kumodocs/openapi-standalone';
 
 export default {
   input: ['./openapi.yaml'],
@@ -41,7 +41,7 @@ export default {
 ## Static HTML
 
 ```ts
-import { generateStatic } from '@fumadocs/openapi-standalone';
+import { generateStatic } from '@kumodocs/openapi-standalone';
 
 await generateStatic({
   input: ['./openapi.yaml'],
@@ -54,14 +54,14 @@ out/
 ├── index.html                   # overview of the document
 ├── pets/listPets/index.html     # a page for each operation
 ├── 404.html
-└── _fumadocs/                   # scripts, styles, documents and search index
+└── _kumodocs/                   # scripts, styles, documents and search index
 ```
 
 ## Hono
 
 ```ts
 import { Hono } from 'hono';
-import { createApp } from '@fumadocs/openapi-standalone/hono';
+import { createApp } from '@kumodocs/openapi-standalone/hono';
 
 const app = new Hono();
 

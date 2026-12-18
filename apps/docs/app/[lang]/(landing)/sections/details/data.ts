@@ -1,5 +1,5 @@
 import type { Element, ElementContent, Root } from 'hast';
-import type { SearchResult, SearchResultRecord } from 'fumadocs-core/search/client';
+import type { SearchResult, SearchResultRecord } from 'kumodocs-core/search/client';
 
 function h(tagName: string, ...children: (ElementContent | string)[]): Element {
   return {

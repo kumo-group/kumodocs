@@ -6,13 +6,13 @@ import {
   DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/docs/page';
+} from 'kumodocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
-import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { Card, Cards } from 'fumadocs-ui/components/card';
-import { findSiblings } from 'fumadocs-core/page-tree';
+import { createRelativeLink } from 'kumodocs-ui/mdx';
+import { Card, Cards } from 'kumodocs-ui/components/card';
+import { findSiblings } from 'kumodocs-core/page-tree';
 import { getPageImageUrl, gitConfig } from '@/lib/shared';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {

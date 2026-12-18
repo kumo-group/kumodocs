@@ -8,8 +8,8 @@ description: 見出しからステップを生成します
 Remark Steps は remark プラグインです。次のように設定に追加してください。
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
-import { remarkSteps } from 'fumadocs-core/mdx-plugins/remark-steps';
+import { defineConfig } from 'kumodocs-mdx/config';
+import { remarkSteps } from 'kumodocs-core/mdx-plugins/remark-steps';
 
 export default defineConfig({
   mdxOptions: {
@@ -19,8 +19,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
-import { remarkSteps } from '@fumadocs/satteri/remark-steps';
+import { defineConfig } from 'kumodocs-mdx/config';
+import { remarkSteps } from '@kumodocs/satteri/remark-steps';
 
 export default defineConfig({
   satteriOptions: {

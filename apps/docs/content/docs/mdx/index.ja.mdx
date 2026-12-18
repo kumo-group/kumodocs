@@ -1,6 +1,6 @@
 ---
 title: はじめに
-description: Fumadocs の公式コンテンツソースである Fumadocs MDX を紹介します。
+description: Kumodocs の公式コンテンツソースである Kumodocs MDX を紹介します。
 ---
 
 import { SquareBookmark } from 'lucide-static';
@@ -9,7 +9,7 @@ export const frontmatter = { icon: SquareBookmark };
 
 ## はじめに [#introduction]
 
-Fumadocs MDX は、Content Collections と同様に、コンテンツを型安全なデータに変換するツールです。
+Kumodocs MDX は、Content Collections と同様に、コンテンツを型安全なデータに変換するツールです。
 
 本格的な CMS ではなく、React フレームワーク向けのコンテンツ処理レイヤーです。ブログ記事などのコンテンツの管理にも使用できます。
 
@@ -22,7 +22,7 @@ Fumadocs MDX は、Content Collections と同様に、コンテンツを型安�
     Markdown および MDX ファイルを React コンポーネントにコンパイルします。**目次**などの便利なプロパティも利用できます。
 
     ```ts
-    import { defineCollections } from 'fumadocs-mdx/macro';
+    import { defineCollections } from 'kumodocs-mdx/macro';
 
     export const test = defineCollections({
       type: 'doc',
@@ -35,7 +35,7 @@ Fumadocs MDX は、Content Collections と同様に、コンテンツを型安�
     YAML/JSON ファイルをデータの配列に変換します。
 
     ```ts
-    import { defineCollections } from 'fumadocs-mdx/macro';
+    import { defineCollections } from 'kumodocs-mdx/macro';
 
     export const test = defineCollections({
       type: 'meta',
@@ -45,10 +45,10 @@ Fumadocs MDX は、Content Collections と同様に、コンテンツを型安�
   </Tab>
 
   <Tab value="docs">
-    `meta` コレクションと `doc` コレクションを組み合わせたもので、Fumadocs で使用するには必須です。
+    `meta` コレクションと `doc` コレクションを組み合わせたもので、Kumodocs で使用するには必須です。
 
     ```ts
-    import { defineDocs } from 'fumadocs-mdx/macro';
+    import { defineDocs } from 'kumodocs-mdx/macro';
 
     export const docs = defineDocs({
       dir: 'content/docs',
@@ -79,19 +79,19 @@ Fumadocs MDX は、Content Collections と同様に、コンテンツを型安�
 
 ## インストール [#installation]
 
-Fumadocs MDX は以下の環境で設定できます。
+Kumodocs MDX は以下の環境で設定できます。
 
 <Cards>
   <Card title="Next.js" href="/docs/mdx/next">
-    Next.js で Fumadocs MDX を使用する方法です。
+    Next.js で Kumodocs MDX を使用する方法です。
   </Card>
 
   <Card title="Vite" href="/docs/mdx/vite">
-    Vite で Fumadocs MDX を使用する方法です。
+    Vite で Kumodocs MDX を使用する方法です。
   </Card>
 
   <Card title="ランタイムローダー" href="/docs/mdx/loader">
-    JavaScript ランタイムで Fumadocs MDX を使用する方法です。
+    JavaScript ランタイムで Kumodocs MDX を使用する方法です。
   </Card>
 </Cards>
 
@@ -130,7 +130,7 @@ export const frontmatter = {
 
 ### コンパイラのカスタマイズ [#customize-compiler]
 
-Fumadocs MDX は、[MDX Compiler](https://mdxjs.com/packages/mdx) を介し、unified を使って MDX ファイルを JavaScript ファイルにコンパイルします。
+Kumodocs MDX は、[MDX Compiler](https://mdxjs.com/packages/mdx) を介し、unified を使って MDX ファイルを JavaScript ファイルにコンパイルします。
 
 コレクションごとに、代わりに [Sätteri](/docs/mdx/mdx#satteri) でコンパイルすることもできます。どちらにも、プラグインと設定のデフォルトのプリセットが用意されています。
 

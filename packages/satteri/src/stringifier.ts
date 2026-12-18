@@ -1,4 +1,4 @@
-import type { MarkdownTarget } from 'fumadocs-core/server';
+import type { MarkdownTarget } from 'kumodocs-core/server';
 import type { HeadingIds } from '../../shared/heading-id';
 import type { MdastNode, MdastTarget, MdastVisitorContext } from 'satteri';
 
@@ -37,7 +37,7 @@ declare module 'satteri' {
     _embeddedSource?: string;
     _embeds?: Embed[];
     /**
-     * Set by a content source that renders pages for props, like path params: the outputs of the Fumadocs plugins
+     * Set by a content source that renders pages for props, like path params: the outputs of the Kumodocs plugins
      * (the TOC, structured data, processed Markdown) are functions of the props, to call with the props of a page.
      *
      * The source decides for all of its documents, so the shape of an export never depends on the content.

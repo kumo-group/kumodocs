@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'O‘zbek',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'AI’dan so‘rang',
   'Back to Home(404 not found page)': 'Bosh sahifaga qaytish',
   'Choose a language(language switcher)': 'Tilni tanlang',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'O‘zgaruvchilar',
   '{count} items(playground)': '{count} ta element',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'Buni OAuth ilovangizning ruxsat etilgan qayta yo‘naltirish URI manzillariga qo‘shing.',
   'Authenticate using username and password.(OAuth dialog)':
@@ -263,7 +263,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Tasdiqlash sahifasiga kiritish uchun kod olasiz.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API kaliti',
   'Address Parameters(operation page)': 'Manzil parametrlari',
   'Asymmetric encryption(security scheme)': 'Asimmetrik shifrlash',
@@ -346,7 +346,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} sizga bu xabarlarni yuboradi',
   '{length} bytes(playground)': '{length} bayt',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': 'Yana +{count} ta',
   'Argument of(type page)': 'Argument sifatida ishlatiladi',
   'Arguments(graphql schema ui)': 'Argumentlar',
@@ -406,7 +406,7 @@ const translations = {
   'Variables(operation page)': 'O‘zgaruvchilar',
   'Waiting for events.(graphql playground)': 'Hodisalar kutilmoqda.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 ta element',
   'Add Item(story arguments form)': 'Element qo‘shish',
   'Back(story controls)': 'Orqaga',
@@ -429,7 +429,7 @@ const translations = {
   'Variant(story controls)': 'Variant',
   '{count} items(story arguments form)': '{count} ta element',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 ta natija',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Javoblar hujjatlardan olinadi, AI xato qilishi mumkin.',

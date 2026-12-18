@@ -18,10 +18,10 @@ import { create, type Template, type TemplatePlugin } from './index';
 import { isCI, templates } from './constants';
 import { cac } from 'cac';
 import { feature } from './plugins/feature';
-import { ai, type AIProvider } from '@fumadocs/cli/features/ai';
-import { lint } from '@fumadocs/cli/features/lint';
-import { og } from '@fumadocs/cli/features/og';
-import { search, type SearchProvider } from '@fumadocs/cli/features/search';
+import { ai, type AIProvider } from '@kumodocs/cli/features/ai';
+import { lint } from '@kumodocs/cli/features/lint';
+import { og } from '@kumodocs/cli/features/og';
+import { search, type SearchProvider } from '@kumodocs/cli/features/search';
 
 // without a terminal, a spinner prints every frame, Clack's accessible mode prints plain lines instead
 if (!process.stdout.isTTY) process.env.ACCESSIBLE ??= '1';
@@ -52,10 +52,10 @@ interface CliOptions {
   pm: PackageManager;
 }
 
-const cli = cac('create-fumadocs-app');
+const cli = cac('create-kumodocs-app');
 
 cli
-  .command('[name]', 'create a Fumadocs app, [name] is the project name')
+  .command('[name]', 'create a Kumodocs app, [name] is the project name')
   .option('--src', '(Next.js only) enable `src/` directory')
   .option('--install', 'install packages automatically')
   .option('--no-git', 'disable auto Git repository initialization')
@@ -75,7 +75,7 @@ cli
 
 /** templates without a server at runtime */
 const isStatic = (template: Template) =>
-  template === 'astro' || template === '+next+fuma-docs-mdx+static' || template.endsWith('-spa');
+  template === 'astro' || template === '+next+kumo-docs-mdx+static' || template.endsWith('-spa');
 
 function checkOption(name: string, value: string | undefined, choices: readonly string[]) {
   if (value !== undefined && !choices.includes(value))
@@ -90,7 +90,7 @@ async function main(defaultName: string | undefined, config: CliOptions): Promis
   checkOption('template', config.template, templateNames);
   checkOption('pm', config.pm, managers);
   const skipPrompts = isCI || config.yes === true;
-  intro(styleText(['bgCyan', 'bold'], 'Create Fumadocs App'));
+  intro(styleText(['bgCyan', 'bold'], 'Create Kumodocs App'));
 
   const options = await group(
     {
@@ -106,11 +106,11 @@ async function main(defaultName: string | undefined, config: CliOptions): Promis
       },
       template: async () => {
         if (config.template) return config.template;
-        if (skipPrompts) return '+next+fuma-docs-mdx';
+        if (skipPrompts) return '+next+kumo-docs-mdx';
 
         return select<Template>({
           message: 'Choose a template',
-          initialValue: '+next+fuma-docs-mdx',
+          initialValue: '+next+kumo-docs-mdx',
           options: templates,
         });
       },
@@ -321,7 +321,7 @@ async function main(defaultName: string | undefined, config: CliOptions): Promis
   console.log(styleText('cyan', path.posix.join(options.src ? 'src' : appDir, 'lib/shared.ts')));
 
   console.log(styleText('bold', '\nYou can now open the project and start writing documents'));
-  console.log(styleText('dim', 'AGENTS.md links the Fumadocs docs for AI agents'));
+  console.log(styleText('dim', 'AGENTS.md links the Kumodocs docs for AI agents'));
 
   process.exit(0);
 }

@@ -1,7 +1,7 @@
 'use client';
 import { Menu } from '@base-ui/react/menu';
 import { useTranslations } from '@fuma-translate/react';
-import Link from 'fumadocs-core/link';
+import Link from 'kumodocs-core/link';
 import {
   ArrowUpRightIcon,
   CheckIcon,

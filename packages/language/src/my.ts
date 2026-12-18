@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'မြန်မာ',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'AI ကို မေးပါ',
   'Back to Home(404 not found page)': 'ပင်မစာမျက်နှာသို့ ပြန်သွားပါ',
   'Choose a language(language switcher)': 'ဘာသာစကား ရွေးပါ',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'ကိန်းရှင်များ',
   '{count} items(playground)': 'အချက် {count} ခု',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'ဤအရာကို သင့် OAuth အက်ပ်၏ ခွင့်ပြုထားသော လမ်းကြောင်းပြောင်း URIs စာရင်းထဲသို့ ထည့်ပါ။',
   'Authenticate using username and password.(OAuth dialog)':
@@ -257,7 +257,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'အတည်ပြုခြင်းစာမျက်နှာတွင် ထည့်သွင်းရန် ကုဒ်တစ်ခုကို သင်ရရှိပါမည်။',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API သော့',
   'Address Parameters(operation page)': 'လိပ်စာ ပါရာမီတာများ',
   'Asymmetric encryption(security scheme)': 'အချိုးမညီ ကုဒ်ဝှက်ခြင်း',
@@ -338,7 +338,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} က ဤမက်ဆေ့ချ်များကို သင့်ထံ ပေးပို့ပါသည်',
   '{length} bytes(playground)': '{length} ဘိုက်',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': 'နောက်ထပ် +{count} ခု',
   'Argument of(type page)': 'ထည့်သွင်းတန်ဖိုးအဖြစ် အသုံးပြုသည့်နေရာ',
   'Arguments(graphql schema ui)': 'ထည့်သွင်းတန်ဖိုးများ',
@@ -395,7 +395,7 @@ const translations = {
   'Variables(operation page)': 'ကိန်းရှင်များ',
   'Waiting for events.(graphql playground)': 'ဖြစ်ရပ်များကို စောင့်နေသည်။',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': 'အကြောင်းအရာ 1 ခု',
   'Add Item(story arguments form)': 'အကြောင်းအရာ ထည့်ပါ',
   'Back(story controls)': 'နောက်သို့',
@@ -418,7 +418,7 @@ const translations = {
   'Variant(story controls)': 'ပုံစံကွဲ',
   '{count} items(story arguments form)': 'အရာ {count} ခု',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': 'ရလဒ် 1 ခု',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'အဖြေများသည် မှတ်တမ်းများမှ ရယူထားခြင်းဖြစ်ပြီး AI သည် အမှားအယွင်းများ ပြုလုပ်နိုင်ပါသည်။',

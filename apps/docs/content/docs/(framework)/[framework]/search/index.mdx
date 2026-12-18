@@ -18,7 +18,7 @@ You can choose & configure the search client according to your search engine, it
 Search clients come with React hooks, like `useFetchSearch()` and `useAlgoliaSearch()`, returning the props of `<SearchDialog />`:
 
 ```tsx
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 
 const search = useFetchSearch();
 
@@ -38,8 +38,8 @@ For other search engines, pass a memoized search function to `experimental_useSe
 ```tsx
 'use client';
 import { useCallback } from 'react';
-import { experimental_useSearch } from 'fumadocs-core/search/client';
-import type { SortedResult } from 'fumadocs-core/search';
+import { experimental_useSearch } from 'kumodocs-core/search/client';
+import type { SortedResult } from 'kumodocs-core/search';
 
 export function useMySearch(locale: string) {
   const search = useCallback(

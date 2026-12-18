@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { FrameworkProvider } from 'fumadocs-core/framework';
+import { FrameworkProvider } from 'kumodocs-core/framework';
 import { SidebarItem, SidebarProvider } from '../src/components/sidebar/base';
 
 test('the active sidebar item is marked as the current page', () => {

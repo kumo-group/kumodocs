@@ -2,17 +2,17 @@
 import type { ReactNode } from 'react';
 import { useChat } from '@ai-sdk/react';
 import { DefaultChatTransport, type InferUITool, type UIMessage } from 'ai';
-import { DocsLayout, type DocsLayoutProps } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout, type DocsLayoutProps } from 'kumodocs-ui/layouts/docs';
 import {
   type AIChatClientData,
   AIChatPanel,
   AIChatProvider,
   AIChatSearch,
   useAIChat,
-} from '@fumadocs/ai-chat';
+} from '@kumodocs/ai-chat';
 import type { SearchTool } from '@/pages/_api/api/chat';
 
-export { AIChatTrigger } from '@fumadocs/ai-chat';
+export { AIChatTrigger } from '@kumodocs/ai-chat';
 
 type ChatUIMessage = UIMessage<
   never,

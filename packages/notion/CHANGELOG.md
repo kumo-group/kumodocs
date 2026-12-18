@@ -1,66 +1,66 @@
-## @fumadocs/notion@0.3.5
+## @kumodocs/notion@0.3.5
 
 ### Highlighter for AI chat and Notion
 
-- `AIChatProvider` takes a `highlighter` for the code blocks of answers, and requires Fumadocs 17.
+- `AIChatProvider` takes a `highlighter` for the code blocks of answers, and requires Kumodocs 17.
 - `highlightCode` of `NotionRenderer` accepts a highlighter, like `createShikiHighlighter()`.
-- `@fumadocs/notion` needs `fumadocs-ui` 16.17.8 or later.
+- `@kumodocs/notion` needs `kumodocs-ui` 16.17.8 or later.
 
-## @fumadocs/notion@0.3.4
+## @kumodocs/notion@0.3.4
 
 ### Bundled icons
 
 - The UI packages and integrations ship the Lucide icons they use, so `lucide-react` is no longer a dependency. Add it to your app if you import it.
-- A `<LucideProvider>` in the app no longer changes the icons of Fumadocs.
+- A `<LucideProvider>` in the app no longer changes the icons of Kumodocs.
 
-## @fumadocs/notion@0.3.3
+## @kumodocs/notion@0.3.3
 
 ### Focus indicators in forced colors mode
 
 - Focus indicators stay visible in Windows High Contrast and other forced colors modes.
 
-## @fumadocs/notion@0.3.2
+## @kumodocs/notion@0.3.2
 
 ### Fix `baseDir` with the `dir` parser
 
 - A source with `baseDir` keeps its languages with `parser: 'dir'`.
 
-## @fumadocs/notion@0.3.1
+## @kumodocs/notion@0.3.1
 
 ### Components per page in press plugins
 
-- The press plugins of Fumadocs MDX, Obsidian, Notion and Sanity accept `components` as a function of the page, typed by the pages of the site.
+- The press plugins of Kumodocs MDX, Obsidian, Notion and Sanity accept `components` as a function of the page, typed by the pages of the site.
 
-## @fumadocs/notion@0.3.0
+## @kumodocs/notion@0.3.0
 
 ### Framework plugins
 
-- Added `fumadocs-core/framework/plugin`: the plugin API for integrations to add routes and page content to frameworks.
+- Added `kumodocs-core/framework/plugin`: the plugin API for integrations to add routes and page content to frameworks.
 - Integrations export their plugin as the default export of `/press`: `openapiPlugin()`, `asyncapiPlugin()`, `graphqlPlugin()`, `notionPlugin()`, `obsidianPlugin()` and `sanityPlugin()`.
 - The pages of `staticSource()` and `dynamicSource()` of OpenAPI, AsyncAPI and GraphQL have `full: true` in their page data, like generated files.
 
-### Deprecated `@fumadocs/notion/client`
+### Deprecated `@kumodocs/notion/client`
 
-- Deprecated `@fumadocs/notion/client`: `NotionRenderer` hydrates its components through `'use client'`, they need no registration.
+- Deprecated `@kumodocs/notion/client`: `NotionRenderer` hydrates its components through `'use client'`, they need no registration.
 
-## @fumadocs/notion@0.2.4
+## @kumodocs/notion@0.2.4
 
 ### Safer file proxy and links
 
 - `createNotionFileHandler()` caches each file once for all forms of its IDs (case, dashes).
 - `//host` and `/\host` links and embeds are treated as other hosts, not paths of the site.
 
-## @fumadocs/notion@0.2.3
+## @kumodocs/notion@0.2.3
 
 ### Replace `cnfast` with `cn`
 
 Internal refactor only.
 
-## @fumadocs/notion@0.2.2
+## @kumodocs/notion@0.2.2
 
 ### Simplify cache
 
-## @fumadocs/notion@0.2.1
+## @kumodocs/notion@0.2.1
 
 ### Remember verified file URLs in the Notion file handler
 
@@ -70,7 +70,7 @@ Every asset request cost between 2 and 34 Notion API calls, so a page with a han
 
 The dynamic loader's `files()`, Notion's page `load()`, `createFromSource`'s index build, and Shiki factory init retry on the next call after a transient failure, instead of returning the same rejection forever.
 
-## @fumadocs/notion@0.2.0
+## @kumodocs/notion@0.2.0
 
 ### Support Notion integration
 

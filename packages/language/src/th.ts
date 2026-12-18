@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'ไทย',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'ถาม AI',
   'Back to Home(404 not found page)': 'กลับสู่หน้าแรก',
   'Choose a language(language switcher)': 'เลือกภาษา',
@@ -164,7 +164,7 @@ const translations = {
   'Variables(playground server select)': 'ตัวแปร',
   '{count} items(playground)': '{count} รายการ',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'เพิ่มค่านี้ในรายการ URI เปลี่ยนเส้นทางที่อนุญาตของแอปพลิเคชัน OAuth ของคุณ',
   'Authenticate using username and password.(OAuth dialog)': 'ยืนยันตัวตนด้วยชื่อผู้ใช้และรหัสผ่าน',
@@ -257,7 +257,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'คุณจะได้รับรหัสเพื่อนำไปกรอกในหน้ายืนยัน',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'คีย์ API',
   'Address Parameters(operation page)': 'พารามิเตอร์ที่อยู่',
   'Asymmetric encryption(security scheme)': 'การเข้ารหัสแบบอสมมาตร',
@@ -337,7 +337,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} ส่งข้อความเหล่านี้ถึงคุณ',
   '{length} bytes(playground)': '{length} ไบต์',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': 'อีก +{count} รายการ',
   'Argument of(type page)': 'อาร์กิวเมนต์ของ',
   'Arguments(graphql schema ui)': 'อาร์กิวเมนต์',
@@ -394,7 +394,7 @@ const translations = {
   'Variables(operation page)': 'ตัวแปร',
   'Waiting for events.(graphql playground)': 'กำลังรอเหตุการณ์',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 รายการ',
   'Add Item(story arguments form)': 'เพิ่มรายการ',
   'Back(story controls)': 'ย้อนกลับ',
@@ -417,7 +417,7 @@ const translations = {
   'Variant(story controls)': 'รูปแบบ',
   '{count} items(story arguments form)': '{count} รายการ',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 ผลลัพธ์',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'คำตอบอ้างอิงจากเอกสาร แต่ AI อาจผิดพลาดได้',

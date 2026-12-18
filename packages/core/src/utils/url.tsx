@@ -19,7 +19,7 @@ export function join(...paths: string[]) {
 }
 
 /**
- * normalize URL into the Fumadocs standard form (`/slug-1/slug-2`).
+ * normalize URL into the Kumodocs standard form (`/slug-1/slug-2`).
  *
  * This includes URLs with trailing slashes.
  */

@@ -5,9 +5,9 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import { createMarkdownCompiler, localMd } from '@/local-md';
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 import { fromJS, fromSerialized } from '@/local-md/renderer';
 
 const cwd = path.dirname(fileURLToPath(import.meta.url));

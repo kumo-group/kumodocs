@@ -33,7 +33,7 @@ await openapi.staticSource({
 When set to `custom`, you can pass a function to fully customize the generation process:
 
 ```ts title="Example"
-import type { OperationOutput } from 'fumadocs-openapi';
+import type { OperationOutput } from 'kumodocs-openapi';
 import { openapi } from '@/lib/openapi';
 
 await openapi.staticSource({
@@ -177,7 +177,7 @@ await openapi.staticSource({
 To write pages as MDX files, create a script:
 
 ```ts title="scripts/generate-docs.ts"
-import { generateFiles } from 'fumadocs-openapi';
+import { generateFiles } from 'kumodocs-openapi';
 import { openapi } from '@/lib/openapi';
 
 void generateFiles({
@@ -243,7 +243,7 @@ function Content({ path, components }: { path: string; components?: MDXComponent
 }
 
 export default function Page({ loaderData }: Route.ComponentProps) {
-  const { path, pageTree, preloaded } = useFumadocsLoader(loaderData); // [!code highlight]
+  const { path, pageTree, preloaded } = useKumodocsLoader(loaderData); // [!code highlight]
 
   return (
     <DocsLayout {...baseOptions()} tree={pageTree}>
@@ -348,9 +348,9 @@ Add the plugin to your `loader()`:
 
 ```ts title="lib/source.ts"
 import { openapi } from '@/lib/openapi';
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   // [!code ++:2] optional: adds a badge to each page item in page tree
   plugins: [openapi.loaderPlugin()],
 });
@@ -363,7 +363,7 @@ export const source = loader(docs.toFumadocsSource(), {
 Generate index files with cards linking to generated pages.
 
 ```ts
-import { generateFiles } from 'fumadocs-openapi';
+import { generateFiles } from 'kumodocs-openapi';
 
 void generateFiles({
   index: {
@@ -391,7 +391,7 @@ void generateFiles({
 Add custom imports to generated MDX files. This is useful for including components, utilities, or other dependencies in your generated documentation.
 
 ```ts
-import { generateFiles } from 'fumadocs-openapi';
+import { generateFiles } from 'kumodocs-openapi';
 
 void generateFiles({
   imports: [
@@ -419,11 +419,11 @@ By default, it includes:
 | ------------- | ---------------------------------- |
 | `title`       | Page title                         |
 | `description` | Page description                   |
-| `full`        | Always true, added for Fumadocs UI |
+| `full`        | Always true, added for Kumodocs UI |
 | `_openapi`    | Internal Properties                |
 
 ```ts
-import { generateFiles } from 'fumadocs-openapi';
+import { generateFiles } from 'kumodocs-openapi';
 
 void generateFiles({
   frontmatter: (title, description) => ({
@@ -437,7 +437,7 @@ void generateFiles({
 Add a comment to the top of generated files indicating they are auto-generated.
 
 ```ts
-import { generateFiles } from 'fumadocs-openapi';
+import { generateFiles } from 'kumodocs-openapi';
 
 void generateFiles({
   // Add default comment

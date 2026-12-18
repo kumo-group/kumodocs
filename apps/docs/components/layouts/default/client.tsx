@@ -1,7 +1,7 @@
 'use client';
 
 import { AIChatPanel, useAIChat } from '@/components/inkeep/search';
-import { DocsLayout, type DocsLayoutProps } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout, type DocsLayoutProps } from 'kumodocs-ui/layouts/docs';
 
 export function ClientDocsLayout(props: DocsLayoutProps) {
   const { open, setOpen } = useAIChat();

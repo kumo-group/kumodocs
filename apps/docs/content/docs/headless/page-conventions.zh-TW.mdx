@@ -3,11 +3,11 @@ title: 頁面 Slug 與頁面樹
 description: 自訂產生的頁面 slug 與頁面樹。
 ---
 
-> 本指南僅適用於使用 `loader()` API 的內容來源，例如 **Fumadocs MDX**。
+> 本指南僅適用於使用 `loader()` API 的內容來源，例如 **Kumodocs MDX**。
 
 ## 概覽 [#overview]
 
-Fumadocs 會透過 [`loader()`](/docs/headless/source-api) 從您的內容目錄產生**頁面 slug** 與**頁面樹** (側邊欄項目) ，
+Kumodocs 會透過 [`loader()`](/docs/headless/source-api) 從您的內容目錄產生**頁面 slug** 與**頁面樹** (側邊欄項目) ，
 路由功能則交由您的 React 框架處理。
 
 您可以用類似檔案系統路由的方式定義資料夾與頁面。
@@ -36,7 +36,7 @@ icon: House
 ## Learn More
 ```
 
-Fumadocs 會根據以下屬性建構頁面樹。
+Kumodocs 會根據以下屬性建構頁面樹。
 
 | 名稱            | 說明                                                            |
 | ------------- | ------------------------------------------------------------- |
@@ -45,9 +45,9 @@ Fumadocs 會根據以下屬性建構頁面樹。
 | `icon`        | 圖示名稱或元素，請參閱[圖示](#icons)                                       |
 
 <Callout title="小知識">
-  頁面資訊由 **Fumadocs MDX** 等內容來源提供。
+  頁面資訊由 **Kumodocs MDX** 等內容來源提供。
 
-  在 Fumadocs MDX 中，您可以透過 [`schema`](/docs/mdx/collections#schema) 選項自訂 frontmatter schema。
+  在 Kumodocs MDX 中，您可以透過 [`schema`](/docs/mdx/collections#schema) 選項自訂 frontmatter schema。
 </Callout>
 
 ### Slugs [#slugs]
@@ -103,8 +103,8 @@ Fumadocs 會根據以下屬性建構頁面樹。
   </Folder>
 </Files>
 
-<Callout title="Fumadocs UI">
-  Fumadocs UI 會將根資料夾算繪為[版面配置頁籤](/docs/ui/layouts/docs#layout-tabs)，讓使用者能在各個根資料夾之間切換。
+<Callout title="Kumodocs UI">
+  Kumodocs UI 會將根資料夾算繪為[版面配置頁籤](/docs/ui/layouts/docs#layout-tabs)，讓使用者能在各個根資料夾之間切換。
 </Callout>
 
 ### 根類型 [#root-type]
@@ -153,8 +153,8 @@ Fumadocs 會根據以下屬性建構頁面樹。
 | `v1/guide.mdx`        | `v2/guide.mdx`                  |
 | `v1/python/guide.mdx` | `v2/python/guide.mdx`，巢狀根資料夾會保留 |
 
-<Callout title="Fumadocs UI">
-  Fumadocs UI 會為目前頁面路徑上的每個根資料夾算繪一個[下拉選單](/docs/ui/layouts/docs#tabs-groups)，用來在同類型的根資料夾之間切換。完整範例請參閱[版本控制](/docs/navigation#versioning)。
+<Callout title="Kumodocs UI">
+  Kumodocs UI 會為目前頁面路徑上的每個根資料夾算繪一個[下拉選單](/docs/ui/layouts/docs#tabs-groups)，用來在同類型的根資料夾之間切換。完整範例請參閱[版本控制](/docs/navigation#versioning)。
 </Callout>
 
 ## Meta [#meta]
@@ -231,7 +231,7 @@ export default {
   同一個頁面 URL 在整個頁面樹中只能出現一次。
   基於相同理由，也不允許有重複的頁面項目。
 
-  這是刻意的設計，讓 Fumadocs 能單純依據目前的路徑名稱 (pathname) 找出作用中的樹狀項目。
+  這是刻意的設計，讓 Kumodocs 能單純依據目前的路徑名稱 (pathname) 找出作用中的樹狀項目。
 </Callout>
 
 ### 資料夾索引 [#folder-index]
@@ -255,9 +255,9 @@ export default {
 
 ## 圖示 [#icons]
 
-`icon` 可接受圖示名稱或 React 元素。Fumadocs 並未內建圖示函式庫：若要算繪圖示名稱，請在 `loader()` 中加入 [`icon` 處理器](/docs/headless/source-api#icons)或 [`lucideIconsPlugin()`](/docs/headless/source-api/plugins)。
+`icon` 可接受圖示名稱或 React 元素。Kumodocs 並未內建圖示函式庫：若要算繪圖示名稱，請在 `loader()` 中加入 [`icon` 處理器](/docs/headless/source-api#icons)或 [`lucideIconsPlugin()`](/docs/headless/source-api/plugins)。
 
-使用 Fumadocs MDX 時，[以程式碼定義的 frontmatter](/docs/mdx#customize-frontmatter) 與 meta 檔案可以直接設定元素：
+使用 Kumodocs MDX 時，[以程式碼定義的 frontmatter](/docs/mdx#customize-frontmatter) 與 meta 檔案可以直接設定元素：
 
 ```mdx tab="page.mdx"
 ---
@@ -280,7 +280,7 @@ export default { title: 'Guide', icon: <BookIcon /> };
 您可以為 i18n 路由定義不同的風格。
 
 ```ts title="lib/i18n.ts"
-import type { I18nConfig } from 'fumadocs-core/i18n';
+import type { I18nConfig } from 'kumodocs-core/i18n';
 
 export const i18n: I18nConfig = {
   // 預設值
@@ -377,9 +377,9 @@ export default ({ framework }: { framework: keyof typeof names }) => ({
 
 頁面可以在 frontmatter 中列出 `staticParams`，用來取代所屬資料夾的參數列表。此頁面只會針對 `waku` 產生：
 
-```mdx title="[framework]/fumadocs-mdx.mdx"
+```mdx title="[framework]/kumodocs-mdx.mdx"
 ---
-title: Fumadocs MDX
+title: Kumodocs MDX
 staticParams:
   - framework: waku
 ---

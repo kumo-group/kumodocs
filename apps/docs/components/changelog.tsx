@@ -1,9 +1,9 @@
-import type { ChangelogEntry } from '@fumadocs/changelog';
-import Link from 'fumadocs-core/link';
-import { createMarkdownRenderer } from 'fumadocs-core/content/md';
-import { remarkGfm } from 'fumadocs-core/mdx-plugins/remark-gfm';
-import { rehypeCode } from 'fumadocs-core/mdx-plugins/rehype-code';
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import type { ChangelogEntry } from '@kumodocs/changelog';
+import Link from 'kumodocs-core/link';
+import { createMarkdownRenderer } from 'kumodocs-core/content/md';
+import { remarkGfm } from 'kumodocs-core/mdx-plugins/remark-gfm';
+import { rehypeCode } from 'kumodocs-core/mdx-plugins/rehype-code';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { type ComponentProps, type ReactNode, Suspense } from 'react';
 import { cn } from '@/lib/cn';

@@ -1,4 +1,4 @@
-import { dereference } from '@fumadocs/json-schema';
+import { dereference } from '@kumodocs/json-schema';
 import { isPlainObject } from 'shared-api/utils/is-plain-object';
 
 /**

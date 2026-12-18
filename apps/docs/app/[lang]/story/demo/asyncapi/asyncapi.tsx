@@ -1,6 +1,6 @@
 'use client';
 import { preload } from 'react-dom';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 import { apiHighlighter } from '@/lib/highlighter';
 
 /** the docs' AsyncAPI page, laid out to fit one screen */

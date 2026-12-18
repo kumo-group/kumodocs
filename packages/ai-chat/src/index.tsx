@@ -4,10 +4,10 @@ import { Collapsible } from '@base-ui/react/collapsible';
 import { Tooltip } from '@base-ui/react/tooltip';
 import { useTranslations } from '@fuma-translate/react';
 import type { UIMessage } from 'ai';
-import Link from 'fumadocs-core/link';
-import type { Highlighter } from 'fumadocs-core/highlight';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
-import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button';
+import Link from 'kumodocs-core/link';
+import type { Highlighter } from 'kumodocs-core/highlight';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
+import { useCopyButton } from 'kumodocs-ui/utils/use-copy-button';
 import {
   ArrowUpIcon,
   CheckIcon,

@@ -1,4 +1,4 @@
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 import path from 'node:path';
 
 export const graphql = createGraphQL({

@@ -1,8 +1,8 @@
-import { asMarkdown } from 'fumadocs-core/server';
+import { asMarkdown } from 'kumodocs-core/server';
 import { ServerCodeBlock } from '@/components/server-codeblock';
 
 export function Installation({ name }: { name: string }) {
-  const command = `npx @fumadocs/cli@latest add ${name}`;
+  const command = `npx @kumodocs/cli@latest add ${name}`;
   if (asMarkdown())
     return (
       <>

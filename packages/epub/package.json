@@ -1,17 +1,17 @@
 {
-  "name": "fumadocs-epub",
+  "name": "kumodocs-epub",
   "version": "1.2.10",
-  "description": "EPUB export for Fumadocs documentation",
+  "description": "EPUB export for Kumodocs documentation",
   "keywords": [
     "documentation",
     "epub",
     "export",
-    "fumadocs"
+    "kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "dist"
   ],
@@ -45,7 +45,7 @@
   "devDependencies": {
     "@types/hast": "^3.0.5",
     "@types/node": "26.6.11",
-    "fumadocs-core": "workspace:*",
+    "kumodocs-core": "workspace:*",
     "jszip": "^3.10.2",
     "rimraf": "^6.1.4",
     "tsconfig": "workspace:*",
@@ -55,7 +55,7 @@
     "vfile": "^6.0.3"
   },
   "peerDependencies": {
-    "fumadocs-core": "^16.8.0 || ^17.0.0"
+    "kumodocs-core": "^16.8.0 || ^17.0.0"
   },
   "engines": {
     "node": ">=18"

@@ -3,10 +3,10 @@
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],
-      "fumadocs-mdx/macro": ["./src/macro/index.ts"],
-      "@fumadocs/satteri/*": ["../satteri/dist/*"]
+      "kumodocs-mdx/macro": ["./src/macro/index.ts"],
+      "@kumodocs/satteri/*": ["../satteri/dist/*"]
     },
-    "types": ["@types/node", "@types/mdx", "@fumadocs/satteri"],
+    "types": ["@types/node", "@types/mdx", "@kumodocs/satteri"],
     "jsx": "react-jsx",
     "noEmit": true,
     "lib": ["ESNext"],

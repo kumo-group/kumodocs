@@ -13,10 +13,10 @@ A compact version of [`<DocsLayout />`](/docs/ui/layouts/docs).
 
 ## Usage
 
-Enable the notebook layout with `fumadocs-ui/layouts/notebook`.
+Enable the notebook layout with `kumodocs-ui/layouts/notebook`.
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/notebook'; // [!code highlight]
+import { DocsLayout } from 'kumodocs-ui/layouts/notebook'; // [!code highlight]
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -33,8 +33,8 @@ export default function Layout({ children }: { children: ReactNode }) {
 Make sure to update your page import too:
 
 ```tsx title="page.tsx"
-import { ... } from 'fumadocs-ui/layouts/docs/page'; // [!code --]
-import { ... } from 'fumadocs-ui/layouts/notebook/page'; // [!code ++]
+import { ... } from 'kumodocs-ui/layouts/docs/page'; // [!code --]
+import { ... } from 'kumodocs-ui/layouts/notebook/page'; // [!code ++]
 ```
 
 ## Configurations
@@ -51,7 +51,7 @@ Configure the style of [Layout Tabs](/docs/ui/layouts/docs#layout-tabs), see the
 ![Notebook](/docs/notebook-tab-mode.png)
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
+import { DocsLayout } from 'kumodocs-ui/layouts/notebook';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -78,7 +78,7 @@ Below is an example using [tab mode](#tab-mode) `navbar` & nav mode `top`:
 ![Notebook](/docs/notebook-nav-mode.png)
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
+import { DocsLayout } from 'kumodocs-ui/layouts/notebook';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';

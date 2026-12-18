@@ -2,9 +2,9 @@
 import type { ReactNode } from 'react';
 import { useChat } from '@ai-sdk/react';
 import { DefaultChatTransport, type InferUITool, type Tool, type UIMessage } from 'ai';
-import { type AIChatClientData, AIChatProvider, AIChatSearch } from '@fumadocs/ai-chat';
+import { type AIChatClientData, AIChatProvider, AIChatSearch } from '@kumodocs/ai-chat';
 
-export { AIChatPanel, AIChatTrigger, useAIChat } from '@fumadocs/ai-chat';
+export { AIChatPanel, AIChatTrigger, useAIChat } from '@kumodocs/ai-chat';
 
 export type SearchTool = Tool<
   { query: string; limit: number },

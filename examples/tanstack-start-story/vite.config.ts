@@ -2,8 +2,8 @@ import react from '@vitejs/plugin-react';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
-import story from '@fumadocs/story/vite';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
+import story from '@kumodocs/story/vite';
 
 export default defineConfig({
   server: {
@@ -14,7 +14,7 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   plugins: [
-    fumadocsMdx(),
+    kumodocsMdx(),
     tailwindcss(),
     story(),
     tanstackStart({

@@ -18,11 +18,11 @@ export interface RemarkCodeTabOptions {
 declare module 'mdast' {
   export interface CodeData {
     /**
-     * [Fumadocs: remark-code-tab] the associated tab value
+     * [Kumodocs: remark-code-tab] the associated tab value
      */
     tab?: string;
     /**
-     * [Fumadocs: remark-code-tab] the associated tab group ID
+     * [Kumodocs: remark-code-tab] the associated tab group ID
      */
     tabGroup?: string;
   }

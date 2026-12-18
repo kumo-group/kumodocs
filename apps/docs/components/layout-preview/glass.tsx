@@ -1,6 +1,6 @@
 'use client';
-import { DocsLayout, type DocsLayoutProps } from 'fumadocs-ui/layouts/glass';
-import * as Page from 'fumadocs-ui/layouts/glass/page';
+import { DocsLayout, type DocsLayoutProps } from 'kumodocs-ui/layouts/glass';
+import * as Page from 'kumodocs-ui/layouts/glass/page';
 import { createTree, getLayoutOptions, type PreviewProps } from './demo';
 import { DemoPage } from './page';
 

@@ -1,5 +1,5 @@
 import type { ImportDeclaration, Statement } from '@oxc-project/types';
-import type { MetaData, Params } from 'fumadocs-core/source';
+import type { MetaData, Params } from 'kumodocs-core/source';
 
 /** whether an MDX file has frontmatter in code, `export const frontmatter = {...}` */
 export function hasFrontmatterCode(source: string): boolean {

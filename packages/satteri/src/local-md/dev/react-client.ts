@@ -1,1 +1,1 @@
-export { DevClient } from '@fumadocs/local-content/dev/ws/react';
+export { DevClient } from '@kumodocs/local-content/dev/ws/react';

@@ -1,2 +1,2 @@
-export { watchWithDevServer } from '@fumadocs/local-content/dev/ws';
-export type { ConnectOptions } from '@fumadocs/local-content/dev/ws';
+export { watchWithDevServer } from '@kumodocs/local-content/dev/ws';
+export type { ConnectOptions } from '@kumodocs/local-content/dev/ws';

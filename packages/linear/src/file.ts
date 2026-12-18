@@ -1,8 +1,8 @@
-import type { LoaderOutput } from 'fumadocs-core/source';
+import type { LoaderOutput } from 'kumodocs-core/source';
 import { uploadUrls } from './markdown';
 import { isLinearPageData, type LinearIntegration, type LinearPageData } from './source';
 
-const documentQuery = `query FumadocsDocument($id: String!) {
+const documentQuery = `query KumodocsDocument($id: String!) {
   document(id: $id) { content }
 }`;
 

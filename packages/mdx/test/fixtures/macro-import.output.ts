@@ -1,5 +1,5 @@
-import * as __fdm from "fumadocs-mdx/runtime/macro";
-import * as __fdm_schema from "fumadocs-core/source/schema";
+import * as __fdm from "kumodocs-mdx/runtime/macro";
+import * as __fdm_schema from "kumodocs-core/source/schema";
 import * as __fd_glob_0_0 from "../generate-index-docs/folder/test.mdx?macro_id=test%2Ffixtures%2Fmacro%2Fsource%2Ets%23docs"
 import * as __fd_glob_0_1 from "../generate-index-docs/index.mdx?macro_id=test%2Ffixtures%2Fmacro%2Fsource%2Ets%23docs"
 import * as __fd_glob_1_0 from "../generate-index-docs/meta.json?macro_id=test%2Ffixtures%2Fmacro%2Fsource%2Ets%23docs"

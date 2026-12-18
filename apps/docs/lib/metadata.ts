@@ -8,9 +8,9 @@ export function createMetadata(override: Metadata): Metadata {
     openGraph: {
       title: override.title ?? undefined,
       description: override.description ?? undefined,
-      url: 'https://fumadocs.dev',
+      url: 'https://dev.kumose.cc',
       images: '/banner.png',
-      siteName: 'Fumadocs',
+      siteName: 'Kumodocs',
       ...override.openGraph,
     },
     twitter: {
@@ -26,8 +26,8 @@ export function createMetadata(override: Metadata): Metadata {
       types: {
         'application/rss+xml': [
           {
-            title: 'Fumadocs Blog',
-            url: 'https://fumadocs.dev/blog/rss.xml',
+            title: 'Kumodocs Blog',
+            url: 'https://dev.kumose.cc/blog/rss.xml',
           },
         ],
         ...override.alternates?.types,

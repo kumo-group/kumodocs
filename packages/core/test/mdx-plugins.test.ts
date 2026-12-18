@@ -356,7 +356,7 @@ test('Remark Image: Without Import', async () => {
 test('Remark Image: `publicDir` with URL', async () => {
   const content = await fs.readFile(path.resolve(cwd, './fixtures/remark-image-public-dir.md'));
   const processor = remark().use(remarkImage, {
-    publicDir: 'https://fumadocs.dev',
+    publicDir: 'https://dev.kumose.cc',
     useImport: false,
   });
 
@@ -556,7 +556,7 @@ test('Remark LLMs: keep the authored source', async () => {
     '  Unwrapped **content**.',
     '',
     '  ```npm',
-    '  npm i fumadocs-core',
+    '  npm i kumodocs-core',
     '  ```',
     '</Unwrap>',
     '',
@@ -609,7 +609,7 @@ test('Remark LLMs: keep the authored source', async () => {
     Unwrapped **content**.
 
     \`\`\`npm
-    npm i fumadocs-core
+    npm i kumodocs-core
     \`\`\`
 
     - Item:
@@ -875,12 +875,12 @@ test('Remark Structure: components render in outputs that read the props', async
   const { compile, run } = await import('@mdx-js/mdx');
   const runtime = await import('react/jsx-runtime');
   // the module instance that renders records
-  const server = await import('fumadocs-core/server');
+  const server = await import('kumodocs-core/server');
   const code = await compile(
     {
       value: `export function Local() {
   _server.asMarkdown();
-  return 'Fumadocs';
+  return 'Kumodocs';
 }
 
 export function Bold({ children }) {
@@ -914,20 +914,20 @@ See <Linked /> and [a guide](/guide).
   const records = structuredData as StructuredRecords;
   function ProductName() {
     server.asMarkdown();
-    return 'Fumadocs UI';
+    return 'Kumodocs UI';
   }
 
   // MDX components are page props, the missing ones are kept as JSX syntax
   expect((await renderStructuredData(records, {})).contents[0].content).toBe(
-    'Declared: Fumadocs, from MDX components: <ProductName />, as a value: Fumadocs.',
+    'Declared: Kumodocs, from MDX components: <ProductName />, as a value: Kumodocs.',
   );
   const data = await renderStructuredData(records, { components: { ProductName } });
   expect(data.contents.map((item) => item.content)).toEqual([
-    'Declared: Fumadocs, from MDX components: Fumadocs UI, as a value: Fumadocs.',
+    'Declared: Kumodocs, from MDX components: Kumodocs UI, as a value: Kumodocs.',
     // Markdown forms render like in processed Markdown
     'Made with md: **text**.',
     // components in authored code resolve like in the content
-    'From MDX components, as a value: Fumadocs UI.',
+    'From MDX components, as a value: Kumodocs UI.',
     // rendered for search: an HTML tag without the props that aren't text, the text of a rendered link like an authored one
     '<Card title="Core" />',
     'See the docs and a guide.',
@@ -997,7 +997,7 @@ After the branch.
 
 ## Mode <show when={props.framework === "waku"}>Waku</show>`;
 
-  // set by the content source, like the collection of Fumadocs MDX
+  // set by the content source, like the collection of Kumodocs MDX
   const code = await compile(
     { value: source, data: { unstable_runtimeOutputs: true } },
     {
@@ -1007,9 +1007,9 @@ After the branch.
       rehypePlugins: [rehypeToc, rehypeHeading],
     },
   );
-  // the generated imports of `fumadocs-core/server`, from the source
+  // the generated imports of `kumodocs-core/server`, from the source
   const body = String(code).replace(
-    /await import\([^)]*"fumadocs-core\/server"\)\)?/g,
+    /await import\([^)]*"kumodocs-core\/server"\)\)?/g,
     'arguments[0]._server',
   );
   const mod = await run(body, { ...runtime, _server: server } as never);
@@ -1097,7 +1097,7 @@ Text {<kit.Tag>x</kit.Tag>} <Kept icon={<Icon />} {...{ extra: <Extra /> }} />
     },
   );
   const body = String(code).replace(
-    /await import\([^)]*"fumadocs-core\/server"\)\)?/g,
+    /await import\([^)]*"kumodocs-core\/server"\)\)?/g,
     'arguments[0]._server',
   );
   const mod = await run(body, { ...runtime, _server: server } as never);
@@ -1190,7 +1190,7 @@ test('Remark Heading: a custom slug slugs when rendering with its own runtime', 
   expect(fromSource).toContain('id: "ON PROPS.FRAMEWORK"');
   expect(fromSource).not.toContain('_headingIds');
 
-  // its module replaces the runtime of Fumadocs
+  // its module replaces the runtime of Kumodocs
   const fromCode = await run({ slug, slugImportSource: '@/lib/heading' });
   expect(fromCode).toContain(
     'import {createHeadingIds as _createHeadingIds} from "@/lib/heading";',
@@ -1305,7 +1305,7 @@ b
     },
   );
   const body = String(code).replace(
-    /await import\([^)]*"fumadocs-core\/server"\)\)?/g,
+    /await import\([^)]*"kumodocs-core\/server"\)\)?/g,
     'arguments[0]._server',
   );
   const mod = await run(body, { ...runtime, _server: server } as never);

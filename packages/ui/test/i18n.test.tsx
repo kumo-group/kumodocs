@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { FrameworkProvider } from 'fumadocs-core/framework';
-import { defineI18n, type I18nConfig } from 'fumadocs-core/i18n';
+import { FrameworkProvider } from 'kumodocs-core/framework';
+import { defineI18n, type I18nConfig } from 'kumodocs-core/i18n';
 import { I18nProvider, type I18nProviderProps, useI18n } from '../src/contexts/i18n';
 import * as helpers from '../src/i18n';
 

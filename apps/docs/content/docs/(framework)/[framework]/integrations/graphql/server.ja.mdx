@@ -5,7 +5,7 @@ description: GraphQL サーバーのインスタンスです。
 
 ## GraphQL Server [#graphql-server]
 
-Fumadocs GraphQL のメイン設定です。
+Kumodocs GraphQL のメイン設定です。
 
 > ブラウザ環境からは参照しないでください。
 
@@ -21,7 +21,7 @@ Fumadocs GraphQL のメイン設定です。
 読み込めるのはここに列挙したスキーマのみです。それ以外の ID を `getSchema()` に渡すとエラーがスローされます。
 
 ```ts tab="Basic"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: ['./schema.graphql'],
@@ -29,7 +29,7 @@ export const graphql = createGraphQL({
 ```
 
 ```ts tab="Record"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: {
@@ -48,7 +48,7 @@ export const graphql = createGraphQL({
 SDL ファイルの配列を渡すと、1 つのスキーマにマージできます。型拡張 (例: `extend type Query`) にも対応しています。
 
 ```ts
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: {
@@ -62,7 +62,7 @@ export const graphql = createGraphQL({
 GraphQL ドキュメントから取得するオペレーションの例です。ファイルパス、URL、または GraphQL テキストを指定できます。
 
 ```ts tab="Basic"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: ['./schema.graphql'],
@@ -71,7 +71,7 @@ export const graphql = createGraphQL({
 ```
 
 ```ts tab="Record"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: {
@@ -113,7 +113,7 @@ query CustomerProfile($id: ID! = "cus_42") {
 読み込んだスキーマとサンプルのキャッシュを無効にします。開発中など、スキーマやサンプルを頻繁に変更する場合に便利です。
 
 ```ts
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: ['./schema.graphql'],
@@ -126,7 +126,7 @@ export const graphql = createGraphQL({
 各ページは props でスキーマ全体を受け取るため、ページの読み込み、ナビゲーション、プリフェッチのたびにスキーマが再送信されます。スキーマが大きい場合は、props に含めないようにしましょう：
 
 ```ts title="lib/graphql.ts"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   // ID は URL に含まれるため、URL セーフな値にしてください
@@ -143,7 +143,7 @@ export const graphql = createGraphQL({
   ```tsx title="components/api-page.tsx"
   'use client';
   import { preload } from 'react-dom';
-  import { createGraphQLPage } from '@fumadocs/graphql/ui';
+  import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
   export const GraphQLPage = createGraphQLPage({
     async loadSchema(id) {
@@ -163,7 +163,7 @@ export const graphql = createGraphQL({
   ```tsx title="components/api-page.tsx"
   'use client';
   import { preload } from 'react-dom';
-  import { createGraphQLPage } from '@fumadocs/graphql/ui';
+  import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
   export const GraphQLPage = createGraphQLPage({
     async loadSchema(id) {
@@ -274,7 +274,7 @@ export const graphql = createGraphQL({
   });
 
   function Page() {
-    const page = useFumadocsLoader(Route.useLoaderData());
+    const page = useKumodocsLoader(Route.useLoaderData());
     // 最初のページのスキーマも保持する
     if (page.type === 'graphql' && typeof window !== 'undefined')
       schemas.set(page.props.schema, page.props.payload.sdl!);
@@ -284,7 +284,7 @@ export const graphql = createGraphQL({
 </show>
 
 <show when={props.framework !== 'tanstack-start'}>
-  * [Fumadocs CLI でインストールした UI](/docs/integrations/graphql/api-page#full-ui) では、`createGraphQLRenderer()` に `loadSchema` を渡してください。
+  * [Kumodocs CLI でインストールした UI](/docs/integrations/graphql/api-page#full-ui) では、`createGraphQLRenderer()` に `loadSchema` を渡してください。
   * ブラウザは各スキーマをページを再読み込みするまで保持します。[`disableCache`](#disablecache) を使用する場合は、`includeSchema` を有効にしたままにしてください。
 </show>
 
@@ -299,7 +299,7 @@ export const graphql = createGraphQL({
 ```ts title="lib/source.ts"
 export const source = loader(
   {
-    docs: docs.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
     graphql: await graphql.staticSource({
       baseDir: 'graphql',
     }),
@@ -414,7 +414,7 @@ await graphql.staticSource({
 `page.data.getText()` は、ページの項目を Markdown 形式で返します。オペレーションにはシグネチャ、引数、例、および使用している型の SDL が、名前付きの型にはその SDL と使用箇所が含まれます。たとえば [`docsLlms`](/docs/integrations/llms#markdown-for-llms) では次のようになります。
 
 ```ts
-import { llms } from 'fumadocs-core/source';
+import { llms } from 'kumodocs-core/source';
 import { source } from '@/lib/source';
 
 export const docsLlms = llms(source, {

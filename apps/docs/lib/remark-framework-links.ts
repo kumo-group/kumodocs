@@ -7,7 +7,7 @@ import type {
   MdxJsxFlowElement,
   MdxJsxTextElement,
 } from 'satteri';
-import { replaceSource } from '@fumadocs/satteri/stringifier';
+import { replaceSource } from '@kumodocs/satteri/stringifier';
 import { defaultFramework } from './framework.ts';
 
 /** the top-level pages and folders of `[framework]`, links to them omit the framework segment */

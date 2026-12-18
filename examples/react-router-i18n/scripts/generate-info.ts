@@ -1,4 +1,4 @@
-import { register } from 'fumadocs-mdx/node';
+import { register } from 'kumodocs-mdx/node';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 register();

@@ -1,13 +1,13 @@
-import { Callout } from 'fumadocs-ui/components/callout';
-import { Card, Cards } from 'fumadocs-ui/components/card';
-import { Heading } from 'fumadocs-ui/components/heading';
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { Callout } from 'kumodocs-ui/components/callout';
+import { Card, Cards } from 'kumodocs-ui/components/card';
+import { Heading } from 'kumodocs-ui/components/heading';
+import { Tab, Tabs } from 'kumodocs-ui/components/tabs';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
 import { ComponentIcon, Palette, Rocket, Search, Server, Terminal, Zap } from 'lucide-react';
 import { ServerCodeBlock } from '@/components/server-codeblock';
 import { cn } from '@/lib/cn';
 
-const usage = `import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+const usage = `import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import { source } from '@/lib/source';
 
 export default function Layout({ children }) {
@@ -43,13 +43,13 @@ export function DocsContent() {
       <p>Install the packages with your package manager:</p>
       <Tabs items={['npm', 'pnpm', 'yarn']}>
         <Tab value="npm">
-          <ServerCodeBlock lang="bash" code="npm i fumadocs-ui fumadocs-core" />
+          <ServerCodeBlock lang="bash" code="npm i kumodocs-ui kumodocs-core" />
         </Tab>
         <Tab value="pnpm">
-          <ServerCodeBlock lang="bash" code="pnpm add fumadocs-ui fumadocs-core" />
+          <ServerCodeBlock lang="bash" code="pnpm add kumodocs-ui kumodocs-core" />
         </Tab>
         <Tab value="yarn">
-          <ServerCodeBlock lang="bash" code="yarn add fumadocs-ui fumadocs-core" />
+          <ServerCodeBlock lang="bash" code="yarn add kumodocs-ui kumodocs-core" />
         </Tab>
       </Tabs>
       <Heading as="h2" id="usage">
@@ -72,7 +72,7 @@ export function DocsContent() {
         specific to a layout are listed on its page.
       </p>
       <Callout title="Good to know">
-        For full control over the UI, install the layout with Fumadocs CLI and edit the components
+        For full control over the UI, install the layout with Kumodocs CLI and edit the components
         directly.
       </Callout>
       <Heading as="h2" id="deployment">
@@ -107,7 +107,7 @@ export function HomeContent() {
         </p>
         <div className="flex gap-2">
           <a
-            href="https://fumadocs.dev/docs"
+            href="https://dev.kumose.cc/docs"
             target="_blank"
             rel="noreferrer noopener"
             className={cn(buttonVariants({ variant: 'primary' }), 'rounded-full px-4')}
@@ -115,7 +115,7 @@ export function HomeContent() {
             Get Started
           </a>
           <a
-            href="https://github.com/fuma-nama/fumadocs"
+            href="https://github.com/fuma-cli"
             target="_blank"
             rel="noreferrer noopener"
             className={cn(buttonVariants({ variant: 'secondary' }), 'rounded-full px-4')}

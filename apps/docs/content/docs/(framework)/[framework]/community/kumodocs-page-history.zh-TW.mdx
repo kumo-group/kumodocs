@@ -5,26 +5,26 @@ description: 在文件頁面上顯示貢獻者與 Git 歷史紀錄。
 
 > 這是由社群維護的整合。
 
-[fumadocs-page-history](https://github.com/shenxianovo/fumadocs-page-history) 會在每個頁面底部顯示貢獻者，以及可收合的變更歷史紀錄。它會在建置時讀取 Git 歷史紀錄。
+[kumodocs-page-history](https://github.com/shenxianovo/kumodocs-page-history) 會在每個頁面底部顯示貢獻者，以及可收合的變更歷史紀錄。它會在建置時讀取 Git 歷史紀錄。
 
-您可以試用[線上展示](https://fumadocs-page-history.vercel.app/docs/demo)，或參閱[套件文件](https://fumadocs-page-history.vercel.app/docs)，進一步了解 GitHub 大頭貼、已重新命名的頁面與翻譯等功能。
+您可以試用[線上展示](https://kumodocs-page-history.vercel.app/docs/demo)，或參閱[套件文件](https://kumodocs-page-history.vercel.app/docs)，進一步了解 GitHub 大頭貼、已重新命名的頁面與翻譯等功能。
 
 ## 設定 [#setup]
 
-需要 Node.js 24.14 以上版本，以及 Fumadocs 16.17 以上版本。
+需要 Node.js 24.14 以上版本，以及 Kumodocs 16.17 以上版本。
 
 ### 1. 安裝套件 [#install-the-package]
 
 ```package-install
-fumadocs-page-history
+kumodocs-page-history
 ```
 
 ### 2. 匯入樣式 [#import-the-styles]
 
-請在 Fumadocs 樣式之後加入此樣式表：
+請在 Kumodocs 樣式之後加入此樣式表：
 
 ```css title="global.css"
-@import 'fumadocs-page-history/css/preset.css';
+@import 'kumodocs-page-history/css/preset.css';
 ```
 
 ### 3. 註冊外掛 [#register-the-plugin]
@@ -33,8 +33,8 @@ fumadocs-page-history
   以您儲存庫的 URL 註冊外掛。它在 unified 上是 remark 外掛，在 Sätteri 上則是 mdast 外掛：
 
   ```ts tab="unified" title="source.config.ts"
-  import { defineConfig } from 'fumadocs-mdx/config';
-  import { remarkGitChangelog } from 'fumadocs-page-history/remark';
+  import { defineConfig } from 'kumodocs-mdx/config';
+  import { remarkGitChangelog } from 'kumodocs-page-history/remark';
 
   export default defineConfig({
     mdxOptions: {
@@ -46,8 +46,8 @@ fumadocs-page-history
   ```
 
   ```ts tab="Sätteri" title="source.config.ts"
-  import { defineConfig } from 'fumadocs-mdx/config';
-  import { gitChangelog } from 'fumadocs-page-history/satteri';
+  import { defineConfig } from 'kumodocs-mdx/config';
+  import { gitChangelog } from 'kumodocs-page-history/satteri';
 
   export default defineConfig({
     satteriOptions: {
@@ -64,12 +64,12 @@ fumadocs-page-history
 
   ```js tab="astro.config.mjs"
   import { defineConfig } from 'astro/config';
-  import fumadocs from '@fumadocs/astro';
-  import { gitChangelog } from 'fumadocs-page-history/satteri';
+  import kumodocs from '@kumodocs/astro';
+  import { gitChangelog } from 'kumodocs-page-history/satteri';
 
   export default defineConfig({
     integrations: [
-      fumadocs({
+      kumodocs({
         components: './src/components/mdx.tsx',
         mdastPlugins: [gitChangelog({ repository: { url: 'https://github.com/owner/repository' } })],
       }),
@@ -78,9 +78,9 @@ fumadocs-page-history
   ```
 
   ```tsx tab="src/components/mdx.tsx"
-  import defaultMdxComponents from 'fumadocs-ui/mdx';
-  import { DocsBody } from 'fumadocs-ui/layouts/docs/page';
-  import { gitChangelogComponents } from 'fumadocs-page-history/ui'; // [!code ++]
+  import defaultMdxComponents from 'kumodocs-ui/mdx';
+  import { DocsBody } from 'kumodocs-ui/layouts/docs/page';
+  import { gitChangelogComponents } from 'kumodocs-page-history/ui'; // [!code ++]
   import type { MDXComponents } from 'mdx/types';
 
   export function getMDXComponents(components?: MDXComponents) {

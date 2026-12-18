@@ -4,7 +4,7 @@ import type {
   SecuritySchemeObject,
   WsChannelBinding,
 } from '@/types';
-import { dereference, type JsonSchema } from '@fumadocs/json-schema';
+import { dereference, type JsonSchema } from '@kumodocs/json-schema';
 import { getRaw } from '@scalar/json-magic/magic-proxy';
 import { codeBlock } from 'shared-api/utils/code-block';
 import { idToTitle } from 'shared-api/utils/id-to-title';

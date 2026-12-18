@@ -1,5 +1,5 @@
 import { defineConfig, type Config } from 'waku/config';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
 import tailwindcss from '@tailwindcss/vite';
 import type { UserConfig } from 'vite';
 
@@ -9,6 +9,6 @@ export default defineConfig({
       tsconfigPaths: true,
       dedupe: ['waku'],
     },
-    plugins: [tailwindcss(), fumadocsMdx()],
+    plugins: [tailwindcss(), kumodocsMdx()],
   } satisfies UserConfig as Config['vite'],
 });

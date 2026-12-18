@@ -1,6 +1,6 @@
 ---
 title: 自行建置
-description: 為 Fumadocs 打造您專屬的內容來源。
+description: 為 Kumodocs 打造您專屬的內容來源。
 ---
 
 ## 簡介 [#introduction]
@@ -25,7 +25,7 @@ description: 為 Fumadocs 打造您專屬的內容來源。
 在您的文件版面配置中，將頁面樹傳給 `DocsLayout`：
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -59,7 +59,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 在您所用框架的文件路由中算繪內容：
 
 ```tsx title="components/docs-page.tsx"
-import { DocsPage, DocsBody } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPage, DocsBody } from 'kumodocs-ui/layouts/docs/page';
 import { getPage } from './my-content-source';
 
 export function Page({ slugs }: { slugs: string[] }) {
@@ -123,4 +123,4 @@ Error: API Ratelimit
 若非如此，您就需要自行實作。
 
 我們推薦使用 Orama 或 Algolia Search 等第三方解決方案，它們比內建的 Search API 更具彈性，也更容易與遠端來源整合。
-Fumadocs 提供了多種[搜尋整合](/docs/headless/search)。
+Kumodocs 提供了多種[搜尋整合](/docs/headless/search)。

@@ -1,14 +1,14 @@
 import { Home } from 'lucide-react';
-import { Heading } from 'fumadocs-ui/components/heading';
-import { Card } from 'fumadocs-ui/components/card';
-import { Callout } from 'fumadocs-ui/components/callout';
-import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
-import { Step, Steps } from 'fumadocs-ui/components/steps';
-import { TypeTable } from 'fumadocs-ui/components/type-table';
+import { Heading } from 'kumodocs-ui/components/heading';
+import { Card } from 'kumodocs-ui/components/card';
+import { Callout } from 'kumodocs-ui/components/callout';
+import { Accordion, Accordions } from 'kumodocs-ui/components/accordion';
+import { Tab, Tabs } from 'kumodocs-ui/components/tabs';
+import { Step, Steps } from 'kumodocs-ui/components/steps';
+import { TypeTable } from 'kumodocs-ui/components/type-table';
 import { type ReactNode } from 'react';
 import { Wrapper } from './wrapper';
-import { GithubInfo } from 'fumadocs-ui/components/github-info';
+import { GithubInfo } from 'kumodocs-ui/components/github-info';
 import { owner, repo } from '@/lib/github';
 import {
   Banner,
@@ -109,7 +109,7 @@ export function accordion(): ReactNode {
   return (
     <Wrapper>
       <Accordions>
-        <Accordion id="what-is-fumadocs" title="What is Fumadocs?">
+        <Accordion id="what-is-kumodocs" title="What is Kumodocs?">
           A framework for building documentation
         </Accordion>
         <Accordion id="ux" title="What do we love?">
@@ -207,7 +207,7 @@ export function banner(): ReactNode {
     <Wrapper>
       <div className="flex flex-col gap-4">
         <Banner className="z-0" changeLayout={false}>
-          Be careful, Fumadocs v99 has released
+          Be careful, Kumodocs v99 has released
         </Banner>
 
         <Banner id="test-rainbow" className="z-0" variant="rainbow" changeLayout={false}>

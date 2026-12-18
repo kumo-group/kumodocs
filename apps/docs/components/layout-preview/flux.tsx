@@ -1,6 +1,6 @@
 'use client';
-import { DocsLayout } from 'fumadocs-ui/layouts/flux';
-import * as Page from 'fumadocs-ui/layouts/flux/page';
+import { DocsLayout } from 'kumodocs-ui/layouts/flux';
+import * as Page from 'kumodocs-ui/layouts/flux/page';
 import { createTree, getLayoutOptions, type PreviewProps } from './demo';
 import { DemoPage } from './page';
 

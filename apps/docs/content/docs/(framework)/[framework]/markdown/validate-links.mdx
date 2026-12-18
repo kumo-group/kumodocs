@@ -12,7 +12,7 @@ staticParams:
 
 You can use [`next-validate-link`](https://next-validate-link.vercel.app) to validate your links in content files.
 
-> This guide is mainly for **Fumadocs MDX**, see the docs of `next-validate-link` for other setups.
+> This guide is mainly for **Kumodocs MDX**, see the docs of `next-validate-link` for other setups.
 
 Create a script that scans the routes of your app. `populate` lists the params of your docs route:
 
@@ -103,7 +103,7 @@ const scanned = await scanURLs({
 In the same script, validate your content files against the scanned URLs:
 
 ```ts title="scripts/lint.ts"
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { TOCItemType } from 'kumodocs-core/toc';
 
 printErrors(
   await validateFiles(await getFiles(), {
@@ -138,7 +138,7 @@ function getFiles() {
 
 ### Running Lint
 
-To access the `source` object outside of app runtime, configure [Fumadocs MDX Loader](/docs/mdx/loader/bun) for Bun.
+To access the `source` object outside of app runtime, configure [Kumodocs MDX Loader](/docs/mdx/loader/bun) for Bun.
 
 Then, run the script to validate links:
 
@@ -148,7 +148,7 @@ bun ./scripts/lint.ts
 
 <Callout title="Node.js Loader">
 
-You might need to configure TypeScript transpiling (or newer version of Node.js), and [Fumadocs MDX Loader](/docs/mdx/loader/node).
+You might need to configure TypeScript transpiling (or newer version of Node.js), and [Kumodocs MDX Loader](/docs/mdx/loader/node).
 
 Without special reasons, using Bun or [`tsx`](https://github.com/privatenumber/tsx) would be simpler.
 

@@ -18,7 +18,7 @@ const loader: LoaderDefinitionFunction<StoryLoaderOptions> = function (source) {
   const { tsconfigPath = path.join(this.rootContext, 'tsconfig.json') } = this.getOptions();
   this.cacheable(true);
 
-  transform ??= createStoryTransformer('@fumadocs/story/next/client', tsconfigPath);
+  transform ??= createStoryTransformer('@kumodocs/story/next/client', tsconfigPath);
   transform(source, this.resourcePath).then(
     (transformed) => callback(undefined, transformed ?? source),
     (error) => callback(error),

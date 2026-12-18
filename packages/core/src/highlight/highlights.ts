@@ -25,14 +25,14 @@ import { languages as langLoaders } from './languages';
 type ThemeInput = Theme | ThemeFamily | (string & {});
 
 /**
- * The options of `codeToTokens()` in Highlights. Fumadocs UI expects the defaults: GitHub Light and GitHub Dark in
+ * The options of `codeToTokens()` in Highlights. Kumodocs UI expects the defaults: GitHub Light and GitHub Dark in
  * CSS variables (`defaultColor: false`) with the prefix `--shiki-`.
  */
 export type HighlightsOptions = Omit<CodeToTokensBaseOptions, 'lang'> &
   Partial<Pick<HighlighterOptions, 'langs'>> & {
     /**
      * Themes by key, like `{ light, dark }`, or theme names from `@pierre/highlights/themes` like
-     * `github-light`. Fumadocs UI shows them with CSS variables like `--shiki-light`.
+     * `github-light`. Kumodocs UI shows them with CSS variables like `--shiki-light`.
      *
      * @defaultValue GitHub Light and GitHub Dark
      */
@@ -84,7 +84,7 @@ async function loadLanguages(state: LangState, names: string[]): Promise<void> {
 async function loadTheme(input: ThemeInput): Promise<Theme | ThemeFamily> {
   if (typeof input !== 'string') return input;
   const load = Object.hasOwn(themeLoaders, input) ? themeLoaders[input] : undefined;
-  if (!load) throw new Error(`[Fumadocs] Highlights has no theme named "${input}".`);
+  if (!load) throw new Error(`[Kumodocs] Highlights has no theme named "${input}".`);
   return (await load()).default;
 }
 
@@ -114,7 +114,7 @@ const enforceOrder = { pre: -1, post: 1 } as const;
  * highlighted as plain text.
  *
  * The options go to Highlights. By default, GitHub Light and GitHub Dark color the tokens with CSS variables like
- * `--shiki-light`, as Fumadocs UI expects.
+ * `--shiki-light`, as Kumodocs UI expects.
  */
 export function createHighlights(highlightsOptions: HighlightsOptions = {}): HighlightsHighlighter {
   return createHighlightsInstance(highlightsOptions);
@@ -141,7 +141,7 @@ function createHighlightsInstance(
 
   function tokenize(code: string, lang: string): TokensResult {
     if (!state.highlighter || !resolved)
-      throw new Error('[Fumadocs] call `loadLanguage()` before highlighting.');
+      throw new Error('[Kumodocs] call `loadLanguage()` before highlighting.');
     lang = lang.toLowerCase();
     const result = state.highlighter.codeToTokens(code, {
       ...rest,

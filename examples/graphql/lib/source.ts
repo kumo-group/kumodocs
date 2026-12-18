@@ -1,5 +1,5 @@
-import { loader } from 'fumadocs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
 import { graphql } from './graphql';
 
 const docs = defineDocs({
@@ -8,7 +8,7 @@ const docs = defineDocs({
 
 export const source = loader(
   {
-    docs: docs.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
     graphql: await graphql.staticSource({
       // a route group, generated pages won't have a `/graphql` prefix in their URLs
       baseDir: '(graphql)',

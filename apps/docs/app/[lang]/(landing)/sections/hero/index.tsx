@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { asMarkdown } from 'fumadocs-core/server';
-import { flattenTree } from 'fumadocs-core/page-tree';
-import ui from 'fumadocs-ui/package.json';
+import { asMarkdown } from 'kumodocs-core/server';
+import { flattenTree } from 'kumodocs-core/page-tree';
+import ui from 'kumodocs-ui/package.json';
 import { cn } from '@/lib/cn';
 import { headingBreak } from '@/lib/heading';
 import { createTree } from '@/components/layout-preview/demo';
@@ -30,7 +30,7 @@ export async function Hero() {
     for (const item of copy.hero.strengths)
       strengths.push(`- [${item.text}](${url(`/#${item.row}`)})`);
     return block`
-      # Fumadocs
+      # Kumodocs
 
       ## ${copy.hero.title}
 
@@ -50,7 +50,7 @@ export async function Hero() {
   for (const item of flattenTree(createTree('').children)) pages.push(item.url.slice(1));
   // The banner's parts at the page's scale: one large object, the machine, crossing the wordmark
   // at its foot, and a small print. Read left to right, the print comes first: a reader learns
-  // what Fumadocs is and finds the first action before trying the machine. The machine's
+  // what Kumodocs is and finds the first action before trying the machine. The machine's
   // millimetre: a portrait machine 150 mm wide on a phone, the landscape 300 mm across the grid,
   // then centred, and from `xl` after the print at a share that leaves the print a narrow
   // column, the print centred on its height.
@@ -104,7 +104,7 @@ export async function Hero() {
             );
           })}
         </ul>
-        {/* the frameworks' emblem: Fumadocs set into the framework under it. From `xl`, the band's
+        {/* the frameworks' emblem: Kumodocs set into the framework under it. From `xl`, the band's
             chevrons point at the machine the frameworks run. The count and the names start on the
             frame's top, trimmed to their cap height. */}
         <Band
@@ -157,7 +157,7 @@ export async function Hero() {
       </div>
       {/* The wordmark is set to the machine's width and lies behind its foot, the machine covering
           its upper half, as the object's ground, so assistive technology skips it. Geist's
-          "Fumadocs" at 700 and -0.055em is 4.5468em of ink, starting 0.074em in; its line box, 1em,
+          "Kumodocs" at 700 and -0.055em is 4.5468em of ink, starting 0.074em in; its line box, 1em,
           holds the baseline 0.856em down, where it ends. */}
       <div className="grid justify-self-center [--em:calc(var(--mm)*150/4.5468)] sm:[--em:calc(var(--mm)*300/4.5468)]">
         <Machine
@@ -170,7 +170,7 @@ export async function Hero() {
           aria-hidden
           className="-ms-[0.074em] -mt-[0.47em] -mb-[0.144em] text-(length:--em) leading-none font-bold tracking-[-0.055em] whitespace-nowrap text-orange select-none"
         >
-          Fumadocs
+          Kumodocs
         </p>
       </div>
     </section>

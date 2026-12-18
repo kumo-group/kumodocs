@@ -9,13 +9,13 @@ preview: githubInfo
 ## Usage
 
 ```tsx
-import { GithubInfo } from 'fumadocs-ui/components/github-info';
+import { GithubInfo } from 'kumodocs-ui/components/github-info';
 
 export function MyComp() {
   return (
     <GithubInfo
-      owner="fuma-nama"
-      repo="fumadocs"
+      owner="kumo-group"
+      repo="kumodocs"
       // your own GitHub access token (optional)
       token={process.env.GITHUB_TOKEN}
     />
@@ -26,10 +26,10 @@ export function MyComp() {
 It's recommended to add it to your docs layout with `links` option:
 
 ```tsx title="app/docs/layout.tsx"
-import { DocsLayout, type DocsLayoutProps } from 'fumadocs-ui/layouts/notebook';
+import { DocsLayout, type DocsLayoutProps } from 'kumodocs-ui/layouts/notebook';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
-import { GithubInfo } from 'fumadocs-ui/components/github-info';
+import { GithubInfo } from 'kumodocs-ui/components/github-info';
 
 function docsOptions(): DocsLayoutProps {
   return {
@@ -38,7 +38,7 @@ function docsOptions(): DocsLayoutProps {
     links: [
       {
         type: 'custom',
-        children: <GithubInfo owner="fuma-nama" repo="fumadocs" />,
+        children: <GithubInfo owner="kumo-group" repo="kumodocs" />,
       },
     ],
   };

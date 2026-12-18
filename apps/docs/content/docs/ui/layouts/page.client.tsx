@@ -1,11 +1,11 @@
 'use client';
 import { createContext, type MouseEvent, type ReactNode, use, useRef, useState } from 'react';
 import { Text } from 'lucide-react';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import { TOCProvider, TOCScrollArea } from 'fumadocs-ui/components/toc';
-import * as TocDefault from 'fumadocs-ui/components/toc/default';
-import * as TocClerk from 'fumadocs-ui/components/toc/clerk';
-import * as TocBlock from 'fumadocs-ui/components/toc/block';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import { TOCProvider, TOCScrollArea } from 'kumodocs-ui/components/toc';
+import * as TocDefault from 'kumodocs-ui/components/toc/default';
+import * as TocClerk from 'kumodocs-ui/components/toc/clerk';
+import * as TocBlock from 'kumodocs-ui/components/toc/block';
 import { cn } from '@/lib/cn';
 
 const variants = { normal: TocDefault, clerk: TocClerk, block: TocBlock };

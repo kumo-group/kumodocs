@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'ქართული',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'ჰკითხეთ AI-ს',
   'Back to Home(404 not found page)': 'მთავარ გვერდზე დაბრუნება',
   'Choose a language(language switcher)': 'აირჩიეთ ენა',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'ცვლადები',
   '{count} items(playground)': '{count} ელემენტი',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'დაამატეთ ეს თქვენი OAuth აპლიკაციის გადამისამართების ნებადართული URI-ების სიაში.',
   'Authenticate using username and password.(OAuth dialog)':
@@ -262,7 +262,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'მიიღებთ კოდს, რომელიც დადასტურების გვერდზე უნდა შეიყვანოთ.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API გასაღები',
   'Address Parameters(operation page)': 'მისამართის პარამეტრები',
   'Asymmetric encryption(security scheme)': 'ასიმეტრიული დაშიფვრა',
@@ -345,7 +345,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} ამ შეტყობინებებს თქვენ გიგზავნით',
   '{length} bytes(playground)': '{length} ბაიტი',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': 'კიდევ +{count}',
   'Argument of(type page)': 'არგუმენტად გამოიყენება',
   'Arguments(graphql schema ui)': 'არგუმენტები',
@@ -404,7 +404,7 @@ const translations = {
   'Variables(operation page)': 'ცვლადები',
   'Waiting for events.(graphql playground)': 'მოვლენების მოლოდინში.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 ელემენტი',
   'Add Item(story arguments form)': 'დაამატეთ ელემენტი',
   'Back(story controls)': 'უკან',
@@ -427,7 +427,7 @@ const translations = {
   'Variant(story controls)': 'ვარიანტი',
   '{count} items(story arguments form)': '{count} ელემენტი',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 შედეგი',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'პასუხები დოკუმენტაციას ეფუძნება, AI-მ შეიძლება შეცდომები დაუშვას.',

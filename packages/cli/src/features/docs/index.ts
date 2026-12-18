@@ -22,14 +22,14 @@ import {
 import { findCssEntry, findNextProxy, registerReactRouterRoutes } from '../utils';
 
 const cssImports = (preset: string) => [
-  `@import 'fumadocs-ui/css/${preset}.css';`,
-  `@import 'fumadocs-ui/css/preset.css';`,
+  `@import 'kumodocs-ui/css/${preset}.css';`,
+  `@import 'kumodocs-ui/css/preset.css';`,
 ];
 
 export const docs: Feature<{ i18n: boolean }> = {
   id: 'docs',
   title: 'Docs',
-  description: 'set up Fumadocs on your app, in a dedicated route group',
+  description: 'set up Kumodocs on your app, in a dedicated route group',
   options: {
     i18n: { message: 'Enable internationalization?', initialValue: false },
   },
@@ -50,15 +50,15 @@ export const docs: Feature<{ i18n: boolean }> = {
       providerProps.push('theme={{ enabled: false }}');
 
     ctx.addDependencies({
-      'fumadocs-core': null,
-      'fumadocs-ui': config.uiLibrary === 'radix-ui' ? 'npm:@fumadocs/radix-ui' : null,
+      'kumodocs-core': null,
+      'kumodocs-ui': config.uiLibrary === 'radix-ui' ? 'npm:@kumodocs/radix-ui' : null,
     });
     // the language pack of `cn`
-    if (i18n) ctx.addDependencies({ '@fumadocs/language': null });
+    if (i18n) ctx.addDependencies({ '@kumodocs/language': null });
     if (framework === 'astro') {
-      // the integrations of Fumadocs and React, Tailwind CSS
+      // the integrations of Kumodocs and React, Tailwind CSS
       ctx.addDependencies({
-        '@fumadocs/astro': null,
+        '@kumodocs/astro': null,
         '@astrojs/react': null,
         react: null,
         'react-dom': null,
@@ -74,7 +74,7 @@ export const docs: Feature<{ i18n: boolean }> = {
         true,
       );
     } else {
-      ctx.addDependencies({ 'fumadocs-mdx': null });
+      ctx.addDependencies({ 'kumodocs-mdx': null });
       ctx.addDependencies({ '@types/mdx': null }, true);
     }
 
@@ -109,12 +109,12 @@ export const docs: Feature<{ i18n: boolean }> = {
     }
     if (project.static && framework === 'tanstack-start') {
       ctx.note(
-        'In SPA mode, prerender the docs pages and search index, see https://fumadocs.dev/docs/manual-installation/tanstack-start.',
+        'In SPA mode, prerender the docs pages and search index, see https://dev.kumose.cc/docs/manual-installation/tanstack-start.',
       );
     }
     if (i18n && framework === 'react-router') {
       ctx.note(
-        'When prerendering, list the docs pages with `source.getPages().map((page) => page.url)` instead of globbing content files, see https://fumadocs.dev/docs/internationalization/react-router.',
+        'When prerendering, list the docs pages with `source.getPages().map((page) => page.url)` instead of globbing content files, see https://dev.kumose.cc/docs/internationalization/react-router.',
       );
     }
     if (framework === 'astro') {
@@ -131,13 +131,13 @@ export const docs: Feature<{ i18n: boolean }> = {
     }
     if (i18n) {
       ctx.note(
-        `Languages are configured in \`lib/i18n.ts\`, translated content uses a locale suffix like \`index.cn.mdx\`.\nUI translations: https://fumadocs.dev/docs/internationalization#translations`,
+        `Languages are configured in \`lib/i18n.ts\`, translated content uses a locale suffix like \`index.cn.mdx\`.\nUI translations: https://dev.kumose.cc/docs/internationalization#translations`,
       );
     }
     ctx.note(
       `Start the dev server and open ${i18n && !i18n.optionalLocale ? '/en/docs' : '/docs'} to see your docs.`,
     );
-    ctx.note('Using an AI agent? https://fumadocs.dev/llms.txt lists every docs page as Markdown.');
+    ctx.note('Using an AI agent? https://dev.kumose.cc/llms.txt lists every docs page as Markdown.');
   },
 };
 
@@ -150,7 +150,7 @@ async function configureProxy(ctx: FeatureContext) {
   }
 
   ctx.note(
-    `A proxy already exists at ${existing}, handle the docs locale there. Fumadocs provides \`createI18nMiddleware\` from 'fumadocs-core/i18n/middleware', see https://fumadocs.dev/docs/internationalization/next.`,
+    `A proxy already exists at ${existing}, handle the docs locale there. Kumodocs provides \`createI18nMiddleware\` from 'kumodocs-core/i18n/middleware', see https://dev.kumose.cc/docs/internationalization/next.`,
   );
 }
 
@@ -163,9 +163,9 @@ function bundlerEdits({ framework, baseDir }: Project): ((file: SourceFile) => b
         addVitePlugin(
           file,
           {
-            name: 'fumadocs',
-            from: '@fumadocs/astro',
-            call: `fumadocs({ components: './${path.posix.join(baseDir, 'components/mdx.tsx')}' })`,
+            name: 'kumodocs',
+            from: '@kumodocs/astro',
+            call: `kumodocs({ components: './${path.posix.join(baseDir, 'components/mdx.tsx')}' })`,
             default: true,
           },
           ['integrations'],
@@ -182,7 +182,7 @@ function bundlerEdits({ framework, baseDir }: Project): ((file: SourceFile) => b
     (file) =>
       addVitePlugin(
         file,
-        { name: 'fumadocsMdx', from: 'fumadocs-mdx/vite' },
+        { name: 'kumodocsMdx', from: 'kumodocs-mdx/vite' },
         framework === 'waku' ? ['vite', 'plugins'] : ['plugins'],
       ),
   ];
@@ -206,15 +206,15 @@ async function configureBundler(ctx: FeatureContext) {
 
   if (framework === 'next') {
     ctx.note(
-      "Wrap your Next.js config with `createMDX()` from 'fumadocs-mdx/next', see https://fumadocs.dev/docs/mdx/next.",
+      "Wrap your Next.js config with `createMDX()` from 'kumodocs-mdx/next', see https://dev.kumose.cc/docs/mdx/next.",
     );
   } else if (framework === 'astro') {
     ctx.note(
-      'Add the integrations of Fumadocs to your Astro config, see https://fumadocs.dev/docs/manual-installation/astro.',
+      'Add the integrations of Kumodocs to your Astro config, see https://dev.kumose.cc/docs/manual-installation/astro.',
     );
   } else {
     ctx.note(
-      "Add `fumadocsMdx()` from 'fumadocs-mdx/vite' to the Vite plugins of your config file.",
+      "Add `kumodocsMdx()` from 'kumodocs-mdx/vite' to the Vite plugins of your config file.",
     );
   }
 }

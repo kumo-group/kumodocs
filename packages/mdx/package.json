@@ -1,18 +1,18 @@
 {
-  "name": "fumadocs-mdx",
+  "name": "kumodocs-mdx",
   "version": "16.1.4",
-  "description": "The built-in source for Fumadocs",
+  "description": "The built-in source for Kumodocs",
   "keywords": [
     "Docs",
-    "fumadocs"
+    "kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "bugs": {
-    "url": "https://github.com/fuma-nama/fumadocs/issues"
+    "url": "https://github.com/fuma-cli/issues"
   },
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "dist"
   ],
@@ -63,8 +63,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@fumadocs/satteri": "workspace:*",
-    "@fumadocs/vite": "workspace:*",
+    "@kumodocs/satteri": "workspace:*",
+    "@kumodocs/vite": "workspace:*",
     "@oxc-project/types": "^0.161.0",
     "@types/bun": "^1.4.5",
     "@types/estree-jsx": "^1.0.5",
@@ -74,7 +74,7 @@
     "@types/picomatch": "^4.0.3",
     "@types/react": "^19.3.3",
     "@vitejs/plugin-rsc": "^0.5.41",
-    "fumadocs-core": "workspace:*",
+    "kumodocs-core": "workspace:*",
     "mdast-util-directive": "^3.2.1",
     "mdast-util-mdx": "^3.0.0",
     "next": "^16.5.0",
@@ -91,12 +91,12 @@
     "webpack": "^5.113.0"
   },
   "peerDependencies": {
-    "@fumadocs/satteri": "0.x.x",
+    "@kumodocs/satteri": "0.x.x",
     "@types/mdast": "*",
     "@types/mdx": "*",
     "@types/react": "*",
     "@vitejs/plugin-rsc": "^0.5.34",
-    "fumadocs-core": "^16.18.3 || ^17.0.0",
+    "kumodocs-core": "^16.18.3 || ^17.0.0",
     "mdast-util-directive": "*",
     "next": "^15.3.0 || ^16.0.0",
     "react": "^19.2.0",
@@ -105,7 +105,7 @@
     "vite": "7.x.x || 8.x.x"
   },
   "peerDependenciesMeta": {
-    "@fumadocs/satteri": {
+    "@kumodocs/satteri": {
       "optional": true
     },
     "@vitejs/plugin-rsc": {

@@ -14,9 +14,9 @@ description: 位於畫面頂端的導覽元件
 ```ts twoslash
 declare const tree: any;
 // ---cut---
-import { useBreadcrumb } from 'fumadocs-core/breadcrumb';
+import { useBreadcrumb } from 'kumodocs-core/breadcrumb';
 // 或使用您的 React 框架所提供的 hook
-import { usePathname } from 'fumadocs-core/framework';
+import { usePathname } from 'kumodocs-core/framework';
 
 const pathname = usePathname();
 const items = useBreadcrumb(pathname, tree);
@@ -25,16 +25,16 @@ const items = useBreadcrumb(pathname, tree);
 
 ### 範例 [#example]
 
-以下是一個已套用樣式的範例。搭配對應的[框架 provider](/docs/headless#installation)，Fumadocs 的 `usePathname()` 與 `Link` 可在任何框架上運作。
+以下是一個已套用樣式的範例。搭配對應的[框架 provider](/docs/headless#installation)，Kumodocs 的 `usePathname()` 與 `Link` 可在任何框架上運作。
 
 ```tsx
 'use client';
-import { usePathname } from 'fumadocs-core/framework';
-import { useBreadcrumb } from 'fumadocs-core/breadcrumb';
-import type { PageTree } from 'fumadocs-core/page-tree';
+import { usePathname } from 'kumodocs-core/framework';
+import { useBreadcrumb } from 'kumodocs-core/breadcrumb';
+import type { PageTree } from 'kumodocs-core/page-tree';
 import { Fragment } from 'react';
 import { ChevronRight } from 'lucide-react';
-import Link from 'fumadocs-core/link';
+import Link from 'kumodocs-core/link';
 
 export function Breadcrumb({ tree }: { tree: PageTree.Root }) {
   const pathname = usePathname();

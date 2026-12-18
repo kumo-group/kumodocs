@@ -1,17 +1,17 @@
 ---
 title: Vite
-description: Vite で Fumadocs MDX を使用する
+description: Vite で Kumodocs MDX を使用する
 ---
 
 ## セットアップ [#setup]
 
-このプラグインは React Router、TanStack Start、Waku などの Vite アプリで動作します。Next.js の場合は[専用のセットアップ](/docs/mdx/next)を参照してください。Astro では Fumadocs MDX ではなく、Astro 独自の content collections を [`@fumadocs/astro`](/docs/astro/manual-installation) と組み合わせて使用します。
+このプラグインは React Router、TanStack Start、Waku などの Vite アプリで動作します。Next.js の場合は[専用のセットアップ](/docs/mdx/next)を参照してください。Astro では Kumodocs MDX ではなく、Astro 独自の content collections を [`@kumodocs/astro`](/docs/astro/manual-installation) と組み合わせて使用します。
 
 <div className="fd-steps [&_h3]:fd-step">
   ### インストール [#installation]
 
   ```npm
-  npm i fumadocs-mdx fumadocs-core @types/mdx
+  npm i kumodocs-mdx kumodocs-core @types/mdx
   ```
 
   Vite プラグインを追加します。
@@ -19,11 +19,11 @@ description: Vite で Fumadocs MDX を使用する
   ```ts tab="React Router" title="vite.config.ts"
   import { defineConfig } from 'vite';
   import { reactRouter } from '@react-router/dev/vite';
-  import { fumadocsMdx } from 'fumadocs-mdx/vite';
+  import { kumodocsMdx } from 'kumodocs-mdx/vite';
 
   export default defineConfig({
     plugins: [
-      fumadocsMdx(), // [!code ++]
+      kumodocsMdx(), // [!code ++]
       reactRouter(),
     ],
   });
@@ -33,11 +33,11 @@ description: Vite で Fumadocs MDX を使用する
   import { defineConfig } from 'vite';
   import { tanstackStart } from '@tanstack/react-start/plugin/vite';
   import react from '@vitejs/plugin-react';
-  import { fumadocsMdx } from 'fumadocs-mdx/vite';
+  import { kumodocsMdx } from 'kumodocs-mdx/vite';
 
   export default defineConfig({
     plugins: [
-      fumadocsMdx(), // [!code ++]
+      kumodocsMdx(), // [!code ++]
       tanstackStart(),
       react(),
     ],
@@ -46,14 +46,14 @@ description: Vite で Fumadocs MDX を使用する
 
   ```ts tab="Waku" title="waku.config.ts"
   import { type Config, defineConfig } from 'waku/config';
-  import { fumadocsMdx } from 'fumadocs-mdx/vite';
+  import { kumodocsMdx } from 'kumodocs-mdx/vite';
   import type { UserConfig } from 'vite';
 
   export default defineConfig({
     vite: {
       plugins: [
         // [!code ++]
-        fumadocsMdx(),
+        kumodocsMdx(),
       ],
       resolve: {
         tsconfigPaths: true,
@@ -62,19 +62,19 @@ description: Vite で Fumadocs MDX を使用する
   });
   ```
 
-  ### Fumadocs との統合 [#integrate-with-fumadocs]
+  ### Kumodocs との統合 [#integrate-with-kumodocs]
 
   `lib/source.ts` ファイルを作成します。
 
   ```ts title="lib/source.ts"
-  import { defineDocs } from 'fumadocs-mdx/macro';
-  import { loader } from 'fumadocs-core/source';
+  import { defineDocs } from 'kumodocs-mdx/macro';
+  import { loader } from 'kumodocs-core/source';
 
   export const docs = defineDocs({
     dir: 'content/docs',
   });
 
-  export const source = loader(docs.toFumadocsSource(), {
+  export const source = loader(docs.toKumodocsSource(), {
     baseUrl: '/docs',
   });
   ```
@@ -88,7 +88,7 @@ description: Vite で Fumadocs MDX を使用する
 
 <Cards>
   <Card title="Macro API" href="/docs/mdx/macro">
-    `fumadocs-mdx/macro` を使って、アプリのモジュール内でコレクションを定義します。
+    `kumodocs-mdx/macro` を使って、アプリのモジュール内でコレクションを定義します。
   </Card>
 
   <Card title="コレクション" href="/docs/mdx/collections">

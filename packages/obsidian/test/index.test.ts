@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { remarkInclude } from 'fumadocs-core/mdx-plugins/remark-include';
+import { remarkInclude } from 'kumodocs-core/mdx-plugins/remark-include';
 import { buildStorage } from '@/build-storage';
 import { obsidian } from '@/index';
 import { getFileHref } from '@/utils/get-refs';
@@ -108,7 +108,7 @@ describe('obsidian source', () => {
       '<Card href="/docs/headless">Hello World</Card>',
       "When you're ready, delete this note and make the vault your own.",
       'traditional Markdown images:',
-      'Hello World hello world **hello**\nI love Fumadocs.',
+      'Hello World hello world **hello**\nI love Kumodocs.',
       '#Introduction!!',
       'Alt',
       'Nothing',

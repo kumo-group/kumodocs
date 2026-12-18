@@ -1,18 +1,18 @@
 {
-  "name": "@fumadocs/base-ui",
+  "name": "@kumodocs/base-ui",
   "version": "17.0.1",
-  "description": "Mirror of Fumadocs UI, use `fumadocs-ui` instead",
+  "description": "Mirror of Kumodocs UI, use `kumodocs-ui` instead",
   "keywords": [
     "Docs",
-    "Fumadocs"
+    "Kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "bugs": {
-    "url": "https://github.com/fuma-nama/fumadocs/issues"
+    "url": "https://github.com/fuma-cli/issues"
   },
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "dist"
   ],
@@ -36,6 +36,6 @@
     "clean": "rimraf dist"
   },
   "dependencies": {
-    "@fumadocs/ui": "workspace:fumadocs-ui@*"
+    "@kumodocs/ui": "workspace:kumodocs-ui@*"
   }
 }

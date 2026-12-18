@@ -14,7 +14,7 @@ export default defineConfig({
   },
   exports: {
     bin: {
-      'fumadocs-obsidian': './src/bin.ts',
+      'kumodocs-obsidian': './src/bin.ts',
     },
     exclude: ['bin'],
     customExports(v) {

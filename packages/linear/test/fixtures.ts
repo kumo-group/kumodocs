@@ -44,7 +44,7 @@ export function createClient(
       variables: { after?: string; id?: string },
       headers?: Record<string, string>,
     ) => {
-      if (query.includes('FumadocsDocument(')) {
+      if (query.includes('KumodocsDocument(')) {
         const found = documents.find((item) => item.id === variables.id);
         const content = found?.content ?? null;
         return {

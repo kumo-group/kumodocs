@@ -1,6 +1,6 @@
-import { loader } from 'fumadocs-core/source';
-import { createAsyncAPI } from '@fumadocs/asyncapi/server';
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
+import { createAsyncAPI } from '@kumodocs/asyncapi/server';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 const docs = defineDocs({
   dir: 'content/docs',
@@ -13,7 +13,7 @@ export const asyncapi = createAsyncAPI({
 
 export const source = loader(
   {
-    docs: docs.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
     asyncapi: await asyncapi.staticSource({
       baseDir: 'asyncapi',
     }),

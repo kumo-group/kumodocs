@@ -1,7 +1,7 @@
-import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { type SerializedPageTree, useKumodocsLoader } from 'kumodocs-core/source/client';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+import { DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 import { Provider, type ProviderProps } from '@/components/provider';
 import { baseOptions } from '@/lib/layout.shared';
 
@@ -16,7 +16,7 @@ export interface DocsProps extends ProviderProps {
  * The React island of docs pages, the content is passed as children.
  */
 export function Docs({ tree, title, description, toc, children, ...props }: DocsProps) {
-  const data = useFumadocsLoader({ tree });
+  const data = useKumodocsLoader({ tree });
 
   return (
     <Provider {...props}>

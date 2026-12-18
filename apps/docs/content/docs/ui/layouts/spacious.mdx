@@ -11,7 +11,7 @@ A less compact version of [`<DocsLayout />`](/docs/ui/layouts/docs), the page si
 
 <Callout title="Not in Radix UI">
 
-Spacious layout isn't available in the [Radix UI version](/docs/ui/component-library) of Fumadocs UI.
+Spacious layout isn't available in the [Radix UI version](/docs/ui/component-library) of Kumodocs UI.
 
 </Callout>
 
@@ -19,10 +19,10 @@ Spacious layout isn't available in the [Radix UI version](/docs/ui/component-lib
 
 ## Usage
 
-Enable the Spacious layout with `fumadocs-ui/layouts/spacious`.
+Enable the Spacious layout with `kumodocs-ui/layouts/spacious`.
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious'; // [!code highlight]
+import { DocsLayout } from 'kumodocs-ui/layouts/spacious'; // [!code highlight]
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -39,8 +39,8 @@ export default function Layout({ children }: { children: ReactNode }) {
 Make sure to update your page import too:
 
 ```tsx title="page.tsx"
-import { ... } from 'fumadocs-ui/layouts/docs/page'; // [!code --]
-import { ... } from 'fumadocs-ui/layouts/spacious/page'; // [!code ++]
+import { ... } from 'kumodocs-ui/layouts/docs/page'; // [!code --]
+import { ... } from 'kumodocs-ui/layouts/spacious/page'; // [!code ++]
 ```
 
 ### Styles
@@ -50,9 +50,9 @@ Like Glass layout, Spacious layout styles are **not** bundled into the CSS prese
 ```css title="Tailwind CSS"
 @import 'tailwindcss';
 /* [!code ++] */
-@import 'fumadocs-ui/css/generated/spacious.css';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/generated/spacious.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 ```
 
 <Callout title="Important to know">
@@ -74,7 +74,7 @@ The options are inherited from [Docs Layout](/docs/ui/layouts/docs), with minor 
 Configure [Layout Tabs](/docs/ui/layouts/docs#layout-tabs) with the `tabs` prop, see the linked docs for how to add them. Tabs are shown as a dropdown at the top of sidebar.
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
+import { DocsLayout } from 'kumodocs-ui/layouts/spacious';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -104,7 +104,7 @@ With the `panel` option, the layout renders your chat panel for you: it's docked
 
 ```tsx title="layout.tsx"
 'use client';
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
+import { DocsLayout } from 'kumodocs-ui/layouts/spacious';
 import { useState } from 'react';
 
 export function Layout({ children }) {
@@ -137,7 +137,7 @@ Spacious layout exposes a `slots` option to override its parts, in addition to t
 | `actions` | The actions at the top right of page, like the language switcher and options menu. |
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
+import { DocsLayout } from 'kumodocs-ui/layouts/spacious';
 
 <DocsLayout
   slots={{

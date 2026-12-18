@@ -1,7 +1,7 @@
 import { EPub, type Chapter, type Options } from 'epub-gen-memory';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import type { LoaderConfig, Page } from 'fumadocs-core/source';
+import type { LoaderConfig, Page } from 'kumodocs-core/source';
 import { getPagesInTreeOrder } from './toc-builder';
 import { markdownToHtml } from './markdown-to-html';
 import { defaultEpubStyles } from './default-styles';
@@ -22,7 +22,7 @@ export interface EpubExportAPI {
  *
  * @example
  * ```ts
- * import { createEpubExportAPI } from 'fumadocs-epub';
+ * import { createEpubExportAPI } from 'kumodocs-epub';
  * import { source } from '@/lib/source';
  *
  * export const { GET } = createEpubExportAPI({
@@ -103,14 +103,14 @@ function pathToFileUrl(filePath: string): string {
 }
 
 /**
- * Export Fumadocs documentation to EPUB format.
+ * Export Kumodocs documentation to EPUB format.
  *
  * @param options - Export configuration with source and epub config
  * @returns Promise resolving to the EPUB file as a Buffer
  *
  * @example
  * ```ts
- * import { exportEpub } from 'fumadocs-epub';
+ * import { exportEpub } from 'kumodocs-epub';
  * import { source } from '@/lib/source';
  *
  * const buffer = await exportEpub({

@@ -1,17 +1,17 @@
 ---
 title: Linear
-description: 使用 Fumadocs 發布 Linear 文件。
+description: 使用 Kumodocs 發布 Linear 文件。
 staticParams:
   - framework: next
   - framework: waku
 ---
 
-`@fumadocs/linear` 會將 [Linear 文件](https://linear.app/docs/documents)載入為[內容來源](/docs/headless/source-api)，並在伺服器端算繪其中的 Markdown。
+`@kumodocs/linear` 會將 [Linear 文件](https://linear.app/docs/documents)載入為[內容來源](/docs/headless/source-api)，並在伺服器端算繪其中的 Markdown。
 
 ## 設定 [#setup]
 
 ```package-install
-@fumadocs/linear @linear/sdk
+@kumodocs/linear @linear/sdk
 ```
 
 ### API 金鑰 [step] [#api-key]
@@ -28,8 +28,8 @@ LINEAR_API_KEY=lin_api_...
 
 ```ts title="lib/source.ts"
 import { LinearClient } from '@linear/sdk';
-import { dynamicLoader } from 'fumadocs-core/source';
-import { createLinear } from '@fumadocs/linear';
+import { dynamicLoader } from 'kumodocs-core/source';
+import { createLinear } from '@kumodocs/linear';
 
 export const linear = createLinear({
   client: new LinearClient({ apiKey: process.env.LINEAR_API_KEY }),
@@ -64,7 +64,7 @@ linear.dynamicSource({
 <show when={props.framework === 'next'}>
   ```tsx tab="app/docs/layout.tsx"
   import { getSource } from '@/lib/source';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
   export default async function Layout({ children }: LayoutProps<'/docs'>) {
     const source = await getSource();
@@ -75,8 +75,8 @@ linear.dynamicSource({
 
   ```tsx tab="app/docs/[[...slug]]/page.tsx"
   import { notFound } from 'next/navigation';
-  import { createRelativeLink } from 'fumadocs-ui/mdx';
-  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { createRelativeLink } from 'kumodocs-ui/mdx';
+  import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
   import { getMDXComponents } from '@/components/mdx';
   import { getSource } from '@/lib/source';
 
@@ -109,7 +109,7 @@ linear.dynamicSource({
 <show when={props.framework === 'waku'}>
   ```tsx tab="src/pages/docs/_layout.tsx"
   import type { ReactNode } from 'react';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
   import { getSource } from '@/lib/source';
 
   export default async function Layout({ children }: { children: ReactNode }) {
@@ -122,8 +122,8 @@ linear.dynamicSource({
   ```tsx tab="src/pages/docs/[...slugs].tsx"
   import type { PageProps } from 'waku/router';
   import { unstable_notFound } from 'waku/router/server';
-  import { createRelativeLink } from 'fumadocs-ui/mdx';
-  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { createRelativeLink } from 'kumodocs-ui/mdx';
+  import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
   import { getMDXComponents } from '@/components/mdx';
   import { getSource } from '@/lib/source';
 
@@ -156,7 +156,7 @@ linear.dynamicSource({
 
 <show when={props.framework === 'next'}>
   ```ts title="app/api/linear/file/route.ts"
-  import { createLinearFileHandler } from '@fumadocs/linear';
+  import { createLinearFileHandler } from '@kumodocs/linear';
   import { getSource, linear } from '@/lib/source';
 
   export const GET = createLinearFileHandler(linear, getSource);
@@ -165,7 +165,7 @@ linear.dynamicSource({
 
 <show when={props.framework === 'waku'}>
   ```ts title="src/pages/_api/api/linear/file.ts"
-  import { createLinearFileHandler } from '@fumadocs/linear';
+  import { createLinearFileHandler } from '@kumodocs/linear';
   import { getSource, linear } from '@/lib/source';
 
   export const GET = createLinearFileHandler(linear, getSource);
@@ -204,7 +204,7 @@ const source = dynamicLoader(
 指向已發布文件的連結會導向對應的頁面，可摺疊區塊則會算繪為[手風琴](/docs/ui/components/accordion)元件。若要自訂手風琴，請在您的 MDX 元件中加以覆寫：
 
 ```tsx title="components/mdx.tsx"
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import { Accordion, Accordions } from '@/components/accordion'; // [!code ++]
 

@@ -3,12 +3,12 @@ title: ハイライター
 description: Highlights、Shiki、または任意のハイライターでコードをハイライトします。
 ---
 
-Fumadocs は、WebAssembly 製のシンタックスハイライターである [Highlights](https://diffs.com/highlights) を使ってコードをハイライトします。Highlights は `fumadocs-core` と一緒にインストールされ、約 190 の言語に標準で対応しています。
+Kumodocs は、WebAssembly 製のシンタックスハイライターである [Highlights](https://diffs.com/highlights) を使ってコードをハイライトします。Highlights は `kumodocs-core` と一緒にインストールされ、約 190 の言語に標準で対応しています。
 
 ハイライターを作成すると、コードをハイライトする各箇所でオプションを共有できます。
 
 ```ts title="lib/highlighter.ts"
-import { createHighlights } from 'fumadocs-core/highlight/highlights';
+import { createHighlights } from 'kumodocs-core/highlight/highlights';
 
 // デフォルトでは GitHub Light と GitHub Dark を使用
 export const highlighter = createHighlights();
@@ -16,11 +16,11 @@ export const highlighter = createHighlights();
 
 ## 使い方 [#usage]
 
-`rehypeCodeFromHighlighter` は rehype プラグインです。Fumadocs MDX のデフォルトの [Rehype Code](/docs/headless/mdx/rehype-code) プラグインの代わりに使用します。
+`rehypeCodeFromHighlighter` は rehype プラグインです。Kumodocs MDX のデフォルトの [Rehype Code](/docs/headless/mdx/rehype-code) プラグインの代わりに使用します。
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
-import { rehypeCodeFromHighlighter } from 'fumadocs-core/mdx-plugins/rehype-code.core';
+import { defineConfig } from 'kumodocs-mdx/config';
+import { rehypeCodeFromHighlighter } from 'kumodocs-core/mdx-plugins/rehype-code.core';
 import { highlighter } from './lib/highlighter';
 
 export default defineConfig({
@@ -30,7 +30,7 @@ export default defineConfig({
     rehypePlugins: (v) => [
       () =>
         rehypeCodeFromHighlighter(
-          // 記法（notations）やアイコンなど、Fumadocs のトランスフォーマーを使って作成
+          // 記法（notations）やアイコンなど、Kumodocs のトランスフォーマーを使って作成
           ({ transformers }) => highlighter.override({ transformers }),
         ),
       ...v,
@@ -40,8 +40,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
-import { rehypeCodeFromHighlighter } from '@fumadocs/satteri/rehype-code';
+import { defineConfig } from 'kumodocs-mdx/config';
+import { rehypeCodeFromHighlighter } from '@kumodocs/satteri/rehype-code';
 import { highlighter } from './lib/highlighter';
 
 export default defineConfig({
@@ -50,7 +50,7 @@ export default defineConfig({
     rehypeCodeOptions: false,
     hastPlugins: [
       rehypeCodeFromHighlighter(
-        // 記法（notations）やアイコンなど、Fumadocs のトランスフォーマーを使って作成されます
+        // 記法（notations）やアイコンなど、Kumodocs のトランスフォーマーを使って作成されます
         ({ transformers }) => highlighter.override({ transformers }),
       ),
     ],
@@ -61,7 +61,7 @@ export default defineConfig({
 これをコードブロックのコンポーネントに渡します。
 
 ```tsx tab="Server Code Block" title="components/codeblock.tsx"
-import { createServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
+import { createServerCodeBlock } from 'kumodocs-ui/components/codeblock.rsc';
 import { highlighter } from '@/lib/highlighter';
 
 export const ServerCodeBlock = createServerCodeBlock({ highlighter });
@@ -69,7 +69,7 @@ export const ServerCodeBlock = createServerCodeBlock({ highlighter });
 
 ```tsx tab="Dynamic Code Block" title="components/dynamic-codeblock.tsx"
 'use client';
-import { createDynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock.core';
+import { createDynamicCodeBlock } from 'kumodocs-ui/components/dynamic-codeblock.core';
 import { highlighter } from '@/lib/highlighter';
 
 export const DynamicCodeBlock = createDynamicCodeBlock({ highlighter });
@@ -80,11 +80,11 @@ export const DynamicCodeBlock = createDynamicCodeBlock({ highlighter });
 * [OpenAPI](/docs/integrations/openapi)、[GraphQL](/docs/integrations/graphql/api-page#syntax-highlighting)、[AsyncAPI](/docs/integrations/asyncapi/api-page#syntax-highlighting) のページ: `createOpenAPIPage({ highlighter })` のように渡します。
 * [Python](/docs/integrations/content/python) と [Local HTML](/docs/integrations/content/local-html): `createPython({ highlighter })` と `localHtml({ highlighter })`。
 * [型テーブル](/docs/ui/components/auto-type-table): `remarkAutoTypeTable({ highlighter })` と `<AutoTypeTable highlighter />`。
-* [ローカル Markdown (Sätteri)](/docs/integrations/content/satteri-local-md): `hastPlugins` 内で `@fumadocs/satteri/rehype-code` の `rehypeCodeFromHighlighter()` を使用します。
+* [ローカル Markdown (Sätteri)](/docs/integrations/content/satteri-local-md): `hastPlugins` 内で `@kumodocs/satteri/rehype-code` の `rehypeCodeFromHighlighter()` を使用します。
 * [AI チャット](/docs/integrations/llms#ask-ai): `<AIChatProvider highlighter />`。
 * [Notion](/docs/integrations/content/notion#customizing-blocks): `<NotionRenderer highlightCode={highlighter} />`。
 
-`rehypeCodeFromHighlighter()` や Python、Local HTML のインテグレーションなど、Fumadocs がコードブロックにトランスフォーマーを追加する箇所では、それらのトランスフォーマーを関数で受け取ります。
+`rehypeCodeFromHighlighter()` や Python、Local HTML のインテグレーションなど、Kumodocs がコードブロックにトランスフォーマーを追加する箇所では、それらのトランスフォーマーを関数で受け取ります。
 
 ### コードのハイライト [#highlighting-code]
 
@@ -97,7 +97,7 @@ await highlighter.loadLanguage('ts');
 const hast = highlighter.codeToHast('const a = 1;', { lang: 'ts' });
 ```
 
-Fumadocs のプラグインとコンポーネントは、内部で `loadLanguage()` を呼び出します。
+Kumodocs のプラグインとコンポーネントは、内部で `loadLanguage()` を呼び出します。
 
 ## オプション [#options]
 
@@ -105,12 +105,12 @@ Fumadocs のプラグインとコンポーネントは、内部で `loadLanguage
 
 ### テーマ [#themes]
 
-`themes` ではカラーモードごとにテーマを設定します。Fumadocs UI は `--shiki-light` などの CSS 変数を使ってトークンに色を付けます。デフォルトは GitHub Light と GitHub Dark です。単一のテーマをインラインカラーで使用する場合は、代わりに `theme` を渡してください。
+`themes` ではカラーモードごとにテーマを設定します。Kumodocs UI は `--shiki-light` などの CSS 変数を使ってトークンに色を付けます。デフォルトは GitHub Light と GitHub Dark です。単一のテーマをインラインカラーで使用する場合は、代わりに `theme` を渡してください。
 
 テーマには、`catppuccin-latte` のようなテーマ名か、`@pierre/highlights/themes` から取得した [Highlights テーマ](https://diffs.com/docs#highlights)オブジェクト (`Theme` または `ThemeFamily`) を指定します。
 
 ```ts title="lib/highlighter.ts"
-import { createHighlights } from 'fumadocs-core/highlight/highlights';
+import { createHighlights } from 'kumodocs-core/highlight/highlights';
 
 export const highlighter = createHighlights({
   themes: { light: 'catppuccin-latte', dark: 'catppuccin-mocha' },
@@ -147,7 +147,7 @@ shiki
 Shiki インスタンス、またはそれを作成する関数を `createShikiHighlighter()` に渡します。
 
 ```ts title="lib/highlighter.ts"
-import { createShikiHighlighter } from 'fumadocs-core/highlight/shiki';
+import { createShikiHighlighter } from 'kumodocs-core/highlight/shiki';
 import { createHighlighter } from 'shiki';
 
 export const highlighter = createShikiHighlighter(
@@ -155,7 +155,7 @@ export const highlighter = createShikiHighlighter(
   () => createHighlighter({ themes: [], langs: [] }),
   {
     themes: { light: 'github-light', dark: 'github-dark' },
-    // Fumadocs UI は CSS 変数でトークンに色を付けます
+    // Kumodocs UI は CSS 変数でトークンに色を付けます
     defaultColor: false,
   },
 );
@@ -172,7 +172,7 @@ rehypeCodeFromHighlighter(({ transformers }) => highlighter.override({ transform
 `Highlighter` インターフェースを実装します。
 
 ```ts
-import type { Highlighter } from 'fumadocs-core/highlight';
+import type { Highlighter } from 'kumodocs-core/highlight';
 
 export const highlighter: Highlighter = {
   codeToHast(code, { lang, structure, meta }) {
@@ -183,10 +183,10 @@ export const highlighter: Highlighter = {
 };
 ```
 
-Fumadocs UI は、`--shiki-light` や `--shiki-dark` などの CSS 変数を使ってトークンに色を付けます。他のハイライターと同じように渡すか、`rehypeCodeFromHighlighter` を使って独自の rehype パイプラインでハイライトしてください。
+Kumodocs UI は、`--shiki-light` や `--shiki-dark` などの CSS 変数を使ってトークンに色を付けます。他のハイライターと同じように渡すか、`rehypeCodeFromHighlighter` を使って独自の rehype パイプラインでハイライトしてください。
 
 ```ts
-import { rehypeCodeFromHighlighter } from 'fumadocs-core/mdx-plugins/rehype-code.core';
+import { rehypeCodeFromHighlighter } from 'kumodocs-core/mdx-plugins/rehype-code.core';
 
 unified().use(rehypeCodeFromHighlighter, highlighter);
 ```

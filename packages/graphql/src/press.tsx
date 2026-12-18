@@ -1,5 +1,5 @@
-import type { Plugin } from 'fumadocs-core/framework/plugin';
-import type { PageData } from 'fumadocs-core/source';
+import type { Plugin } from 'kumodocs-core/framework/plugin';
+import type { PageData } from 'kumodocs-core/source';
 import type { ComponentType } from 'react';
 import { graphqlTranslations } from '@/i18n';
 import type { GraphQLPageData, GraphQLServer } from '@/server';
@@ -36,7 +36,7 @@ export default function graphqlPlugin({
   const { includeSchema = true } = server.options;
   if (!includeSchema && !ClientAPIPage)
     throw new Error(
-      '[Fumadocs GraphQL] `includeSchema: false` leaves schemas out of page props, pass a `ClientAPIPage` made with `createGraphQLPage({ loadSchema })` to `graphqlPlugin()`.',
+      '[Kumodocs GraphQL] `includeSchema: false` leaves schemas out of page props, pass a `ClientAPIPage` made with `createGraphQLPage({ loadSchema })` to `graphqlPlugin()`.',
     );
   const Page = ClientAPIPage ?? GraphQLPage;
 

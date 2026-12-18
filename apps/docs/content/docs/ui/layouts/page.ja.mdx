@@ -15,7 +15,7 @@ Page はドキュメントの基本要素で、目次、
 使用しているレイアウトに合わせてインポートしてください。
 
 ```tsx title="page.tsx" tab="Docs Layout"
-import { DocsPage, DocsDescription, DocsTitle, DocsBody } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPage, DocsDescription, DocsTitle, DocsBody } from 'kumodocs-ui/layouts/docs/page';
 
 <DocsPage>
   <DocsTitle>title</DocsTitle>
@@ -28,7 +28,7 @@ import { DocsPage, DocsDescription, DocsTitle, DocsBody } from 'fumadocs-ui/layo
 ```
 
 ```tsx title="page.tsx" tab="Notebook Layout"
-import { DocsPage, DocsDescription, DocsTitle, DocsBody } from 'fumadocs-ui/layouts/notebook/page';
+import { DocsPage, DocsDescription, DocsTitle, DocsBody } from 'kumodocs-ui/layouts/notebook/page';
 
 <DocsPage>
   <DocsTitle>title</DocsTitle>
@@ -50,9 +50,9 @@ import { DocsPage, DocsDescription, DocsTitle, DocsBody } from 'fumadocs-ui/layo
 GitHub へのリンクと、AI 向けのショートカットリンクを表示します。
 
 ```tsx
-import { DocsPage, ViewOptionsPopover } from 'fumadocs-ui/layouts/<layout>/page';
+import { DocsPage, ViewOptionsPopover } from 'kumodocs-ui/layouts/<layout>/page';
 
-const githubUrl = `https://github.com/fuma-nama/fumadocs/blob/main/content/docs/${encodeURI(page.path)}`
+const githubUrl = `https://github.com/fuma-cli/blob/main/content/docs/${encodeURI(page.path)}`
 
 <DocsPage>
   <ViewOptionsPopover githubUrl={githubUrl} />
@@ -64,7 +64,7 @@ const githubUrl = `https://github.com/fuma-nama/fumadocs/blob/main/content/docs/
 ページの最終更新日時を表示します。
 
 ```tsx
-import { DocsPage, PageLastUpdate } from 'fumadocs-ui/layouts/<layout>/page';
+import { DocsPage, PageLastUpdate } from 'kumodocs-ui/layouts/<layout>/page';
 
 const lastModifiedTime: Date | undefined;
 
@@ -76,7 +76,7 @@ const lastModifiedTime: Date | undefined;
 
 `lastModifiedTime` の取得には、GitHub などのバージョン管理システムや CMS を利用することもできます。
 
-<Tabs items={['Fumadocs MDX', 'GitHub API']}>
+<Tabs items={['Kumodocs MDX', 'GitHub API']}>
   <Tab>
     [`lastModified`](/docs/mdx/last-modified) を有効にすることで取得できます。
 
@@ -93,11 +93,11 @@ const lastModifiedTime: Date | undefined;
     [`getGithubLastEdit`](/docs/headless/utils/git-last-edit) ユーティリティを使用できます。
 
     ```tsx
-    import { getGithubLastEdit } from 'fumadocs-core/content/github';
+    import { getGithubLastEdit } from 'kumodocs-core/content/github';
 
     const lastModifiedTime = await getGithubLastEdit({
-      owner: 'fuma-nama',
-      repo: 'fumadocs',
+      owner: 'kumo-group',
+      repo: 'kumodocs',
       // Git 上のファイルパス
       path: `content/docs/${page.path}`,
     });
@@ -113,7 +113,7 @@ const lastModifiedTime: Date | undefined;
 この場合、目次は常にポップオーバーとして表示されます。
 
 ```tsx
-import { DocsPage } from 'fumadocs-ui/layouts/<layout>/page';
+import { DocsPage } from 'kumodocs-ui/layouts/<layout>/page';
 
 <DocsPage full>...</DocsPage>;
 ```
@@ -123,10 +123,10 @@ import { DocsPage } from 'fumadocs-ui/layouts/<layout>/page';
 記事内のすべての見出しの一覧で、見出しの配列を渡す必要があります。
 
 Markdown および MDX ドキュメントの場合は、
-[目次ユーティリティ](/docs/headless/utils/get-toc)を使って取得できます。Fumadocs MDX などのコンテンツソースでは、これが標準で提供されています。
+[目次ユーティリティ](/docs/headless/utils/get-toc)を使って取得できます。Kumodocs MDX などのコンテンツソースでは、これが標準で提供されています。
 
 ```tsx
-import { DocsPage } from 'fumadocs-ui/layouts/<layout>/page';
+import { DocsPage } from 'kumodocs-ui/layouts/<layout>/page';
 
 <DocsPage toc={headings}>...</DocsPage>;
 ```
@@ -134,7 +134,7 @@ import { DocsPage } from 'fumadocs-ui/layouts/<layout>/page';
 `tableOfContent` でカスタマイズできます。小さい画面のデバイスでは `tableOfContentPopover` でカスタマイズします。
 
 ```tsx title="page.tsx"
-import { DocsPage } from 'fumadocs-ui/layouts/<layout>/page';
+import { DocsPage } from 'kumodocs-ui/layouts/<layout>/page';
 
 return (
   <DocsPage tableOfContent={options} tableOfContentPopover={options}>
@@ -143,7 +143,7 @@ return (
 );
 ```
 
-<auto-type-table type="import('fumadocs-ui/layouts/docs/page/slots/toc').TOCProps" />
+<auto-type-table type="import('kumodocs-ui/layouts/docs/page/slots/toc').TOCProps" />
 
 #### スタイル [#style]
 
@@ -162,7 +162,7 @@ return (
 </Wrapper>
 
 ```tsx
-import { DocsPage } from 'fumadocs-ui/layouts/<layout>/page';
+import { DocsPage } from 'kumodocs-ui/layouts/<layout>/page';
 
 <DocsPage
   tableOfContent={{
@@ -201,7 +201,7 @@ import type {
   TOCProps,
   TOCPopoverProps,
   TOCProviderProps,
-} from 'fumadocs-ui/layouts/<layout>/page/slots/toc';
+} from 'kumodocs-ui/layouts/<layout>/page/slots/toc';
 
 export function TOCProvider({ toc, children }: TOCProviderProps) {
   // 目次の項目を受け取ります。React Context を使って子コンポーネントに渡せます
@@ -218,22 +218,22 @@ export function TOCPopover(props: TOCPopoverProps) {
 }
 ```
 
-Fumadocs CLI を使うと、デフォルトの実装をベースに作成を始められます。
+Kumodocs CLI を使うと、デフォルトの実装をベースに作成を始められます。
 
 ```bash tab="Docs Layout"
-npx @fumadocs/cli add layouts/docs/page/slots/toc
+npx @kumodocs/cli add layouts/docs/page/slots/toc
 ```
 
 ```bash tab="Notebook Layout"
-npx @fumadocs/cli add layouts/notebook/page/slots/toc
+npx @kumodocs/cli add layouts/notebook/page/slots/toc
 ```
 
 ```bash tab="Flux Layout"
-npx @fumadocs/cli add layouts/flux/page/slots/toc
+npx @kumodocs/cli add layouts/flux/page/slots/toc
 ```
 
 ```bash tab="Glass Layout"
-npx @fumadocs/cli add layouts/glass/page/slots/toc
+npx @kumodocs/cli add layouts/glass/page/slots/toc
 ```
 
 ### フッター [#footer]
@@ -243,19 +243,19 @@ npx @fumadocs/cli add layouts/glass/page/slots/toc
 フッターは `footer` prop でカスタマイズできます。
 
 ```tsx
-import { DocsPage } from 'fumadocs-ui/layouts/<layout>/page';
+import { DocsPage } from 'kumodocs-ui/layouts/<layout>/page';
 
 <DocsPage footer={options}>...</DocsPage>;
 ```
 
-<auto-type-table type="Omit<import('fumadocs-ui/layouts/docs/page').FooterProps, keyof React.ComponentProps<'div'>>" />
+<auto-type-table type="Omit<import('kumodocs-ui/layouts/docs/page').FooterProps, keyof React.ComponentProps<'div'>>" />
 
 #### フッターを置き換える [#replace-footer]
 
 コンポーネントを置き換えるには、次のようにします。
 
 ```tsx tab="page.tsx"
-import { DocsPage } from 'fumadocs-ui/layouts/<layout>/page';
+import { DocsPage } from 'kumodocs-ui/layouts/<layout>/page';
 import { Footer } from './my-footer';
 
 <DocsPage
@@ -267,29 +267,29 @@ import { Footer } from './my-footer';
 
 ```tsx tab="my-footer.tsx"
 'use client';
-import type { FooterProps } from 'fumadocs-ui/layouts/<layout>/page/slots/footer';
+import type { FooterProps } from 'kumodocs-ui/layouts/<layout>/page/slots/footer';
 
 export function Footer(props: FooterProps) {
   return <div>Hello World</div>;
 }
 ```
 
-Fumadocs CLI を使って、デフォルトの実装をベースに作成することもできます。
+Kumodocs CLI を使って、デフォルトの実装をベースに作成することもできます。
 
 ```bash tab="Docs Layout"
-npx @fumadocs/cli add layouts/docs/page/slots/footer
+npx @kumodocs/cli add layouts/docs/page/slots/footer
 ```
 
 ```bash tab="Notebook Layout"
-npx @fumadocs/cli add layouts/notebook/page/slots/footer
+npx @kumodocs/cli add layouts/notebook/page/slots/footer
 ```
 
 ```bash tab="Flux Layout"
-npx @fumadocs/cli add layouts/flux/page/slots/footer
+npx @kumodocs/cli add layouts/flux/page/slots/footer
 ```
 
 ```bash tab="Glass Layout"
-npx @fumadocs/cli add layouts/glass/page/slots/footer
+npx @kumodocs/cli add layouts/glass/page/slots/footer
 ```
 
 ### パンくずリスト [#breadcrumb]
@@ -299,19 +299,19 @@ npx @fumadocs/cli add layouts/glass/page/slots/footer
 パンくずリストは `breadcrumb` オプションでカスタマイズできます。
 
 ```tsx
-import { DocsPage } from 'fumadocs-ui/layouts/<layout>/page';
+import { DocsPage } from 'kumodocs-ui/layouts/<layout>/page';
 
 <DocsPage breadcrumb={options}>...</DocsPage>;
 ```
 
-<auto-type-table type="Omit<import('fumadocs-ui/layouts/docs/page').BreadcrumbProps, keyof React.ComponentProps<'div'>>" />
+<auto-type-table type="Omit<import('kumodocs-ui/layouts/docs/page').BreadcrumbProps, keyof React.ComponentProps<'div'>>" />
 
 #### パンくずリストを置き換える [#replace-breadcrumb]
 
 コンポーネントを置き換えるには、次のようにします。
 
 ```tsx tab="page.tsx"
-import { DocsPage } from 'fumadocs-ui/layouts/<layout>/page';
+import { DocsPage } from 'kumodocs-ui/layouts/<layout>/page';
 import { Breadcrumb } from './my-breadcrumb';
 
 <DocsPage
@@ -323,29 +323,29 @@ import { Breadcrumb } from './my-breadcrumb';
 
 ```tsx tab="my-breadcrumb.tsx"
 'use client';
-import type { BreadcrumbProps } from 'fumadocs-ui/layouts/<layout>/page/slots/breadcrumb';
+import type { BreadcrumbProps } from 'kumodocs-ui/layouts/<layout>/page/slots/breadcrumb';
 
 export function Breadcrumb(props: BreadcrumbProps) {
   return <div>Hello World</div>;
 }
 ```
 
-Fumadocs CLI を使うと、デフォルトの実装をベースに作成を始められます。
+Kumodocs CLI を使うと、デフォルトの実装をベースに作成を始められます。
 
 ```bash tab="Docs Layout"
-npx @fumadocs/cli add layouts/docs/page/slots/breadcrumb
+npx @kumodocs/cli add layouts/docs/page/slots/breadcrumb
 ```
 
 ```bash tab="Notebook Layout"
-npx @fumadocs/cli add layouts/notebook/page/slots/breadcrumb
+npx @kumodocs/cli add layouts/notebook/page/slots/breadcrumb
 ```
 
 ```bash tab="Flux Layout"
-npx @fumadocs/cli add layouts/flux/page/slots/breadcrumb
+npx @kumodocs/cli add layouts/flux/page/slots/breadcrumb
 ```
 
 ```bash tab="Glass Layout"
-npx @fumadocs/cli add layouts/glass/page/slots/breadcrumb
+npx @kumodocs/cli add layouts/glass/page/slots/breadcrumb
 ```
 
 ### Container [#container]
@@ -355,7 +355,7 @@ Container は、パンくずリスト、本文、フッターを囲む記事の�
 ページのコンテナを置き換えるには、次のようにします。
 
 ```tsx tab="page.tsx"
-import { DocsPage } from 'fumadocs-ui/layouts/<layout>/page';
+import { DocsPage } from 'kumodocs-ui/layouts/<layout>/page';
 import { Container } from './my-container';
 
 <DocsPage
@@ -373,16 +373,16 @@ export function Container(props: React.ComponentProps<'article'>) {
 }
 ```
 
-Fumadocs CLI を使うと、デフォルトの実装をベースに始められます。
+Kumodocs CLI を使うと、デフォルトの実装をベースに始められます。
 
 ```bash tab="Docs Layout"
-npx @fumadocs/cli add layouts/docs/page/slots/container
+npx @kumodocs/cli add layouts/docs/page/slots/container
 ```
 
 ```bash tab="Notebook Layout"
-npx @fumadocs/cli add layouts/notebook/page/slots/container
+npx @kumodocs/cli add layouts/notebook/page/slots/container
 ```
 
 ```bash tab="Flux Layout"
-npx @fumadocs/cli add layouts/flux/page/slots/container
+npx @kumodocs/cli add layouts/flux/page/slots/container
 ```

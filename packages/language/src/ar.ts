@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'العربية',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'السؤال بالذكاء الاصطناعي',
   'Back to Home(404 not found page)': 'العودة إلى الرئيسية',
   'Choose a language(language switcher)': 'اختيار اللغة',
@@ -164,7 +164,7 @@ const translations = {
   'Variables(playground server select)': 'المتغيرات',
   '{count} items(playground)': 'عدد العناصر: {count}',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'أضف هذا إلى عناوين URI لإعادة التوجيه المسموح بها في تطبيق OAuth الخاص بك.',
   'Authenticate using username and password.(OAuth dialog)':
@@ -255,7 +255,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'ستحصل على رمز لإدخاله في صفحة التحقق.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'مفتاح API',
   'Address Parameters(operation page)': 'معاملات العنوان',
   'Asymmetric encryption(security scheme)': 'التشفير غير المتماثل',
@@ -336,7 +336,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': 'يُرسل {app} هذه الرسائل إليك',
   '{length} bytes(playground)': 'الحجم: {length} B',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '+{count} أخرى',
   'Argument of(type page)': 'وسيط في',
   'Arguments(graphql schema ui)': 'الوسائط',
@@ -393,7 +393,7 @@ const translations = {
   'Variables(operation page)': 'المتغيرات',
   'Waiting for events.(graphql playground)': 'في انتظار الأحداث.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': 'عنصر واحد',
   'Add Item(story arguments form)': 'إضافة عنصر',
   'Back(story controls)': 'رجوع',
@@ -416,7 +416,7 @@ const translations = {
   'Variant(story controls)': 'المتغير',
   '{count} items(story arguments form)': 'عدد العناصر: {count}',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': 'نتيجة واحدة',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'الإجابات مستندة إلى الوثائق، وقد يخطئ الذكاء الاصطناعي.',

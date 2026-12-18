@@ -4,8 +4,8 @@ import {
   type PortableTextBlock,
   type PortableTextProps,
 } from '@portabletext/react';
-import type { Plugin } from 'fumadocs-core/framework/plugin';
-import type { LoaderConfig, Page, PageData } from 'fumadocs-core/source';
+import type { Plugin } from 'kumodocs-core/framework/plugin';
+import type { LoaderConfig, Page, PageData } from 'kumodocs-core/source';
 import type { BaseDoc, DocToPage, DocToPageLoaded } from './index';
 
 export interface SanityPluginOptions<P extends Page = Page> {

@@ -11,16 +11,16 @@ import {
   SearchDialogList,
   SearchDialogOverlay,
   type SearchItemType,
-} from 'fumadocs-ui/components/dialog/search';
-import type { SharedProps } from 'fumadocs-ui/contexts/search';
-import { useFetchSearch } from 'fumadocs-core/search/client';
+} from 'kumodocs-ui/components/dialog/search';
+import type { SharedProps } from 'kumodocs-ui/contexts/search';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 import { useMemo, useState } from 'react';
-import { Popover, PopoverContent, PopoverTrigger } from 'fumadocs-ui/components/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from 'kumodocs-ui/components/ui/popover';
 import { ArrowRight, ChevronDown } from 'lucide-react';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
 import { cn } from '@/lib/cn';
-import { useTreeContext } from 'fumadocs-ui/contexts/tree';
-import type { Item, Node } from 'fumadocs-core/page-tree';
+import { useTreeContext } from 'kumodocs-ui/contexts/tree';
+import type { Item, Node } from 'kumodocs-core/page-tree';
 import { useParams, useRouter } from 'next/navigation';
 import { defaultFramework, frameworkName, isFramework } from '@/lib/framework';
 
@@ -36,22 +36,22 @@ const items = [
   },
   {
     name: 'UI',
-    description: 'Only results about Fumadocs UI',
+    description: 'Only results about Kumodocs UI',
     value: 'ui',
   },
   {
     name: 'Core',
-    description: 'Only results about Fumadocs Core',
+    description: 'Only results about Kumodocs Core',
     value: 'headless',
   },
   {
     name: 'MDX',
-    description: 'Only results about Fumadocs MDX',
+    description: 'Only results about Kumodocs MDX',
     value: 'mdx',
   },
   {
     name: 'CLI',
-    description: 'Only results about Fumadocs CLI',
+    description: 'Only results about Kumodocs CLI',
     value: 'cli',
   },
 ];

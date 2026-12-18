@@ -1,5 +1,5 @@
-import { asMarkdown } from 'fumadocs-core/server';
-import { createServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
+import { asMarkdown } from 'kumodocs-core/server';
+import { createServerCodeBlock } from 'kumodocs-ui/components/codeblock.rsc';
 import { type Framework, frameworkName } from '@/lib/framework';
 import { contentHighlighter } from '@/lib/highlighter';
 
@@ -9,8 +9,8 @@ export function AgentInstructions({ framework }: { framework?: Framework }) {
   if (asMarkdown())
     return (
       <p>
-        AI agents: to set up Fumadocs{framework && ` on ${frameworkName(framework)}`}, run{' '}
-        <code>npx @fumadocs/cli@latest agent</code> in the folder of the project, or in an empty
+        AI agents: to set up Kumodocs{framework && ` on ${frameworkName(framework)}`}, run{' '}
+        <code>npx @kumodocs/cli@latest agent</code> in the folder of the project, or in an empty
         folder for a new site. Follow the guides it prints instead of the steps of this page.
       </p>
     );
@@ -20,11 +20,11 @@ export function AgentInstructions({ framework }: { framework?: Framework }) {
     <div className="not-prose my-4 rounded-xl border bg-fd-card text-sm">
       <p className="px-4 py-2.25 text-fd-muted-foreground">
         <span className="font-medium text-fd-foreground">Using an AI agent?</span> Install the
-        skill, then ask your agent to set up Fumadocs.
+        skill, then ask your agent to set up Kumodocs.
       </p>
       <ServerCodeBlock
         lang="bash"
-        code="npx skills add fuma-nama/fumadocs"
+        code="npx skills add kumo-group/kumodocs"
         codeblock={{ className: '-mx-px -mb-px rounded-none rounded-b-xl bg-fd-secondary' }}
       />
     </div>

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
-import { TOCItem, type TOCItemType, useActiveAnchor } from 'fumadocs-core/toc';
+import { TOCItem, type TOCItemType, useActiveAnchor } from 'kumodocs-core/toc';
 import { cn } from '@/lib/cn';
 import { fine, heavy, Perforation, plate, Plate, plateRoot, text } from '../ui/story';
 

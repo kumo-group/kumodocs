@@ -1,10 +1,10 @@
 'use client';
 import type { ReactNode } from 'react';
-import { RootProvider } from 'fumadocs-ui/provider/waku';
-import { i18nProvider, uiTranslations } from 'fumadocs-ui/i18n';
+import { RootProvider } from 'kumodocs-ui/provider/waku';
+import { i18nProvider, uiTranslations } from 'kumodocs-ui/i18n';
 import { i18n } from '@/lib/i18n';
 import { useRouter } from 'waku/router/client';
-import { zhTW } from '@fumadocs/language/zh-tw';
+import { zhTW } from '@kumodocs/language/zh-tw';
 
 const translations = i18n.translations().extend(uiTranslations()).preset('cn', zhTW());
 

@@ -1,9 +1,9 @@
 ---
 packages:
-  'fumadocs-openapi': patch
-  '@fumadocs/asyncapi': patch
-  '@fumadocs/graphql': patch
-  '@fumadocs/json-schema': patch
+  'kumodocs-openapi': patch
+  '@kumodocs/asyncapi': patch
+  '@kumodocs/graphql': patch
+  '@kumodocs/json-schema': patch
 ---
 
 ### Run API docs without Node.js modules

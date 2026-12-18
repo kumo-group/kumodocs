@@ -5,14 +5,14 @@ description: UI を含まない、GraphQL ページの状態とロジック。
 
 ## 概要 [#overview]
 
-`@fumadocs/graphql/ui` 以外はすべてヘッドレスです。
+`@kumodocs/graphql/ui` 以外はすべてヘッドレスです。
 
 | パス                             | モジュール                                |
 | ------------------------------ | ------------------------------------ |
-| `@fumadocs/graphql`            | ページ：SDL から構築したスキーマ、クロスリンク、独自のコンポーネント |
-| `@fumadocs/graphql/operation`  | オペレーション：フィールド、タイトル、ディレクティブ、サンプル      |
-| `@fumadocs/graphql/type-docs`  | 名前付き型：種別、ディレクティブ、関連、使用箇所             |
-| `@fumadocs/graphql/playground` | プレイグラウンドの状態、オペレーションやサブスクリプションの送信     |
+| `@kumodocs/graphql`            | ページ：SDL から構築したスキーマ、クロスリンク、独自のコンポーネント |
+| `@kumodocs/graphql/operation`  | オペレーション：フィールド、タイトル、ディレクティブ、サンプル      |
+| `@kumodocs/graphql/type-docs`  | 名前付き型：種別、ディレクティブ、関連、使用箇所             |
+| `@kumodocs/graphql/playground` | プレイグラウンドの状態、オペレーションやサブスクリプションの送信     |
 
 ## ページ [#page]
 
@@ -20,7 +20,7 @@ description: UI を含まない、GraphQL ページの状態とロジック。
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { type CodeBlockProps, createGraphQLRenderer } from '@fumadocs/graphql';
+import { type CodeBlockProps, createGraphQLRenderer } from '@kumodocs/graphql';
 import { Operation } from '@/components/my-operation';
 import { TypeDocs } from '@/components/my-type';
 
@@ -72,12 +72,12 @@ export const GraphQLPage = createGraphQLRenderer({
 
 ```tsx title="components/my-operation.tsx"
 'use client';
-import { useComponents } from '@fumadocs/graphql';
+import { useComponents } from '@kumodocs/graphql';
 import {
   OperationProvider,
   type PageOperationProps,
   useOperation,
-} from '@fumadocs/graphql/operation';
+} from '@kumodocs/graphql/operation';
 
 export function Operation({ kind, name }: PageOperationProps) {
   return (
@@ -125,8 +125,8 @@ function Content() {
 
 ```tsx title="components/my-type.tsx"
 'use client';
-import { useComponents } from '@fumadocs/graphql';
-import { type PageTypeProps, TypeProvider, useNamedType } from '@fumadocs/graphql/type-docs';
+import { useComponents } from '@kumodocs/graphql';
+import { type PageTypeProps, TypeProvider, useNamedType } from '@kumodocs/graphql/type-docs';
 
 export function TypeDocs({ name }: PageTypeProps) {
   return (
@@ -175,8 +175,8 @@ function Content() {
 ```tsx title="components/my-playground.tsx"
 'use client';
 import { StfProvider, useFieldValue } from '@fumari/stf';
-import { useOperation } from '@fumadocs/graphql/operation';
-import { usePlayground } from '@fumadocs/graphql/playground';
+import { useOperation } from '@kumodocs/graphql/operation';
+import { usePlayground } from '@kumodocs/graphql/playground';
 
 export function MyPlayground() {
   const { field } = useOperation();
@@ -228,7 +228,7 @@ function Variable({ name }: { name: string }) {
 `subscribeGraphQL()` は、[`subscriptionUrl`](/docs/integrations/graphql/api-page#subscriptions) と同様に、URL スキームに応じてプロトコルを選択します。
 
 ```ts
-import { subscribeGraphQL } from '@fumadocs/graphql/playground';
+import { subscribeGraphQL } from '@kumodocs/graphql/playground';
 
 const stop = subscribeGraphQL(
   {

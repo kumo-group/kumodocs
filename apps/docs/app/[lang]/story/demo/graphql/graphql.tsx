@@ -1,6 +1,6 @@
 'use client';
 import { preload } from 'react-dom';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 import { apiHighlighter } from '@/lib/highlighter';
 
 /** the docs' GraphQL page, laid out to fit one screen */

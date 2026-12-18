@@ -8,14 +8,14 @@ import type {
   StaticSource,
   VirtualFile,
   Page,
-} from 'fumadocs-core/source';
+} from 'kumodocs-core/source';
 import { fromSchema, getPageProps, type OutputEntry } from '@/utils/pages/builder';
 import type { AsyncAPIPageProps_Preloaded, AsyncAPIPageProps_Spec } from '@/utils/create-page';
 import { toStaticData } from '@/utils/pages/to-static-data';
 import { toMarkdown } from '@/utils/pages/to-markdown';
 import { type SourceOptions, toMetaFiles, toVirtualFiles } from 'shared-api/source';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import { createAutoPreset, type SchemaToPagesOptions } from '@/utils/pages/preset-auto';
 import { DirectionIcon } from '@/ui/components/direction';
 
@@ -82,7 +82,7 @@ export function createAsyncAPI(options: AsyncAPIOptions = {}): AsyncAPIServer {
   async function getSchema(id: string): Promise<LoadedDocument> {
     if (!Object.hasOwn(input, id)) {
       throw new Error(
-        `[Fumadocs AsyncAPI] the document "${id}" is not listed in "input", only documents from "input" can be loaded.`,
+        `[Kumodocs AsyncAPI] the document "${id}" is not listed in "input", only documents from "input" can be loaded.`,
       );
     }
 
@@ -189,7 +189,7 @@ export interface InternalAsyncAPIMeta {
 
 function loaderPlugin(): LoaderPlugin {
   return {
-    name: 'fumadocs:asyncapi',
+    name: 'kumodocs:asyncapi',
     enforce: 'pre',
     transformPageTree: {
       file(node, filePath) {

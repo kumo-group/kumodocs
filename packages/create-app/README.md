@@ -1,11 +1,11 @@
-# Create Fumadocs App
+# Create Kumodocs App
 
-A CLI tool to create new documentation sites with Fumadocs.
+A CLI tool to create new documentation sites with Kumodocs.
 
 ```bash
-npx create-fumadocs-app
+npx create-kumodocs-app
 #or
-pnpm create fumadocs-app
+pnpm create kumodocs-app
 #or
-yarn create fumadocs-app
+yarn create kumodocs-app
 ```

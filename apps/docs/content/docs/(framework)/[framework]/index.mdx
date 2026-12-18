@@ -1,6 +1,6 @@
 ---
 title: Quick Start
-description: Getting Started with Fumadocs
+description: Getting Started with Kumodocs
 ---
 
 import { frameworkName } from '@/lib/framework';
@@ -12,7 +12,7 @@ export const frontmatter = { icon: Rocket };
 
 ## Terminology
 
-**Markdown/MDX:** Markdown is a markup language for creating formatted text. Fumadocs natively supports Markdown and MDX (superset of Markdown).
+**Markdown/MDX:** Markdown is a markup language for creating formatted text. Kumodocs natively supports Markdown and MDX (superset of Markdown).
 
 **[Bun](https://bun.sh):** A JavaScript runtime, it will be used in our guides for running scripts. If you prefer Node.js, try [unrun](https://gugustinette.github.io/unrun/guide/getting-started.html#cli) instead.
 
@@ -23,15 +23,15 @@ Some basic knowledge of React.js would be useful for further customizations.
 A minimum version of Node.js 22 required.
 
 ```npm
-npm create fumadocs-app
+npm create kumodocs-app
 ```
 
 It will ask you the built-in template to use:
 
 - **Framework**: Next.js, React Router, TanStack Start, Waku and Astro.
-- **Content source**: Fumadocs MDX, or Astro content collections.
+- **Content source**: Kumodocs MDX, or Astro content collections.
 
-A new fumadocs app should be initialized, with following features configured by default:
+A new kumodocs app should be initialized, with following features configured by default:
 
 - [LLM integration](/docs/integrations/llms).
 - [Dynamic metadata image](/docs/integrations/og).
@@ -83,9 +83,9 @@ Open http://localhost:3000/docs to see your page.
 Some common questions you may encounter.
 
 <Accordions>
-<Accordion id='upgrade-fumadocs' title="Getting error with missing APIs or bugs?">
+<Accordion id='upgrade-kumodocs' title="Getting error with missing APIs or bugs?">
 
-The API or the fix may be in a newer version. [Upgrade Fumadocs](/docs/upgrade) and try again.
+The API or the fix may be in a newer version. [Upgrade Kumodocs](/docs/upgrade) and try again.
 
 </Accordion>
 
@@ -144,9 +144,9 @@ Move `src/pages/docs` to `src/pages/info`.
 Finally, update the base URL of pages in `source.ts`:
 
 ```ts title="lib/source.ts"
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/info', // to the new value [!code highlight]
 });
 ```
@@ -209,15 +209,15 @@ Create a standalone `.astro` page in `src/pages/docs/` that does not use the `Do
 <Accordion id='vite-context-error' title="Getting error with React contexts?">
 
 There's some weird pre-bundling problems with Vite: [#3910](https://github.com/vitejs/vite/issues/3910).
-Make sure to exclude Fumadocs from pre-bundling and add it to `noExternal`:
+Make sure to exclude Kumodocs from pre-bundling and add it to `noExternal`:
 
 ```ts title="vite.config.ts"
 import { defineConfig } from 'vite';
 
 export default defineConfig({
   resolve: {
-    // add other Fumadocs deps as needed
-    noExternal: ['fumadocs-core', 'fumadocs-ui', 'fumadocs-openapi'],
+    // add other Kumodocs deps as needed
+    noExternal: ['kumodocs-core', 'kumodocs-ui', 'kumodocs-openapi'],
   },
 });
 ```
@@ -236,7 +236,7 @@ If you have similar Turbopack errors like:
 JSON file not found: FileSystemPath { ... path: "lib/locales/sources/file.json.json" }
 ```
 
-It is usually because `require(esm)` is not supported ([#3312](https://github.com/fuma-nama/fumadocs/issues/3312)), please upgrade to Node.js 22+.
+It is usually because `require(esm)` is not supported ([#3312](https://github.com/fuma-cli/issues/3312)), please upgrade to Node.js 22+.
 
 On Node.js 23.1, if you encountered this error in production build:
 
@@ -244,7 +244,7 @@ On Node.js 23.1, if you encountered this error in production build:
 Could not find a production build in the '.next' directory.
 ```
 
-It is a known problem, see [#1021](https://github.com/fuma-nama/fumadocs/issues/1021), you can upgrade your Node.js version to 23.6.0+.
+It is a known problem, see [#1021](https://github.com/fuma-cli/issues/1021), you can upgrade your Node.js version to 23.6.0+.
 
 </Accordion>
 
@@ -265,7 +265,7 @@ You can [enable static export](/docs/deploying/static) to get a static build out
 
 New to here? Don't worry, we are welcome for your questions.
 
-If you find anything confusing, please give your feedback on [Github Discussion](https://github.com/fuma-nama/fumadocs/discussions)!
+If you find anything confusing, please give your feedback on [Github Discussion](https://github.com/fuma-cli/discussions)!
 
 ### Writing Content
 
@@ -273,7 +273,7 @@ For authoring docs, make sure to read:
 
 <Cards>
   <Card href="/docs/markdown" title="Markdown">
-    Fumadocs has some additional features for authoring content.
+    Kumodocs has some additional features for authoring content.
   </Card>
   <Card href="/docs/navigation" title="Navigation">
     Learn how to customize navigation structure.
@@ -301,6 +301,6 @@ For authoring docs, make sure to read:
     title="Internationalization"
     description="Learn how to enable i18n"
   />
-  <Card href="/docs/ui/theme" title="Color Themes" description="Add themes to Fumadocs UI" />
-  <Card href="/docs/ui/layouts" title="Layouts" description="Customize your Fumadocs UI layouts" />
+  <Card href="/docs/ui/theme" title="Color Themes" description="Add themes to Kumodocs UI" />
+  <Card href="/docs/ui/layouts" title="Layouts" description="Customize your Kumodocs UI layouts" />
 </Cards>

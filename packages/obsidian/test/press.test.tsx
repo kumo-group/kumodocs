@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { PluginContext } from 'fumadocs-core/framework/plugin';
-import { dynamicLoader } from 'fumadocs-core/source/dynamic';
+import type { PluginContext } from 'kumodocs-core/framework/plugin';
+import { dynamicLoader } from 'kumodocs-core/source/dynamic';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import obsidianPlugin from '@/press';
@@ -48,7 +48,7 @@ describe('obsidianPlugin', () => {
     });
 
     const text = await plugin.getPageText!.call(ctx, page);
-    expect(text).toContain('I love Fumadocs.');
+    expect(text).toContain('I love Kumodocs.');
     expect(text).not.toContain('hidden');
   });
 

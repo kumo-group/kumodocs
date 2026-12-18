@@ -1,12 +1,12 @@
 ---
-title: create-fumadocs-app
-description: 新しい Fumadocs アプリを作成するための CLI
+title: create-kumodocs-app
+description: 新しい Kumodocs アプリを作成するための CLI
 ---
 
 ## 使い方 [#usage]
 
 ```npm
-npx create-fumadocs-app@latest my-docs
+npx create-kumodocs-app@latest my-docs
 ```
 
 使用するテンプレートと設定する機能を対話形式で尋ねられます。これらはオプションとして渡すこともできます。
@@ -30,8 +30,8 @@ npx create-fumadocs-app@latest my-docs
 
 | 値                            | 説明                      |
 | ---------------------------- | ----------------------- |
-| `+next+fuma-docs-mdx`        | Next.js(デフォルト)          |
-| `+next+fuma-docs-mdx+static` | Next.js(静的エクスポート)       |
+| `+next+kumo-docs-mdx`        | Next.js(デフォルト)          |
+| `+next+kumo-docs-mdx+static` | Next.js(静的エクスポート)       |
 | `waku`                       | Waku                    |
 | `react-router`               | React Router            |
 | `react-router-spa`           | React Router(SPA モード)   |
@@ -44,7 +44,7 @@ npx create-fumadocs-app@latest my-docs
 `--yes` を渡すとプロンプトをスキップできます。スクリプトや CI、AIエージェントから実行する場合に便利です。
 
 ```npm
-npx create-fumadocs-app@latest my-docs --template +next+fuma-docs-mdx --install --yes
+npx create-kumodocs-app@latest my-docs --template +next+kumo-docs-mdx --install --yes
 ```
 
 指定しなかったオプションにはデフォルト値が使用されます (リンターなし、ローカル検索、AI チャットなし) 。対象のディレクトリがすでに存在し、空でない場合はエラーになります。
@@ -56,15 +56,15 @@ npx create-fumadocs-app@latest my-docs --template +next+fuma-docs-mdx --install 
 通常の CLI としての使い方のほかに、次のようにスクリプト内から使用することもできます。
 
 ```npm
-npm install create-fumadocs-app
+npm install create-kumodocs-app
 ```
 
 ```ts
-import { create } from 'create-fumadocs-app';
+import { create } from 'create-kumodocs-app';
 
 await create({
   outputDir: 'my-app',
-  template: '+next+fuma-docs-mdx',
+  template: '+next+kumo-docs-mdx',
   packageManager: 'pnpm',
 });
 ```

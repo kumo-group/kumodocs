@@ -1,3 +1,3 @@
-# Fumadocs Twoslash
+# Kumodocs Twoslash
 
-Use Typescript Twoslash in Fumadocs.
+Use Typescript Twoslash in Kumodocs.

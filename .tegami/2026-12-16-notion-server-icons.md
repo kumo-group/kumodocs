@@ -1,6 +1,6 @@
 ---
 packages:
-  '@fumadocs/notion': patch
+  '@kumodocs/notion': patch
 ---
 
 ### Fix Notion pages in server components

@@ -7,7 +7,7 @@ const INTERNAL_VAR_NAMES = {
   jsx: '_jsx',
   jsxs: '_jsxs',
   fragment: '_Fragment',
-  exports: '__fumadocs_exports',
+  exports: '__kumodocs_exports',
 } as const;
 
 /**

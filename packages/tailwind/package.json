@@ -1,15 +1,15 @@
 {
-  "name": "@fumadocs/tailwind",
+  "name": "@kumodocs/tailwind",
   "version": "0.1.5",
-  "description": "The Tailwind CSS utils for Fumadocs UI.",
+  "description": "The Tailwind CSS utils for Kumodocs UI.",
   "keywords": [
     "Docs",
-    "Fumadocs"
+    "Kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "dist"
   ],

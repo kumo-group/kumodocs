@@ -1,18 +1,18 @@
 {
-  "name": "fumadocs-ui",
+  "name": "kumodocs-ui",
   "version": "17.0.1",
   "description": "The React.js docs framework",
   "keywords": [
     "Docs",
-    "Fumadocs"
+    "Kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "bugs": {
-    "url": "https://github.com/fuma-nama/fumadocs/issues"
+    "url": "https://github.com/fuma-cli/issues"
   },
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "css",
     "dist"
@@ -146,7 +146,7 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@fuma-translate/react": "^1.0.2",
-    "@fumadocs/tailwind": "workspace:*",
+    "@kumodocs/tailwind": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "next-themes": "^0.4.6",
@@ -154,7 +154,7 @@
     "scroll-into-view-if-needed": "^3.2.1"
   },
   "devDependencies": {
-    "@fumadocs/cli": "workspace:*",
+    "@kumodocs/cli": "workspace:*",
     "@ramka/react": "^0.1.0",
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/oxide": "^4.3.5",
@@ -164,7 +164,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "fuma-cli": "^0.3.4",
-    "fumadocs-core": "workspace:*",
+    "kumodocs-core": "workspace:*",
     "jsdom": "^31.0.1",
     "lucide-react": "^1.87.0",
     "tailwindcss": "^4.3.5",
@@ -174,7 +174,7 @@
   "peerDependencies": {
     "@types/mdx": "*",
     "@types/react": "*",
-    "fumadocs-core": "workspace:*",
+    "kumodocs-core": "workspace:*",
     "next": "16.x.x",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

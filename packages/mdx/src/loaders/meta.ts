@@ -1,7 +1,7 @@
 import type { Loader, LoaderInput, LoaderOutput } from '@/loaders/adapter';
 import { parse as parseYaml } from 'yaml';
 import { compileCode } from '@/loaders/mdx/code';
-import type { MetaData } from 'fumadocs-core/source';
+import type { MetaData } from 'kumodocs-core/source';
 import path from 'node:path';
 
 /** the data of a meta file in JSON or YAML */

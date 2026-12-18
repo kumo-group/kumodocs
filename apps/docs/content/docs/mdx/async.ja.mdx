@@ -29,7 +29,7 @@ const { body: MDX, toc } = await page!.data.load();
 Next.js と Waku では、サーバーコンポーネント内で次のように `load()` を await します。
 
 ```tsx title="components/page-content.tsx"
-import type { InferPageType } from 'fumadocs-core/source';
+import type { InferPageType } from 'kumodocs-core/source';
 import { source } from '@/lib/source';
 import { getMDXComponents } from '@/components/mdx';
 
@@ -52,7 +52,7 @@ React Router と TanStack Start では、クライアントコンポーネント
 `async: false` を設定すると、すべてのページのコンテンツが事前にバンドルされます。これにより、`load()` を呼び出さなくても、`page.data` に `body` や `toc` などのコンテンツが含まれます。
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',

@@ -13,9 +13,9 @@ import {
   type SearchResultTable,
   useFetchSearch,
   useHighlightQuery,
-} from 'fumadocs-core/search/client';
-import { toJsx, type ToJsxOptions } from 'fumadocs-core/utils/hast-to-jsx';
-import { useSearchContext } from 'fumadocs-ui/contexts/search';
+} from 'kumodocs-core/search/client';
+import { toJsx, type ToJsxOptions } from 'kumodocs-core/utils/hast-to-jsx';
+import { useSearchContext } from 'kumodocs-ui/contexts/search';
 import { ChevronRight, Hash, Search } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { defaultFramework } from '@/lib/framework';

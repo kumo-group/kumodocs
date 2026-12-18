@@ -1,6 +1,6 @@
 import type { MDXPresetOptions } from '@/config/preset';
 import type { PluginOption } from '@/core';
-import type { SatteriPresetOptions } from '@fumadocs/satteri/preset';
+import type { SatteriPresetOptions } from '@kumodocs/satteri/preset';
 import type { SatteriOptionsInput } from '@/loaders/mdx/build-satteri';
 
 export interface GlobalConfig {

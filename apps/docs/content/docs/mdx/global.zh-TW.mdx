@@ -1,12 +1,12 @@
 ---
 title: 全域選項
-description: 自訂 Fumadocs MDX
+description: 自訂 Kumodocs MDX
 ---
 
 適用於所有集合的選項 (例如 MDX 外掛) ，請放在專案根目錄下 `source.config.ts` 的預設匯出中。此檔案並非必要，集合則是透過 [Macro API](/docs/mdx/macro) 在您的應用程式中定義。
 
 ```ts title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   // 全域選項
@@ -20,7 +20,7 @@ export default defineConfig({
 自訂集合的[預設組合](/docs/mdx/mdx)。`mdxOptions` 適用於以 unified 編譯的集合，`satteriOptions` 則適用於設定 `compiler: 'satteri'` 的集合。
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 import { myPlugin } from './remark-plugin';
 
 export default defineConfig({
@@ -32,7 +32,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 import { myPlugin } from './mdast-plugin';
 
 export default defineConfig({
@@ -46,7 +46,7 @@ export default defineConfig({
 或使用精簡版的 preset：
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -57,7 +57,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {

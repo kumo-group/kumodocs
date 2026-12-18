@@ -1,6 +1,6 @@
 import Slugger from 'github-slugger';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins';
 import {
   type GraphQLSchema,
   isEnumType,

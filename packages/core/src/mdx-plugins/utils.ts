@@ -54,7 +54,7 @@ export function flattenNodeHast(node: Hast.RootContent): string {
 }
 
 export function toMdxExport(name: string, value: unknown): MdxjsEsm {
-  return toEsm(`export let ${name} = _fumadocs0;`, [valueToEstree(value)]);
+  return toEsm(`export let ${name} = _kumodocs0;`, [valueToEstree(value)]);
 }
 
 /** a heading after the `headingHooks` of the processor */
@@ -73,13 +73,13 @@ export function readHeading(
 }
 
 const parser = Parser.extend(acornJsx());
-const placeholderRegex = /^_fumadocs(\d+)$/;
+const placeholderRegex = /^_kumodocs(\d+)$/;
 
 export function parse(code: string): Program {
   return parser.parse(code, { ecmaVersion: 'latest', sourceType: 'module' }) as Program;
 }
 
-/** the code of an ESM block, the identifiers `_fumadocs<index>` are the expressions */
+/** the code of an ESM block, the identifiers `_kumodocs<index>` are the expressions */
 export function toEsm(code: string, expressions: Expression[] = []): MdxjsEsm {
   const estree = parse(code);
   if (expressions.length > 0) fill(estree, expressions);
@@ -115,11 +115,11 @@ export function createCodeOutput(
     ...options,
     stringifier: (expression) =>
       createStringifier(file, options.target, (value, fallback) =>
-        expression(`_fumadocs${expressions.push(value) - 1}`, fallback),
+        expression(`_kumodocs${expressions.push(value) - 1}`, fallback),
       ),
     parse,
     // strings skip the parser
-    literal: (value) => `_fumadocs${expressions.push({ type: 'Literal', value }) - 1}`,
+    literal: (value) => `_kumodocs${expressions.push({ type: 'Literal', value }) - 1}`,
   });
   return Object.assign(out, { esm: (code: string) => toEsm(code, expressions) });
 }

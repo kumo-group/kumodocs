@@ -20,7 +20,7 @@ export interface LLMsOptions {
    */
   headingIds?: boolean;
 
-  /** see `output` of `remarkLLMs()` from `fumadocs-core/mdx-plugins/remark-llms` */
+  /** see `output` of `remarkLLMs()` from `kumodocs-core/mdx-plugins/remark-llms` */
   output?: 'string' | 'function';
 }
 

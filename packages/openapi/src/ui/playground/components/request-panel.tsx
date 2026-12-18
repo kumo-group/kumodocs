@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import type { FieldKey } from '@fumari/stf';
 import { stringifyFieldKey } from '@fumari/stf/lib/utils';
-import type { JsonSchema } from '@fumadocs/json-schema';
+import type { JsonSchema } from '@kumodocs/json-schema';
 import { useTranslations } from '@fuma-translate/react';
 import { anyFields, useResolvedSchema } from 'shared-api/components/playground/schema';
 import {

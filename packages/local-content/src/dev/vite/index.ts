@@ -9,7 +9,7 @@ interface Registry {
 
 // the plugin runs in Vite's config graph, the source in the SSR graph, so they
 // get separate instances of this module and need a process-wide registry
-const REGISTRY_KEY = Symbol.for('fumadocs.local-content.vite-registry');
+const REGISTRY_KEY = Symbol.for('kumodocs.local-content.vite-registry');
 
 function getRegistry(): Registry {
   const holder = globalThis as typeof globalThis & { [REGISTRY_KEY]?: Registry };
@@ -44,7 +44,7 @@ export interface LocalContentPluginOptions {
 
 export function localContentPlugin({ reload = true }: LocalContentPluginOptions = {}): Plugin {
   return {
-    name: 'fumadocs-local-content',
+    name: 'kumodocs-local-content',
     apply: 'serve',
     configureServer(server) {
       const registry = getRegistry();

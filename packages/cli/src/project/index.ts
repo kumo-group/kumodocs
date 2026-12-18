@@ -24,33 +24,33 @@ export interface FrameworkInfo {
 
 export const frameworks: Record<Framework, FrameworkInfo> = {
   next: {
-    provider: 'fumadocs-ui/provider/next',
+    provider: 'kumodocs-ui/provider/next',
     rootFile: 'app/layout.tsx',
     routesDir: 'app',
     configFiles: ['next.config.mjs', 'next.config.ts', 'next.config.js'],
     isStatic: (config) => /output:\s*['"]export['"]/.test(config),
   },
   'react-router': {
-    provider: 'fumadocs-ui/provider/react-router',
+    provider: 'kumodocs-ui/provider/react-router',
     rootFile: 'root.tsx',
     routesDir: 'routes',
     configFiles: ['vite.config.ts'],
   },
   'tanstack-start': {
-    provider: 'fumadocs-ui/provider/tanstack',
+    provider: 'kumodocs-ui/provider/tanstack',
     rootFile: 'routes/__root.tsx',
     routesDir: 'routes',
     configFiles: ['vite.config.ts'],
     isStatic: (config) => /\bspa:\s*\{/.test(config),
   },
   waku: {
-    provider: 'fumadocs-ui/provider/waku',
+    provider: 'kumodocs-ui/provider/waku',
     rootFile: 'pages/_root.tsx',
     routesDir: 'pages',
     configFiles: ['waku.config.ts'],
   },
   astro: {
-    provider: 'fumadocs-ui/provider/astro',
+    provider: 'kumodocs-ui/provider/astro',
     rootFile: 'layouts/Layout.astro',
     routesDir: 'pages',
     configFiles: ['astro.config.mjs', 'astro.config.ts', 'astro.config.js', 'astro.config.mts'],
@@ -65,13 +65,13 @@ export interface SourceInfo {
   loader: boolean;
   /** `lib/source.ts` exports `getSource()`, a runtime content source resolved on demand */
   dynamic: boolean;
-  /** file configuring the collections, relative to cwd: `lib/source.ts` (Fumadocs MDX macro), `source.config.ts` or the Astro config; `null` for other content sources */
+  /** file configuring the collections, relative to cwd: `lib/source.ts` (Kumodocs MDX macro), `source.config.ts` or the Astro config; `null` for other content sources */
   collections: string | null;
   /** collections are loaded lazily, `structuredData` is a function */
   async: boolean;
   /** `getText('processed')` works, unless the collection sets `includeProcessedMarkdown: false` */
   processedMarkdown: boolean;
-  /** content compiles with Sätteri: `@fumadocs/astro`, or `compiler: 'satteri'` of Fumadocs MDX */
+  /** content compiles with Sätteri: `@kumodocs/astro`, or `compiler: 'satteri'` of Kumodocs MDX */
   satteri: boolean;
   /** base URL of docs pages */
   baseUrl: string;
@@ -177,11 +177,11 @@ async function detectSource(
   const source = (await read(sourceFile)) ?? '';
   let collections: string | null = null;
   let content = source;
-  const astro = source.includes('@fumadocs/astro/source');
+  const astro = source.includes('@kumodocs/astro/source');
   if (source.includes('defineDocs(')) {
     collections = sourceFile;
   } else if (astro) {
-    // the options of `fumadocs()` in Astro config
+    // the options of `kumodocs()` in Astro config
     collections = configFile ?? null;
     content = configContent ?? '';
   } else if (await exists(path.join(cwd, 'source.config.ts'))) {
@@ -189,8 +189,8 @@ async function detectSource(
     content = (await read(collections)) ?? '';
   }
 
-  // the config can define other collections, read the options of the one `source` uses, like `docs` of `docs.toFumadocsSource()`
-  const name = /(\w+)\.toFumadocsSource\(/.exec(source)?.[1];
+  // the config can define other collections, read the options of the one `source` uses, like `docs` of `docs.toKumodocsSource()`
+  const name = /(\w+)\.toKumodocsSource\(/.exec(source)?.[1];
   const collection =
     name &&
     collections &&
@@ -213,7 +213,7 @@ async function detectSource(
     loader: /export const source\b/.test(source),
     dynamic: /export (async )?function getSource\b/.test(source),
     collections,
-    // pages of Fumadocs MDX and Astro collections load their data on demand, unless `async: false`
+    // pages of Kumodocs MDX and Astro collections load their data on demand, unless `async: false`
     async: collections !== null && !/async:\s*false/.test(content),
     processedMarkdown: !/includeProcessedMarkdown:\s*false/.test(content),
     satteri: astro || /compiler:\s*['"]satteri['"]/.test(content),

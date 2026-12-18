@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { Hono, type Context } from 'hono';
-import { createOpenAPI } from 'fumadocs-openapi/server';
+import { createOpenAPI } from 'kumodocs-openapi/server';
 import { assetsPath, buildSite, clientDir, normalizeBaseUrl, type SiteBuild } from './build';
 import { createRenderer, type Render } from './render';
 import type { Options } from './index';
