@@ -19,14 +19,14 @@ npm install @types/flexsearch -D
 
 ```ts tab="Next.js" title="app/api/search/route.ts"
 import { source } from '@/lib/source';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 
 export const { GET } = flexsearchFromSource(source);
 ```
 
 ```ts tab="React Router" title="app/routes/search.ts"
 import type { Route } from './+types/search';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 import { source } from '@/lib/source';
 
 const server = flexsearchFromSource(source);
@@ -38,7 +38,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 ```ts tab="TanStack Start" title="src/routes/api/search.ts"
 import { createFileRoute } from '@tanstack/react-router';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 import { source } from '@/lib/source';
 
 const server = flexsearchFromSource(source);
@@ -54,14 +54,14 @@ export const Route = createFileRoute('/api/search')({
 
 ```ts tab="Waku" title="src/pages/_api/api/search.ts"
 import { source } from '@/lib/source';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 
 export const { GET } = flexsearchFromSource(source);
 ```
 
 ```ts tab="Astro" title="src/pages/api/search.ts"
 import type { APIRoute } from 'astro';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 import { source } from '@/lib/source';
 
 // 每次請求時算繪，需要轉接器
@@ -76,13 +76,13 @@ export const GET: APIRoute = ({ request }) => server.GET(request);
 
 從搜尋索引建立伺服器。每個索引都需要一個 `structuredData` 欄位。
 
-這個欄位通常由您的內容來源 (例如 Fumadocs MDX) 提供。您也可以使用 [Remark Structure](/docs/headless/mdx/structure) 外掛，從 Markdown/MDX 文件中擷取。
+這個欄位通常由您的內容來源 (例如 Kumodocs MDX) 提供。您也可以使用 [Remark Structure](/docs/headless/mdx/structure) 外掛，從 Markdown/MDX 文件中擷取。
 
 在您的搜尋路由中，改用它來取代 `flexsearchFromSource()`：
 
 ```ts
 import { source } from '@/lib/source';
-import { flexsearch } from 'fumadocs-core/search/flexsearch';
+import { flexsearch } from 'kumodocs-core/search/flexsearch';
 
 const server = flexsearch({
   indexes: () =>
@@ -102,16 +102,16 @@ const server = flexsearch({
 
 您可以透過以下方式搜尋文件：
 
-* **Fumadocs UI**：已內建支援，詳情請參閱[搜尋 UI](/docs/search/flexsearch)。
+* **Kumodocs UI**：已內建支援，詳情請參閱[搜尋 UI](/docs/search/flexsearch)。
 * **搜尋用戶端**：
 
 ```ts twoslash
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 
 const { search, onSearchChange, isLoading, data } = useFetchSearch();
 ```
 
-<auto-type-table type="import(&#x22;fumadocs-core/search/client/fetch&#x22;).FetchOptions" />
+<auto-type-table type="import(&#x22;kumodocs-core/search/client/fetch&#x22;).FetchOptions" />
 
 ## 設定 [#configurations]
 
@@ -121,7 +121,7 @@ const { search, onSearchChange, isLoading, data } = useFetchSearch();
 
 ```ts
 import { source } from '@/lib/source';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 
 const server = flexsearchFromSource(source, {
   async buildIndex(page) {
@@ -140,11 +140,11 @@ const server = flexsearchFromSource(source, {
 
 並更新您的搜尋用戶端：
 
-* **Fumadocs UI**：在搜尋 UI 中設定[標籤篩選](/docs/search/flexsearch#tag-filter)。
+* **Kumodocs UI**：在搜尋 UI 中設定[標籤篩選](/docs/search/flexsearch#tag-filter)。
 * **搜尋用戶端**：將標籤傳給 `useFetchSearch()`。
 
 ```ts
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 
 const { search, onSearchChange, isLoading, data } = useFetchSearch({
   tag: '<value>', // [!code ++]
@@ -157,7 +157,7 @@ const { search, onSearchChange, isLoading, data } = useFetchSearch({
 
 ```ts tab="Next.js" title="app/api/search/route.ts"
 import { source } from '@/lib/source';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 
 // 以靜態方式快取 [!code highlight:3]
 export const revalidate = false;
@@ -204,7 +204,7 @@ export default defineConfig({
 
 ```ts tab="Waku" title="src/pages/_api/api/search.ts"
 import { source } from '@/lib/source';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 
 // [!code highlight]
 export const { staticGET: GET } = flexsearchFromSource(source);
@@ -217,7 +217,7 @@ export const getConfig = async () => ({
 
 ```ts tab="Astro" title="src/pages/api/search.ts"
 import type { APIRoute } from 'astro';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 import { source } from '@/lib/source';
 
 const server = flexsearchFromSource(source);
@@ -230,12 +230,12 @@ export const GET: APIRoute = () => server.staticGET();
 
 接著更新您的搜尋用戶端：
 
-* **Fumadocs UI**：在搜尋 UI 上使用[靜態用戶端](/docs/search/flexsearch#static)。
+* **Kumodocs UI**：在搜尋 UI 上使用[靜態用戶端](/docs/search/flexsearch#static)。
 
 * **搜尋用戶端**：變更您的用戶端轉接器。
 
   ```ts
-  import { useFlexsearchStatic } from 'fumadocs-core/search/client/flexsearch-static';
+  import { useFlexsearchStatic } from 'kumodocs-core/search/client/flexsearch-static';
 
   const { search, onSearchChange, isLoading, data } = useFlexsearchStatic({
     // 選用：傳入 tag 與 locale
@@ -243,7 +243,7 @@ export const GET: APIRoute = () => server.staticGET();
   });
   ```
 
-  <auto-type-table type="import(&#x22;fumadocs-core/search/client/flexsearch-static&#x22;).FlexsearchStaticOptions" />
+  <auto-type-table type="import(&#x22;kumodocs-core/search/client/flexsearch-static&#x22;).FlexsearchStaticOptions" />
 
 <Callout type="warn" title="請注意">
   靜態搜尋需要用戶端下載匯出的搜尋索引。
@@ -258,7 +258,7 @@ Flexsearch 不需要額外設定即可支援其他語言，但您可以為每個
 
 ```ts tab="From Source"
 import { source } from '@/lib/source';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 import { Charset } from 'flexsearch';
 
 const server = flexsearchFromSource(source, {
@@ -271,7 +271,7 @@ const server = flexsearchFromSource(source, {
 
 ```ts tab="From Search Indexes"
 import { source } from '@/lib/source';
-import { flexsearchI18n } from 'fumadocs-core/search/flexsearch';
+import { flexsearchI18n } from 'kumodocs-core/search/flexsearch';
 import { i18n } from '@/lib/i18n';
 import { Charset } from 'flexsearch';
 

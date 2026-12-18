@@ -1,4 +1,4 @@
-import type { Document } from 'fumadocs-openapi';
+import type { Document } from 'kumodocs-openapi';
 import { Frame } from '../../../(landing)/sections/generate/frame';
 import { field, path } from '../../../(landing)/sections/generate/demo';
 import spec from '../../../(landing)/sections/generate/openapi.json';

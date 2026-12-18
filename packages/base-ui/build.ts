@@ -1,8 +1,8 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-// Projects install this package as `fumadocs-ui`, importing that name would resolve to itself.
-const name = '@fumadocs/ui';
+// Projects install this package as `kumodocs-ui`, importing that name would resolve to itself.
+const name = '@kumodocs/ui';
 const ui = path.resolve(import.meta.dirname, '../ui');
 const out = path.resolve(import.meta.dirname, 'dist');
 const { exports } = JSON.parse(await readFile(path.join(ui, 'package.json'), 'utf8')) as {

@@ -2,10 +2,10 @@ import react from '@vitejs/plugin-react';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import { defineConfig, runnerImport } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
 import { nitro } from 'nitro/vite';
 import { glob } from 'node:fs/promises';
-import { getSlugs } from 'fumadocs-core/source';
+import { getSlugs } from 'kumodocs-core/source';
 import { getPageImageUrl } from './src/lib/shared';
 
 // TanStack Start prerenders responses as text, which breaks images, and requests files with a trailing slash
@@ -16,7 +16,7 @@ for await (const entry of glob('**/*.{md,mdx}', { cwd: 'content/docs' })) {
 
 const { docsLlms } = (
   await runnerImport<typeof import('./src/lib/source')>('./src/lib/source.ts', {
-    plugins: [fumadocsMdx()],
+    plugins: [kumodocsMdx()],
     resolve: { tsconfigPaths: true },
   })
 ).module;
@@ -27,7 +27,7 @@ export default defineConfig({
     port: 3000,
   },
   plugins: [
-    fumadocsMdx(),
+    kumodocsMdx(),
     tailwindcss(),
     tanstackStart({
       spa: {

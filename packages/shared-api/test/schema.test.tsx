@@ -1,8 +1,8 @@
 import { createElement as h } from 'react';
 import { renderToString } from 'react-dom/server';
 import { expect, test } from 'vitest';
-import { generateSchemaUI } from '@fumadocs/json-schema/react';
-import { createHighlights } from 'fumadocs-core/highlight/highlights';
+import { generateSchemaUI } from '@kumodocs/json-schema/react';
+import { createHighlights } from 'kumodocs-core/highlight/highlights';
 import { createPageComponents } from '@/components/defaults';
 import { SchemaUI } from '@/components/schema';
 

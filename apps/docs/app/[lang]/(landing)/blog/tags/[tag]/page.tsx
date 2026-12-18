@@ -41,7 +41,7 @@ export async function generateMetadata(
 
   return createMetadata({
     title: name(result.tag),
-    description: `Posts tagged ${result.tag.name} on Fumadocs Blog`,
+    description: `Posts tagged ${result.tag.name} on Kumodocs Blog`,
   });
 }
 

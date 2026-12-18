@@ -21,7 +21,7 @@ interface PackageManager {
 
 export interface RemarkNpmOptions {
   /**
-   * Persist Tab value (Fumadocs UI only)
+   * Persist Tab value (Kumodocs UI only)
    *
    * @defaultValue false
    */

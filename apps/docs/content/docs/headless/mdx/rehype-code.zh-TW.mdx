@@ -25,10 +25,10 @@ console.log('Hello World');
 
 ## 使用方式 [#usage]
 
-Rehype Code 是一個 rehype 外掛，Fumadocs MDX 預設即會啟用。您可以透過 `rehypeCodeOptions` 傳入選項：
+Rehype Code 是一個 rehype 外掛，Kumodocs MDX 預設即會啟用。您可以透過 `rehypeCodeOptions` 傳入選項：
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -43,7 +43,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -64,7 +64,7 @@ export default defineConfig({
 若程式碼區塊使用了 Highlights 不支援的語言，建置就會失敗。若要改用其他語言進行語法突顯，請設定 `fallbackLanguage`。`langAlias` 則可讓某個語言改以另一個語言的規則進行語法突顯：
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -77,7 +77,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -96,8 +96,8 @@ export default defineConfig({
 `transformers` 可接受 Shiki transformer，例如 `@shikijs/transformers` 所提供的 transformer。設定此選項會取代預設的 transformer，而預設 transformer 負責加入[標記法](/docs/markdown#highlighting-lines)支援，因此請記得將它們保留在清單中：
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+import { defineConfig } from 'kumodocs-mdx/config';
+import { rehypeCodeDefaultOptions } from 'kumodocs-core/mdx-plugins';
 import { transformerMetaHighlight } from '@shikijs/transformers';
 
 export default defineConfig({
@@ -110,8 +110,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+import { defineConfig } from 'kumodocs-mdx/config';
+import { rehypeCodeDefaultOptions } from 'kumodocs-core/mdx-plugins';
 import { transformerMetaHighlight } from '@shikijs/transformers';
 
 export default defineConfig({
@@ -125,12 +125,12 @@ export default defineConfig({
 
 ### Tokens [#tokens]
 
-Fumadocs MDX 會將程式碼區塊的 token 編譯成 HTML，讓頁面更精簡、建置速度更快。
+Kumodocs MDX 會將程式碼區塊的 token 編譯成 HTML，讓頁面更精簡、建置速度更快。
 
 若要以您的 MDX 元件自訂 `span` 或 `code` 的子元素，請改為將每個 token 各自編譯成一個元素：
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -142,7 +142,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -174,7 +174,7 @@ console.log('Hello');
 您可以透過 `inline` 選項啟用此功能：
 
 ```ts
-import { type RehypeCodeOptions } from 'fumadocs-core/mdx-plugins';
+import { type RehypeCodeOptions } from 'kumodocs-core/mdx-plugins';
 
 const rehypeCodeOptions: RehypeCodeOptions = {
   // [!code ++]

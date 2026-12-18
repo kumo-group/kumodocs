@@ -34,9 +34,9 @@ Run the [command](/docs/cli) below.
 
 ## 使い方 [#usage]
 
-Remark Structure は remark プラグインです。Fumadocs MDX ではデフォルトで有効になっており、レコードを `structuredData` としてエクスポートします。オプションは `remarkStructureOptions` で指定できます。
+Remark Structure は remark プラグインです。Kumodocs MDX ではデフォルトで有効になっており、レコードを `structuredData` としてエクスポートします。オプションは `remarkStructureOptions` で指定できます。
 
-Fumadocs MDX では、レコードはページの props を使って生成されます。[`<show>`](/docs/markdown#show) 内でレンダリングされないコンテンツは除外され、式は評価後の値に置き換えられます。Fumadocs MDX 以外の環境では、式はソースのテキストのまま保持されます。
+Kumodocs MDX では、レコードはページの props を使って生成されます。[`<show>`](/docs/markdown#show) 内でレンダリングされないコンテンツは除外され、式は評価後の値に置き換えられます。Kumodocs MDX 以外の環境では、式はソースのテキストのまま保持されます。
 
 ## レコード [#records]
 
@@ -48,10 +48,10 @@ Fumadocs MDX では、レコードはページの props を使って生成され
 * JSX 要素は、子を持たない場合(`mdxTypes` を参照)、または 1 行に収まる場合にレコードになります。
 * レコード内の内容が重複して記録されることはありません。
 
-Fumadocs MDX では、プラグインはデフォルトでコンポーネントの要素を保持します。たとえば `<Callout>` は保持されますが、`<div>` は保持されません。Fumadocs MDX 以外では、`File`、`TypeTable`、`Callout`、`Card` が保持されます。これは `filterElement` で変更できます。
+Kumodocs MDX では、プラグインはデフォルトでコンポーネントの要素を保持します。たとえば `<Callout>` は保持されますが、`<div>` は保持されません。Kumodocs MDX 以外では、`File`、`TypeTable`、`Callout`、`Card` が保持されます。これは `filterElement` で変更できます。
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -63,7 +63,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -76,7 +76,7 @@ export default defineConfig({
 
 ## コンポーネント [#components]
 
-Fumadocs MDX では、保持された JSX 要素は、レコードの読み取り方法に応じて次の 2 つの形式のいずれかで記録されます。
+Kumodocs MDX では、保持された JSX 要素は、レコードの読み取り方法に応じて次の 2 つの形式のいずれかで記録されます。
 
 * `await page.data.structuredData()`: コンポーネントは [`search` ターゲット](/docs/headless/utils/markdown#targets)向けにレンダリングされ、要素はその Markdown 形式に置き換えられます。`async: false` のコレクションにはこの関数がありません。
 * 読み込まれたページの `structuredData`、または `async: false` の場合は `page.data` の `structuredData`: コンポーネントはレンダリングされません。要素は HTML タグのまま保持され、検索ダイアログがそれをコンポーネントとしてレンダリングします。
@@ -88,11 +88,11 @@ Fumadocs MDX では、保持された JSX 要素は、レコードの読み取�
 コンポーネントの検索用テキストは、[`asMarkdown()`](/docs/headless/utils/markdown#asmarkdown) で定義します。
 
 ```tsx
-import { asMarkdown } from 'fumadocs-core/server';
+import { asMarkdown } from 'kumodocs-core/server';
 
 export function ProductName() {
-  if (asMarkdown()) return 'Fumadocs';
-  return <span className="font-semibold">Fumadocs</span>;
+  if (asMarkdown()) return 'Kumodocs';
+  return <span className="font-semibold">Kumodocs</span>;
 }
 ```
 
@@ -119,7 +119,7 @@ node.data = {
 unified では、`structure()` を使って文字列からレコードを抽出できます。
 
 ```ts
-import { structure } from 'fumadocs-core/mdx-plugins';
+import { structure } from 'kumodocs-core/mdx-plugins';
 import remarkMath from 'remark-math';
 
 // コンテンツに必要な remark プラグインを指定します

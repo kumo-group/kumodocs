@@ -2,17 +2,17 @@ import { frontmatter } from '@/content/md/frontmatter';
 import { test, expect } from 'vitest';
 
 test('parse frontmatter', () => {
-  expect(frontmatter('---\ntitle: hello world\ndescription: I love Fumadocs\n---\nwow looks cool.'))
+  expect(frontmatter('---\ntitle: hello world\ndescription: I love Kumodocs\n---\nwow looks cool.'))
     .toMatchInlineSnapshot(`
       {
         "content": "wow looks cool.",
         "data": {
-          "description": "I love Fumadocs",
+          "description": "I love Kumodocs",
           "title": "hello world",
         },
         "matter": "---
       title: hello world
-      description: I love Fumadocs
+      description: I love Kumodocs
       ---
       ",
       }
@@ -20,18 +20,18 @@ test('parse frontmatter', () => {
 
   expect(
     frontmatter(
-      '---\r\ntitle: hello world\r\ndescription: I love Fumadocs\r\n---\r\nwow looks cool.',
+      '---\r\ntitle: hello world\r\ndescription: I love Kumodocs\r\n---\r\nwow looks cool.',
     ),
   ).toMatchInlineSnapshot(`
       {
         "content": "wow looks cool.",
         "data": {
-          "description": "I love Fumadocs",
+          "description": "I love Kumodocs",
           "title": "hello world",
         },
         "matter": "---
       title: hello world
-      description: I love Fumadocs
+      description: I love Kumodocs
       ---
       ",
       }

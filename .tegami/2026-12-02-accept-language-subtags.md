@@ -1,6 +1,6 @@
 ---
 packages:
-  'fumadocs-core': patch
+  'kumodocs-core': patch
 ---
 
 ### Prefer the closest language in the i18n middleware

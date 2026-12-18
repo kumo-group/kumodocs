@@ -25,10 +25,10 @@ console.log('Hello World');
 
 ## Usage
 
-Rehype Code is a rehype plugin. Fumadocs MDX enables it by default. Pass options with `rehypeCodeOptions`:
+Rehype Code is a rehype plugin. Kumodocs MDX enables it by default. Pass options with `rehypeCodeOptions`:
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -43,7 +43,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -64,7 +64,7 @@ A theme is a name, like `github-light` or `vesper`, or a [theme object](/docs/he
 A code block in a language that Highlights doesn't have fails the build. To highlight it as another language instead, set `fallbackLanguage`. `langAlias` highlights a language as another:
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -77,7 +77,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -96,8 +96,8 @@ Custom grammars need the [Shiki highlighter](/docs/headless/utils/shiki#shiki).
 `transformers` takes Shiki transformers, like the ones of `@shikijs/transformers`. It replaces the default transformers, which add the [notations](/docs/markdown#highlighting-lines), so keep them in the list:
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+import { defineConfig } from 'kumodocs-mdx/config';
+import { rehypeCodeDefaultOptions } from 'kumodocs-core/mdx-plugins';
 import { transformerMetaHighlight } from '@shikijs/transformers';
 
 export default defineConfig({
@@ -110,8 +110,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+import { defineConfig } from 'kumodocs-mdx/config';
+import { rehypeCodeDefaultOptions } from 'kumodocs-core/mdx-plugins';
 import { transformerMetaHighlight } from '@shikijs/transformers';
 
 export default defineConfig({
@@ -125,12 +125,12 @@ export default defineConfig({
 
 ### Tokens
 
-Fumadocs MDX compiles the tokens of a code block into HTML, so pages are smaller and build faster.
+Kumodocs MDX compiles the tokens of a code block into HTML, so pages are smaller and build faster.
 
 To customize `span`, or the children of `code`, with your MDX components, compile each token into an element instead:
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -142,7 +142,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -174,7 +174,7 @@ You may filter the meta string before processing it with the `filterMetaString` 
 You can enable it with `inline` option:
 
 ```ts
-import { type RehypeCodeOptions } from 'fumadocs-core/mdx-plugins';
+import { type RehypeCodeOptions } from 'kumodocs-core/mdx-plugins';
 
 const rehypeCodeOptions: RehypeCodeOptions = {
   // [!code ++]

@@ -14,7 +14,7 @@ AsyncAPI ドキュメントから API リファレンスページを生成しま
 必要なパッケージをインストールします。
 
 ```npm
-npm i @fumadocs/asyncapi
+npm i @kumodocs/asyncapi
 ```
 
 ### スタイルの生成 [#generate-styles]
@@ -23,10 +23,10 @@ npm i @fumadocs/asyncapi
 
 ```css title="Tailwind CSS"
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 /* [!code ++] */
-@import '@fumadocs/asyncapi/css/preset.css';
+@import '@kumodocs/asyncapi/css/preset.css';
 ```
 
 ### プラグインの設定 [#configure-plugin]
@@ -34,7 +34,7 @@ npm i @fumadocs/asyncapi
 AsyncAPI サーバーのインスタンスと `<AsyncAPIPage />` コンポーネントを作成します。
 
 ```ts tab="lib/asyncapi.ts"
-import { createAsyncAPI } from '@fumadocs/asyncapi/server';
+import { createAsyncAPI } from '@kumodocs/asyncapi/server';
 
 // 注意: これはサーバーサイドの API です
 export const asyncapi = createAsyncAPI({
@@ -45,7 +45,7 @@ export const asyncapi = createAsyncAPI({
 
 ```tsx tab="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage();
 ```
@@ -62,8 +62,8 @@ export const AsyncAPIPage = createAsyncAPIPage();
 
 <show when={props.framework === 'next'}>
   ```ts title="lib/source.ts"
-  import { loader } from 'fumadocs-core/source';
-  import { defineDocs } from 'fumadocs-mdx/macro';
+  import { loader } from 'kumodocs-core/source';
+  import { defineDocs } from 'kumodocs-mdx/macro';
   import { asyncapi } from '@/lib/asyncapi'; // [!code ++]
 
   const docs = defineDocs({
@@ -73,7 +73,7 @@ export const AsyncAPIPage = createAsyncAPIPage();
   export const source = loader(
     // [!code ++:6]
     {
-      docs: docs.toFumadocsSource(),
+      docs: docs.toKumodocsSource(),
       asyncapi: await asyncapi.staticSource({
         baseDir: 'asyncapi',
       }),
@@ -89,8 +89,8 @@ export const AsyncAPIPage = createAsyncAPIPage();
 
 <show when={props.framework === 'react-router'}>
   ```ts tab="app/lib/source.ts"
-  import { loader } from 'fumadocs-core/source';
-  import { defineDocs } from 'fumadocs-mdx/macro'; // [!code --]
+  import { loader } from 'kumodocs-core/source';
+  import { defineDocs } from 'kumodocs-mdx/macro'; // [!code --]
   // [!code ++:2]
   import { docs } from '@/lib/collections';
   import { asyncapi } from '@/lib/asyncapi';
@@ -106,7 +106,7 @@ export const AsyncAPIPage = createAsyncAPIPage();
   export const source = loader(
     // [!code ++:6]
     {
-      docs: docs.toFumadocsSource(),
+      docs: docs.toKumodocsSource(),
       asyncapi: await asyncapi.staticSource({
         baseDir: 'asyncapi',
       }),
@@ -120,7 +120,7 @@ export const AsyncAPIPage = createAsyncAPIPage();
   ```
 
   ```ts tab="app/lib/collections.ts"
-  import { defineDocs } from 'fumadocs-mdx/macro';
+  import { defineDocs } from 'kumodocs-mdx/macro';
 
   export const docs = defineDocs({
     dir: 'content/docs',
@@ -132,8 +132,8 @@ export const AsyncAPIPage = createAsyncAPIPage();
 
 <show when={props.framework === 'tanstack-start'}>
   ```ts tab="src/lib/source.ts"
-  import { loader } from 'fumadocs-core/source';
-  import { defineDocs } from 'fumadocs-mdx/macro'; // [!code --]
+  import { loader } from 'kumodocs-core/source';
+  import { defineDocs } from 'kumodocs-mdx/macro'; // [!code --]
   // [!code ++:2]
   import { docs } from '@/lib/collections';
   import { asyncapi } from '@/lib/asyncapi';
@@ -149,7 +149,7 @@ export const AsyncAPIPage = createAsyncAPIPage();
   export const source = loader(
     // [!code ++:6]
     {
-      docs: docs.toFumadocsSource(),
+      docs: docs.toKumodocsSource(),
       asyncapi: await asyncapi.staticSource({
         baseDir: 'asyncapi',
       }),
@@ -163,7 +163,7 @@ export const AsyncAPIPage = createAsyncAPIPage();
   ```
 
   ```ts tab="src/lib/collections.ts"
-  import { defineDocs } from 'fumadocs-mdx/macro';
+  import { defineDocs } from 'kumodocs-mdx/macro';
 
   export const docs = defineDocs({
     dir: 'content/docs',
@@ -175,8 +175,8 @@ export const AsyncAPIPage = createAsyncAPIPage();
 
 <show when={props.framework === 'waku'}>
   ```ts title="src/lib/source.ts"
-  import { loader } from 'fumadocs-core/source';
-  import { defineDocs } from 'fumadocs-mdx/macro';
+  import { loader } from 'kumodocs-core/source';
+  import { defineDocs } from 'kumodocs-mdx/macro';
   import { asyncapi } from '@/lib/asyncapi'; // [!code ++]
 
   const docs = defineDocs({
@@ -186,7 +186,7 @@ export const AsyncAPIPage = createAsyncAPIPage();
   export const source = loader(
     // [!code ++:6]
     {
-      docs: docs.toFumadocsSource(),
+      docs: docs.toKumodocsSource(),
       asyncapi: await asyncapi.staticSource({
         baseDir: 'asyncapi',
       }),
@@ -203,14 +203,14 @@ export const AsyncAPIPage = createAsyncAPIPage();
 <show when={props.framework === 'astro'}>
   ```ts title="src/lib/source.ts"
   import { getCollection } from 'astro:content';
-  import { loader } from 'fumadocs-core/source';
-  import { toFumadocsSource } from '@fumadocs/astro/source';
+  import { loader } from 'kumodocs-core/source';
+  import { toKumodocsSource } from '@kumodocs/astro/source';
   import { asyncapi } from '@/lib/asyncapi'; // [!code ++]
 
   export const source = loader(
     // [!code ++:6]
     {
-      docs: toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
+      docs: toKumodocsSource(await getCollection('docs'), await getCollection('meta')),
       asyncapi: await asyncapi.staticSource({
         baseDir: 'asyncapi',
       }),
@@ -229,7 +229,7 @@ export const AsyncAPIPage = createAsyncAPIPage();
 **`source` のページは、`docs` と `asyncapi` の 2 種類になりました。** LLM 向けのテキストを返す箇所など、`source` を使用しているすべての箇所を更新してください。
 
 ```ts
-import { llms } from 'fumadocs-core/source';
+import { llms } from 'kumodocs-core/source';
 import { source } from '@/lib/source';
 
 export const docsLlms = llms(source, {
@@ -306,7 +306,7 @@ export const docsLlms = llms(source, {
   }
 
   export default function Page({ loaderData }: Route.ComponentProps) {
-    const data = useFumadocsLoader(loaderData);
+    const data = useKumodocsLoader(loaderData);
 
     return (
       <DocsLayout {...baseOptions()} tree={data.pageTree}>
@@ -334,7 +334,7 @@ export const docsLlms = llms(source, {
   import { docsClient } from '@/lib/collections';
   import { source } from '@/lib/source';
   import { AsyncAPIPage } from '@/components/api-page';
-  import type { AsyncAPI } from '@fumadocs/asyncapi';
+  import type { AsyncAPI } from '@kumodocs/asyncapi';
 
   // [!code ++:7]
   // サーバー関数の戻り値に対する型レベルのチェックでは AsyncAPI ドキュメントを検証できないため、
@@ -464,13 +464,13 @@ export const docsLlms = llms(source, {
   ```
 
   ```tsx tab="src/components/asyncapi-docs.tsx"
-  import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { type SerializedPageTree, useKumodocsLoader } from 'kumodocs-core/source/client';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+  import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
   import { AsyncAPIPage } from '@/components/api-page';
   import { Provider, type ProviderProps } from '@/components/provider';
   import { baseOptions } from '@/lib/layout.shared';
-  import type { AsyncAPIPageProps } from '@fumadocs/asyncapi/ui';
+  import type { AsyncAPIPageProps } from '@kumodocs/asyncapi/ui';
 
   export function AsyncAPIDocs({
     tree,
@@ -478,7 +478,7 @@ export const docsLlms = llms(source, {
     props,
     ...rest
   }: ProviderProps & { tree: SerializedPageTree; title?: string; props: AsyncAPIPageProps }) {
-    const data = useFumadocsLoader({ tree });
+    const data = useKumodocsLoader({ tree });
 
     return (
       <Provider {...rest}>

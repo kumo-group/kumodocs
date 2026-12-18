@@ -1,5 +1,5 @@
 import type { ServerObject } from '@/types';
-import { dereference } from '@fumadocs/json-schema';
+import { dereference } from '@kumodocs/json-schema';
 
 export function getDefaultValues(server: ServerObject): Record<string, string> {
   const out: Record<string, string> = {};

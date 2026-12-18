@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { prerender } from 'react-dom/static';
-import { deserializePageTree } from 'fumadocs-core/source/client';
-import type { Document } from 'fumadocs-openapi';
+import { deserializePageTree } from 'kumodocs-core/source/client';
+import type { Document } from 'kumodocs-openapi';
 import { App, normalizePathname } from './app';
 import type { SiteData } from './app/types';
 
@@ -25,7 +25,7 @@ export function createRenderer(input: RenderInput): Render {
   const documents = new Map<string, Document>();
   for (const [name, json] of Object.entries(input.documents)) documents.set(name, JSON.parse(json));
   const router = { push() {}, refresh() {} };
-  const bootstrapScriptContent = `globalThis.__fumadocs=${JSON.stringify(input.siteUrl).replaceAll('<', '\\u003c')}`;
+  const bootstrapScriptContent = `globalThis.__kumodocs=${JSON.stringify(input.siteUrl).replaceAll('<', '\\u003c')}`;
 
   return async (pathname) => {
     pathname = normalizePathname(pathname);

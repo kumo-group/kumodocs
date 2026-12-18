@@ -1,23 +1,23 @@
 ---
 title: Macro API
-description: Define collections in your app with fumadocs-mdx/macro.
+description: Define collections in your app with kumodocs-mdx/macro.
 ---
 
-`fumadocs-mdx/macro` defines collections in modules of your app. The bundler plugin compiles each call into imports of the content files, without generated files.
+`kumodocs-mdx/macro` defines collections in modules of your app. The bundler plugin compiles each call into imports of the content files, without generated files.
 
 ## Usage
 
 Define a collection and pass it to `loader()`:
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
-import { loader } from 'fumadocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
 
 const docs = defineDocs({
   dir: 'content/docs',
 });
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
 });
 ```
@@ -31,7 +31,7 @@ The bundler plugin reads macro calls statically:
 - Assign each call to a top-level `const`, as the variable name identifies the collection.
 - Write the options inline, including the `docs` and `meta` objects of `defineDocs()`.
 - `dir`, `files` and `async` must be literals. Put dynamic logic in options like `schema` or `mdxOptions`.
-- Import the functions by name from `fumadocs-mdx/macro`. Re-exporting them isn't supported.
+- Import the functions by name from `kumodocs-mdx/macro`. Re-exporting them isn't supported.
 
 ```ts
 // ✓
@@ -98,8 +98,8 @@ Without preloading, wrap the page in a `<Suspense>` boundary. For a page of [pat
 To share collections between apps, define them in a workspace package. `dir` is relative to the app that imports the collection, so each app loads its own content.
 
 ```ts tab="packages/content/index.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
-import { pageSchema } from 'fumadocs-core/source/schema';
+import { defineCollections } from 'kumodocs-mdx/macro';
+import { pageSchema } from 'kumodocs-core/source/schema';
 
 export const blog = defineCollections({
   type: 'doc',
@@ -109,10 +109,10 @@ export const blog = defineCollections({
 ```
 
 ```ts tab="apps/web/lib/source.ts"
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 import { blog } from '@acme/content';
 
-export const blogSource = loader(blog.toFumadocsSource(), {
+export const blogSource = loader(blog.toKumodocsSource(), {
   baseUrl: '/blog',
 });
 ```
@@ -122,7 +122,7 @@ export const blogSource = loader(blog.toFumadocsSource(), {
 Every JS and TS module outside `node_modules` can use the Macro API. Pass `macro` to the plugin to limit it to some modules, or `false` to disable it. On React Router and TanStack Start, pass it to the Vite plugin.
 
 ```js tab="Next.js" title="next.config.mjs"
-import { createMDX } from 'fumadocs-mdx/next';
+import { createMDX } from 'kumodocs-mdx/next';
 
 const withMDX = createMDX({
   macro: {
@@ -134,11 +134,11 @@ const withMDX = createMDX({
 
 ```ts tab="Vite" title="vite.config.ts"
 import { defineConfig } from 'vite';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
 
 export default defineConfig({
   plugins: [
-    fumadocsMdx({
+    kumodocsMdx({
       macro: {
         include: ['src/**/*.ts', 'src/**/*.tsx'],
       },
@@ -149,12 +149,12 @@ export default defineConfig({
 
 ```ts tab="Waku" title="waku.config.ts"
 import { defineConfig } from 'waku/config';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
 
 export default defineConfig({
   vite: {
     plugins: [
-      fumadocsMdx({
+      kumodocsMdx({
         macro: {
           include: ['src/**/*.ts', 'src/**/*.tsx'],
         },
@@ -165,7 +165,7 @@ export default defineConfig({
 ```
 
 ```js tab="Node.js"
-import { register } from 'fumadocs-mdx/node';
+import { register } from 'kumodocs-mdx/node';
 
 register({
   macro: {
@@ -175,7 +175,7 @@ register({
 ```
 
 ```ts tab="Bun" title="scripts/preload.ts"
-import { createMdxPlugin } from 'fumadocs-mdx/bun';
+import { createMdxPlugin } from 'kumodocs-mdx/bun';
 
 await Bun.plugin(
   createMdxPlugin({

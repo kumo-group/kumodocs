@@ -1,6 +1,6 @@
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 
 html {
   scrollbar-gutter: stable;

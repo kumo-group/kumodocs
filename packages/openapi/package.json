@@ -1,15 +1,15 @@
 {
-  "name": "fumadocs-openapi",
+  "name": "kumodocs-openapi",
   "version": "13.0.0",
   "description": "Generate MDX docs for your OpenAPI spec",
   "keywords": [
     "Docs",
-    "fumadocs"
+    "kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "css",
     "dist"
@@ -60,7 +60,7 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@fuma-translate/react": "^1.0.2",
-    "@fumadocs/json-schema": "workspace:^",
+    "@kumodocs/json-schema": "workspace:^",
     "@fumari/json-schema-ts": "^1.0.2",
     "@fumari/stf": "workspace:^",
     "@scalar/json-magic": "^0.24.1",
@@ -83,8 +83,8 @@
     "@types/react-dom": "^19.3.0",
     "fast-content-type-parse": "^4.0.1",
     "fuma-cli": "^0.3.4",
-    "fumadocs-core": "workspace:*",
-    "fumadocs-ui": "workspace:*",
+    "kumodocs-core": "workspace:*",
+    "kumodocs-ui": "workspace:*",
     "json-schema-typed": "^9.0.0",
     "lucide-react": "^1.87.0",
     "shared-api": "workspace:*",
@@ -95,8 +95,8 @@
   "peerDependencies": {
     "@scalar/api-client-react": "^2.0.20",
     "@types/react": "*",
-    "fumadocs-core": "^17.0.0",
-    "fumadocs-ui": "^17.0.0",
+    "kumodocs-core": "^17.0.0",
+    "kumodocs-ui": "^17.0.0",
     "json-schema-typed": "*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

@@ -31,7 +31,7 @@ export function registerFeatureCommands(
     await run(feature, options, createConnector(options.dir));
   });
 
-  register(cli.command('init', 'set up Fumadocs on an existing app, same as `feature docs`'), [
+  register(cli.command('init', 'set up Kumodocs on an existing app, same as `feature docs`'), [
     features[0],
   ]).action(async (options: CommandOptions) => {
     await run(features[0], options, createConnector(options.dir));

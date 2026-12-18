@@ -8,7 +8,7 @@ description: ドキュメント検索用の UI
 検索 UI は [`<RootProvider />`](/docs/ui/layouts/root-provider) でカスタマイズできます。
 
 ```tsx title="app/layout.tsx"
-import { RootProvider } from 'fumadocs-ui/provider/<framework>';
+import { RootProvider } from 'kumodocs-ui/provider/<framework>';
 import type { ReactNode } from 'react';
 import { SearchDialog } from '@/components/my-search-dialog';
 
@@ -36,7 +36,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 検索ダイアログを開くホットキーはカスタマイズできます。デフォルトは <kbd>⌘</kbd> <kbd>K</kbd> または <kbd>Ctrl</kbd> <kbd>K</kbd> です。
 
 ```tsx
-import { RootProvider } from 'fumadocs-ui/provider/<framework>';
+import { RootProvider } from 'kumodocs-ui/provider/<framework>';
 
 <RootProvider
   search={{
@@ -60,12 +60,12 @@ import { RootProvider } from 'fumadocs-ui/provider/<framework>';
 
 ## カスタム UI [#custom-ui]
 
-Fumadocs UI では、高度な用途向けに低レベルの `<SearchDialog />` コンポーネントも公開しています。これを使って独自の検索ダイアログを作成し、デフォルトの検索ダイアログと置き換えることができます。
+Kumodocs UI では、高度な用途向けに低レベルの `<SearchDialog />` コンポーネントも公開しています。これを使って独自の検索ダイアログを作成し、デフォルトの検索ダイアログと置き換えることができます。
 
 ```tsx twoslash
 'use client';
 import React from 'react';
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 import {
   SearchDialog,
   SearchDialogClose,
@@ -76,9 +76,9 @@ import {
   SearchDialogInput,
   SearchDialogList,
   SearchDialogOverlay,
-} from 'fumadocs-ui/components/dialog/search';
-import type { SharedProps } from 'fumadocs-ui/contexts/search';
-import { useI18n } from 'fumadocs-ui/contexts/i18n';
+} from 'kumodocs-ui/components/dialog/search';
+import type { SharedProps } from 'kumodocs-ui/contexts/search';
+import { useI18n } from 'kumodocs-ui/contexts/i18n';
 
 export default function DefaultSearchDialog(props: SharedProps) {
   const { locale } = useI18n(); // (任意)i18n 用
@@ -153,7 +153,7 @@ export default function DefaultSearchDialog(props: SharedProps) {
 
 ```tsx title="components/search-result.tsx"
 'use client';
-import { useHighlightQuery } from 'fumadocs-core/search/client';
+import { useHighlightQuery } from 'kumodocs-core/search/client';
 import type { ReactNode } from 'react';
 
 export function SearchResult({ query, children }: { query: string; children: ReactNode }) {

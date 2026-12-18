@@ -5,7 +5,7 @@ description: 適用於本機 HTML 檔案的內容來源。
 
 ## 簡介 [#introduction]
 
-`@fumadocs/local-html` 是用於本機 HTML 檔案的內容來源。它在設計上無須打包，因此能完全在執行階段運作。
+`@kumodocs/local-html` 是用於本機 HTML 檔案的內容來源。它在設計上無須打包，因此能完全在執行階段運作。
 
 它專為以 HTML 形式取得、而非自行撰寫的頁面而設計，例如匯出的簡報、報告，以及其他工具產生的輸出。每個檔案都會依照您的文件主題進行調整，而不是照原樣算繪。
 
@@ -22,14 +22,14 @@ description: 適用於本機 HTML 檔案的內容來源。
 安裝套件：
 
 ```package-install
-@fumadocs/local-html
+@kumodocs/local-html
 ```
 
-建立 `localHtml` 實例，並將它接入 Fumadocs：
+建立 `localHtml` 實例，並將它接入 Kumodocs：
 
 ```ts title="lib/source.ts"
-import { dynamicLoader } from 'fumadocs-core/source';
-import { localHtml } from '@fumadocs/local-html';
+import { dynamicLoader } from 'kumodocs-core/source';
+import { localHtml } from '@kumodocs/local-html';
 
 const pages = localHtml({
   dir: 'content/pages',
@@ -66,7 +66,7 @@ export async function getSource() {
 <show when={props.framework === 'next'}>
   ```tsx tab="app/docs/layout.tsx"
   import { getSource } from '@/lib/source';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
   export default async function Layout({ children }: LayoutProps<'/docs'>) {
     const source = await getSource();
@@ -77,7 +77,7 @@ export async function getSource() {
 
   ```tsx tab="app/docs/[[...slug]]/page.tsx"
   import { notFound } from 'next/navigation';
-  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
   import { getSource } from '@/lib/source';
 
   export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
@@ -104,10 +104,10 @@ export async function getSource() {
   ```tsx title="app/routes/docs.tsx"
   import type { Route } from './+types/docs';
   import { useMemo } from 'react';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
-  import { useFumadocsLoader } from 'fumadocs-core/source/client';
-  import { rendererFromSerialized } from '@fumadocs/local-html/client';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
+  import { useKumodocsLoader } from 'kumodocs-core/source/client';
+  import { rendererFromSerialized } from '@kumodocs/local-html/client';
   import { getSource } from '@/lib/source';
 
   export async function loader({ params }: Route.LoaderArgs) {
@@ -126,7 +126,7 @@ export async function getSource() {
   }
 
   export default function Page({ loaderData }: Route.ComponentProps) {
-    const { title, description, render, pageTree } = useFumadocsLoader(loaderData);
+    const { title, description, render, pageTree } = useKumodocsLoader(loaderData);
     const renderer = useMemo(() => rendererFromSerialized(render), [render]);
     const { body, toc } = renderer.renderSync();
 
@@ -147,8 +147,8 @@ export async function getSource() {
   ```tsx tab="src/routes/docs/route.tsx"
   import { createFileRoute, Outlet } from '@tanstack/react-router';
   import { createServerFn } from '@tanstack/react-start';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-  import { useFumadocsLoader } from 'fumadocs-core/source/client';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+  import { useKumodocsLoader } from 'kumodocs-core/source/client';
   import { getSource } from '@/lib/source';
 
   export const Route = createFileRoute('/docs')({
@@ -166,7 +166,7 @@ export async function getSource() {
   });
 
   function Layout() {
-    const { pageTree } = useFumadocsLoader(Route.useLoaderData());
+    const { pageTree } = useKumodocsLoader(Route.useLoaderData());
 
     return (
       <DocsLayout tree={pageTree}>
@@ -180,16 +180,16 @@ export async function getSource() {
   import { createFileRoute, notFound } from '@tanstack/react-router';
   import { createServerFn } from '@tanstack/react-start';
   import { useMemo } from 'react';
-  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
-  import { rendererFromSerialized } from '@fumadocs/local-html/client';
-  import type { HtmlRendererOptions } from '@fumadocs/local-html';
+  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
+  import { rendererFromSerialized } from '@kumodocs/local-html/client';
+  import type { HtmlRendererOptions } from '@kumodocs/local-html';
   import { getSource } from '@/lib/source';
 
   // server function 結果的型別層級檢查無法驗證語法樹，
   // 因此需將其註冊為可序列化（若無法解析 `@tanstack/router-core`，請先安裝）
   declare module '@tanstack/router-core' {
     interface SerializableExtensions {
-      fumadocsHtmlRenderer: HtmlRendererOptions;
+      kumodocsHtmlRenderer: HtmlRendererOptions;
     }
   }
 
@@ -235,7 +235,7 @@ export async function getSource() {
 <show when={props.framework === 'waku'}>
   ```tsx tab="src/pages/docs/_layout.tsx"
   import type { ReactNode } from 'react';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
   import { getSource } from '@/lib/source';
 
   export default async function Layout({ children }: { children: ReactNode }) {
@@ -248,7 +248,7 @@ export async function getSource() {
   ```tsx tab="src/pages/docs/[...slugs].tsx"
   import type { PageProps } from 'waku/router';
   import { unstable_notFound } from 'waku/router/server';
-  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
   import { getSource } from '@/lib/source';
 
   export default async function Page({ slugs }: PageProps<'/docs/[...slugs]'>) {
@@ -313,11 +313,11 @@ export async function getSource() {
 
   ```tsx tab="src/components/docs.tsx"
   import { useMemo } from 'react';
-  import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
-  import { rendererFromSerialized } from '@fumadocs/local-html/client';
-  import type { HtmlRendererOptions } from '@fumadocs/local-html';
+  import { type SerializedPageTree, useKumodocsLoader } from 'kumodocs-core/source/client';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+  import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
+  import { rendererFromSerialized } from '@kumodocs/local-html/client';
+  import type { HtmlRendererOptions } from '@kumodocs/local-html';
   import { Provider, type ProviderProps } from '@/components/provider';
 
   export interface DocsProps extends ProviderProps {
@@ -329,7 +329,7 @@ export async function getSource() {
   }
 
   export function Docs({ tree, title, description, render, ...props }: DocsProps) {
-    const data = useFumadocsLoader({ tree });
+    const data = useKumodocsLoader({ tree });
     const renderer = useMemo(() => rendererFromSerialized(render), [render]);
     const { body, toc } = renderer.renderSync();
 
@@ -375,12 +375,12 @@ export async function getSource() {
 * `<title>` 會作為頁面標題。
 * `<meta name="description">` 會作為描述。
 
-您可以使用 `fumadocs:` meta 標籤覆寫這些值 (並設定圖示) ，而不必更動頁面上可見的內容：
+您可以使用 `kumodocs:` meta 標籤覆寫這些值 (並設定圖示) ，而不必更動頁面上可見的內容：
 
 ```html
-<meta name="fumadocs:title" content="My Page" />
-<meta name="fumadocs:description" content="A short description." />
-<meta name="fumadocs:icon" content="SquareBookmark" />
+<meta name="kumodocs:title" content="My Page" />
+<meta name="kumodocs:description" content="A short description." />
+<meta name="kumodocs:icon" content="SquareBookmark" />
 ```
 
 文件中的每一組 `<meta name>`/`content` 也都可以透過 `page.data.metadata` 取得。
@@ -394,7 +394,7 @@ export async function getSource() {
 上述每個部分皆可設定：
 
 ```ts
-import { localHtml } from '@fumadocs/local-html';
+import { localHtml } from '@kumodocs/local-html';
 
 const pages = localHtml({
   dir: 'content/pages',
@@ -435,7 +435,7 @@ const pages = localHtml({
 
 ### 熱重載 [#hot-reload]
 
-`@fumadocs/local-html` 會在執行階段讀取檔案，因此預設不會監看任何檔案。
+`@kumodocs/local-html` 會在執行階段讀取檔案，因此預設不會監看任何檔案。
 
 <show when={props.framework === 'next'}>
   開發期間，請在執行應用程式的同時啟動內建的開發伺服器。它會在單一行程中監看您的檔案，並透過 websocket 廣播變更，因此即使 Next.js 以多個 worker 執行也能正常運作。
@@ -451,7 +451,7 @@ const pages = localHtml({
   將來源連接到開發伺服器：
 
   ```ts title="lib/source.ts"
-  import { watchWithDevServer } from '@fumadocs/local-html/dev/ws';
+  import { watchWithDevServer } from '@kumodocs/local-html/dev/ws';
 
   if (process.env.NODE_ENV === 'development') {
     void watchWithDevServer(pages);
@@ -461,13 +461,13 @@ const pages = localHtml({
   此指令會透過環境變數提供其 URL，因此不需要任何設定。若您自行執行伺服器，請明確傳入 URL，並使用 `-p` 變更連接埠：
 
   ```ts
-  void watchWithDevServer(pages, { url: 'ws://127.0.0.1:8000/_fumadocs_local_md' });
+  void watchWithDevServer(pages, { url: 'ws://127.0.0.1:8000/_kumodocs_local_md' });
   ```
 
   這只會讓伺服器上的來源失效，Next.js 仍會在瀏覽器中保留已算繪的頁面。請在根版面配置中算繪 `<DevClient />`，讓頁面也一併重新整理：
 
   ```tsx title="app/layout.tsx"
-  import { DevClient } from '@fumadocs/local-html/dev/react-client';
+  import { DevClient } from '@kumodocs/local-html/dev/react-client';
 
   export function RootLayout({ children }) {
     return (
@@ -487,7 +487,7 @@ const pages = localHtml({
   <show when={props.framework === 'react-router' || props.framework === 'tanstack-start'}>
     ```ts tab="vite.config.ts"
     import { defineConfig } from 'vite';
-    import { localContentPlugin } from '@fumadocs/local-html/dev/vite';
+    import { localContentPlugin } from '@kumodocs/local-html/dev/vite';
 
     export default defineConfig({
       plugins: [localContentPlugin()],
@@ -498,7 +498,7 @@ const pages = localHtml({
   <show when={props.framework === 'waku'}>
     ```ts tab="waku.config.ts"
     import { defineConfig } from 'waku/config';
-    import { localContentPlugin } from '@fumadocs/local-html/dev/vite';
+    import { localContentPlugin } from '@kumodocs/local-html/dev/vite';
 
     export default defineConfig({
       vite: {
@@ -511,7 +511,7 @@ const pages = localHtml({
   <show when={props.framework === 'astro'}>
     ```js tab="astro.config.mjs"
     import { defineConfig } from 'astro/config';
-    import { localContentPlugin } from '@fumadocs/local-html/dev/vite';
+    import { localContentPlugin } from '@kumodocs/local-html/dev/vite';
 
     export default defineConfig({
       vite: {
@@ -522,7 +522,7 @@ const pages = localHtml({
   </show>
 
   ```ts tab="lib/source.ts"
-  import { watchWithVite } from '@fumadocs/local-html/dev/vite';
+  import { watchWithVite } from '@kumodocs/local-html/dev/vite';
 
   if (import.meta.env.DEV) {
     watchWithVite(pages);
@@ -539,8 +539,8 @@ const pages = localHtml({
 它可以搭配一般的 `loader()` 使用，不限於 `dynamicLoader()`：
 
 ```ts title="lib/source.ts"
-import { loader } from 'fumadocs-core/source';
-import { localHtml } from '@fumadocs/local-html';
+import { loader } from 'kumodocs-core/source';
+import { localHtml } from '@kumodocs/local-html';
 
 const pages = localHtml({
   dir: 'content/pages',

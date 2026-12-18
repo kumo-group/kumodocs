@@ -1,15 +1,15 @@
 {
-  "name": "@fumadocs/local-content",
+  "name": "@kumodocs/local-content",
   "version": "0.3.4",
-  "description": "Shared building blocks for local content sources in Fumadocs",
+  "description": "Shared building blocks for local content sources in Kumodocs",
   "keywords": [
     "Docs",
-    "fumadocs"
+    "kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "dist"
   ],
@@ -45,7 +45,7 @@
     "@types/picomatch": "^4.0.3",
     "@types/react": "^19.3.3",
     "@types/ws": "^8.18.2",
-    "fumadocs-core": "workspace:*",
+    "kumodocs-core": "workspace:*",
     "react": "^19.3.1",
     "tsconfig": "workspace:*",
     "tsdown": "0.23.8",
@@ -54,7 +54,7 @@
   },
   "peerDependencies": {
     "@types/react": "*",
-    "fumadocs-core": "^16.15.0 || ^17.0.0",
+    "kumodocs-core": "^16.15.0 || ^17.0.0",
     "react": "^19.2.0",
     "vite": "^7.0.0 || ^8.0.0"
   },

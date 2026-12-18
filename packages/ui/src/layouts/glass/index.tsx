@@ -1,5 +1,5 @@
 'use client';
-import type * as PageTree from 'fumadocs-core/page-tree';
+import type * as PageTree from 'kumodocs-core/page-tree';
 import {
   type AIChatOptions,
   type BaseLayoutProps,
@@ -63,7 +63,7 @@ export function useGlassLayout() {
   const context = use(LayoutContext);
   if (!context)
     throw new Error(
-      'Please use Glass layout components under <DocsLayout /> (`fumadocs-ui/layouts/glass`).',
+      'Please use Glass layout components under <DocsLayout /> (`kumodocs-ui/layouts/glass`).',
     );
   return context;
 }

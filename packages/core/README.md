@@ -1,5 +1,5 @@
-# Fumadocs Core
+# Kumodocs Core
 
-The core library for Fumadocs.
+The core library for Kumodocs.
 
-📘 Learn More: [Documentation](https://fumadocs.dev)
+📘 Learn More: [Documentation](https://dev.kumose.cc)

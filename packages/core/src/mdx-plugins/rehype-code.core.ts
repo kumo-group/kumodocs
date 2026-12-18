@@ -106,7 +106,7 @@ export interface RehypeCodeFromHighlighterOptions {
 }
 
 /**
- * Highlight code blocks, a function is created with the transformers of Fumadocs.
+ * Highlight code blocks, a function is created with the transformers of Kumodocs.
  */
 export function rehypeCodeFromHighlighter(
   highlighter: Highlighter | ((options: { transformers: ShikiTransformer[] }) => Highlighter),
@@ -321,7 +321,7 @@ function parseMeta(meta: string): Record<string, unknown> {
 
 declare module '@shikijs/types' {
   interface ShikiTransformer {
-    /** [Fumadocs: rehype-code] async work before highlighting the code block, resolves to more languages to load */
+    /** [Kumodocs: rehype-code] async work before highlighting the code block, resolves to more languages to load */
     _fd_prepare?: (code: string, options: HighlightCodeOptions) => Promise<string[] | void> | void;
   }
 }
@@ -342,7 +342,7 @@ function transformerTab(): ShikiTransformer {
       const value = this.options.meta?.tab;
       if (typeof value !== 'string') return root;
       console.warn(
-        '[Fumadocs] For `tab="value" in codeblocks, please use `remarkCodeTab` plugin instead.',
+        '[Kumodocs] For `tab="value" in codeblocks, please use `remarkCodeTab` plugin instead.',
       );
 
       return {

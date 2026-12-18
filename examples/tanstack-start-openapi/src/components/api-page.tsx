@@ -1,3 +1,3 @@
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 
 export const OpenAPIPage = createOpenAPIPage();

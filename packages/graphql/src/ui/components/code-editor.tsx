@@ -1,7 +1,7 @@
 'use client';
 import { type ComponentProps, Suspense, use } from 'react';
-import type { Highlighter } from 'fumadocs-core/highlight';
-import { toJsx } from 'fumadocs-core/utils/hast-to-jsx';
+import type { Highlighter } from 'kumodocs-core/highlight';
+import { toJsx } from 'kumodocs-core/utils/hast-to-jsx';
 import { useRenderContext } from '@/utils/create-page';
 import { cn } from '@/utils/cn';
 

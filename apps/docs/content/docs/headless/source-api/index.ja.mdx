@@ -5,7 +5,7 @@ description: コンテンツソースを統一されたインターフェース�
 
 ## 何ができるのか [#what-it-does]
 
-`loader()` は、Fumadocs をさまざまなコンテンツソースと統合するためのインターフェースを提供します。
+`loader()` は、Kumodocs をさまざまなコンテンツソースと統合するためのインターフェースを提供します。
 
 * [ページスラッグとページツリー](/docs/headless/page-conventions)を生成します。
 * 各ページに URL を割り当てます。
@@ -18,17 +18,17 @@ description: コンテンツソースを統一されたインターフェース�
 
 ## 使い方 [#usage]
 
-Fumadocs MDX などのコンテンツソースと組み合わせて使用できます。詳しくは [`source`](/docs/headless/source-api/source) を参照してください。
+Kumodocs MDX などのコンテンツソースと組み合わせて使用できます。詳しくは [`source`](/docs/headless/source-api/source) を参照してください。
 
 ```ts title="lib/source.ts"
-import { loader } from 'fumadocs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 const docs = defineDocs({
   dir: 'content/docs',
 });
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
 });
 ```
@@ -38,9 +38,9 @@ export const source = loader(docs.toFumadocsSource(), {
 ベース URL を上書きしたり、各ページの URL を生成する関数を指定したりできます。
 
 ```ts
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-loader(docs.toFumadocsSource(), {
+loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   // または関数でカスタマイズすることもできます
   url(slugs, locale) {
@@ -55,9 +55,9 @@ loader(docs.toFumadocsSource(), {
 ページファイルからスラッグを生成するカスタム関数を定義できます。
 
 ```ts
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-loader(docs.toFumadocsSource(), {
+loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   slugs(file, next) {
     console.log(file.path, file.data);
@@ -74,11 +74,11 @@ loader(docs.toFumadocsSource(), {
 ページおよびメタファイルの[アイコン](/docs/headless/page-conventions#icons)名を React 要素に解決します。コード内のフロントマターで指定したものなど、すでに要素になっているアイコンは `icon` ハンドラーで処理されません。
 
 ```ts
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 import { icons } from 'lucide-react';
 import { createElement } from 'react';
 
-loader(docs.toFumadocsSource(), {
+loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   icon(icon) {
     if (!icon) {
@@ -97,9 +97,9 @@ loader(docs.toFumadocsSource(), {
 
 ```ts title="lib/source.ts"
 import { i18n } from '@/lib/i18n';
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   i18n, // [!code highlight]
 });
@@ -272,13 +272,13 @@ async function loader() {
 ```
 
 ```tsx tab="Client"
-import { useFumadocsLoader } from 'fumadocs-core/source/client';
+import { useKumodocsLoader } from 'kumodocs-core/source/client';
 
 function MyComponent() {
   // `useLoaderData()` でローダーのデータを受け取ります(React フレームワークが提供するもの)
-  const { pageTree, ...data } = useFumadocsLoader(useLoaderData());
+  const { pageTree, ...data } = useKumodocsLoader(useLoaderData());
 
-  // 受け取ったデータをレンダリングします(例: Fumadocs UI を使用)
+  // 受け取ったデータをレンダリングします(例: Kumodocs UI を使用)
   return <DocsLayout tree={pageTree}>...</DocsLayout>;
 }
 ```
@@ -288,7 +288,7 @@ function MyComponent() {
 `dynamicLoader()` は、コンテンツソースに再検証のための追加機能を提供します。[動的ソース](/docs/headless/source-api/source#dynamic-source)と組み合わせて使用してください。
 
 ```ts
-import { dynamicLoader } from 'fumadocs-core/source';
+import { dynamicLoader } from 'kumodocs-core/source';
 import { createMySource } from './my-source';
 
 const source = dynamicLoader(createMySource(), {

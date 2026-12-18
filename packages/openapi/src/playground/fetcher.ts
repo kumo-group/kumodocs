@@ -103,7 +103,7 @@ export function createBrowserFetcher(
           return {
             type: 'client_error',
             url,
-            message: `[Fumadocs] No media adapter for ${data.bodyMediaType}, pass one to \`mediaAdapters\` of \`createOpenAPIPage()\`.`,
+            message: `[Kumodocs] No media adapter for ${data.bodyMediaType}, pass one to \`mediaAdapters\` of \`createOpenAPIPage()\`.`,
           };
 
         if (data.bodyMediaType !== 'multipart/form-data') {

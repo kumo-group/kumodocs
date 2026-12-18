@@ -1,6 +1,6 @@
 import { source } from '@/lib/source';
 import { PageProps } from 'waku/router';
-import { createRelativeLink } from 'fumadocs-ui/mdx';
+import { createRelativeLink } from 'kumodocs-ui/mdx';
 import {
   DocsBody,
   DocsDescription,
@@ -8,7 +8,7 @@ import {
   DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/docs/page';
+} from 'kumodocs-ui/layouts/docs/page';
 import { unstable_notFound } from 'waku/router/server';
 import { getMDXComponents } from '@/components/mdx';
 import { getPageImageUrl, getPageMarkdownUrl, gitConfig } from '@/lib/shared';

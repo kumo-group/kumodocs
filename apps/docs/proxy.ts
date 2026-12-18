@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from 'next/server';
-import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
+import { isMarkdownPreferred, rewritePath } from 'kumodocs-core/negotiation';
 
 const { rewrite: rewriteLLM } = rewritePath(
   '{/:lang}/docs{/*path}',

@@ -3,23 +3,23 @@ import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import 'katex/dist/katex.min.css';
 import katex from 'katex';
-import { asMarkdown } from 'fumadocs-core/server';
-import { defineI18n } from 'fumadocs-core/i18n';
-import { defineCollections } from 'fumadocs-mdx/macro';
-import { pageSchema } from 'fumadocs-core/source/schema';
-import { createFileSystemGeneratorCache, createGenerator } from 'fumadocs-typescript';
-import { remarkAutoTypeTable } from '@fumadocs/satteri/remark-auto-type-table';
-import { i18nProvider, uiTranslations } from 'fumadocs-ui/i18n';
-import { I18nProvider } from 'fumadocs-ui/contexts/i18n';
-import { TypeTable } from 'fumadocs-ui/components/type-table';
-import { InlineTOC } from 'fumadocs-ui/components/inline-toc';
-import { File, Files, Folder } from 'fumadocs-ui/components/files';
+import { asMarkdown } from 'kumodocs-core/server';
+import { defineI18n } from 'kumodocs-core/i18n';
+import { defineCollections } from 'kumodocs-mdx/macro';
+import { pageSchema } from 'kumodocs-core/source/schema';
+import { createFileSystemGeneratorCache, createGenerator } from 'kumodocs-typescript';
+import { remarkAutoTypeTable } from '@kumodocs/satteri/remark-auto-type-table';
+import { i18nProvider, uiTranslations } from 'kumodocs-ui/i18n';
+import { I18nProvider } from 'kumodocs-ui/contexts/i18n';
+import { TypeTable } from 'kumodocs-ui/components/type-table';
+import { InlineTOC } from 'kumodocs-ui/components/inline-toc';
+import { File, Files, Folder } from 'kumodocs-ui/components/files';
 import {
   LanguageSelect,
   LanguageSelectText,
-} from 'fumadocs-ui/layouts/shared/slots/language-select';
+} from 'kumodocs-ui/layouts/shared/slots/language-select';
 import { ChevronDown, Languages } from 'lucide-react';
-import { ja } from '@fumadocs/language/ja';
+import { ja } from '@kumodocs/language/ja';
 import { BlogCard } from '@/components/blog';
 import { Mermaid } from '@/components/mdx/mermaid';
 import { ServerCodeBlock } from '@/components/server-codeblock';
@@ -58,7 +58,7 @@ const tables = defineCollections({
     mdastPlugins: [
       remarkAutoTypeTable({
         generator: createGenerator({
-          cache: createFileSystemGeneratorCache('.next/cache/fumadocs-typescript'),
+          cache: createFileSystemGeneratorCache('.next/cache/kumodocs-typescript'),
         }),
         highlighter: apiHighlighter,
       }),
@@ -406,7 +406,7 @@ function Orbit({ moons }: { moons: Moon[] }) {
   );
 }
 
-/** the row's sign, also the hero's for what Fumadocs brings: a planet and its moon */
+/** the row's sign, also the hero's for what Kumodocs brings: a planet and its moon */
 export function Emblem() {
   return (
     <>
@@ -452,7 +452,7 @@ export async function Features() {
       metrics={[{ value: moons.length, label: 'integrations', href: '/docs/next' }]}
       around={<Orbit moons={moons} />}
       emblem={<Emblem />}
-      marks={{ under: 'fumadocs', sides: ['i18n', 'og'] }}
+      marks={{ under: 'kumodocs', sides: ['i18n', 'og'] }}
     >
       <Console features={features} />
     </Section>

@@ -6,7 +6,7 @@ import { createElement } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { prerender } from 'react-dom/static';
-import { dynamicLoader, loader } from 'fumadocs-core/source';
+import { dynamicLoader, loader } from 'kumodocs-core/source';
 import { convert, createPython, type ModuleInterface } from '@/index';
 
 const file = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures/demo.json');
@@ -118,7 +118,7 @@ describe('createPython', () => {
     for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
       expect(source.getPageByHref(href)?.page.url).toBe(href);
     }
-    // code blocks carry Shiki and Fumadocs UI markup, keep the snapshot to the page structure
+    // code blocks carry Shiki and Kumodocs UI markup, keep the snapshot to the page structure
     await expect(
       html.replaceAll(/<figure[^>]*shiki[\s\S]*?<\/figure>/g, '<figure />'),
     ).toMatchFileSnapshot('__snapshots__/demo-index.html');

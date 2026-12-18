@@ -1,5 +1,5 @@
 import { Link, useParams } from '@tanstack/react-router';
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { HomeLayout } from 'kumodocs-ui/layouts/home';
 import { i18n } from '@/lib/i18n';
 
 export function NotFound() {

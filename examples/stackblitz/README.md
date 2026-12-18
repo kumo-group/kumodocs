@@ -1,6 +1,6 @@
 # waku
 
-This is a Waku application generated with [Create Fumadocs](https://github.com/fuma-nama/fumadocs).
+This is a Waku application generated with [Create Kumodocs](https://github.com/fuma-cli).
 
 Run development server:
 

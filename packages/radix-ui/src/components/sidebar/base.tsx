@@ -12,8 +12,8 @@ import {
   useRef,
   useState,
 } from 'react';
-import Link, { type LinkProps } from 'fumadocs-core/link';
-import { useOnChange } from 'fumadocs-core/utils/use-on-change';
+import Link, { type LinkProps } from 'kumodocs-core/link';
+import { useOnChange } from 'kumodocs-core/utils/use-on-change';
 import { flushSync } from 'react-dom';
 import { cn } from '@/utils/cn';
 import { useHotKey } from '@/utils/hotkey';
@@ -24,10 +24,10 @@ import {
   CollapsibleTrigger,
   type CollapsibleTriggerProps,
 } from '@/components/ui/collapsible';
-import { useMediaQuery } from 'fumadocs-core/utils/use-media-query';
+import { useMediaQuery } from 'kumodocs-core/utils/use-media-query';
 import { Presence } from '@radix-ui/react-presence';
 import scrollIntoView from 'scroll-into-view-if-needed';
-import { usePathname } from 'fumadocs-core/framework';
+import { usePathname } from 'kumodocs-core/framework';
 import * as ScrollArea from '@radix-ui/react-scroll-area';
 import { useTranslations } from '@fuma-translate/react';
 

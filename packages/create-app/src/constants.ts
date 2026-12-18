@@ -11,14 +11,14 @@ export const isCI = Boolean(process.env.CI);
 
 export interface TemplateInfo {
   value:
-    | '+next+fuma-docs-mdx'
+    | '+next+kumo-docs-mdx'
     | 'astro'
     | 'waku'
     | 'react-router'
     | 'react-router-spa'
     | 'tanstack-start'
     | 'tanstack-start-spa'
-    | '+next+fuma-docs-mdx+static';
+    | '+next+kumo-docs-mdx+static';
   label: string;
   appDir: string;
   /**
@@ -34,47 +34,47 @@ export interface TemplateInfo {
 
 export const templates: TemplateInfo[] = [
   {
-    value: '+next+fuma-docs-mdx',
-    label: 'Next.js: Fumadocs MDX',
+    value: '+next+kumo-docs-mdx',
+    label: 'Next.js: Kumodocs MDX',
     hint: 'recommended: powerful and mature',
     appDir: '',
     rootProviderPath: 'app/layout.tsx',
   },
   {
     value: 'waku',
-    label: 'Waku: Fumadocs MDX',
+    label: 'Waku: Kumodocs MDX',
     hint: 'recommended: fast and simple',
     appDir: 'src',
     rootProviderPath: 'components/provider.tsx',
   },
   {
-    value: '+next+fuma-docs-mdx+static',
-    label: 'Next.js Static: Fumadocs MDX',
+    value: '+next+kumo-docs-mdx+static',
+    label: 'Next.js Static: Kumodocs MDX',
     appDir: '',
     rootProviderPath: 'components/provider.tsx',
   },
   {
     value: 'react-router',
-    label: 'React Router: Fumadocs MDX (not RSC)',
+    label: 'React Router: Kumodocs MDX (not RSC)',
     appDir: 'app',
     rootProviderPath: 'root.tsx',
   },
   {
     value: 'react-router-spa',
-    label: 'React Router SPA: Fumadocs MDX (not RSC)',
+    label: 'React Router SPA: Kumodocs MDX (not RSC)',
     hint: 'SPA mode allows you to host the site statically, compatible with a CDN.',
     appDir: 'app',
     rootProviderPath: 'root.tsx',
   },
   {
     value: 'tanstack-start',
-    label: 'Tanstack Start: Fumadocs MDX (not RSC)',
+    label: 'Tanstack Start: Kumodocs MDX (not RSC)',
     appDir: 'src',
     rootProviderPath: 'routes/__root.tsx',
   },
   {
     value: 'tanstack-start-spa',
-    label: 'Tanstack Start SPA: Fumadocs MDX (not RSC)',
+    label: 'Tanstack Start SPA: Kumodocs MDX (not RSC)',
     hint: 'SPA mode allows you to host the site statically, compatible with a CDN.',
     appDir: 'src',
     rootProviderPath: 'routes/__root.tsx',

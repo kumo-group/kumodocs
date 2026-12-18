@@ -1,4 +1,4 @@
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 
 /**
  * Shared layout configurations
@@ -19,11 +19,11 @@ export function baseOptions(): BaseLayoutProps {
               fill="white"
             />
           </svg>
-          Fumadocs Marble
+          Kumodocs Marble
         </>
       ),
     },
-    // see https://fumadocs.dev/docs/ui/navigation/links
+    // see https://dev.kumose.cc/docs/ui/navigation/links
     links: [],
   };
 }

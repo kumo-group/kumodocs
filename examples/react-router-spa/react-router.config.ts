@@ -1,7 +1,7 @@
 import type { Config } from '@react-router/dev/config';
 import { glob } from 'node:fs/promises';
-import { createGetUrl, getSlugs } from 'fumadocs-core/source';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { createGetUrl, getSlugs } from 'kumodocs-core/source';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
 import { runnerImport } from 'vite';
 import { getPageImageUrl } from './app/lib/shared';
 
@@ -24,7 +24,7 @@ export default {
 
     const { docsLlms } = (
       await runnerImport<typeof import('./app/lib/source')>('./app/lib/source.ts', {
-        plugins: [fumadocsMdx()],
+        plugins: [kumodocsMdx()],
         resolve: { tsconfigPaths: true },
       })
     ).module;

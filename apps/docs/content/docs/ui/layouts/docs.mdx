@@ -16,7 +16,7 @@ The layout of documentation pages, it includes a sidebar and **mobile-only** nav
 Pass your page tree to the component.
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
 import type { ReactNode } from 'react';
 
@@ -41,7 +41,7 @@ See detailed docs for [`links`](/docs/ui/layouts/links) and [`nav`](/docs/ui/lay
 ## Sidebar
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
 <DocsLayout
   sidebar={{
@@ -65,7 +65,7 @@ Sidebar items are rendered from the page tree you passed to `<DocsLayout />`.
 For page tree from [`loader()`](/docs/headless/source-api), it generates the tree from your file structure, see [available patterns](/docs/page-conventions).
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
 
@@ -84,7 +84,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 You may hardcode it too:
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -127,7 +127,7 @@ Tabs are generated from the page tree, you can mark folders as [Root Folders](/d
 Or specify them explicitly:
 
 ```tsx title="/app/docs/layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
 <DocsLayout
   tabs={[
@@ -147,7 +147,7 @@ import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 Set it to `false` to disable:
 
 ```tsx
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
 <DocsLayout tabs={false} />;
 ```
@@ -157,7 +157,7 @@ import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 You can specify a `banner` to the [Docs Layout](/docs/ui/layouts/docs) component.
 
 ```tsx
-import { DocsLayout, type DocsLayoutProps } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout, type DocsLayoutProps } from 'kumodocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
@@ -185,7 +185,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 Change the icon/styles of layout tabs.
 
 ```tsx
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
 <DocsLayout
   tabs={{
@@ -232,7 +232,7 @@ Selecting an option navigates to the same page in that root folder, or its index
 You can replace certain components for rendering page tree.
 
 ```tsx tab="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import { SidebarSeparator } from './layout.client';
 
 <DocsLayout
@@ -247,7 +247,7 @@ import { SidebarSeparator } from './layout.client';
 
 ```tsx tab="layout.client.tsx"
 'use client';
-import * as Base from 'fumadocs-ui/components/sidebar/base';
+import * as Base from 'kumodocs-ui/components/sidebar/base';
 
 export function SidebarSeparator({ className, style, children, ...props }: ComponentProps<'p'>) {
   const depth = Base.useFolderDepth();
@@ -287,7 +287,7 @@ See [Ask AI](/docs/integrations/llms#ask-ai) for a pre-built chat.
 
 ### Prefetching
 
-Fumadocs use the `<Link />` component of your React framework, and keep their default prefetch behaviours.
+Kumodocs use the `<Link />` component of your React framework, and keep their default prefetch behaviours.
 
 On Vercel, prefetch requests may cause a higher usage of serverless functions and Data Cache.
 It can also hit the limits of some other hosting platforms.
@@ -295,14 +295,14 @@ It can also hit the limits of some other hosting platforms.
 You can disable prefetching to reduce the amount of prefetch requests, or enable explicitly:
 
 ```tsx
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
 <DocsLayout sidebar={{ prefetch: false }} />;
 ```
 
 ### The Layout System
 
-Handling layout is challenging, Fumadocs UI needed an approach that is:
+Handling layout is challenging, Kumodocs UI needed an approach that is:
 
 - **Composable:** Layout components should manage their position and size effortlessly, ideally in place.
 - **Flexible:** The system should avoid reliance on fixed values or heights, enabling seamless integration of external components, such as AI chat interfaces.
@@ -310,7 +310,7 @@ Handling layout is challenging, Fumadocs UI needed an approach that is:
 - **Predictable:** Layout properties should remain centralized, allowing the final result to be readily anticipated from the source code.
 - **Compatible:** The solution should work on older browsers by leveraging only Baseline Widely Available CSS features.
 
-Fumadocs UI does this with a grid system:
+Kumodocs UI does this with a grid system:
 
 ```css
 #nd-docs-layout {

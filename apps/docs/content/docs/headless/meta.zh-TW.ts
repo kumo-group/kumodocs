@@ -1,7 +1,7 @@
 import { Cuboid } from 'lucide-static';
 
 export default {
-  title: 'Fumadocs Core',
+  title: 'Kumodocs Core',
   description: '無頭式函式庫',
   icon: Cuboid,
   root: true,

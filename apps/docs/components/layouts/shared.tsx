@@ -1,5 +1,5 @@
 import { Heart, LayoutTemplate, SquareBookmarkIcon } from 'lucide-react';
-import type { BaseLayoutProps, LinkItemType } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps, LinkItemType } from 'kumodocs-ui/layouts/shared';
 import { Logo, NavTitle } from '@/app/layout.client';
 
 export const linkItems: LinkItemType[] = [
@@ -17,13 +17,13 @@ export const linkItems: LinkItemType[] = [
   },
   {
     text: 'Sponsors',
-    url: 'https://fuma-nama.dev/sponsors',
+    url: 'https://kumo-group.dev/sponsors',
     external: true,
     icon: <Heart />,
   },
   {
     type: 'icon',
-    url: 'https://github.com/fuma-nama/fumadocs',
+    url: 'https://github.com/fuma-cli',
     label: 'github',
     text: 'Github',
     icon: (

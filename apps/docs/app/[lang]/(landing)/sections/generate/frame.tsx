@@ -10,8 +10,8 @@ import {
   useRef,
   useState,
 } from 'react';
-import type { Document } from 'fumadocs-openapi';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import type { Document } from 'kumodocs-openapi';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import { apiHighlighter } from '@/lib/highlighter';
 import { cn } from '@/lib/cn';
 import { useTopLinks } from '../../../story/demo/screen';

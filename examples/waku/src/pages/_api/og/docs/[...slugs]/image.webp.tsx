@@ -1,6 +1,6 @@
 import { appName } from '@/lib/shared';
 import { source } from '@/lib/source';
-import { generateOGImage } from 'fumadocs-ui/og/takumi';
+import { generateOGImage } from 'kumodocs-ui/og/takumi';
 import { ApiContext } from 'waku/router';
 
 export async function GET(_: Request, { params }: ApiContext<'/og/docs/[...slugs]/image.webp'>) {

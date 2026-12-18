@@ -1,3 +1,3 @@
-import { defineStoryFactory } from '@fumadocs/story/vite/client';
+import { defineStoryFactory } from '@kumodocs/story/vite/client';
 
 export const { defineStory } = defineStoryFactory();

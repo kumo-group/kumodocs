@@ -106,7 +106,7 @@ export async function loadExamples(
       Object.entries(input).map(async ([id, items]) => {
         if (!Object.hasOwn(schemas, id)) {
           throw new Error(
-            `[Fumadocs GraphQL] the schema "${id}" of "examples" is not listed in "input".`,
+            `[Kumodocs GraphQL] the schema "${id}" of "examples" is not listed in "input".`,
           );
         }
 
@@ -196,5 +196,5 @@ function fail(name: string, message: string, node: OperationDefinitionNode): nev
 }
 
 function invalid(name: string, details: string): Error {
-  return new Error(`[Fumadocs GraphQL] invalid example in ${name}:\n\n${details}`);
+  return new Error(`[Kumodocs GraphQL] invalid example in ${name}:\n\n${details}`);
 }

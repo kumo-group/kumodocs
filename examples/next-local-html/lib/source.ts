@@ -1,7 +1,7 @@
-import { localHtml } from '@fumadocs/local-html';
-import { watchWithDevServer } from '@fumadocs/local-html/dev/ws';
-import { dynamicLoader } from 'fumadocs-core/source';
-import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
+import { localHtml } from '@kumodocs/local-html';
+import { watchWithDevServer } from '@kumodocs/local-html/dev/ws';
+import { dynamicLoader } from 'kumodocs-core/source';
+import { lucideIconsPlugin } from 'kumodocs-core/source/lucide-icons';
 
 const pages = localHtml({
   dir: 'content/pages',
@@ -14,10 +14,10 @@ if (process.env.NODE_ENV === 'development') {
   void watchWithDevServer(pages);
 }
 
-// See https://fumadocs.dev/docs/headless/source-api for more info
+// See https://dev.kumose.cc/docs/headless/source-api for more info
 export const pagesLoader = dynamicLoader(pages.dynamicSource(), {
   baseUrl: '/docs',
-  // turns the `fumadocs:icon` meta of a page into a Lucide icon
+  // turns the `kumodocs:icon` meta of a page into a Lucide icon
   plugins: [lucideIconsPlugin()],
 });
 

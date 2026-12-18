@@ -1,4 +1,4 @@
-## @fumadocs/satteri@0.10.0
+## @kumodocs/satteri@0.10.0
 
 ### Removed deprecated and legacy APIs
 
@@ -11,61 +11,61 @@
 - Code is highlighted with [Highlights](https://diffs.com/highlights) instead of Shiki, which is no longer installed.
 - `rehypeCode` keeps its options, including `theme`, `themes`, `defaultColor`, `fallbackLanguage`, `langAlias`, and Shiki `transformers`.
 - Removed `lazy` and `engine` from `rehypeCode`, along with Shiki TextMate themes and grammars (`langs` now takes custom Highlights `Language` objects): use Shiki through `createShikiHighlighter()` to keep TextMate themes or grammars.
-- `createShikiHighlighter()` from `fumadocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
+- `createShikiHighlighter()` from `kumodocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
 - Removed `getHighlighter()`, `createShikiFactory()`, `highlight/shiki/full`, `highlight/shiki/react` and `highlight/client`: use `createHighlights()`, or Shiki's `createHighlighter()` with `createShikiHighlighter()`.
 - `createHighlights()` loads only the languages in use, also in the browser: call `loadLanguage()` before `codeToHast()`.
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
 - `highlight()`, `highlightHast()` and `ServerCodeBlock` accept `HighlightsOptions` directly or a `highlighter` instance, removing Shiki-only options like `engine`.
 - Refactored `DynamicCodeBlock` of `dynamic-codeblock.core` to take a `highlighter` and `components`.
-- `fumadocs-python` highlights with Highlights by default and requires `fumadocs-core` 17.
-- `@fumadocs/local-html` and `fumadocs-twoslash` no longer need `shiki`.
+- `kumodocs-python` highlights with Highlights by default and requires `kumodocs-core` 17.
+- `@kumodocs/local-html` and `kumodocs-twoslash` no longer need `shiki`.
 
-## @fumadocs/satteri@0.9.2
+## @kumodocs/satteri@0.9.2
 
 ### Search records and processed Markdown
 
 - A plugin that rewrites a link URL or an element attribute no longer leaves broken text like `](url` in search records and processed Markdown.
 - `<br />` keeps text apart in search records, like code spans in table cells.
-- `@fumadocs/satteri/stringifier` exports `replaceSource()`, `embedSource()` and `replaceNode()`, to edit the Markdown of Sätteri plugins.
+- `@kumodocs/satteri/stringifier` exports `replaceSource()`, `embedSource()` and `replaceNode()`, to edit the Markdown of Sätteri plugins.
 
-## @fumadocs/satteri@0.9.1
+## @kumodocs/satteri@0.9.1
 
 ### Smaller highlighted code in MDX
 
 - MDX pages compile the tokens of code blocks into HTML, so pages are smaller and build faster: about 45% less build time on a 300-page site.
 - The `span` of MDX components no longer applies to tokens, and `code` gets the HTML of a code block instead of children. Set `rehypeCodeOptions: { tokens: 'jsx' }` to keep them.
-- `rehypeCode()` of `fumadocs-core` accepts the `tokens` option, and Sätteri uses it instead of its own.
-- Deprecated `HighlightCompileOptions` of `@fumadocs/satteri/rehype-code`, use `RehypeCodeFromHighlighterOptions`.
+- `rehypeCode()` of `kumodocs-core` accepts the `tokens` option, and Sätteri uses it instead of its own.
+- Deprecated `HighlightCompileOptions` of `@kumodocs/satteri/rehype-code`, use `RehypeCodeFromHighlighterOptions`.
 
-## @fumadocs/satteri@0.9.0
+## @kumodocs/satteri@0.9.0
 
 ### Icons and other values in frontmatter code
 
-- `fumadocs-mdx`: frontmatter in code and meta files in code are part of the compiled page, so they can hold any value, like `icon: <RocketIcon />`.
-- `fumadocs-mdx`: meta files in code can be `meta.tsx` or `meta.jsx`.
-- `fumadocs-core`: refactored `icon` of `pageSchema`, `metaSchema`, `PageData` and `MetaData` to accept a React element as well as an icon name.
-- `@fumadocs/satteri`: `collectExports()` of plugins can replace the `frontmatter` export.
-- `@fumadocs/astro`: frontmatter in code imports the components that it uses as JSX tags.
+- `kumodocs-mdx`: frontmatter in code and meta files in code are part of the compiled page, so they can hold any value, like `icon: <RocketIcon />`.
+- `kumodocs-mdx`: meta files in code can be `meta.tsx` or `meta.jsx`.
+- `kumodocs-core`: refactored `icon` of `pageSchema`, `metaSchema`, `PageData` and `MetaData` to accept a React element as well as an icon name.
+- `@kumodocs/satteri`: `collectExports()` of plugins can replace the `frontmatter` export.
+- `@kumodocs/astro`: frontmatter in code imports the components that it uses as JSX tags.
 - Templates set page icons in frontmatter code, without `lucideIconsPlugin()`.
 
 ### Removed dynamic mode
 
-- `fumadocs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `fumadocs-mdx/runtime/dynamic`. Use [local-md](https://fumadocs.dev/docs/integrations/content/local-md) for content compiled at runtime.
-- `fumadocs-mdx`: removed `fumadocs-mdx/node/loader`.
-- `fumadocs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `fumadocs-mdx/config`: import `pageSchema` and `metaSchema` from `fumadocs-core/source/schema`.
-- `fumadocs-mdx`: removed the deprecated `components` option of `getText('processed')`: pass components as page props with the `props` option of `getPage()`.
-- `fumadocs-mdx`: `mdxOptions` and `satteriOptions` functions no longer receive the build environment.
+- `kumodocs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `kumodocs-mdx/runtime/dynamic`. Use [local-md](https://dev.kumose.cc/docs/integrations/content/local-md) for content compiled at runtime.
+- `kumodocs-mdx`: removed `kumodocs-mdx/node/loader`.
+- `kumodocs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `kumodocs-mdx/config`: import `pageSchema` and `metaSchema` from `kumodocs-core/source/schema`.
+- `kumodocs-mdx`: removed the deprecated `components` option of `getText('processed')`: pass components as page props with the `props` option of `getPage()`.
+- `kumodocs-mdx`: `mdxOptions` and `satteriOptions` functions no longer receive the build environment.
 
-### Optional `katex` and `fumadocs-typescript`
+### Optional `katex` and `kumodocs-typescript`
 
-- Refactored `katex` and `fumadocs-typescript` into optional peer dependencies. Install `katex` for math and `fumadocs-typescript` for `remarkAutoTypeTable`, as their guides do.
+- Refactored `katex` and `kumodocs-typescript` into optional peer dependencies. Install `katex` for math and `kumodocs-typescript` for `remarkAutoTypeTable`, as their guides do.
 
 ### Heading hooks
 
 - Plugins can read their own syntax in headings with `headingHooks`, independent of the order of plugins.
 - Heading IDs and search records leave out the syntax of TOC markers and steps: `## Changelog [!toc]` gets `#changelog`, `### 1. Install` gets `#install`.
 
-## @fumadocs/satteri@0.8.6
+## @kumodocs/satteri@0.8.6
 
 ### Include the sub-headings of a section
 
@@ -81,20 +81,20 @@
 - `remarkTs2js()` and `remarkTypeScriptToJavaScript()` keep the code as written in the JavaScript tab, with its comments and blank lines, and drop imports that only types use.
 - A `ts2js` code block with an enum, a namespace with values or a parameter property fails with an error, while blocks that only `disableTrigger` converts stay TypeScript.
 
-## @fumadocs/satteri@0.8.5
+## @kumodocs/satteri@0.8.5
 
 ### Steps and code tabs inside `<show>`
 
 - Steps and code tabs inside a `<show>` branch join the list around it when Remark Steps or Remark Code Tab runs before Remark Show.
 
-## @fumadocs/satteri@0.8.4
+## @kumodocs/satteri@0.8.4
 
 ### Clearer error for unknown code languages
 
 - Rehype Code names the unknown language of a code block and suggests `fallbackLanguage`.
 - Sätteri accepts `rehypeCodeOptions` without `themes`, the defaults fill in the rest.
 
-## @fumadocs/satteri@0.8.3
+## @kumodocs/satteri@0.8.3
 
 ### Fix authored code in outputs rendered at runtime
 
@@ -103,19 +103,19 @@
 - Member tags in expressions, like `{<Tabs.Tab />}`, render in Markdown and search like other components.
 - Sätteri: a component with an object attribute in a heading, like `<Badge style={{ color: 'red' }}>`, compiles, and an object expression in a heading shows in the TOC title.
 
-## @fumadocs/satteri@0.8.2
+## @kumodocs/satteri@0.8.2
 
 ### Compile highlighted lines as HTML
 
 - `rehypeCode()` and `rehypeCodeFromHighlighter()` accept `tokens: 'html'`, which compiles the tokens of a highlighted line to HTML instead of an element per token: compiled MDX is about half the size.
 
-## @fumadocs/satteri@0.8.1
+## @kumodocs/satteri@0.8.1
 
 ### Unique heading IDs next to custom IDs
 
 - Headings after a custom `[#id]` no longer reuse it as their ID.
 
-## @fumadocs/satteri@0.8.0
+## @kumodocs/satteri@0.8.0
 
 ### Path params at runtime
 
@@ -125,20 +125,20 @@
 - Headings with expressions get their IDs from the rendered text, and duplicate IDs only count the headings that show.
 - Added the `props` option of `getPage()`: the content and outputs of the page follow these props, with its path params.
 - Processed Markdown and search records resolve JSX elements like the page, with the components that it imports or declares and the MDX components of its props.
-- Search records of Fumadocs MDX keep the elements of every component by default, set `filterElement` of `remarkStructure` to choose them.
+- Search records of Kumodocs MDX keep the elements of every component by default, set `filterElement` of `remarkStructure` to choose them.
 - Deprecated the `components` option of `getText()`, pass MDX components as page props.
 - Added `unstable_runtimeOutputs` in file data for custom content sources: the plugins export the outputs of a page as functions of its props. Without it, a document with `<show>` fails to compile.
-- Added `rehypeHeading`, which gives headings their IDs from code. Fumadocs MDX, `@fumadocs/astro` and local Markdown enable it.
+- Added `rehypeHeading`, which gives headings their IDs from code. Kumodocs MDX, `@kumodocs/astro` and local Markdown enable it.
 - Added `slugImportSource` of `remarkHeading`: a module that slugs heading IDs from the rendered text, for a custom `slug`.
-- The client loader of Fumadocs MDX takes the params of a page: `preload(path, params)`, `getComponent(path, params)` and `useContent(path, props, params)`.
+- The client loader of Kumodocs MDX takes the params of a page: `preload(path, params)`, `getComponent(path, params)` and `useContent(path, props, params)`.
 - Table of contents titles resolve MDX components from the page props.
-- Loading a page of an async collection or of `@fumadocs/astro` no longer renders its structured data: `structuredData` of the loaded page is read without rendering, `structuredData()` renders it.
+- Loading a page of an async collection or of `@kumodocs/astro` no longer renders its structured data: `structuredData` of the loaded page is read without rendering, `structuredData()` renders it.
 - Added the `search` target of `renderToMarkdown()`, which renders search records: `asMarkdown()` returns the target, so a component can give agents more than search indexes.
 - Added the `markdown` namespace of `replaceSource()`, for edits of processed Markdown only.
 - Search records no longer include the imports of included files.
-- The frontmatter in code of Fumadocs MDX can use imports declared after it, and keeps the other variables declared in its statement.
-- `@fumadocs/astro` supports frontmatter in code and meta files in code, like `meta.ts`.
-- Async pages of Fumadocs MDX load their content once, and render without suspending again once loaded.
+- The frontmatter in code of Kumodocs MDX can use imports declared after it, and keeps the other variables declared in its statement.
+- `@kumodocs/astro` supports frontmatter in code and meta files in code, like `meta.ts`.
+- Async pages of Kumodocs MDX load their content once, and render without suspending again once loaded.
 
 ### Steps and tab groups across `<show>`
 
@@ -147,7 +147,7 @@
 - Fixed a heading like `## 1. Title` not becoming a step after a list of `###` steps.
 - Sätteri `remarkSteps` supports steps inside a step, and is faster on pages without steps.
 
-## @fumadocs/satteri@0.7.2
+## @kumodocs/satteri@0.7.2
 
 ### Frontmatter and Meta Files in Code
 
@@ -170,13 +170,13 @@
 
 - The content of a kept `<show>` branch joins the content around it, like tab code blocks joining the tab group before the branch.
 
-## @fumadocs/satteri@0.7.1
+## @kumodocs/satteri@0.7.1
 
 ### TOC options in preset
 
 - Add `rehypeTocOptions` to the preset options.
 
-## @fumadocs/satteri@0.7.0
+## @kumodocs/satteri@0.7.0
 
 ### Processed Markdown links page-relative images at their served URLs
 
@@ -187,49 +187,49 @@
 
 ### `<include>` in Local Markdown
 
-[`<include>`](https://fumadocs.dev/docs/mdx/include) is enabled by default in `@fumadocs/local-md` and `@fumadocs/satteri/local-md`, and pages reload when the files they include change, with both the Vite and dev server watchers.
+[`<include>`](https://dev.kumose.cc/docs/mdx/include) is enabled by default in `@kumodocs/local-md` and `@kumodocs/satteri/local-md`, and pages reload when the files they include change, with both the Vite and dev server watchers.
 
 - `invalidateFile()` returns whether the source uses the file.
-- Both require `fumadocs-core` 16.17.8.
+- Both require `kumodocs-core` 16.17.8.
 
 ### Bring your own highlighter
 
 Shiki stays the default, and isn't loaded when you highlight code with another highlighter.
 
-- `fumadocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `fumadocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `fumadocs-core/highlight/shiki`, `override()` creates one with other options.
-- `rehypeCodeFromHighlighter` from `fumadocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Fumadocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@fumadocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
-- `createServerCodeBlock()` and `createDynamicCodeBlock()` in Fumadocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
-- `toJsx()` from `fumadocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Fumadocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
+- `kumodocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `kumodocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `kumodocs-core/highlight/shiki`, `override()` creates one with other options.
+- `rehypeCodeFromHighlighter` from `kumodocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Kumodocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@kumodocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
+- `createServerCodeBlock()` and `createDynamicCodeBlock()` in Kumodocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
+- `toJsx()` from `kumodocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Kumodocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
 - Twoslash loads the languages of code blocks in popups before highlighting, an unknown language there no longer fails the code block.
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
 - Deprecated `shiki` and `shikiOptions` of the API pages and `shiki` of type tables, pass a `highlighter` instead.
-- Integrations require `fumadocs-core` 16.17.8, the API pages and shadcn also require `fumadocs-ui` 16.17.8.
+- Integrations require `kumodocs-core` 16.17.8, the API pages and shadcn also require `kumodocs-ui` 16.17.8.
 
-## @fumadocs/satteri@0.6.2
+## @kumodocs/satteri@0.6.2
 
 ### Imports across Windows drives
 
 - `remarkImage` and generated `.source` files import files on another drive or a UNC path by their absolute path.
 - Generated imports of files in dot-folders are prefixed with `./`.
 
-Fix [#3723](https://github.com/fuma-nama/fumadocs/issues/3723)
+Fix [#3723](https://github.com/fuma-cli/issues/3723)
 
-## @fumadocs/satteri@0.6.1
+## @kumodocs/satteri@0.6.1
 
 ### Code blocks in type tables
 
-- `remarkAutoTypeTable()` of `@fumadocs/satteri` highlights the code blocks in descriptions.
+- `remarkAutoTypeTable()` of `@kumodocs/satteri` highlights the code blocks in descriptions.
 - Code blocks of unknown languages in descriptions are shown as plain text, instead of failing the build.
 
-## @fumadocs/satteri@0.6.0
+## @kumodocs/satteri@0.6.0
 
 ### Index tables by row
 
 Structured data records each table row as a Markdown table of its header row and itself, instead of a record per cell. Type tables from `auto-type-table` record a row for each prop instead of the `TypeTable` element. Re-sync your search indexes to pick them up.
 
 - `remarkStructure()` defaults `types` to `table` instead of `tableCell`.
-- `tableRowToStructuredData()` from `fumadocs-core/search` creates the structured data of a table row, `typeTableToStructuredData()` from `fumadocs-typescript` of a type table.
+- `tableRowToStructuredData()` from `kumodocs-core/search` creates the structured data of a table row, `typeTableToStructuredData()` from `kumodocs-typescript` of a type table.
 - Search hooks group the rows of a table into a `table` item, `<SearchDialogList />` renders it with `Table`, `<SearchDialogListTable />` by default.
 - Algolia and Orama Cloud link to the anchor of every record, like the props of type tables.
 - Orama Cloud searches `title`, `section` and `content` by default, set `params.properties` to search other fields.
@@ -237,52 +237,52 @@ Structured data records each table row as a Markdown table of its header row and
 
 ### Markdown and search records from the authored source
 
-`remarkLLMs()` and `remarkStructure()` of `fumadocs-core` slice their Markdown from the authored source like Sätteri, instead of stringifying the syntax tree. It is much faster, Markdown is no longer escaped or reformatted, and local images keep their addresses. Re-sync your search indexes to pick up the new records.
+`remarkLLMs()` and `remarkStructure()` of `kumodocs-core` slice their Markdown from the authored source like Sätteri, instead of stringifying the syntax tree. It is much faster, Markdown is no longer escaped or reformatted, and local images keep their addresses. Re-sync your search indexes to pick up the new records.
 
-- Plugins record the Markdown of content they replace with `replaceSource()` or `embedSource()` from `fumadocs-core/mdx-plugins/stringifier`, in place of `data._stringify`, and add search records with `data.structuredData`. Nodes they insert otherwise are left out. A `namespace` limits an edit to the stringifiers of that namespace, like `search` for search records.
+- Plugins record the Markdown of content they replace with `replaceSource()` or `embedSource()` from `kumodocs-core/mdx-plugins/stringifier`, in place of `data._stringify`, and add search records with `data.structuredData`. Nodes they insert otherwise are left out. A `namespace` limits an edit to the stringifiers of that namespace, like `search` for search records.
 - Search records are always Markdown, also in Sätteri. `filterElement` replaces `stringify.filterElement`, it chooses the JSX elements kept as HTML tags (`File`, `TypeTable`, `Callout` and `Card` by default) that search dialogs render as components. Other elements and links are replaced by their content, images are removed, and an element on one line is recorded like a paragraph.
 - Removed `defaultStringifier()` (use `createStringifier()`), `StringifyOptions`, `allowedMdxAttributes`, `filterMdxAttributes`, `placeholder()` (use `mdxAsPlaceholder`), and the `stringify` and `mdast-util-to-markdown` options of both plugins.
 - Included content goes through the plugins like the document's own, Sätteri includes `.md` files as Markdown.
-- `<auto-files>` shows its files in a code block, `auto-type-table` its props in a Markdown table, created by `typeTableToMarkdown()` from `fumadocs-typescript`.
-- `remarkShow()` and `fileGenerator()` of `fumadocs-docgen` record their Markdown, generators receive the `file` to do the same.
-- Records of `fumadocs-obsidian` resolve wikilinks, and leave comments, block IDs, callout markers and embeds out. Comments are removed before parsing, so they no longer split a paragraph.
-- Pages of `fumadocs-python` compile from their MDX, so they have Markdown and search records.
-- `fumadocs-mdx`, `fumadocs-docgen` and `fumadocs-obsidian` require `fumadocs-core` 16.17.0.
+- `<auto-files>` shows its files in a code block, `auto-type-table` its props in a Markdown table, created by `typeTableToMarkdown()` from `kumodocs-typescript`.
+- `remarkShow()` and `fileGenerator()` of `kumodocs-docgen` record their Markdown, generators receive the `file` to do the same.
+- Records of `kumodocs-obsidian` resolve wikilinks, and leave comments, block IDs, callout markers and embeds out. Comments are removed before parsing, so they no longer split a paragraph.
+- Pages of `kumodocs-python` compile from their MDX, so they have Markdown and search records.
+- `kumodocs-mdx`, `kumodocs-docgen` and `kumodocs-obsidian` require `kumodocs-core` 16.17.0.
 
-Fix [#3662](https://github.com/fuma-nama/fumadocs/issues/3662)
+Fix [#3662](https://github.com/fuma-cli/issues/3662)
 
 ### Fix Markdown output and search records
 
 - `remarkImage()` with `onError: 'hide'` removes the right images when a paragraph has several, and Sätteri removes them from the Markdown too.
 - `files` code blocks of `remarkMdxFiles()` nest the entries under the last item of a folder (after `└──`), and trees indented with spaces only.
 - The remark and rehype plugins no longer slow down quadratically on large documents, like `rehypeToc()` taking 17 ms instead of 239 ms on a 5 MB page.
-- `fumadocs-epub` removes every unresolved image, the second of two adjacent ones was kept.
+- `kumodocs-epub` removes every unresolved image, the second of two adjacent ones was kept.
 - Sätteri: headings with expression props, like `<Badge value={1} />` or local images, compile again, without these elements in their `toc` entry.
-- Sätteri: `remarkStructure()` records every node type listed in `types`, like `fumadocs-core`. A blockquote is one search record instead of two. In the Markdown, includes and type tables stay inside their list item or blockquote, heading IDs no longer break setext and closed ATX headings, and nested replacements no longer duplicate the source after them.
+- Sätteri: `remarkStructure()` records every node type listed in `types`, like `kumodocs-core`. A blockquote is one search record instead of two. In the Markdown, includes and type tables stay inside their list item or blockquote, heading IDs no longer break setext and closed ATX headings, and nested replacements no longer duplicate the source after them.
 
-## @fumadocs/satteri@0.5.1
+## @kumodocs/satteri@0.5.1
 
 ### Mark packages side-effect free
 
 All packages now declare `sideEffects` in `package.json`, so bundlers can tree-shake unused modules. Packages shipping stylesheets list them as side effects to keep CSS imports.
 
-## @fumadocs/satteri@0.5.0
+## @kumodocs/satteri@0.5.0
 
 ### Remark LLMs: export a component with `output: "function"`
 
 With `output: "function"`, `_markdown` becomes a component instead of a string: Markdown content is still stringified at compile time, while JSX elements stay as JSX, receiving their original props.
 
 ```ts
-// fumadocs-mdx collection config
+// kumodocs-mdx collection config
 postprocess: {
   includeProcessedMarkdown: { output: 'function' },
 },
 ```
 
-Render it with `renderToMarkdown` from `fumadocs-core/server`. Elements resolve from `props.components`: a component can call `asMarkdown()` to output its own Markdown form, other components (including missing ones) are serialized as JSX syntax.
+Render it with `renderToMarkdown` from `kumodocs-core/server`. Elements resolve from `props.components`: a component can call `asMarkdown()` to output its own Markdown form, other components (including missing ones) are serialized as JSX syntax.
 
 ```tsx
-import { renderToMarkdown } from 'fumadocs-core/server';
+import { renderToMarkdown } from 'kumodocs-core/server';
 
 const { _markdown: Content } = await page.data.load();
 const text = await renderToMarkdown(<Content components={getMDXComponents()} />);
@@ -294,7 +294,7 @@ const text = await renderToMarkdown(<Content components={getMDXComponents()} />)
 const text = await page.data.getText('processed', { components: getMDXComponents() });
 ```
 
-Supported in bundler collections with both compilers, and in `dynamic: true` collections & `@fumadocs/satteri/local-md` with the Sätteri compiler.
+Supported in bundler collections with both compilers, and in `dynamic: true` collections & `@kumodocs/satteri/local-md` with the Sätteri compiler.
 
 ### Slice Markdown output from the authored source
 
@@ -314,15 +314,15 @@ remarkStructureOptions: {
 
 Elements inserted by plugins (e.g. `remarkAutoTypeTable`) have no source to slice, kept ones are reconstructed from their attributes so they stay searchable.
 
-The `mdast-util-to-markdown` based options of both plugins (`filterElement` variants returning `children-only`, `stringify` functions, `handlers`) are removed, along with the `mdast-util-gfm` and `mdast-util-mdx` dependencies. Use the plugins of `fumadocs-core` if you need custom stringification.
+The `mdast-util-to-markdown` based options of both plugins (`filterElement` variants returning `children-only`, `stringify` functions, `handlers`) are removed, along with the `mdast-util-gfm` and `mdast-util-mdx` dependencies. Use the plugins of `kumodocs-core` if you need custom stringification.
 
-## @fumadocs/satteri@0.4.3
+## @kumodocs/satteri@0.4.3
 
 ### Fix tab names that consist of a single JSX element
 
-With `parseMdx` enabled, `remarkCodeTab` unwrapped a tab name that was entirely one JSX element and kept only its children, so icon-only names like `tab="<Home />"` rendered an empty trigger. Only paragraphs are unwrapped now, matching the behavior of `fumadocs-core`.
+With `parseMdx` enabled, `remarkCodeTab` unwrapped a tab name that was entirely one JSX element and kept only its children, so icon-only names like `tab="<Home />"` rendered an empty trigger. Only paragraphs are unwrapped now, matching the behavior of `kumodocs-core`.
 
-## @fumadocs/satteri@0.4.2
+## @kumodocs/satteri@0.4.2
 
 ### Read structured data from `page.data.structuredData()`
 
@@ -334,11 +334,11 @@ const structuredData = await page.data.structuredData();
 
 The renderer returned by `load()` still carries `structuredData`, existing code keeps working.
 
-## @fumadocs/satteri@0.4.0
+## @kumodocs/satteri@0.4.0
 
 ### Sätteri 0.10
 
-`@fumadocs/satteri` now requires `satteri` ^0.10.3, and the plugins were rewritten on its new capabilities:
+`@kumodocs/satteri` now requires `satteri` ^0.10.3, and the plugins were rewritten on its new capabilities:
 
 - Exports (`frontmatter`, `toc`, `structuredData`, …) are emitted by an `after` document hook instead of an anchor marker appended to the source, so plugins no longer see (or need to skip) the anchor node.
 - `remark-steps`, `remark-admonition` and `remark-code-tab` still detect their targets through node visitors (so documents without the construct cost nothing), but process each parent exactly once in an `after` hook, replacing the per-visit dedup workarounds.
@@ -360,7 +360,7 @@ defineMdastPlugin({
 });
 ```
 
-## @fumadocs/satteri@0.3.2
+## @kumodocs/satteri@0.3.2
 
 ### Introduce `@fumari/image-size`, replacing `image-size` in `remarkImage`
 
@@ -375,19 +375,19 @@ await probe('https://example.com/banner.png', { timeout: 5000 });
 imageSize(bytes); // the same result, or `null`
 ```
 
-`remarkImage` now uses it in both `fumadocs-core` and `@fumadocs/satteri`. Remote images are no longer downloaded in full just to be measured, and redirects are followed. Sizes are always in pixels, so an SVG sized in `em` or `pt` is converted instead of being skipped. Remote requests also time out after 30 seconds by default.
+`remarkImage` now uses it in both `kumodocs-core` and `@kumodocs/satteri`. Remote images are no longer downloaded in full just to be measured, and redirects are followed. Sizes are always in pixels, so an SVG sized in `em` or `pt` is converted instead of being skipped. Remote requests also time out after 30 seconds by default.
 
 One behaviour difference worth knowing: the supported formats are avif/heic/heif, bmp, gif, ico, jpeg, png, psd, svg, tiff and webp. Sizes for jxl, tga, pnm, dds, icns, cur, ktx and jp2 can no longer be resolved and go through `onError` instead.
 
 Sequential scanning stops after 512 KB, but that never loses an image: the one format that stores its dimensions past that point — TIFF with a trailing IFD — is resolved by following the header's pointer with a targeted read, using an HTTP `Range` request for remote files (and skipping through the body when the server ignores ranges).
 
-## @fumadocs/satteri@0.3.0
+## @kumodocs/satteri@0.3.0
 
 ### Support local file-system content source via Satteri
 
 Use Satteri to load local MD/MDX files as content sources.
 
-### Extract shared local content source logic to `@fumadocs/local-content`
+### Extract shared local content source logic to `@kumodocs/local-content`
 
 
 
@@ -395,7 +395,7 @@ Use Satteri to load local MD/MDX files as content sources.
 
 Use `katex` to render math by default.
 
-## @fumadocs/satteri@0.2.0
+## @kumodocs/satteri@0.2.0
 
 ### Default to Base UI
 

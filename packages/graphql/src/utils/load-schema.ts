@@ -41,7 +41,7 @@ export async function readGraphQL(input: string): Promise<string> {
 }
 
 /**
- * Process input to a Fumadocs GraphQL compatible format, input can be:
+ * Process input to a Kumodocs GraphQL compatible format, input can be:
  *
  * - a file path/URL to SDL file (or an array of them, merged into a single schema).
  * - SDL text.
@@ -66,7 +66,7 @@ export async function loadSchema(input: GraphQLSchemaInput): Promise<LoadedSchem
     return { schema, sdl: printSchema(schema) };
   } catch (e) {
     throw new Error(
-      `[Fumadocs GraphQL] Failed to load schema: ${Array.isArray(input) || typeof input === 'string' ? input : 'introspection result'}`,
+      `[Kumodocs GraphQL] Failed to load schema: ${Array.isArray(input) || typeof input === 'string' ? input : 'introspection result'}`,
       {
         cause: e,
       },

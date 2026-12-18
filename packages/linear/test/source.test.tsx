@@ -1,5 +1,5 @@
-import { dynamicLoader } from 'fumadocs-core/source/dynamic';
-import { createRelativeLink } from 'fumadocs-ui/mdx';
+import { dynamicLoader } from 'kumodocs-core/source/dynamic';
+import { createRelativeLink } from 'kumodocs-ui/mdx';
 import type { ReactNode } from 'react';
 import { renderToReadableStream } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';

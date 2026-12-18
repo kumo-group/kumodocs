@@ -5,11 +5,11 @@ description: AsyncAPI ドキュメントのコンテンツをレンダリング�
 
 ## 概要 [#overview]
 
-Fumadocs AsyncAPI では、ページコンテンツのレンダリングに `<AsyncAPIPage />` コンポーネントを使用します。このコンポーネントはクライアントコンポーネントにする必要があります。
+Kumodocs AsyncAPI では、ページコンテンツのレンダリングに `<AsyncAPIPage />` コンポーネントを使用します。このコンポーネントはクライアントコンポーネントにする必要があります。
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   // 設定
@@ -22,7 +22,7 @@ export const AsyncAPIPage = createAsyncAPIPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   content: {
@@ -65,8 +65,8 @@ AsyncAPI では、アプリケーションを `send` と `receive` のアクシ�
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
-import { sseTransport } from '@fumadocs/asyncapi/playground';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
+import { sseTransport } from '@kumodocs/asyncapi/playground';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   playground: {
@@ -98,7 +98,7 @@ Webhook も `http` サーバー上で提供されるため、このトランス�
 
 ```ts title="lib/mqtt-transport.ts"
 import mqtt from 'mqtt';
-import type { PlaygroundTransport } from '@fumadocs/asyncapi/playground';
+import type { PlaygroundTransport } from '@kumodocs/asyncapi/playground';
 
 export const mqttTransport: PlaygroundTransport = {
   // このトランスポートが対応するセキュリティスキーム。プレイグラウンドの入力項目になります
@@ -129,7 +129,7 @@ export const mqttTransport: PlaygroundTransport = {
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 import { mqttTransport } from '@/lib/mqtt-transport';
 
 export const AsyncAPIPage = createAsyncAPIPage({
@@ -161,7 +161,7 @@ import {
   createAsyncAPIPage,
   createCodeUsageGeneratorRegistry,
   registerDefaultCodeUsages,
-} from '@fumadocs/asyncapi/ui';
+} from '@kumodocs/asyncapi/ui';
 
 // ゼロから作る場合は、デフォルトの登録を省略します
 const codeUsages = registerDefaultCodeUsages(createCodeUsageGeneratorRegistry());
@@ -203,7 +203,7 @@ JSON スキーマのレンダリング方法をカスタマイズしたり、ス
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   schemaUI: {
@@ -224,7 +224,7 @@ export const AsyncAPIPage = createAsyncAPIPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   // 独自の定義を生成する場合は `(schema, ctx) => string | undefined` を指定します
@@ -237,9 +237,9 @@ export const AsyncAPIPage = createAsyncAPIPage({
 UI レベルで[国際化](/docs/internationalization)を設定済みであることを前提とします。
 
 ```tsx title="layout.shared.tsx"
-import { defineI18n } from 'fumadocs-core/i18n';
-import { uiTranslations } from 'fumadocs-ui/i18n';
-import { asyncapiTranslations } from '@fumadocs/asyncapi/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
+import { uiTranslations } from 'kumodocs-ui/i18n';
+import { asyncapiTranslations } from '@kumodocs/asyncapi/i18n';
 
 const i18n = defineI18n({
   languages: ['en', 'cn'],
@@ -268,7 +268,7 @@ AsyncAPI ページでは、Highlights を使ってコードブロックをハイ
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 import { highlighter } from '@/lib/highlighter';
 
 export const AsyncAPIPage = createAsyncAPIPage({ highlighter });
@@ -280,7 +280,7 @@ export const AsyncAPIPage = createAsyncAPIPage({ highlighter });
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   components: {
@@ -297,14 +297,14 @@ export const AsyncAPIPage = createAsyncAPIPage({
 
 ## UI のカスタマイズ [#customise-ui]
 
-用意されたオプションでは対応できないカスタマイズを行いたい場合は、[Fumadocs CLI](/docs/cli) を使って UI をコードベースにインストールできます。
+用意されたオプションでは対応できないカスタマイズを行いたい場合は、[Kumodocs CLI](/docs/cli) を使って UI をコードベースにインストールできます。
 
 ### フル UI [#full-ui]
 
 API ページの UI 全体で、[ヘッドレスレイヤー](/docs/integrations/asyncapi/headless)をベースに構築されています。
 
 ```npm
-npx @fumadocs/cli add asyncapi/page
+npx @kumodocs/cli add asyncapi/page
 ```
 
 このコマンドは `<AsyncAPIPage />` 自体をインストールするため、`components/api-page.tsx` は不要になります。`<AsyncAPIPage />` のインポートを次のように更新してください。
@@ -319,7 +319,7 @@ import { AsyncAPIPage } from '@/components/asyncapi/page'; // [!code ++]
 単一のオペレーションのUIで、そのチャンネル、メッセージ、バインディングを含みます。
 
 ```npm
-npx @fumadocs/cli add asyncapi/operation
+npx @kumodocs/cli add asyncapi/operation
 ```
 
 ### プレイグラウンド [#playground-1]
@@ -327,12 +327,12 @@ npx @fumadocs/cli add asyncapi/operation
 [`usePlayground()`](/docs/integrations/asyncapi/headless#playground) を基に構築されたプレイグラウンドです。
 
 ```npm
-npx @fumadocs/cli add asyncapi/playground
+npx @kumodocs/cli add asyncapi/playground
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 import { Operation } from '@/components/asyncapi/operation';
 
 export const AsyncAPIPage = createAsyncAPIPage({
@@ -347,12 +347,12 @@ export const AsyncAPIPage = createAsyncAPIPage({
 JSON スキーマを表示する UI で、他の API インテグレーションと共通です。状態は [`<SchemaUIProvider />`](/docs/integrations/openapi/headless#schema-ui) から提供されます。
 
 ```npm
-npx @fumadocs/cli add api-docs/schema
+npx @kumodocs/cli add api-docs/schema
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 import { Schema } from '@/components/api/schema';
 
 export const AsyncAPIPage = createAsyncAPIPage({

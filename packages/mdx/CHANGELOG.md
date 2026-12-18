@@ -1,22 +1,22 @@
-## fumadocs-mdx@16.1.4
+## kumodocs-mdx@16.1.4
 
-### Fumadocs 17 support
+### Kumodocs 17 support
 
-- Support Fumadocs 17 in `peerDependencies`.
+- Support Kumodocs 17 in `peerDependencies`.
 
-## fumadocs-mdx@16.1.3
+## kumodocs-mdx@16.1.3
 
 ### Compile virtual MDX modules again
 
 - An `.mdx` module that a Vite plugin serves as a virtual module, with an id that starts with `\0`, compiles instead of throwing in `statSync()`.
 
-## fumadocs-mdx@16.1.2
+## kumodocs-mdx@16.1.2
 
 ### Next.js builds on Bun
 
 - The Next.js loader runs on Bun, so `bun --bun run build` no longer fails with `module.registerHooks is not a function`.
 
-## fumadocs-mdx@16.1.1
+## kumodocs-mdx@16.1.1
 
 ### Frontmatter of `client()` pages
 
@@ -26,13 +26,13 @@
 
 - MDX pages compile the tokens of code blocks into HTML, so pages are smaller and build faster: about 45% less build time on a 300-page site.
 - The `span` of MDX components no longer applies to tokens, and `code` gets the HTML of a code block instead of children. Set `rehypeCodeOptions: { tokens: 'jsx' }` to keep them.
-- `rehypeCode()` of `fumadocs-core` accepts the `tokens` option, and Sätteri uses it instead of its own.
-- Deprecated `HighlightCompileOptions` of `@fumadocs/satteri/rehype-code`, use `RehypeCodeFromHighlighterOptions`.
+- `rehypeCode()` of `kumodocs-core` accepts the `tokens` option, and Sätteri uses it instead of its own.
+- Deprecated `HighlightCompileOptions` of `@kumodocs/satteri/rehype-code`, use `RehypeCodeFromHighlighterOptions`.
 
 ### Faster Next.js rebuilds with Turbopack
 
 - A rebuild without content changes compiles no content, about 10 seconds from 36 on a 300-page site.
-- Content compiles again after you upgrade a package that `source.config.ts` or a collection imports, like Fumadocs MDX or a Markdown plugin, or one of the packages it depends on.
+- Content compiles again after you upgrade a package that `source.config.ts` or a collection imports, like Kumodocs MDX or a Markdown plugin, or one of the packages it depends on.
 - Content compiles again after you edit a file that `source.config.ts` or a collection imports, without a restart of `next dev`.
 - A config that fails to load is reported in seconds on a large site, it took minutes.
 - A config with a missing import loads once the file or package exists, without a restart of `next dev`.
@@ -46,7 +46,7 @@
 - The dev server reloads `source.config.ts` after you edit a file that it imports.
 - A config that fails to reload is reported, and the dev server keeps running.
 
-## fumadocs-mdx@16.1.0
+## kumodocs-mdx@16.1.0
 
 ### Accept TypeScript assertions on static macro options
 
@@ -60,11 +60,11 @@
 - Fixed the `node:fs/promises` warning of Vite when client code imports a collection.
 - React Router and TanStack Start templates use `docs.client()`.
 
-## fumadocs-mdx@16.0.1
+## kumodocs-mdx@16.0.1
 
 ### Collections outside the Vite root
 
-- Fix pages in a collection outside the Vite root failing to import React and Fumadocs.
+- Fix pages in a collection outside the Vite root failing to import React and Kumodocs.
 
 ### JSON imports in macro collections
 
@@ -74,41 +74,41 @@
 
 - `title` is optional in `pageSchema`, a page without one is named after its file instead of its first `#` heading.
 
-## fumadocs-mdx@16.0.0
+## kumodocs-mdx@16.0.0
 
 ### Faster builds and page loads
 
-- `fumadocs-mdx` compiles a content file once for all environments of a Vite build, like the client and the server of React Router.
+- `kumodocs-mdx` compiles a content file once for all environments of a Vite build, like the client and the server of React Router.
 - `serializePageTree()` serializes each page tree once, instead of on every page load.
 - The built-in search index uses less than a third of its previous memory on the server, and its static export is about 30% smaller.
 
 ### Icons and other values in frontmatter code
 
-- `fumadocs-mdx`: frontmatter in code and meta files in code are part of the compiled page, so they can hold any value, like `icon: <RocketIcon />`.
-- `fumadocs-mdx`: meta files in code can be `meta.tsx` or `meta.jsx`.
-- `fumadocs-core`: refactored `icon` of `pageSchema`, `metaSchema`, `PageData` and `MetaData` to accept a React element as well as an icon name.
-- `@fumadocs/satteri`: `collectExports()` of plugins can replace the `frontmatter` export.
-- `@fumadocs/astro`: frontmatter in code imports the components that it uses as JSX tags.
+- `kumodocs-mdx`: frontmatter in code and meta files in code are part of the compiled page, so they can hold any value, like `icon: <RocketIcon />`.
+- `kumodocs-mdx`: meta files in code can be `meta.tsx` or `meta.jsx`.
+- `kumodocs-core`: refactored `icon` of `pageSchema`, `metaSchema`, `PageData` and `MetaData` to accept a React element as well as an icon name.
+- `@kumodocs/satteri`: `collectExports()` of plugins can replace the `frontmatter` export.
+- `@kumodocs/astro`: frontmatter in code imports the components that it uses as JSX tags.
 - Templates set page icons in frontmatter code, without `lucideIconsPlugin()`.
 
 ### Removed dynamic mode
 
-- `fumadocs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `fumadocs-mdx/runtime/dynamic`. Use [local-md](https://fumadocs.dev/docs/integrations/content/local-md) for content compiled at runtime.
-- `fumadocs-mdx`: removed `fumadocs-mdx/node/loader`.
-- `fumadocs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `fumadocs-mdx/config`: import `pageSchema` and `metaSchema` from `fumadocs-core/source/schema`.
-- `fumadocs-mdx`: removed the deprecated `components` option of `getText('processed')`: pass components as page props with the `props` option of `getPage()`.
-- `fumadocs-mdx`: `mdxOptions` and `satteriOptions` functions no longer receive the build environment.
+- `kumodocs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `kumodocs-mdx/runtime/dynamic`. Use [local-md](https://dev.kumose.cc/docs/integrations/content/local-md) for content compiled at runtime.
+- `kumodocs-mdx`: removed `kumodocs-mdx/node/loader`.
+- `kumodocs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `kumodocs-mdx/config`: import `pageSchema` and `metaSchema` from `kumodocs-core/source/schema`.
+- `kumodocs-mdx`: removed the deprecated `components` option of `getText('processed')`: pass components as page props with the `props` option of `getPage()`.
+- `kumodocs-mdx`: `mdxOptions` and `satteriOptions` functions no longer receive the build environment.
 
 ### Async collections and processed Markdown by default
 
-- `fumadocs-mdx`: doc collections are async by default. Their content loads when a page renders: read `body` and `toc` from `await page.data.load()`. Set `async: false` to load every page upfront.
-- `fumadocs-mdx`: `page.data.lastModified` is available before the content loads, and `load()` no longer returns it.
-- `fumadocs-mdx`: `includeProcessedMarkdown` is on by default, so `getText('processed')` works without config.
-- `fumadocs-mdx`: removed `includeMDAST` and `getMDAST()`.
-- `@fumadocs/astro`: refactored `includeProcessedMarkdown` to default to `true`.
-- `fumadocs-core`: deprecated `mdxAsPlaceholder` of `remarkLLMs` and `renderPlaceholder()`: use `output: 'function'` with `asMarkdown()`.
-- `@fumadocs/cli`: generated code matches the `async` option of your collection.
-- `@fumadocs/cli`: no longer edits collection configs to enable processed Markdown. AI chat, `llms.txt`, MCP, WebMCP and EPUB refuse to install on a collection with `includeProcessedMarkdown: false`.
+- `kumodocs-mdx`: doc collections are async by default. Their content loads when a page renders: read `body` and `toc` from `await page.data.load()`. Set `async: false` to load every page upfront.
+- `kumodocs-mdx`: `page.data.lastModified` is available before the content loads, and `load()` no longer returns it.
+- `kumodocs-mdx`: `includeProcessedMarkdown` is on by default, so `getText('processed')` works without config.
+- `kumodocs-mdx`: removed `includeMDAST` and `getMDAST()`.
+- `@kumodocs/astro`: refactored `includeProcessedMarkdown` to default to `true`.
+- `kumodocs-core`: deprecated `mdxAsPlaceholder` of `remarkLLMs` and `renderPlaceholder()`: use `output: 'function'` with `asMarkdown()`.
+- `@kumodocs/cli`: generated code matches the `async` option of your collection.
+- `@kumodocs/cli`: no longer edits collection configs to enable processed Markdown. AI chat, `llms.txt`, MCP, WebMCP and EPUB refuse to install on a collection with `includeProcessedMarkdown: false`.
 - Templates read page content with `load()`.
 
 ### Code runs on your bundler, without esbuild
@@ -122,39 +122,39 @@
 
 ### Collections in the Macro API with runtime validation
 
-- `fumadocs-mdx`: collections are defined only with the Macro API (`fumadocs-mdx/macro`). `source.config.ts` is optional and holds only global options.
-- `fumadocs-mdx`: removed `defineDocs`, `defineCollections` and their types from `fumadocs-mdx/config`.
-- `fumadocs-mdx`: removed workspaces, the generated `collections/server` and `collections/browser` entries, and the `index` option of the Next.js and Vite plugins.
-- `fumadocs-mdx`: removed `fumadocs-mdx/runtime/server`, `fumadocs-mdx/runtime/browser` and `fumadocs-mdx/runtime/types`.
-- `fumadocs-mdx`: removed the `last-modified`, `json-schema` and `index-file` plugins, and the `doc.frontmatter` and `meta.transform` plugin hooks.
-- `fumadocs-mdx`: removed the `fumadocs-mdx` command, `postInstall()`, and the `emit` and `configureServer` plugin hooks.
-- `fumadocs-mdx`: added the `lastModified` option of doc collections, which reads the last Git commit date of each file.
-- `fumadocs-mdx`: schemas validate where the collection is imported, and their defaults and transforms apply to frontmatter in code and meta files in code.
-- `fumadocs-mdx`: the context of a schema function no longer has `source`.
-- `fumadocs-mdx`: `getPage(path, params)` returns `undefined` at params that the file doesn't list.
-- `fumadocs-mdx`: frontmatter in code and meta files in code run as modules of your app, not at build time.
+- `kumodocs-mdx`: collections are defined only with the Macro API (`kumodocs-mdx/macro`). `source.config.ts` is optional and holds only global options.
+- `kumodocs-mdx`: removed `defineDocs`, `defineCollections` and their types from `kumodocs-mdx/config`.
+- `kumodocs-mdx`: removed workspaces, the generated `collections/server` and `collections/browser` entries, and the `index` option of the Next.js and Vite plugins.
+- `kumodocs-mdx`: removed `kumodocs-mdx/runtime/server`, `kumodocs-mdx/runtime/browser` and `kumodocs-mdx/runtime/types`.
+- `kumodocs-mdx`: removed the `last-modified`, `json-schema` and `index-file` plugins, and the `doc.frontmatter` and `meta.transform` plugin hooks.
+- `kumodocs-mdx`: removed the `kumodocs-mdx` command, `postInstall()`, and the `emit` and `configureServer` plugin hooks.
+- `kumodocs-mdx`: added the `lastModified` option of doc collections, which reads the last Git commit date of each file.
+- `kumodocs-mdx`: schemas validate where the collection is imported, and their defaults and transforms apply to frontmatter in code and meta files in code.
+- `kumodocs-mdx`: the context of a schema function no longer has `source`.
+- `kumodocs-mdx`: `getPage(path, params)` returns `undefined` at params that the file doesn't list.
+- `kumodocs-mdx`: frontmatter in code and meta files in code run as modules of your app, not at build time.
 
 ### Fewer dependencies
 
 - Removed unused and type-only dependencies.
-- `fumadocs-twoslash` takes `@types/hast` as an optional peer dependency, like `fumadocs-core`.
+- `kumodocs-twoslash` takes `@types/hast` as an optional peer dependency, like `kumodocs-core`.
 
-### Collection types in `fumadocs-mdx/macro`
+### Collection types in `kumodocs-mdx/macro`
 
-- `fumadocs-mdx/macro` exports the types of collections and entries, so projects with `declaration: true` can name them.
+- `kumodocs-mdx/macro` exports the types of collections and entries, so projects with `declaration: true` can name them.
 
 ### Nearest `staticParams` of path params
 
-- `fumadocs-core`: refactored path params: each `[name]` takes its values from the nearest list, so a page's own `staticParams` replace the list of its folder instead of narrowing it.
-- `fumadocs-core`: the `staticParams` of shared meta files (`meta.$.json`) apply to path params.
-- `fumadocs-core`: a shared `meta.$.json` next to a localized meta file like `meta.cn.json` no longer throws in a dynamic folder, and works like in a normal folder.
-- `fumadocs-core`: refactored file priority with i18n: a file of the locale takes priority over a shared file (`$`), and a shared file over a file of the fallback locale, regardless of their order in the source.
-- `fumadocs-core`: added `getFolderParams()`, which lists the params of dynamic folders for content sources that run meta files ahead of the loader.
-- `fumadocs-mdx`: meta files in code run for each folder generated for the pages of their folder.
-- `@fumadocs/local-content`: meta files in code run for each folder generated for the pages of their folder.
-- `@fumadocs/astro`: meta files in code run for each folder generated for the pages of their folder, and outside dynamic folders like in Fumadocs MDX.
+- `kumodocs-core`: refactored path params: each `[name]` takes its values from the nearest list, so a page's own `staticParams` replace the list of its folder instead of narrowing it.
+- `kumodocs-core`: the `staticParams` of shared meta files (`meta.$.json`) apply to path params.
+- `kumodocs-core`: a shared `meta.$.json` next to a localized meta file like `meta.cn.json` no longer throws in a dynamic folder, and works like in a normal folder.
+- `kumodocs-core`: refactored file priority with i18n: a file of the locale takes priority over a shared file (`$`), and a shared file over a file of the fallback locale, regardless of their order in the source.
+- `kumodocs-core`: added `getFolderParams()`, which lists the params of dynamic folders for content sources that run meta files ahead of the loader.
+- `kumodocs-mdx`: meta files in code run for each folder generated for the pages of their folder.
+- `@kumodocs/local-content`: meta files in code run for each folder generated for the pages of their folder.
+- `@kumodocs/astro`: meta files in code run for each folder generated for the pages of their folder, and outside dynamic folders like in Kumodocs MDX.
 
-## fumadocs-mdx@15.6.6
+## kumodocs-mdx@15.6.6
 
 ### Deterministic `.source` files
 
@@ -168,10 +168,10 @@
 
 ### Frontmatter in code parsed like its page
 
-- `fumadocs-mdx` finds frontmatter in code with the parser of the page's compiler, including Sätteri with the Markdown features of its collection.
-- `@fumadocs/astro` parses frontmatter in code and link references with the Markdown features of the project, so pages with math or other enabled syntax load.
+- `kumodocs-mdx` finds frontmatter in code with the parser of the page's compiler, including Sätteri with the Markdown features of its collection.
+- `@kumodocs/astro` parses frontmatter in code and link references with the Markdown features of the project, so pages with math or other enabled syntax load.
 
-## fumadocs-mdx@15.6.5
+## kumodocs-mdx@15.6.5
 
 ### Bun plugin in `Bun.build`
 
@@ -181,7 +181,7 @@
 
 - With `insert: true`, the JSON Schema plugin only writes `$schema` into new JSON meta files, and leaves new `meta.ts`, `meta.js` and YAML meta files as they are.
 
-## fumadocs-mdx@15.6.4
+## kumodocs-mdx@15.6.4
 
 ### Macro collections in workspace packages
 
@@ -193,38 +193,38 @@
 
 - A source with `baseDir` keeps its languages with `parser: 'dir'`.
 
-## fumadocs-mdx@15.6.3
+## kumodocs-mdx@15.6.3
 
 ### Smaller builds of MDX pages
 
 - The webpack/Turbopack loader no longer returns a source map of its own generated code, which cut about 1 GB of build memory on a large site.
 
-## fumadocs-mdx@15.6.2
+## kumodocs-mdx@15.6.2
 
 ### Setup for AI agents
 
 - CLI prompts don't wait without a terminal: a missing choice fails with the flag and its values, confirmations take their default, and existing files are kept unless `--yes` is passed.
 - The CLI fails with a clear message where it finds no supported framework, instead of setting up Next.js.
-- The CLI detects Radix UI from a plain `fumadocs-ui` dependency.
+- The CLI detects Radix UI from a plain `kumodocs-ui` dependency.
 - `init --i18n` on a static Next.js site keeps the locale in URLs and writes no proxy.
 - The duplicated slugs error names both files.
-- The macro error of Fumadocs MDX explains how to load content outside the bundler.
-- New projects include an `AGENTS.md` that links the Fumadocs docs for AI agents.
-- The CLI and `create-fumadocs-app` print plain lines instead of spinner frames without a terminal.
-- `create-fumadocs-app` names the file to set the site name and GitHub repository, and names the package after the current folder when created in `.`.
+- The macro error of Kumodocs MDX explains how to load content outside the bundler.
+- New projects include an `AGENTS.md` that links the Kumodocs docs for AI agents.
+- The CLI and `create-kumodocs-app` print plain lines instead of spinner frames without a terminal.
+- `create-kumodocs-app` names the file to set the site name and GitHub repository, and names the package after the current folder when created in `.`.
 - The `path` that a collection schema function receives is documented as absolute.
 
 ### Macro outside node_modules in Turbopack
 
-- With Turbopack, `createMDX()` no longer runs the `fumadocs-mdx/macro` transform on modules in `node_modules`, like with webpack and as the `macro.include` option documents.
+- With Turbopack, `createMDX()` no longer runs the `kumodocs-mdx/macro` transform on modules in `node_modules`, like with webpack and as the `macro.include` option documents.
 
-## fumadocs-mdx@15.6.1
+## kumodocs-mdx@15.6.1
 
 ### Client loader types
 
 - `createClientLoader()` of browser collections types the `frontmatter`, `default` and other exports of a page again, instead of `unknown`.
 
-## fumadocs-mdx@15.6.0
+## kumodocs-mdx@15.6.0
 
 ### Path params at runtime
 
@@ -234,29 +234,29 @@
 - Headings with expressions get their IDs from the rendered text, and duplicate IDs only count the headings that show.
 - Added the `props` option of `getPage()`: the content and outputs of the page follow these props, with its path params.
 - Processed Markdown and search records resolve JSX elements like the page, with the components that it imports or declares and the MDX components of its props.
-- Search records of Fumadocs MDX keep the elements of every component by default, set `filterElement` of `remarkStructure` to choose them.
+- Search records of Kumodocs MDX keep the elements of every component by default, set `filterElement` of `remarkStructure` to choose them.
 - Deprecated the `components` option of `getText()`, pass MDX components as page props.
 - Added `unstable_runtimeOutputs` in file data for custom content sources: the plugins export the outputs of a page as functions of its props. Without it, a document with `<show>` fails to compile.
-- Added `rehypeHeading`, which gives headings their IDs from code. Fumadocs MDX, `@fumadocs/astro` and local Markdown enable it.
+- Added `rehypeHeading`, which gives headings their IDs from code. Kumodocs MDX, `@kumodocs/astro` and local Markdown enable it.
 - Added `slugImportSource` of `remarkHeading`: a module that slugs heading IDs from the rendered text, for a custom `slug`.
-- The client loader of Fumadocs MDX takes the params of a page: `preload(path, params)`, `getComponent(path, params)` and `useContent(path, props, params)`.
+- The client loader of Kumodocs MDX takes the params of a page: `preload(path, params)`, `getComponent(path, params)` and `useContent(path, props, params)`.
 - Table of contents titles resolve MDX components from the page props.
-- Loading a page of an async collection or of `@fumadocs/astro` no longer renders its structured data: `structuredData` of the loaded page is read without rendering, `structuredData()` renders it.
+- Loading a page of an async collection or of `@kumodocs/astro` no longer renders its structured data: `structuredData` of the loaded page is read without rendering, `structuredData()` renders it.
 - Added the `search` target of `renderToMarkdown()`, which renders search records: `asMarkdown()` returns the target, so a component can give agents more than search indexes.
 - Added the `markdown` namespace of `replaceSource()`, for edits of processed Markdown only.
 - Search records no longer include the imports of included files.
-- The frontmatter in code of Fumadocs MDX can use imports declared after it, and keeps the other variables declared in its statement.
-- `@fumadocs/astro` supports frontmatter in code and meta files in code, like `meta.ts`.
-- Async pages of Fumadocs MDX load their content once, and render without suspending again once loaded.
+- The frontmatter in code of Kumodocs MDX can use imports declared after it, and keeps the other variables declared in its statement.
+- `@kumodocs/astro` supports frontmatter in code and meta files in code, like `meta.ts`.
+- Async pages of Kumodocs MDX load their content once, and render without suspending again once loaded.
 
-## fumadocs-mdx@15.5.3
+## kumodocs-mdx@15.5.3
 
 ### Meta Files with the Macro on Vite
 
 - Vite builds with the React plugin load JSON meta files of macro collections again.
 - The macro reports options set through a spread, instead of ignoring them.
 
-## fumadocs-mdx@15.5.2
+## kumodocs-mdx@15.5.2
 
 ### Frontmatter and Meta Files in Code
 
@@ -271,105 +271,105 @@
 - The `define` option of Remark Show sets the values resolved at build time, like Vite's `define`, also per page.
 - Custom sources give a dynamic file `dataAt()`, and `getStaticParams()` lists its params from any storage.
 
-## fumadocs-mdx@15.5.1
+## kumodocs-mdx@15.5.1
 
 ### Components per page in press plugins
 
-- The press plugins of Fumadocs MDX, Obsidian, Notion and Sanity accept `components` as a function of the page, typed by the pages of the site.
+- The press plugins of Kumodocs MDX, Obsidian, Notion and Sanity accept `components` as a function of the page, typed by the pages of the site.
 
-## fumadocs-mdx@15.5.0
+## kumodocs-mdx@15.5.0
 
 ### Aliases in macro collections on Vite
 
-- Collections of `fumadocs-mdx/macro` resolve the Vite aliases of your app, like `resolve.tsconfigPaths`.
+- Collections of `kumodocs-mdx/macro` resolve the Vite aliases of your app, like `resolve.tsconfigPaths`.
 
 ### Framework plugin
 
-- Added `mdxPlugin()` as the default export of `fumadocs-mdx/press`: it renders the pages of Fumadocs MDX collections in frameworks running `fumadocs-core/framework/plugin`, with your MDX `components` and relative links resolved.
+- Added `mdxPlugin()` as the default export of `kumodocs-mdx/press`: it renders the pages of Kumodocs MDX collections in frameworks running `kumodocs-core/framework/plugin`, with your MDX `components` and relative links resolved.
 
 ### Faster Vite RSC builds
 
 - Vite builds with React Server Components compile MDX files faster.
 
-## fumadocs-mdx@15.4.10
+## kumodocs-mdx@15.4.10
 
-### `remarkInclude` in `fumadocs-core`
+### `remarkInclude` in `kumodocs-core`
 
-`<include>` moved from Fumadocs MDX to `fumadocs-core/mdx-plugins/remark-include`, a unified plugin for any MDX or Markdown pipeline.
+`<include>` moved from Kumodocs MDX to `kumodocs-core/mdx-plugins/remark-include`, a unified plugin for any MDX or Markdown pipeline.
 
-- `fumadocs-mdx/config` still exports `remarkInclude`, forwarded from `fumadocs-core`.
+- `kumodocs-mdx/config` still exports `remarkInclude`, forwarded from `kumodocs-core`.
 - `getProcessor` parses included files by their format, like a `.md` file included in an `.mdx` page.
 - Headings in an included section get IDs unique among the page's own headings.
 - Circular includes throw instead of hanging, and included code files no longer end with an empty line.
-- `fumadocs-mdx` requires `fumadocs-core` 16.17.8.
+- `kumodocs-mdx` requires `kumodocs-core` 16.17.8.
 
-## fumadocs-mdx@15.4.9
+## kumodocs-mdx@15.4.9
 
 ### Turbopack loader warnings
 
 - Next.js 16.4 builds no longer warn `Module not found: Can't resolve <dynamic>` for the config imports of the loaders.
 
-## fumadocs-mdx@15.4.8
+## kumodocs-mdx@15.4.8
 
 ### Imports across Windows drives
 
 - `remarkImage` and generated `.source` files import files on another drive or a UNC path by their absolute path.
 - Generated imports of files in dot-folders are prefixed with `./`.
 
-Fix [#3723](https://github.com/fuma-nama/fumadocs/issues/3723)
+Fix [#3723](https://github.com/fuma-cli/issues/3723)
 
-## fumadocs-mdx@15.4.7
+## kumodocs-mdx@15.4.7
 
 ### Markdown and search records from the authored source
 
-`remarkLLMs()` and `remarkStructure()` of `fumadocs-core` slice their Markdown from the authored source like Sätteri, instead of stringifying the syntax tree. It is much faster, Markdown is no longer escaped or reformatted, and local images keep their addresses. Re-sync your search indexes to pick up the new records.
+`remarkLLMs()` and `remarkStructure()` of `kumodocs-core` slice their Markdown from the authored source like Sätteri, instead of stringifying the syntax tree. It is much faster, Markdown is no longer escaped or reformatted, and local images keep their addresses. Re-sync your search indexes to pick up the new records.
 
-- Plugins record the Markdown of content they replace with `replaceSource()` or `embedSource()` from `fumadocs-core/mdx-plugins/stringifier`, in place of `data._stringify`, and add search records with `data.structuredData`. Nodes they insert otherwise are left out. A `namespace` limits an edit to the stringifiers of that namespace, like `search` for search records.
+- Plugins record the Markdown of content they replace with `replaceSource()` or `embedSource()` from `kumodocs-core/mdx-plugins/stringifier`, in place of `data._stringify`, and add search records with `data.structuredData`. Nodes they insert otherwise are left out. A `namespace` limits an edit to the stringifiers of that namespace, like `search` for search records.
 - Search records are always Markdown, also in Sätteri. `filterElement` replaces `stringify.filterElement`, it chooses the JSX elements kept as HTML tags (`File`, `TypeTable`, `Callout` and `Card` by default) that search dialogs render as components. Other elements and links are replaced by their content, images are removed, and an element on one line is recorded like a paragraph.
 - Removed `defaultStringifier()` (use `createStringifier()`), `StringifyOptions`, `allowedMdxAttributes`, `filterMdxAttributes`, `placeholder()` (use `mdxAsPlaceholder`), and the `stringify` and `mdast-util-to-markdown` options of both plugins.
 - Included content goes through the plugins like the document's own, Sätteri includes `.md` files as Markdown.
-- `<auto-files>` shows its files in a code block, `auto-type-table` its props in a Markdown table, created by `typeTableToMarkdown()` from `fumadocs-typescript`.
-- `remarkShow()` and `fileGenerator()` of `fumadocs-docgen` record their Markdown, generators receive the `file` to do the same.
-- Records of `fumadocs-obsidian` resolve wikilinks, and leave comments, block IDs, callout markers and embeds out. Comments are removed before parsing, so they no longer split a paragraph.
-- Pages of `fumadocs-python` compile from their MDX, so they have Markdown and search records.
-- `fumadocs-mdx`, `fumadocs-docgen` and `fumadocs-obsidian` require `fumadocs-core` 16.17.0.
+- `<auto-files>` shows its files in a code block, `auto-type-table` its props in a Markdown table, created by `typeTableToMarkdown()` from `kumodocs-typescript`.
+- `remarkShow()` and `fileGenerator()` of `kumodocs-docgen` record their Markdown, generators receive the `file` to do the same.
+- Records of `kumodocs-obsidian` resolve wikilinks, and leave comments, block IDs, callout markers and embeds out. Comments are removed before parsing, so they no longer split a paragraph.
+- Pages of `kumodocs-python` compile from their MDX, so they have Markdown and search records.
+- `kumodocs-mdx`, `kumodocs-docgen` and `kumodocs-obsidian` require `kumodocs-core` 16.17.0.
 
-Fix [#3662](https://github.com/fuma-nama/fumadocs/issues/3662)
+Fix [#3662](https://github.com/fuma-cli/issues/3662)
 
-## fumadocs-mdx@15.4.6
+## kumodocs-mdx@15.4.6
 
 ### Keep collection `dir` outside the project in file paths
 
 When a collection's `dir` was outside the project (e.g. `../content/docs`), the leading `../` was dropped from `info.fullPath` and `absolutePath`, so `getText('raw')` failed with `ENOENT`.
 
-Fix [#3623](https://github.com/fuma-nama/fumadocs/issues/3623)
+Fix [#3623](https://github.com/fuma-cli/issues/3623)
 
-## fumadocs-mdx@15.4.5
+## kumodocs-mdx@15.4.5
 
 ### Stop recrawling `node_modules` on every Vite config resolution
 
-The config hook of `fumadocs-mdx/vite` walked the dependency tree below Fumadocs packages once per chain reaching a package, so a docs app with a few Fumadocs packages read ~10k `package.json` files (~0.9s) each time Vite resolved its config, which it does once per build environment.
+The config hook of `kumodocs-mdx/vite` walked the dependency tree below Kumodocs packages once per chain reaching a package, so a docs app with a few Kumodocs packages read ~10k `package.json` files (~0.9s) each time Vite resolved its config, which it does once per build environment.
 
-The crawl now visits each package once, breadth-first, and still records the shortest chain to every CommonJS dependency (`fumadocs-ui > @base-ui/react > use-sync-external-store/shim` and friends). The result is memoized for the process until the package manager's install state changes, so a build with several environments crawls once.
+The crawl now visits each package once, breadth-first, and still records the shortest chain to every CommonJS dependency (`kumodocs-ui > @base-ui/react > use-sync-external-store/shim` and friends). The result is memoized for the process until the package manager's install state changes, so a build with several environments crawls once.
 
-## fumadocs-mdx@15.4.4
+## kumodocs-mdx@15.4.4
 
 ### Sort glob results for deterministic codegen
 
-`fumadocs-mdx`'s Node codegen now sorts glob-matched files before generating collections, so the output (and anything derived from `getPages()`) is stable across builds of unchanged content. The Vite codegen path was checked separately: Vite's own `import.meta.glob` already sorts matched files internally, so it did not need the same fix.
+`kumodocs-mdx`'s Node codegen now sorts glob-matched files before generating collections, so the output (and anything derived from `getPages()`) is stable across builds of unchanged content. The Vite codegen path was checked separately: Vite's own `import.meta.glob` already sorts matched files internally, so it did not need the same fix.
 
-## fumadocs-mdx@15.4.3
+## kumodocs-mdx@15.4.3
 
 ### Fix `experimentalBuildCache` bloating frontmatter-only imports
 
 With a warm build cache, `?only=frontmatter` imports were served the fully compiled page from cache instead of the frontmatter module, so every page was bundled two more times. The cache now only applies to full compilations.
 
-## fumadocs-mdx@15.4.2
+## kumodocs-mdx@15.4.2
 
 ### Fix the `_mdast` export with `removePosition`
 
 ```ts
-// fumadocs-mdx collection config
+// kumodocs-mdx collection config
 postprocess: {
   includeMDAST: { removePosition: true },
 },
@@ -395,29 +395,29 @@ export default defineConfig({
 });
 ```
 
-## fumadocs-mdx@15.4.1
+## kumodocs-mdx@15.4.1
 
 ### Mark packages side-effect free
 
 All packages now declare `sideEffects` in `package.json`, so bundlers can tree-shake unused modules. Packages shipping stylesheets list them as side effects to keep CSS imports.
 
-## fumadocs-mdx@15.4.0
+## kumodocs-mdx@15.4.0
 
 ### Remark LLMs: export a component with `output: "function"`
 
 With `output: "function"`, `_markdown` becomes a component instead of a string: Markdown content is still stringified at compile time, while JSX elements stay as JSX, receiving their original props.
 
 ```ts
-// fumadocs-mdx collection config
+// kumodocs-mdx collection config
 postprocess: {
   includeProcessedMarkdown: { output: 'function' },
 },
 ```
 
-Render it with `renderToMarkdown` from `fumadocs-core/server`. Elements resolve from `props.components`: a component can call `asMarkdown()` to output its own Markdown form, other components (including missing ones) are serialized as JSX syntax.
+Render it with `renderToMarkdown` from `kumodocs-core/server`. Elements resolve from `props.components`: a component can call `asMarkdown()` to output its own Markdown form, other components (including missing ones) are serialized as JSX syntax.
 
 ```tsx
-import { renderToMarkdown } from 'fumadocs-core/server';
+import { renderToMarkdown } from 'kumodocs-core/server';
 
 const { _markdown: Content } = await page.data.load();
 const text = await renderToMarkdown(<Content components={getMDXComponents()} />);
@@ -429,9 +429,9 @@ const text = await renderToMarkdown(<Content components={getMDXComponents()} />)
 const text = await page.data.getText('processed', { components: getMDXComponents() });
 ```
 
-Supported in bundler collections with both compilers, and in `dynamic: true` collections & `@fumadocs/satteri/local-md` with the Sätteri compiler.
+Supported in bundler collections with both compilers, and in `dynamic: true` collections & `@kumodocs/satteri/local-md` with the Sätteri compiler.
 
-## fumadocs-mdx@15.3.1
+## kumodocs-mdx@15.3.1
 
 ### Scope `lastModified` git log to the content directory
 
@@ -445,13 +445,13 @@ The injected Vite config no longer pre-bundles packages without runtime JavaScri
 
 The Vite codegen passed the query to `import.meta.glob` as an object, letting the bundler serialize it. Rolldown inlines the values as-is, so a macro id such as `src/lib/source.ts#docs` left an unescaped `/` in the content file's module id and relative imports from that module (e.g. images from `![Banner](/logo.png)`) failed to resolve, since the importer's directory is derived from the raw id.
 
-The query is now serialized (and percent-encoded) by Fumadocs itself, matching what the Node.js codegen already did.
+The query is now serialized (and percent-encoded) by Kumodocs itself, matching what the Node.js codegen already did.
 
-## fumadocs-mdx@15.3.0
+## kumodocs-mdx@15.3.0
 
 ### Sätteri 0.10
 
-`@fumadocs/satteri` now requires `satteri` ^0.10.3, and the plugins were rewritten on its new capabilities:
+`@kumodocs/satteri` now requires `satteri` ^0.10.3, and the plugins were rewritten on its new capabilities:
 
 - Exports (`frontmatter`, `toc`, `structuredData`, …) are emitted by an `after` document hook instead of an anchor marker appended to the source, so plugins no longer see (or need to skip) the anchor node.
 - `remark-steps`, `remark-admonition` and `remark-code-tab` still detect their targets through node visitors (so documents without the construct cost nothing), but process each parent exactly once in an `after` hook, replacing the per-visit dedup workarounds.
@@ -473,7 +473,7 @@ defineMdastPlugin({
 });
 ```
 
-## fumadocs-mdx@15.2.3
+## kumodocs-mdx@15.2.3
 
 ### Fix Base UI's `use-sync-external-store` breaking Vite dev servers
 
@@ -481,39 +481,39 @@ The Vite config is now derived from your project's own dependencies at startup, 
 
 Builds keep the alias that replaces the shim with React, which is now applied only there. Pre-bundling is a dev server feature, and on builds a bundler that leaves the shim's `require('react')` in place gives it a second React instance whose hook dispatcher is null, breaking every component with a Base UI store.
 
-## fumadocs-mdx@15.2.2
+## kumodocs-mdx@15.2.2
 
 ### Support thenable Next.js config
 
 Allow the promises to be awaited.
 
-## fumadocs-mdx@15.2.1
+## kumodocs-mdx@15.2.1
 
-### Support simpler `fumadocsMdx` vite plugin usage
+### Support simpler `kumodocsMdx` vite plugin usage
 
-Use the `fumadocsMdx` method instead for better syntax around macro usage.
+Use the `kumodocsMdx` method instead for better syntax around macro usage.
 
 ### Support browser helpers for Macro API
 
 Use preload & lazy body renderer on non-rsc environment.
 
-## fumadocs-mdx@15.2.0
+## kumodocs-mdx@15.2.0
 
 ### Support Macro API
 
-Use `fumadocs-mdx/macro` to define collections, and enable the macro-style API from bundler plugin (e.g. `createMDX`) using the `include` option.
+Use `kumodocs-mdx/macro` to define collections, and enable the macro-style API from bundler plugin (e.g. `createMDX`) using the `include` option.
 
-## fumadocs-mdx@15.1.1
+## kumodocs-mdx@15.1.1
 
 ### Migrate from `js-yaml` to `yaml`
 
-## fumadocs-mdx@15.1.0
+## kumodocs-mdx@15.1.0
 
 ### Default to Base UI
 
 Internal packages & templates now use Base UI rather than Radix UI.
 
-## fumadocs-mdx@15.0.13
+## kumodocs-mdx@15.0.13
 
 ### Require `collection` query param at regex matching
 
@@ -527,7 +527,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 9b9545f: Add package issue tracker metadata.
 - Updated dependencies [9b9545f]
-  - fumadocs-core@16.10.0
+  - kumodocs-core@16.10.0
 
 ## 15.0.11
 
@@ -542,13 +542,13 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - d35d0d6: Respect `root` in Vite config
 - Updated dependencies [42f0255]
 - Updated dependencies [a807798]
-  - fumadocs-core@16.9.3
+  - kumodocs-core@16.9.3
 
 ## 15.0.9
 
 ### Patch Changes
 
-- cd04425: Support `_fumadocs_skipViteConfig` internal flag
+- cd04425: Support `_kumodocs_skipViteConfig` internal flag
 
 ## 15.0.8
 
@@ -557,7 +557,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - dca5b49: Fix compatibility with `?raw` query string
 - Updated dependencies [e77b9b3]
 - Updated dependencies [334c8fd]
-  - fumadocs-core@16.9.1
+  - kumodocs-core@16.9.1
 
 ## 15.0.7
 
@@ -565,7 +565,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 768b676: Standardize `structuredData` in page data
 - Updated dependencies [768b676]
-  - fumadocs-core@16.8.12
+  - kumodocs-core@16.8.12
 
 ## 15.0.6
 
@@ -592,7 +592,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - 2569154: Pre-generate Vite config to prevent CJS compat issues
 - Updated dependencies [062beab]
 - Updated dependencies [505cfe0]
-  - fumadocs-core@16.8.10
+  - kumodocs-core@16.8.10
 
 ## 15.0.2
 
@@ -608,7 +608,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - 91cac42: remove unused deps
 - 3696a7e: Make source config optional in Vite plugin
 - Updated dependencies [2ca3eab]
-  - fumadocs-core@16.8.9
+  - kumodocs-core@16.8.9
 
 ## 15.0.0
 
@@ -618,20 +618,20 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
   Modern Node.js now supports `next.config.mts` format, compatibility layer is no longer needed.
 
-- 3de9dfe: Raise minimum `fumadocs-core` version to `16.7.0`
+- 3de9dfe: Raise minimum `kumodocs-core` version to `16.7.0`
 
 ### Patch Changes
 
 - 5745fcf: Support better Node.js loader registry
-  - fumadocs-core@16.8.8
+  - kumodocs-core@16.8.8
 
 ## 14.3.2
 
 ### Patch Changes
 
-- 79d3209: Deprecate forwarded schemas at `fumadocs-mdx/config`, recommend `fumadocs-core/source/schema` instead.
+- 79d3209: Deprecate forwarded schemas at `kumodocs-mdx/config`, recommend `kumodocs-core/source/schema` instead.
 - Updated dependencies [79d3209]
-  - fumadocs-core@16.8.5
+  - kumodocs-core@16.8.5
 
 ## 14.3.1
 
@@ -656,7 +656,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [9a200c8]
 - Updated dependencies [c731a92]
 - Updated dependencies [a4189ce]
-  - fumadocs-core@16.7.15
+  - kumodocs-core@16.7.15
 
 ## 14.2.13
 
@@ -664,8 +664,8 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 2d8f596: fix `npm pack` skipping nested `node_modules`
 - Updated dependencies [2d8f596]
-  - @fumadocs/mdx-remote@1.4.8
-  - fumadocs-core@16.7.14
+  - @kumodocs/mdx-remote@1.4.8
+  - kumodocs-core@16.7.14
 
 ## 14.2.12
 
@@ -673,8 +673,8 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 690ddb9: bundle more deps
 - Updated dependencies [690ddb9]
-  - @fumadocs/mdx-remote@1.4.7
-  - fumadocs-core@16.7.13
+  - @kumodocs/mdx-remote@1.4.7
+  - kumodocs-core@16.7.13
 
 ## 14.2.11
 
@@ -683,7 +683,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - 3144149: Fix dynamic index generation so generated `dynamic.ts` imports `node:path` and passes lazy entries to `create.doc()` / `create.docs()` as arrays.
 - Updated dependencies [f45d703]
 - Updated dependencies [45aa454]
-  - fumadocs-core@16.7.0
+  - kumodocs-core@16.7.0
 
 ## 14.2.10
 
@@ -694,7 +694,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [417f07a]
 - Updated dependencies [bb07706]
 - Updated dependencies [f065406]
-  - fumadocs-core@16.6.17
+  - kumodocs-core@16.6.17
 
 ## 14.2.9
 
@@ -702,8 +702,8 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 5453502: use Shiki.js v4
 - Updated dependencies [5453502]
-  - @fumadocs/mdx-remote@1.4.6
-  - fumadocs-core@16.6.8
+  - @kumodocs/mdx-remote@1.4.6
+  - kumodocs-core@16.6.8
 
 ## 14.2.8
 
@@ -712,7 +712,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - 1a614de: enforce MDX stringifier by default
 - Updated dependencies [1a614de]
 - Updated dependencies [6ab6692]
-  - fumadocs-core@16.6.5
+  - kumodocs-core@16.6.5
 
 ## 14.2.7
 
@@ -720,8 +720,8 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - c22f6ee: bump tsdown
 - Updated dependencies [c22f6ee]
-  - @fumadocs/mdx-remote@1.4.5
-  - fumadocs-core@16.5.2
+  - @kumodocs/mdx-remote@1.4.5
+  - kumodocs-core@16.5.2
 
 ## 14.2.6
 
@@ -735,7 +735,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 0765817: improve `useContent()` for optional props on browser loader
 - Updated dependencies [5dec9d0]
-  - fumadocs-core@16.4.7
+  - kumodocs-core@16.4.7
 
 ## 14.2.4
 
@@ -747,22 +747,22 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [98d38ff]
 - Updated dependencies [446631d]
 - Updated dependencies [b16a32f]
-  - fumadocs-core@16.4.2
-  - @fumadocs/mdx-remote@1.4.4
+  - kumodocs-core@16.4.2
+  - @kumodocs/mdx-remote@1.4.4
 
 ## 14.2.3
 
 ### Patch Changes
 
 - 3a8b9b0: support Vite 8 `moduleType` option
-  - fumadocs-core@16.4.1
+  - kumodocs-core@16.4.1
 
 ## 14.2.2
 
 ### Patch Changes
 
 - 2de6151: add `@types/react` to peer dep
-  - fumadocs-core@16.3.2
+  - kumodocs-core@16.3.2
 
 ## 14.2.1
 
@@ -793,14 +793,14 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [ef8eb6c]
 - Updated dependencies [e0c4c3a]
 - Updated dependencies [4e2bca7]
-  - fumadocs-core@16.2.3
+  - kumodocs-core@16.2.3
 
 ## 14.0.4
 
 ### Patch Changes
 
 - f59339b: Fix `last-modified` plugin date checking
-  - fumadocs-core@16.2.0
+  - kumodocs-core@16.2.0
 
 ## 14.0.3
 
@@ -809,7 +809,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - f362ea1: Fix Webpack warnings (they require absolute paths for dependencies)
 - Updated dependencies [fe380da]
 - Updated dependencies [ade44d0]
-  - fumadocs-core@16.0.15
+  - kumodocs-core@16.0.15
 
 ## 14.0.2
 
@@ -818,14 +818,14 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - 59743c0: Use `remarkStructure().exportAs` option to export `structuredData`
 - 59743c0: only provide CJS fallback for Next.js
 - Updated dependencies [c3b8474]
-  - fumadocs-core@16.0.14
+  - kumodocs-core@16.0.14
 
 ## 14.0.1
 
 ### Patch Changes
 
 - 52dabc3: Support type-safe collection generation
-  - fumadocs-core@16.0.13
+  - kumodocs-core@16.0.13
 
 ## 14.0.0
 
@@ -837,11 +837,11 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - a312d3a: **Replace `getDefaultMDXOptions()` with `applyMdxPreset()`**
 
-  This allows Fumadocs MDX to support more presets in the future, and adjust presets for dynamic mode.
+  This allows Kumodocs MDX to support more presets in the future, and adjust presets for dynamic mode.
 
   ```ts
   // source.config.ts
-  import { defineCollections, applyMdxPreset } from "fumadocs-mdx/config";
+  import { defineCollections, applyMdxPreset } from "kumodocs-mdx/config";
   import { myPlugin } from "./remark-plugin";
 
   export const blog = defineCollections({
@@ -860,8 +860,8 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
   ```ts
   // source.config.ts
-  import { defineConfig } from "fumadocs-mdx/config";
-  import lastModified from "fumadocs-mdx/plugins/last-modified";
+  import { defineConfig } from "kumodocs-mdx/config";
+  import lastModified from "kumodocs-mdx/plugins/last-modified";
 
   export default defineConfig({
     plugins: [lastModified()],
@@ -874,12 +874,12 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
   ```ts
   // source.config.ts
-  import { defineDocs } from "fumadocs-mdx/config";
+  import { defineDocs } from "kumodocs-mdx/config";
 
   export const docs = defineDocs({
     dir: "content/guides",
     docs: {
-      files: ["./i-love-fumadocs/**/*.{md,mdx}"],
+      files: ["./i-love-kumodocs/**/*.{md,mdx}"],
     },
   });
   ```
@@ -890,7 +890,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
   ```ts
   // source.config.ts
-  import { defineDocs } from "fumadocs-mdx/config";
+  import { defineDocs } from "kumodocs-mdx/config";
 
   export const docs = defineDocs({
     docs: {
@@ -908,7 +908,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - 97722c6: Fix meta file validation on Bun.
 - b963021: [Internal] Make `index-file` a plugin and optimize re-generations.
 - Updated dependencies [c5c00e9]
-  - fumadocs-core@16.0.12
+  - kumodocs-core@16.0.12
 
 ## 13.0.8
 
@@ -917,7 +917,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - 58bf979: [Bun Loader] Support dynamic require of meta files
 - Updated dependencies [ff68f69]
 - Updated dependencies [00058c8]
-  - fumadocs-core@16.0.11
+  - kumodocs-core@16.0.11
 
 ## 13.0.7
 
@@ -925,14 +925,14 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 30b1b11: Temporary workaround for `vite:json` plugin conflicts
 - Updated dependencies [733b01e]
-  - fumadocs-core@16.0.10
+  - kumodocs-core@16.0.10
 
 ## 13.0.6
 
 ### Patch Changes
 
 - 40176ce: Support `disableMetaFile` option in Bun plugin
-  - fumadocs-core@16.0.9
+  - kumodocs-core@16.0.9
 
 ## 13.0.5
 
@@ -950,7 +950,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - d1e43f4: Support re-generating index file when using runtime: bun | node
 - Updated dependencies [f97cd1e]
 - Updated dependencies [f7e15e2]
-  - fumadocs-core@16.0.7
+  - kumodocs-core@16.0.7
 
 ## 13.0.3
 
@@ -959,7 +959,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - cd087d2: fix hot reload
 - 94d1ad5: Support generating extra index file for browser (workaround for Cloudflare Vite issues)
 - Updated dependencies [b95b0cf]
-  - fumadocs-core@16.0.6
+  - kumodocs-core@16.0.6
 
 ## 13.0.2
 
@@ -974,32 +974,32 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - 56332df: Support plugins in Webpack loader environment: now plugins can apply changes on MDX options too.
 - 91add4f: Plugin `json-schema`: support inserting `$schema` to JSON files
 - cffd4c2: Lazy update index files on Next.js
-  - fumadocs-core@16.0.3
+  - kumodocs-core@16.0.3
 
 ## 13.0.0
 
 ### Major Changes
 
-- 8d0c164: **Move `createMDXSource` and `resolveFiles` from `fumadocs-mdx` to `fumadocs-mdx/runtime/next`**
+- 8d0c164: **Move `createMDXSource` and `resolveFiles` from `kumodocs-mdx` to `kumodocs-mdx/runtime/next`**
 - 3caa5cd: **Vite: move `source.generated.ts` to `.source/index.ts`**
 
   **Why:**
-  - with Fumadocs MDX Plugins, we want to unify the output directory across Vite & Next.js.
+  - with Kumodocs MDX Plugins, we want to unify the output directory across Vite & Next.js.
   - `source.generated.ts` looks ugly compared by `.source`.
 
   **Migrate:**
   - run dev server/typegen to generate a `.source` folder.
   - import it over the original `source.generated.ts`.
-  - note that both docs and `create-fumadocs-app` are updated to `.source` folder.
+  - note that both docs and `create-kumodocs-app` are updated to `.source` folder.
 
 ### Minor Changes
 
-- 29ce826: Support JSON Schema plugin (`fumadocs-mdx/plugins/json-schema`)
+- 29ce826: Support JSON Schema plugin (`kumodocs-mdx/plugins/json-schema`)
 - 3caa5cd: **Support Plugins API**
 
-  Fumadocs MDX is mostly a bundler plugin meant to be used with tools like Vite and Turbopack.
+  Kumodocs MDX is mostly a bundler plugin meant to be used with tools like Vite and Turbopack.
 
-  With Fumadocs MDX Plugins, you can extend Fumadocs MDX without worrying the underlying bundler.
+  With Kumodocs MDX Plugins, you can extend Kumodocs MDX without worrying the underlying bundler.
   It is designed for:
   - Generate files from config (e.g. types, index files, JSON schemas)
   - Modify received config
@@ -1011,7 +1011,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - 1f1c787: Add `useContent` API to client loader for avoiding Lint errors
 - 9051574: Support `postprocess.includeMDAST` option
 - a5df956: Support `runtime: bun` and `runtime: node` in Vite index file generation
-- 5210f18: Support Fumadocs 16 in `peerDependencies`.
+- 5210f18: Support Kumodocs 16 in `peerDependencies`.
 - Updated dependencies [230c6bf]
 - Updated dependencies [851897c]
 - Updated dependencies [4049ccc]
@@ -1021,8 +1021,8 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [42f09c3]
 - Updated dependencies [55afd8a]
 - Updated dependencies [5210f18]
-  - fumadocs-core@16.0.0
-  - @fumadocs/mdx-remote@1.4.3
+  - kumodocs-core@16.0.0
+  - @kumodocs/mdx-remote@1.4.3
 
 ## 12.0.3
 
@@ -1031,7 +1031,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - a55177c: Remove `Override` type utility on output collection types
 - Updated dependencies [ce2be59]
 - Updated dependencies [31b9494]
-  - fumadocs-core@15.8.4
+  - kumodocs-core@15.8.4
 
 ## 12.0.2
 
@@ -1039,8 +1039,8 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - a3a14e7: Bump deps
 - Updated dependencies [a3a14e7]
-  - @fumadocs/mdx-remote@1.4.1
-  - fumadocs-core@15.8.3
+  - @kumodocs/mdx-remote@1.4.1
+  - kumodocs-core@15.8.3
 
 ## 12.0.1
 
@@ -1054,7 +1054,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [6548a59]
 - Updated dependencies [51268ec]
 - Updated dependencies [51268ec]
-  - fumadocs-core@15.8.0
+  - kumodocs-core@15.8.0
 
 ## 12.0.0
 
@@ -1068,7 +1068,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - effe43d: **Drop support for Zod 3 schemas**
 
-  Zod 3 schemas are still allowed, but you cannot no longer extend on the Zod 4 schemas provided by Fumadocs.
+  Zod 3 schemas are still allowed, but you cannot no longer extend on the Zod 4 schemas provided by Kumodocs.
 
 - 2862a10: **[Next.js] Removed `content` on page data in favour of `getText()`.**
 
@@ -1082,9 +1082,9 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 ### Patch Changes
 
 - da095ac: Refactor internal export paths
-- 854d4ef: Export `postInstall()` function from `fumadocs-mdx/vite`
+- 854d4ef: Export `postInstall()` function from `kumodocs-mdx/vite`
 - Updated dependencies [982aed6]
-  - fumadocs-core@15.7.13
+  - kumodocs-core@15.7.13
 
 ## 11.10.0
 
@@ -1096,7 +1096,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - Updated dependencies [846b28a]
 - Updated dependencies [2b30315]
-  - fumadocs-core@15.7.12
+  - kumodocs-core@15.7.12
 
 ## 11.9.1
 
@@ -1114,17 +1114,17 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 2566eef: Support postinstall script on Vite
 - Updated dependencies [c948f59]
-  - fumadocs-core@15.7.10
+  - kumodocs-core@15.7.10
 
 ## 11.8.3
 
 ### Patch Changes
 
 - 205d92d: Update dev server initialization for Next.js 15.5.1
-- e4c12a3: Add Vite config for Fumadocs Core & UI automatically
+- e4c12a3: Add Vite config for Kumodocs Core & UI automatically
 - Updated dependencies [f65778d]
 - Updated dependencies [e4c12a3]
-  - fumadocs-core@15.7.8
+  - kumodocs-core@15.7.8
 
 ## 11.8.2
 
@@ -1140,7 +1140,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - 5f2ec6e: Fix `remark-mdx-exports` plugin fallback
 - Updated dependencies [6d97379]
 - Updated dependencies [e776ee5]
-  - fumadocs-core@15.7.3
+  - kumodocs-core@15.7.3
 
 ## 11.8.0
 
@@ -1159,7 +1159,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [50eb07f]
 - Updated dependencies [67df155]
 - Updated dependencies [b109d06]
-  - fumadocs-core@15.7.0
+  - kumodocs-core@15.7.0
 
 ## 11.7.5
 
@@ -1169,7 +1169,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - f43f714: Automatic fallback to Zod v3 when app has explicit v3 dependency
 - Updated dependencies [569bc26]
 - Updated dependencies [817c237]
-  - fumadocs-core@15.6.10
+  - kumodocs-core@15.6.10
 
 ## 11.7.4
 
@@ -1197,21 +1197,21 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - f8000f4: Generate config based on Next.js version
 - f45a1b6: Support Tanstack Router/Start via `createClientLoader`
 - Updated dependencies [1b0e9d5]
-  - fumadocs-core@15.6.6
+  - kumodocs-core@15.6.6
 
 ## 11.7.0
 
 ### Minor Changes
 
-- f8a58c6: Support `preset: minimal` to disable Fumadocs specific defaults
+- f8a58c6: Support `preset: minimal` to disable Kumodocs specific defaults
 - e5cfa27: Stabilize Vite plugin support
 
 ### Patch Changes
 
 - Updated dependencies [658fa96]
 - Updated dependencies [f8a58c6]
-  - fumadocs-core@15.6.5
-  - @fumadocs/mdx-remote@1.4.0
+  - kumodocs-core@15.6.5
+  - @kumodocs/mdx-remote@1.4.0
 
 ## 11.6.11
 
@@ -1227,8 +1227,8 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [d0f8a15]
 - Updated dependencies [84918b8]
 - Updated dependencies [f8d1709]
-  - fumadocs-core@15.6.0
-  - @fumadocs/mdx-remote@1.3.4
+  - kumodocs-core@15.6.0
+  - @kumodocs/mdx-remote@1.3.4
 
 ## 11.6.9
 
@@ -1236,7 +1236,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - cd86f58: Hotfix Windows EOL being ignored
 - Updated dependencies [7d1ac21]
-  - fumadocs-core@15.5.3
+  - kumodocs-core@15.5.3
 
 ## 11.6.8
 
@@ -1247,8 +1247,8 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - 14e267b: Use custom util to parse frontmatter
 - Updated dependencies [7a45921]
 - Updated dependencies [1b7bc4b]
-  - fumadocs-core@15.5.2
-  - @fumadocs/mdx-remote@1.3.3
+  - kumodocs-core@15.5.2
+  - @kumodocs/mdx-remote@1.3.3
 
 ## 11.6.7
 
@@ -1258,7 +1258,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [b4916d2]
 - Updated dependencies [8738b9c]
 - Updated dependencies [a66886b]
-  - fumadocs-core@15.5.1
+  - kumodocs-core@15.5.1
 
 ## 11.6.6
 
@@ -1268,7 +1268,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [1b999eb]
 - Updated dependencies [961b67e]
 - Updated dependencies [7d78bc5]
-  - fumadocs-core@15.4.0
+  - kumodocs-core@15.4.0
 
 ## 11.6.5
 
@@ -1276,8 +1276,8 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - a6c909b: Removed unused devDependencies and migrated from `fast-glob` to `tinyglobby`
 - Updated dependencies [a6c909b]
-  - @fumadocs/mdx-remote@1.3.2
-  - fumadocs-core@15.3.4
+  - @kumodocs/mdx-remote@1.3.2
+  - kumodocs-core@15.3.4
 
 ## 11.6.4
 
@@ -1285,8 +1285,8 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 4ae7b4a: Support MDX in codeblock tab value
 - Updated dependencies [4ae7b4a]
-  - @fumadocs/mdx-remote@1.3.1
-  - fumadocs-core@15.3.3
+  - @kumodocs/mdx-remote@1.3.1
+  - kumodocs-core@15.3.3
 
 ## 11.6.3
 
@@ -1294,7 +1294,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 4de7fe7: Fix `meta.{locale}` file being excluded from `defineDocs`
 - Updated dependencies [c05dc03]
-  - fumadocs-core@15.3.0
+  - kumodocs-core@15.3.0
 
 ## 11.6.2
 
@@ -1302,14 +1302,14 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 16c7566: Improve error handling logic on parsing meta entries
 - 7b89faa: Add `page.data.content` to sync mode
-  - fumadocs-core@15.2.13
+  - kumodocs-core@15.2.13
 
 ## 11.6.1
 
 ### Patch Changes
 
 - 434ccb2: Improve performance
-  - fumadocs-core@15.2.9
+  - kumodocs-core@15.2.9
 
 ## 11.6.0
 
@@ -1321,7 +1321,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - Updated dependencies [ec85a6c]
 - Updated dependencies [e1a61bf]
-  - fumadocs-core@15.2.7
+  - kumodocs-core@15.2.7
 
 ## 11.5.8
 
@@ -1329,7 +1329,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 6c5e47a: add default types for collection without schema
 - Updated dependencies [1057957]
-  - fumadocs-core@15.2.4
+  - kumodocs-core@15.2.4
 
 ## 11.5.7
 
@@ -1341,22 +1341,22 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [f3cde4f]
 - Updated dependencies [7c8a690]
 - Updated dependencies [b812457]
-  - fumadocs-core@15.1.1
-  - @fumadocs/mdx-remote@1.2.1
+  - kumodocs-core@15.1.1
+  - @kumodocs/mdx-remote@1.2.1
 
 ## 11.5.6
 
 ### Patch Changes
 
 - 927ee8b: Fix hot reload
-  - fumadocs-core@15.0.9
+  - kumodocs-core@15.0.9
 
 ## 11.5.5
 
 ### Patch Changes
 
 - e6df8aa: Improve performance
-  - fumadocs-core@15.0.8
+  - kumodocs-core@15.0.8
 
 ## 11.5.4
 
@@ -1364,7 +1364,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - fc5d7c0: Compile Meta files into inline JSON objects
 - Updated dependencies [5deaf40]
-  - fumadocs-core@15.0.7
+  - kumodocs-core@15.0.7
 
 ## 11.5.3
 
@@ -1378,7 +1378,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - c571417: Improve performance
 - be3acf4: Improve types
-  - fumadocs-core@15.0.5
+  - kumodocs-core@15.0.5
 
 ## 11.5.1
 
@@ -1396,15 +1396,15 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 ### Patch Changes
 
 - Updated dependencies [69f20cb]
-  - @fumadocs/mdx-remote@1.2.0
-  - fumadocs-core@15.0.3
+  - @kumodocs/mdx-remote@1.2.0
+  - kumodocs-core@15.0.3
 
 ## 11.4.1
 
 ### Patch Changes
 
 - a8e9e1f: Bump deps
-  - fumadocs-core@15.0.2
+  - kumodocs-core@15.0.2
 
 ## 11.4.0
 
@@ -1414,19 +1414,19 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 ### Patch Changes
 
-- 421166a: Fix Fumadocs 14 compatibility issues
-  - fumadocs-core@15.0.1
+- 421166a: Fix Kumodocs 14 compatibility issues
+  - kumodocs-core@15.0.1
 
 ## 11.3.2
 
 ### Patch Changes
 
-- a89d6e0: Support Fumadocs v15
+- a89d6e0: Support Kumodocs v15
 - d6781cc: Fix incorrect line number with frontmatter on dev mode
 - Updated dependencies [5b8cca8]
 - Updated dependencies [a763058]
 - Updated dependencies [581f4a5]
-  - fumadocs-core@15.0.0
+  - kumodocs-core@15.0.0
 
 ## 11.3.1
 
@@ -1435,7 +1435,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - 69bd4fe: Fix nested references for `<include />`
 - Updated dependencies [bb73a72]
 - Updated dependencies [69bd4fe]
-  - fumadocs-core@14.7.4
+  - kumodocs-core@14.7.4
 
 ## 11.3.0
 
@@ -1453,7 +1453,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 0a5b08c: Fix alias imports
 - Updated dependencies [72dc093]
-  - fumadocs-core@14.7.1
+  - kumodocs-core@14.7.1
 
 ## 11.2.2
 
@@ -1461,7 +1461,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 97ed36c: Improve default settings
 - Updated dependencies [97ed36c]
-  - fumadocs-core@14.7.0
+  - kumodocs-core@14.7.0
 
 ## 11.2.1
 
@@ -1469,7 +1469,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 3445182: Fix `include` hot-reload issues
 - Updated dependencies [b71064a]
-  - fumadocs-core@14.6.4
+  - kumodocs-core@14.6.4
 
 ## 11.2.0
 
@@ -1479,7 +1479,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 ### Patch Changes
 
-- fumadocs-core@14.6.3
+- kumodocs-core@14.6.3
 
 ## 11.1.2
 
@@ -1493,7 +1493,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 164b9e6: Fix non-absolute `dir` option
 - Updated dependencies [1573d63]
-  - fumadocs-core@14.1.1
+  - kumodocs-core@14.1.1
 
 ## 11.1.0
 
@@ -1505,11 +1505,11 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 ### Major Changes
 
-- e094284: **Require Fumadocs v14**
+- e094284: **Require Kumodocs v14**
 
 ### Patch Changes
 
-- fumadocs-core@14.0.1
+- kumodocs-core@14.0.1
 
 ## 10.1.0
 
@@ -1542,7 +1542,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [15781f0]
 - Updated dependencies [be820c4]
 - Updated dependencies [d9e908e]
-  - fumadocs-core@14.0.0
+  - kumodocs-core@14.0.0
 
 ## 10.0.2
 
@@ -1550,14 +1550,14 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - f21c871: Change cache path of manifest files
 - Updated dependencies [78e59e7]
-  - fumadocs-core@13.4.8
+  - kumodocs-core@13.4.8
 
 ## 10.0.1
 
 ### Patch Changes
 
 - 7e23388: Fix windows compatibility
-  - fumadocs-core@13.4.5
+  - kumodocs-core@13.4.5
 
 ## 10.0.0
 
@@ -1565,7 +1565,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - ed83d01: **Support declarative collections**
 
-  **why:** This allows Fumadocs MDX to be more flexible.
+  **why:** This allows Kumodocs MDX to be more flexible.
 
   **migrate:**
 
@@ -1582,7 +1582,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
   A `source.config.ts` is now required.
 
   ```ts
-  import { defineDocs, defineConfig } from "fumadocs-mdx/config";
+  import { defineDocs, defineConfig } from "kumodocs-mdx/config";
 
   export const { docs, meta } = defineDocs();
 
@@ -1601,7 +1601,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [7dabbc1]
 - Updated dependencies [0c251e5]
 - Updated dependencies [3b56170]
-  - fumadocs-core@13.4.2
+  - kumodocs-core@13.4.2
 
 ## 9.0.4
 
@@ -1609,82 +1609,82 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 95dbba1: Support passing remark structure options
 - Updated dependencies [95dbba1]
-  - fumadocs-core@13.4.1
+  - kumodocs-core@13.4.1
 
 ## 9.0.3
 
 ### Patch Changes
 
 - c0d1faf: Store additional `_data` to search indexes
-  - fumadocs-core@13.4.0
+  - kumodocs-core@13.4.0
 
 ## 9.0.2
 
 ### Patch Changes
 
-- 61b91fa: Improve Fumadocs OpenAPI support
+- 61b91fa: Improve Kumodocs OpenAPI support
 - Updated dependencies [36b771b]
 - Updated dependencies [61b91fa]
-  - fumadocs-core@13.2.2
+  - kumodocs-core@13.2.2
 
 ## 9.0.1
 
 ### Patch Changes
 
-- c7aa090: Improve Fumadocs OpenAPI support
+- c7aa090: Improve Kumodocs OpenAPI support
 - Updated dependencies [17fa173]
-  - fumadocs-core@13.2.1
+  - kumodocs-core@13.2.1
 
 ## 9.0.0
 
 ### Major Changes
 
-- 1f1989e: Support Fumadocs v13
+- 1f1989e: Support Kumodocs v13
 
 ### Patch Changes
 
-- fumadocs-core@13.0.1
+- kumodocs-core@13.0.1
 
 ## 8.2.34
 
 ### Patch Changes
 
 - c2d956b: Support mirror pages for symlinks of MDX file
-  - fumadocs-core@12.5.3
+  - kumodocs-core@12.5.3
 
 ## 8.2.33
 
 ### Patch Changes
 
 - 78acd55: Use full mode on docs pages by default on OpenAPI generated pages
-  - fumadocs-core@12.2.1
+  - kumodocs-core@12.2.1
 
 ## 8.2.32
 
 ### Patch Changes
 
 - 2eb68c8: Force a release of content sources
-  - fumadocs-core@12.0.7
+  - kumodocs-core@12.0.7
 
 ## 8.2.31
 
 ### Patch Changes
 
-- 310e0ab: Move `fumadocs-core` to peer dependency
+- 310e0ab: Move `kumodocs-core` to peer dependency
 - Updated dependencies [053609d]
-  - fumadocs-core@12.0.3
+  - kumodocs-core@12.0.3
 
 ## 8.2.30
 
 ### Patch Changes
 
-- fumadocs-core@12.0.2
+- kumodocs-core@12.0.2
 
 ## 8.2.29
 
 ### Patch Changes
 
-- fumadocs-core@12.0.1
+- kumodocs-core@12.0.1
 
 ## 8.2.28
 
@@ -1694,20 +1694,20 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [d88dfa6]
 - Updated dependencies [ba20694]
 - Updated dependencies [57eb762]
-  - fumadocs-core@12.0.0
+  - kumodocs-core@12.0.0
 
 ## 8.2.27
 
 ### Patch Changes
 
 - Updated dependencies [1b8e12b]
-  - fumadocs-core@11.3.2
+  - kumodocs-core@11.3.2
 
 ## 8.2.26
 
 ### Patch Changes
 
-- fumadocs-core@11.3.1
+- kumodocs-core@11.3.1
 
 ## 8.2.25
 
@@ -1715,25 +1715,25 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 17e162e: Add `mdx` to page extensions by default
 - Updated dependencies [917d87f]
-  - fumadocs-core@11.3.0
+  - kumodocs-core@11.3.0
 
 ## 8.2.24
 
 ### Patch Changes
 
-- fumadocs-core@11.2.2
+- kumodocs-core@11.2.2
 
 ## 8.2.23
 
 ### Patch Changes
 
-- fumadocs-core@11.2.1
+- kumodocs-core@11.2.1
 
 ## 8.2.22
 
 ### Patch Changes
 
-- fumadocs-core@11.2.0
+- kumodocs-core@11.2.0
 
 ## 8.2.21
 
@@ -1743,13 +1743,13 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [88008b1]
 - Updated dependencies [944541a]
 - Updated dependencies [07a9312]
-  - fumadocs-core@11.1.3
+  - kumodocs-core@11.1.3
 
 ## 8.2.20
 
 ### Patch Changes
 
-- fumadocs-core@11.1.2
+- kumodocs-core@11.1.2
 
 ## 8.2.19
 
@@ -1759,27 +1759,27 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [8ef2b68]
 - Updated dependencies [26f464d]
 - Updated dependencies [26f464d]
-  - fumadocs-core@11.1.1
+  - kumodocs-core@11.1.1
 
 ## 8.2.18
 
 ### Patch Changes
 
-- fumadocs-core@11.1.0
+- kumodocs-core@11.1.0
 
 ## 8.2.17
 
 ### Patch Changes
 
 - Updated dependencies [98258b5]
-  - fumadocs-core@11.0.8
+  - kumodocs-core@11.0.8
 
 ## 8.2.16
 
 ### Patch Changes
 
 - Updated dependencies [f7c2c5c]
-  - fumadocs-core@11.0.7
+  - kumodocs-core@11.0.7
 
 ## 8.2.15
 
@@ -1789,39 +1789,39 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - 5653d5d: Support custom heading slugger
 - Updated dependencies [5653d5d]
 - Updated dependencies [5653d5d]
-  - fumadocs-core@11.0.6
+  - kumodocs-core@11.0.6
 
 ## 8.2.14
 
 ### Patch Changes
 
-- fumadocs-core@11.0.5
+- kumodocs-core@11.0.5
 
 ## 8.2.13
 
 ### Patch Changes
 
-- 7b61b2f: Migrate `fumadocs-ui` to fully ESM, adding support for ESM `tailwind.config` file
+- 7b61b2f: Migrate `kumodocs-ui` to fully ESM, adding support for ESM `tailwind.config` file
 - Updated dependencies [7b61b2f]
-  - fumadocs-core@11.0.4
+  - kumodocs-core@11.0.4
 
 ## 8.2.12
 
 ### Patch Changes
 
-- fumadocs-core@11.0.3
+- kumodocs-core@11.0.3
 
 ## 8.2.11
 
 ### Patch Changes
 
-- fumadocs-core@11.0.2
+- kumodocs-core@11.0.2
 
 ## 8.2.10
 
 ### Patch Changes
 
-- fumadocs-core@11.0.1
+- kumodocs-core@11.0.1
 
 ## 8.2.9
 
@@ -1831,20 +1831,20 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [92cb12f]
 - Updated dependencies [f75287d]
 - Updated dependencies [2d8df75]
-  - fumadocs-core@11.0.0
+  - kumodocs-core@11.0.0
 
 ## 8.2.8
 
 ### Patch Changes
 
 - Updated dependencies [bbad52f]
-  - fumadocs-core@10.1.3
+  - kumodocs-core@10.1.3
 
 ## 8.2.7
 
 ### Patch Changes
 
-- fumadocs-core@10.1.2
+- kumodocs-core@10.1.2
 
 ## 8.2.6
 
@@ -1853,13 +1853,13 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [779c599]
 - Updated dependencies [0c01300]
 - Updated dependencies [779c599]
-  - fumadocs-core@10.1.1
+  - kumodocs-core@10.1.1
 
 ## 8.2.5
 
 ### Patch Changes
 
-- fumadocs-core@10.1.0
+- kumodocs-core@10.1.0
 
 ## 8.2.4
 
@@ -1867,27 +1867,27 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - e47c62f: Support customising included files in the map file
 - Updated dependencies [e47c62f]
-  - fumadocs-core@10.0.5
+  - kumodocs-core@10.0.5
 
 ## 8.2.3
 
 ### Patch Changes
 
-- fumadocs-core@10.0.4
+- kumodocs-core@10.0.4
 
 ## 8.2.2
 
 ### Patch Changes
 
 - Updated dependencies [6f321e5]
-  - fumadocs-core@10.0.3
+  - kumodocs-core@10.0.3
 
 ## 8.2.1
 
 ### Patch Changes
 
 - Updated dependencies [10e099a]
-  - fumadocs-core@10.0.2
+  - kumodocs-core@10.0.2
 
 ## 8.2.0
 
@@ -1900,7 +1900,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [c9b7763]
 - Updated dependencies [0e78dc8]
 - Updated dependencies [d8483a8]
-  - fumadocs-core@10.0.1
+  - kumodocs-core@10.0.1
 
 ## 8.1.1
 
@@ -1908,7 +1908,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - Updated dependencies [b5d16938]
 - Updated dependencies [321d1e1f]
-  - fumadocs-core@10.0.0
+  - kumodocs-core@10.0.0
 
 ## 8.1.0
 
@@ -1921,19 +1921,19 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [909b0e35]
 - Updated dependencies [691f12aa]
 - Updated dependencies [1c388ca5]
-  - fumadocs-core@9.1.0
+  - kumodocs-core@9.1.0
 
 ## 8.0.5
 
 ### Patch Changes
 
-- fumadocs-core@9.0.0
+- kumodocs-core@9.0.0
 
 ## 8.0.4
 
 ### Patch Changes
 
-- fumadocs-core@8.3.0
+- kumodocs-core@8.3.0
 
 ## 8.0.3
 
@@ -1941,23 +1941,23 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 
 - 9bf5adb: Replace await imports with normal imports
 - Updated dependencies [5c24659]
-  - fumadocs-core@8.2.0
+  - kumodocs-core@8.2.0
 
 ## 8.0.2
 
 ### Patch Changes
 
-- fumadocs-core@8.1.1
+- kumodocs-core@8.1.1
 
 ## 8.0.1
 
 ### Patch Changes
 
-- 6c5a39a: Rename Git repository to `fumadocs`
+- 6c5a39a: Rename Git repository to `kumodocs`
 - Updated dependencies [6c5a39a]
 - Updated dependencies [eb028b4]
 - Updated dependencies [054ec60]
-  - fumadocs-core@8.1.0
+  - kumodocs-core@8.1.0
 
 ## 8.0.0
 
@@ -1979,17 +1979,17 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
   <img alt="banner" src={img_banner} />
   ```
 
-- 2b11c20: **Rename to Fumadocs**
+- 2b11c20: **Rename to Kumodocs**
 
-  `next-docs-zeta` -> `fumadocs-core`
+  `next-docs-zeta` -> `kumodocs-core`
 
-  `next-docs-ui` -> `fumadocs-ui`
+  `next-docs-ui` -> `kumodocs-ui`
 
-  `next-docs-mdx` -> `fumadocs-mdx`
+  `next-docs-mdx` -> `kumodocs-mdx`
 
-  `@fuma-docs/openapi` -> `fumadocs-openapi`
+  `@kumo-docs/openapi` -> `kumodocs-openapi`
 
-  `create-next-docs-app` -> `create-fumadocs-app`
+  `create-next-docs-app` -> `create-kumodocs-app`
 
 ### Patch Changes
 
@@ -1997,7 +1997,7 @@ Instead of passing through all JSON/YAML files, the meta loader now requires `co
 - Updated dependencies [cdff313]
 - Updated dependencies [1a346a1]
 - Updated dependencies [2b11c20]
-  - fumadocs-core@8.0.0
+  - kumodocs-core@8.0.0
 
 ## 7.1.2
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { asMarkdown } from 'fumadocs-core/server';
+import { asMarkdown } from 'kumodocs-core/server';
 import { createMetadata } from '@/lib/metadata';
 import { Hero } from './sections/hero';
 import { Details } from './sections/details';

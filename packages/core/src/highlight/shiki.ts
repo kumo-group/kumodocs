@@ -86,7 +86,7 @@ export function createShikiHighlighter(
       await Promise.all(tasks);
     },
     codeToHast(code, codeOptions) {
-      if (!instance) throw new Error('[Fumadocs] call `loadLanguage()` before highlighting.');
+      if (!instance) throw new Error('[Kumodocs] call `loadLanguage()` before highlighting.');
       return instance.codeToHast(code, getCodeOptions(codeOptions));
     },
     override(overrides) {

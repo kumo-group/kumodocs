@@ -5,17 +5,17 @@ description: The state and logic of API pages, without UI.
 
 ## Overview
 
-Everything outside `fumadocs-openapi/ui` is headless.
+Everything outside `kumodocs-openapi/ui` is headless.
 
 | Path                                   | Module                                                      |
 | -------------------------------------- | ----------------------------------------------------------- |
-| `fumadocs-openapi`                     | the page: the document, its servers and your components     |
-| `fumadocs-openapi/operation`           | an operation: its details, example requests and code usages |
-| `fumadocs-openapi/playground`          | an API playground: its form, auth and requests              |
-| `fumadocs-openapi/requests`            | encoding the data of an example into a real request         |
-| `fumadocs-openapi/requests/generators` | turning that request into code usages                       |
-| `@fumadocs/json-schema/react`          | the Schema UI: JSON schemas flattened for UI                |
-| `@fumadocs/json-schema/react/client`   | the state of a Schema UI                                    |
+| `kumodocs-openapi`                     | the page: the document, its servers and your components     |
+| `kumodocs-openapi/operation`           | an operation: its details, example requests and code usages |
+| `kumodocs-openapi/playground`          | an API playground: its form, auth and requests              |
+| `kumodocs-openapi/requests`            | encoding the data of an example into a real request         |
+| `kumodocs-openapi/requests/generators` | turning that request into code usages                       |
+| `@kumodocs/json-schema/react`          | the Schema UI: JSON schemas flattened for UI                |
+| `@kumodocs/json-schema/react/client`   | the state of a Schema UI                                    |
 
 ## Page
 
@@ -23,7 +23,7 @@ Everything outside `fumadocs-openapi/ui` is headless.
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { type CodeBlockProps, createOpenAPIRenderer } from 'fumadocs-openapi';
+import { type CodeBlockProps, createOpenAPIRenderer } from 'kumodocs-openapi';
 import { Operation } from '@/components/my-operation';
 import { SchemaUI } from '@/components/my-schema';
 
@@ -72,7 +72,7 @@ import {
   useCodeUsage,
   useOperation,
   useResponseExamples,
-} from 'fumadocs-openapi/operation';
+} from 'kumodocs-openapi/operation';
 
 export function Operation(props: PageOperationProps) {
   return (
@@ -127,9 +127,9 @@ function CodeUsage({ id }: { id: string }) {
 ```tsx title="components/my-schema.tsx"
 'use client';
 import { useMemo } from 'react';
-import { generateSchemaUI } from '@fumadocs/json-schema/react';
-import { SchemaUIProvider, useSchemaUI } from '@fumadocs/json-schema/react/client';
-import type { OpenAPIComponents } from 'fumadocs-openapi';
+import { generateSchemaUI } from '@kumodocs/json-schema/react';
+import { SchemaUIProvider, useSchemaUI } from '@kumodocs/json-schema/react/client';
+import type { OpenAPIComponents } from 'kumodocs-openapi';
 
 export const SchemaUI: OpenAPIComponents['SchemaUI'] = ({ client, ...options }) => {
   const generated = useMemo(() => generateSchemaUI(options), [options.root]);
@@ -199,8 +199,8 @@ The page passes `renderMarkdown` and `renderCodeblock` in, so descriptions and e
 ```tsx title="components/my-playground.tsx"
 'use client';
 import { StfProvider, useFieldValue } from '@fumari/stf';
-import { useOperation } from 'fumadocs-openapi/operation';
-import { usePlayground } from 'fumadocs-openapi/playground';
+import { useOperation } from 'kumodocs-openapi/operation';
+import { usePlayground } from 'kumodocs-openapi/playground';
 
 export function MyPlayground() {
   const { parameters } = useOperation();
@@ -250,7 +250,7 @@ The parts `usePlayground()` builds on, to send a request without it.
 | Export                    | Does                                                                                                                                |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `createBrowserFetcher()`  | sends a request from the browser, through `proxyUrl` when set, its responses carry `duration`, `mediaType`, `fileName` and `text()` |
-| `encodeRequestData()`     | turns the data of an example into a body, headers and query, from `fumadocs-openapi/requests`                                       |
+| `encodeRequestData()`     | turns the data of an example into a body, headers and query, from `kumodocs-openapi/requests`                                       |
 | `resolveMediaAdapter()`   | the adapter of a media type, `undefined` when unsupported                                                                           |
 | `useAuthFields()`         | the auth fields of an operation, and the request data they encode into                                                              |
 | `usePlaygroundAuth()`     | the auth values of the page in `stf`, and the flow that returned to it in `returned`                                                |

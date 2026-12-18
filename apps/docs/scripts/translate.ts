@@ -6,8 +6,8 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { type Data, mdxToMdast } from 'satteri';
-import { remarkHeading } from '@fumadocs/satteri/remark-heading';
-import { remarkSteps } from '@fumadocs/satteri/remark-steps';
+import { remarkHeading } from '@kumodocs/satteri/remark-heading';
+import { remarkSteps } from '@kumodocs/satteri/remark-steps';
 
 /**
  * Translates the docs with General Translation into `page.<locale>.mdx` beside each page, for the files changed since

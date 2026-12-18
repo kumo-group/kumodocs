@@ -1,7 +1,7 @@
 import { Pencil } from 'lucide-static';
 
 export default {
-  title: 'Fumadocs MDX',
+  title: 'Kumodocs MDX',
   description: '公式コンテンツソース',
   icon: Pencil,
   root: true,

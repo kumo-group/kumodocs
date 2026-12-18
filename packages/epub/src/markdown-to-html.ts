@@ -4,7 +4,7 @@ import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
 import { remark } from 'remark';
-import { remarkHeading } from 'fumadocs-core/mdx-plugins/remark-heading';
+import { remarkHeading } from 'kumodocs-core/mdx-plugins/remark-heading';
 import { resolveImageSrc } from './image-resolver';
 
 const processor = remark()

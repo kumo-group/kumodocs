@@ -10,9 +10,9 @@ import {
   SearchDialogInput,
   SearchDialogList,
   SearchDialogOverlay,
-} from 'fumadocs-ui/components/dialog/search';
-import type { SharedProps } from 'fumadocs-ui/contexts/search';
-import { useOramaCloudSearch } from 'fumadocs-core/search/client';
+} from 'kumodocs-ui/components/dialog/search';
+import type { SharedProps } from 'kumodocs-ui/contexts/search';
+import { useOramaCloudSearch } from 'kumodocs-core/search/client';
 import { OramaCloud } from '@orama/core';
 
 const orama = new OramaCloud({

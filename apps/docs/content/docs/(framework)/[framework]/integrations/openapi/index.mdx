@@ -10,7 +10,7 @@ Generate API reference pages from OpenAPI documents, with a playground to send r
 Install the required packages.
 
 ```npm
-npm i fumadocs-openapi
+npm i kumodocs-openapi
 ```
 
 ### Generate Styles
@@ -19,10 +19,10 @@ Add the following line:
 
 ```css title="Tailwind CSS"
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 /* [!code ++] */
-@import 'fumadocs-openapi/css/preset.css';
+@import 'kumodocs-openapi/css/preset.css';
 ```
 
 ### Configure Plugin
@@ -30,7 +30,7 @@ Add the following line:
 Create the OpenAPI server instance and the `<OpenAPIPage />` component.
 
 ```ts tab="lib/openapi.ts"
-import { createOpenAPI } from 'fumadocs-openapi/server';
+import { createOpenAPI } from 'kumodocs-openapi/server';
 
 // note: this is a server-side API
 export const openapi = createOpenAPI({
@@ -41,7 +41,7 @@ export const openapi = createOpenAPI({
 
 ```tsx tab="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 
 export const OpenAPIPage = createOpenAPIPage();
 ```
@@ -61,8 +61,8 @@ Pass `staticSource()` to your [`loader()`](/docs/headless/source-api/source). It
 <show when={props.framework === 'next'}>
 
 ```ts title="lib/source.ts"
-import { loader } from 'fumadocs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
 import { openapi } from '@/lib/openapi'; // [!code ++]
 
 const docs = defineDocs({
@@ -72,7 +72,7 @@ const docs = defineDocs({
 export const source = loader(
   // [!code ++:6]
   {
-    docs: docs.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
     openapi: await openapi.staticSource({
       baseDir: 'openapi',
     }),
@@ -90,8 +90,8 @@ export const source = loader(
 <show when={props.framework === 'react-router'}>
 
 ```ts tab="app/lib/source.ts"
-import { loader } from 'fumadocs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro'; // [!code --]
+import { loader } from 'kumodocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro'; // [!code --]
 // [!code ++:2]
 import { docs } from '@/lib/collections';
 import { openapi } from '@/lib/openapi';
@@ -107,7 +107,7 @@ export const docsClient = docs.client(); // [!code --]
 export const source = loader(
   // [!code ++:6]
   {
-    docs: docs.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
     openapi: await openapi.staticSource({
       baseDir: 'openapi',
     }),
@@ -121,7 +121,7 @@ export const source = loader(
 ```
 
 ```ts tab="app/lib/collections.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',
@@ -135,8 +135,8 @@ export const docsClient = docs.client();
 <show when={props.framework === 'tanstack-start'}>
 
 ```ts tab="src/lib/source.ts"
-import { loader } from 'fumadocs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro'; // [!code --]
+import { loader } from 'kumodocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro'; // [!code --]
 // [!code ++:2]
 import { docs } from '@/lib/collections';
 import { openapi } from '@/lib/openapi';
@@ -152,7 +152,7 @@ export const docsClient = docs.client(); // [!code --]
 export const source = loader(
   // [!code ++:6]
   {
-    docs: docs.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
     openapi: await openapi.staticSource({
       baseDir: 'openapi',
     }),
@@ -166,7 +166,7 @@ export const source = loader(
 ```
 
 ```ts tab="src/lib/collections.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',
@@ -180,8 +180,8 @@ export const docsClient = docs.client();
 <show when={props.framework === 'waku'}>
 
 ```ts title="src/lib/source.ts"
-import { loader } from 'fumadocs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
 import { openapi } from '@/lib/openapi'; // [!code ++]
 
 const docs = defineDocs({
@@ -191,7 +191,7 @@ const docs = defineDocs({
 export const source = loader(
   // [!code ++:6]
   {
-    docs: docs.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
     openapi: await openapi.staticSource({
       baseDir: 'openapi',
     }),
@@ -210,14 +210,14 @@ export const source = loader(
 
 ```ts title="src/lib/source.ts"
 import { getCollection } from 'astro:content';
-import { loader } from 'fumadocs-core/source';
-import { toFumadocsSource } from '@fumadocs/astro/source';
+import { loader } from 'kumodocs-core/source';
+import { toKumodocsSource } from '@kumodocs/astro/source';
 import { openapi } from '@/lib/openapi'; // [!code ++]
 
 export const source = loader(
   // [!code ++:6]
   {
-    docs: toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
+    docs: toKumodocsSource(await getCollection('docs'), await getCollection('meta')),
     openapi: await openapi.staticSource({
       baseDir: 'openapi',
     }),
@@ -237,7 +237,7 @@ export const source = loader(
 **Pages of `source` now have two types, `docs` and `openapi`.** Update every place that uses `source`, like where you return text for LLMs:
 
 ```ts
-import { llms } from 'fumadocs-core/source';
+import { llms } from 'kumodocs-core/source';
 import { source } from '@/lib/source';
 
 export const docsLlms = llms(source, {
@@ -322,7 +322,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 }
 
 export default function Page({ loaderData }: Route.ComponentProps) {
-  const data = useFumadocsLoader(loaderData);
+  const data = useKumodocsLoader(loaderData);
 
   return (
     <DocsLayout {...baseOptions()} tree={data.pageTree}>
@@ -476,13 +476,13 @@ const pageTree = await source.serializePageTree(source.getPageTree());
 ```
 
 ```tsx tab="src/components/openapi-docs.tsx"
-import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { type SerializedPageTree, useKumodocsLoader } from 'kumodocs-core/source/client';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 import { OpenAPIPage } from '@/components/api-page';
 import { Provider, type ProviderProps } from '@/components/provider';
 import { baseOptions } from '@/lib/layout.shared';
-import type { OpenAPIPageProps } from 'fumadocs-openapi/ui';
+import type { OpenAPIPageProps } from 'kumodocs-openapi/ui';
 
 export function OpenAPIDocs({
   tree,
@@ -490,7 +490,7 @@ export function OpenAPIDocs({
   props,
   ...rest
 }: ProviderProps & { tree: SerializedPageTree; title?: string; props: OpenAPIPageProps }) {
-  const data = useFumadocsLoader({ tree });
+  const data = useKumodocsLoader({ tree });
 
   return (
     <Provider {...rest}>

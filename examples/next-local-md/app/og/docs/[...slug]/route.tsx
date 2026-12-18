@@ -1,6 +1,6 @@
 import { getSource } from '@/lib/source';
 import { notFound } from 'next/navigation';
-import { generateOGImage } from 'fumadocs-ui/og';
+import { generateOGImage } from 'kumodocs-ui/og';
 import { appName, getPageImageUrl } from '@/lib/shared';
 
 export const revalidate = false;

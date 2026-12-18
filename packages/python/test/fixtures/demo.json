@@ -1,8 +1,8 @@
 {
   "name": "demo",
   "path": "demo",
-  "filepath": "/private/tmp/claude-501/-Users-xred-dev-fumadocs/b5e363c6-6b8c-4c3f-861d-a8c31d643bd1/scratchpad/venv/lib/python3.9/site-packages/griffe/_internal/importer.py",
-  "description": "A demo package.\n\nIt exercises **every** section kind of `fumapy` output, including `{braces}` and <angles>.",
+  "filepath": "/private/tmp/claude-501/-Users-xred-dev-kumodocs/b5e363c6-6b8c-4c3f-861d-a8c31d643bd1/scratchpad/venv/lib/python3.9/site-packages/griffe/_internal/importer.py",
+  "description": "A demo package.\n\nIt exercises **every** section kind of `kumopy` output, including `{braces}` and <angles>.",
   "docstring": [],
   "attributes": [
     {
@@ -21,7 +21,7 @@
     "logger": {
       "name": "logger",
       "path": "demo.logger",
-      "filepath": "/private/tmp/claude-501/-Users-xred-dev-fumadocs/b5e363c6-6b8c-4c3f-861d-a8c31d643bd1/scratchpad/venv/lib/python3.9/site-packages/griffe/_internal/logger.py",
+      "filepath": "/private/tmp/claude-501/-Users-xred-dev-kumodocs/b5e363c6-6b8c-4c3f-861d-a8c31d643bd1/scratchpad/venv/lib/python3.9/site-packages/griffe/_internal/logger.py",
       "description": null,
       "docstring": [],
       "attributes": [

@@ -2,7 +2,7 @@ import { baseOptions, linkItems, logo } from '@/components/layouts/shared';
 import { source } from '@/lib/source';
 import { AIChat, AIChatTrigger } from '@/components/inkeep/search';
 import { getSection } from '@/lib/source/navigation';
-import { getLayoutTabs } from 'fumadocs-ui/layouts/shared';
+import { getLayoutTabs } from 'kumodocs-ui/layouts/shared';
 import type { CSSProperties } from 'react';
 import { ClientDocsLayout } from './client';
 import 'katex/dist/katex.min.css';
@@ -23,7 +23,7 @@ export async function DefaultLayout({ params, children }: LayoutProps<'/[lang]/d
           title: (
             <>
               {logo}
-              <span className="font-medium in-[.uwu]:hidden max-md:hidden">Fumadocs</span>
+              <span className="font-medium in-[.uwu]:hidden max-md:hidden">Kumodocs</span>
             </>
           ),
         }}

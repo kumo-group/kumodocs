@@ -1,6 +1,6 @@
 import { type Page, source } from '@/lib/source';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
-import { findPath } from 'fumadocs-core/page-tree';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
+import { findPath } from 'kumodocs-core/page-tree';
 import { getSection } from '@/lib/source/navigation';
 import { frameworks, isFramework } from '@/lib/framework';
 

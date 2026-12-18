@@ -8,8 +8,8 @@ import { executorNative } from '@/js/executor-native';
 import { CompileResult, createMarkdownCompiler } from '@/md/compiler';
 import { fromAst, fromJS } from '@/md/renderer';
 import { localMd } from '@/index';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import { loader } from 'fumadocs-core/source';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import { loader } from 'kumodocs-core/source';
 import type { StandardSchemaV1 } from '@standard-schema/spec';
 
 const cwd = path.dirname(fileURLToPath(import.meta.url));

@@ -1,6 +1,6 @@
 ---
 title: Typesense 検索
-description: Typesense 検索を Fumadocs に統合します
+description: Typesense 検索を Kumodocs に統合します
 ---
 
 > これはコミュニティによってメンテナンスされているインテグレーションです。
@@ -35,7 +35,7 @@ TYPESENSE_API_KEY="API key with write access"
 
 検索 UI は、次のいずれかの方法で実装できます。
 
-* [Fumadocs UI の検索ダイアログ](/docs/search/typesense)を使用する。
+* [Kumodocs UI の検索ダイアログ](/docs/search/typesense)を使用する。
 * Typesense の検索クライアントフックを使って、独自の検索 UI を構築する。
 
   ```ts
@@ -69,7 +69,7 @@ documents.push({
 
 次に、検索クライアントを更新します。
 
-* **Fumadocs UI**: 検索 UI で[タグフィルター](/docs/search/typesense#tag-filter)を有効にします。
+* **Kumodocs UI**: 検索 UI で[タグフィルター](/docs/search/typesense#tag-filter)を有効にします。
 * **検索クライアント**: 次のようにタグフィルターを追加できます。
 
   ```ts
@@ -85,7 +85,7 @@ documents.push({
 ドキュメントにはページの `locale` が含まれているため、検索クライアントにも `locale` を渡してください。
 
 ```ts
-import { useI18n } from 'fumadocs-ui/contexts/i18n';
+import { useI18n } from 'kumodocs-ui/contexts/i18n';
 import { useTypesenseSearch } from 'typesense-fumadocs-adapter/client';
 
 const { locale } = useI18n();

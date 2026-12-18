@@ -1,4 +1,4 @@
-This is an Astro application generated with [Create Fumadocs](https://github.com/fuma-nama/fumadocs).
+This is an Astro application generated with [Create Kumodocs](https://github.com/fuma-cli).
 
 Run development server:
 

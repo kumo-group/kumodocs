@@ -134,7 +134,7 @@ export interface TransformerTwoslashOptions {
    */
   onShikiError?: (error: unknown, code: string, lang: string) => void;
   /**
-   * Cache resolved types, e.g. `createFileSystemTypesCache()` of `fumadocs-twoslash/cache-fs`
+   * Cache resolved types, e.g. `createFileSystemTypesCache()` of `kumodocs-twoslash/cache-fs`
    */
   typesCache?: TwoslashTypesCache;
 }
@@ -156,7 +156,7 @@ interface PreparedBlock {
 /**
  * Apply Twoslash to code blocks with the `twoslash` meta string.
  *
- * This transformer **must** be used with the `rehype-code` plugin of Fumadocs.
+ * This transformer **must** be used with the `rehype-code` plugin of Kumodocs.
  */
 export function transformerTwoslash(options: TransformerTwoslashOptions = {}): ShikiTransformer {
   const {
@@ -242,7 +242,7 @@ export function transformerTwoslash(options: TransformerTwoslashOptions = {}): S
   }
 
   return {
-    name: 'fumadocs:twoslash',
+    name: 'kumodocs:twoslash',
     // analyze the code blocks of documents compiled concurrently in one batch, and resolve the languages of their popups
     _fd_prepare(code, codeOptions) {
       const { meta } = codeOptions;

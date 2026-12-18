@@ -1,6 +1,6 @@
-import * as Accordions from 'fumadocs-ui/components/accordion';
-import * as Tabs from 'fumadocs-ui/components/tabs';
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import * as Accordions from 'kumodocs-ui/components/accordion';
+import * as Tabs from 'kumodocs-ui/components/tabs';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 import * as Icons from 'lucide-react';
 import type { MDXComponents } from 'mdx/types';
 import { FC } from 'react';

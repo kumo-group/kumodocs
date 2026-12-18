@@ -1,4 +1,4 @@
-## fumadocs-typescript@6.0.0
+## kumodocs-typescript@6.0.0
 
 ### Removed deprecated APIs
 
@@ -9,41 +9,41 @@
 - Code is highlighted with [Highlights](https://diffs.com/highlights) instead of Shiki, which is no longer installed.
 - `rehypeCode` keeps its options, including `theme`, `themes`, `defaultColor`, `fallbackLanguage`, `langAlias`, and Shiki `transformers`.
 - Removed `lazy` and `engine` from `rehypeCode`, along with Shiki TextMate themes and grammars (`langs` now takes custom Highlights `Language` objects): use Shiki through `createShikiHighlighter()` to keep TextMate themes or grammars.
-- `createShikiHighlighter()` from `fumadocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
+- `createShikiHighlighter()` from `kumodocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
 - Removed `getHighlighter()`, `createShikiFactory()`, `highlight/shiki/full`, `highlight/shiki/react` and `highlight/client`: use `createHighlights()`, or Shiki's `createHighlighter()` with `createShikiHighlighter()`.
 - `createHighlights()` loads only the languages in use, also in the browser: call `loadLanguage()` before `codeToHast()`.
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
 - `highlight()`, `highlightHast()` and `ServerCodeBlock` accept `HighlightsOptions` directly or a `highlighter` instance, removing Shiki-only options like `engine`.
 - Refactored `DynamicCodeBlock` of `dynamic-codeblock.core` to take a `highlighter` and `components`.
-- `fumadocs-python` highlights with Highlights by default and requires `fumadocs-core` 17.
-- `@fumadocs/local-html` and `fumadocs-twoslash` no longer need `shiki`.
+- `kumodocs-python` highlights with Highlights by default and requires `kumodocs-core` 17.
+- `@kumodocs/local-html` and `kumodocs-twoslash` no longer need `shiki`.
 
-## fumadocs-typescript@5.6.5
+## kumodocs-typescript@5.6.5
 
 ### Show boolean props as `boolean`
 
 - Simplify the type of a `boolean` prop, optional or not, to `boolean` instead of `union`.
 
-## fumadocs-typescript@5.6.4
+## kumodocs-typescript@5.6.4
 
 ### Parse `@param` tags without a hyphen
 
 The name of a `@param` tag ends at the first whitespace, so `@param value The new value` and descriptions with a `-` in them keep their name and description.
 
-## fumadocs-typescript@5.6.3
+## kumodocs-typescript@5.6.3
 
 ### Inline type tables
 
 - Each `<AutoTypeTable type="..." />` without `name` has its own id, so pages with several inline type tables no longer repeat ids.
-- Inline type tables no longer get a `### $Fumadocs` heading in page Markdown.
+- Inline type tables no longer get a `### $Kumodocs` heading in page Markdown.
 
-## fumadocs-typescript@5.6.2
+## kumodocs-typescript@5.6.2
 
 ### Stop TypeScript processes when idle
 
 - Twoslash, type tables and story transforms stop their TypeScript process once they have no pending work, instead of keeping it until the build ends.
 
-## fumadocs-typescript@5.6.1
+## kumodocs-typescript@5.6.1
 
 ### Files for agents
 
@@ -55,21 +55,21 @@ The name of a `@param` tag ends at the first whitespace, so `@param value The ne
 - The `get_page` MCP tool accepts URLs with a hash or query, like the URLs of search results.
 - Auto type tables show the full type of each prop in Markdown.
 
-## fumadocs-typescript@5.6.0
+## kumodocs-typescript@5.6.0
 
 ### Bring your own highlighter
 
 Shiki stays the default, and isn't loaded when you highlight code with another highlighter.
 
-- `fumadocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `fumadocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `fumadocs-core/highlight/shiki`, `override()` creates one with other options.
-- `rehypeCodeFromHighlighter` from `fumadocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Fumadocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@fumadocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
-- `createServerCodeBlock()` and `createDynamicCodeBlock()` in Fumadocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
-- `toJsx()` from `fumadocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Fumadocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
+- `kumodocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `kumodocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `kumodocs-core/highlight/shiki`, `override()` creates one with other options.
+- `rehypeCodeFromHighlighter` from `kumodocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Kumodocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@kumodocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
+- `createServerCodeBlock()` and `createDynamicCodeBlock()` in Kumodocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
+- `toJsx()` from `kumodocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Kumodocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
 - Twoslash loads the languages of code blocks in popups before highlighting, an unknown language there no longer fails the code block.
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
 - Deprecated `shiki` and `shikiOptions` of the API pages and `shiki` of type tables, pass a `highlighter` instead.
-- Integrations require `fumadocs-core` 16.17.8, the API pages and shadcn also require `fumadocs-ui` 16.17.8.
+- Integrations require `kumodocs-core` 16.17.8, the API pages and shadcn also require `kumodocs-ui` 16.17.8.
 
 ### TypeScript 7.1
 
@@ -77,33 +77,33 @@ Twoslash, type tables and story controls run on the stable API of TypeScript 7.1
 
 - Twoslash no longer writes code blocks to the `.twoslash` directory, you can remove it from `.gitignore`.
 - Twoslash completions work in the global scope, relative paths in compiler options (like `paths`) resolve from `cwd`.
-- No `tsconfig.fumadocs-typescript.json` or `tsconfig.fumadocs-story.json` is generated.
+- No `tsconfig.kumodocs-typescript.json` or `tsconfig.kumodocs-story.json` is generated.
 - Type tables are 2.4x faster on large API references, each from a program of its file and the files it imports.
 - The `transform` option of type tables gets the checker of TypeScript 7.1, `typeToString()` takes `TypeFormatFlags`.
 
-## fumadocs-typescript@5.5.2
+## kumodocs-typescript@5.5.2
 
 ### Code blocks in type tables
 
-- `remarkAutoTypeTable()` of `@fumadocs/satteri` highlights the code blocks in descriptions.
+- `remarkAutoTypeTable()` of `@kumodocs/satteri` highlights the code blocks in descriptions.
 - Code blocks of unknown languages in descriptions are shown as plain text, instead of failing the build.
 
-## fumadocs-typescript@5.5.1
+## kumodocs-typescript@5.5.1
 
 ### Format generated Markdown tables
 
 - Generated tables have aligned columns: the type tables of `auto-type-table`, the tables of `renderToMarkdown()` and the table rows of search records.
-- `markdownTable()` from `fumadocs-core/mdx-plugins/stringifier` creates a formatted table for your plugins.
-- `fumadocs-typescript` requires `fumadocs-core` 16.17.1.
+- `markdownTable()` from `kumodocs-core/mdx-plugins/stringifier` creates a formatted table for your plugins.
+- `kumodocs-typescript` requires `kumodocs-core` 16.17.1.
 
-## fumadocs-typescript@5.5.0
+## kumodocs-typescript@5.5.0
 
 ### Index tables by row
 
 Structured data records each table row as a Markdown table of its header row and itself, instead of a record per cell. Type tables from `auto-type-table` record a row for each prop instead of the `TypeTable` element. Re-sync your search indexes to pick them up.
 
 - `remarkStructure()` defaults `types` to `table` instead of `tableCell`.
-- `tableRowToStructuredData()` from `fumadocs-core/search` creates the structured data of a table row, `typeTableToStructuredData()` from `fumadocs-typescript` of a type table.
+- `tableRowToStructuredData()` from `kumodocs-core/search` creates the structured data of a table row, `typeTableToStructuredData()` from `kumodocs-typescript` of a type table.
 - Search hooks group the rows of a table into a `table` item, `<SearchDialogList />` renders it with `Table`, `<SearchDialogListTable />` by default.
 - Algolia and Orama Cloud link to the anchor of every record, like the props of type tables.
 - Orama Cloud searches `title`, `section` and `content` by default, set `params.properties` to search other fields.
@@ -115,37 +115,37 @@ Structured data records each table row as a Markdown table of its header row and
 - The OAuth panel of the playground shows the `redirect_uri` of the authorization code and implicit flows, with a button to copy it: the `oauthRedirectUrl` route when set, otherwise the current page.
 - The Authorize row of OAuth schemes in the playground is one button, filling the row.
 
-Fix [#3661](https://github.com/fuma-nama/fumadocs/issues/3661), [#3663](https://github.com/fuma-nama/fumadocs/issues/3663)
+Fix [#3661](https://github.com/fuma-cli/issues/3661), [#3663](https://github.com/fuma-cli/issues/3663)
 
 ### Markdown and search records from the authored source
 
-`remarkLLMs()` and `remarkStructure()` of `fumadocs-core` slice their Markdown from the authored source like Sätteri, instead of stringifying the syntax tree. It is much faster, Markdown is no longer escaped or reformatted, and local images keep their addresses. Re-sync your search indexes to pick up the new records.
+`remarkLLMs()` and `remarkStructure()` of `kumodocs-core` slice their Markdown from the authored source like Sätteri, instead of stringifying the syntax tree. It is much faster, Markdown is no longer escaped or reformatted, and local images keep their addresses. Re-sync your search indexes to pick up the new records.
 
-- Plugins record the Markdown of content they replace with `replaceSource()` or `embedSource()` from `fumadocs-core/mdx-plugins/stringifier`, in place of `data._stringify`, and add search records with `data.structuredData`. Nodes they insert otherwise are left out. A `namespace` limits an edit to the stringifiers of that namespace, like `search` for search records.
+- Plugins record the Markdown of content they replace with `replaceSource()` or `embedSource()` from `kumodocs-core/mdx-plugins/stringifier`, in place of `data._stringify`, and add search records with `data.structuredData`. Nodes they insert otherwise are left out. A `namespace` limits an edit to the stringifiers of that namespace, like `search` for search records.
 - Search records are always Markdown, also in Sätteri. `filterElement` replaces `stringify.filterElement`, it chooses the JSX elements kept as HTML tags (`File`, `TypeTable`, `Callout` and `Card` by default) that search dialogs render as components. Other elements and links are replaced by their content, images are removed, and an element on one line is recorded like a paragraph.
 - Removed `defaultStringifier()` (use `createStringifier()`), `StringifyOptions`, `allowedMdxAttributes`, `filterMdxAttributes`, `placeholder()` (use `mdxAsPlaceholder`), and the `stringify` and `mdast-util-to-markdown` options of both plugins.
 - Included content goes through the plugins like the document's own, Sätteri includes `.md` files as Markdown.
-- `<auto-files>` shows its files in a code block, `auto-type-table` its props in a Markdown table, created by `typeTableToMarkdown()` from `fumadocs-typescript`.
-- `remarkShow()` and `fileGenerator()` of `fumadocs-docgen` record their Markdown, generators receive the `file` to do the same.
-- Records of `fumadocs-obsidian` resolve wikilinks, and leave comments, block IDs, callout markers and embeds out. Comments are removed before parsing, so they no longer split a paragraph.
-- Pages of `fumadocs-python` compile from their MDX, so they have Markdown and search records.
-- `fumadocs-mdx`, `fumadocs-docgen` and `fumadocs-obsidian` require `fumadocs-core` 16.17.0.
+- `<auto-files>` shows its files in a code block, `auto-type-table` its props in a Markdown table, created by `typeTableToMarkdown()` from `kumodocs-typescript`.
+- `remarkShow()` and `fileGenerator()` of `kumodocs-docgen` record their Markdown, generators receive the `file` to do the same.
+- Records of `kumodocs-obsidian` resolve wikilinks, and leave comments, block IDs, callout markers and embeds out. Comments are removed before parsing, so they no longer split a paragraph.
+- Pages of `kumodocs-python` compile from their MDX, so they have Markdown and search records.
+- `kumodocs-mdx`, `kumodocs-docgen` and `kumodocs-obsidian` require `kumodocs-core` 16.17.0.
 
-Fix [#3662](https://github.com/fuma-nama/fumadocs/issues/3662)
+Fix [#3662](https://github.com/fuma-cli/issues/3662)
 
-## fumadocs-typescript@5.4.1
+## kumodocs-typescript@5.4.1
 
 ### Mark packages side-effect free
 
 All packages now declare `sideEffects` in `package.json`, so bundlers can tree-shake unused modules. Packages shipping stylesheets list them as side effects to keep CSS imports.
 
-## fumadocs-typescript@5.4.0
+## kumodocs-typescript@5.4.0
 
 ### Generate type tables with the native TypeScript compiler
 
-`fumadocs-typescript` no longer uses ts-morph. It drives the TypeScript 7 native compiler (`tsgo`) through the `typescript/unstable/sync` API, bundled as a dependency, so it works regardless of the TypeScript version of your project, including TypeScript 7 before its programmatic API is stable.
+`kumodocs-typescript` no longer uses ts-morph. It drives the TypeScript 7 native compiler (`tsgo`) through the `typescript/unstable/sync` API, bundled as a dependency, so it works regardless of the TypeScript version of your project, including TypeScript 7 before its programmatic API is stable.
 
-Only the documented files (and what they import) are loaded into the compiler, instead of the entire `tsconfig.json` project. On the Fumadocs docs site this makes cold generation about 5x faster (first table 500 ms → 50 ms, later tables 20 ms → 5 ms) with roughly half the memory.
+Only the documented files (and what they import) are loaded into the compiler, instead of the entire `tsconfig.json` project. On the Kumodocs docs site this makes cold generation about 5x faster (first table 500 ms → 50 ms, later tables 20 ms → 5 ms) with roughly half the memory.
 
 **Behavior changes**
 
@@ -153,19 +153,19 @@ Only the documented files (and what they import) are loaded into the compiler, i
 - The `project` option of `createGenerator()` takes the `Project` returned by `createProject()`.
 - Members of mapped types (e.g. `Pick`) and unions may be printed in a different order, following the native compiler.
 
-## fumadocs-typescript@5.3.0
+## kumodocs-typescript@5.3.0
 
 ### Default to Base UI
 
 Internal packages & templates now use Base UI rather than Radix UI.
 
-## fumadocs-typescript@5.2.7
+## kumodocs-typescript@5.2.7
 
 ### Migrate to `cnfast`
 
 Drop `tailwind-merge`.
 
-# fumadocs-typescript
+# kumodocs-typescript
 
 ## 5.2.6
 
@@ -183,8 +183,8 @@ Drop `tailwind-merge`.
 - Updated dependencies [c731a92]
 - Updated dependencies [ccad791]
 - Updated dependencies [a4189ce]
-  - fumadocs-core@16.7.15
-  - fumadocs-ui@16.7.15
+  - kumodocs-core@16.7.15
+  - kumodocs-ui@16.7.15
 
 ## 5.2.4
 
@@ -192,8 +192,8 @@ Drop `tailwind-merge`.
 
 - 2d8f596: fix `npm pack` skipping nested `node_modules`
 - Updated dependencies [2d8f596]
-  - fumadocs-ui@16.7.14
-  - fumadocs-core@16.7.14
+  - kumodocs-ui@16.7.14
+  - kumodocs-core@16.7.14
 
 ## 5.2.3
 
@@ -201,8 +201,8 @@ Drop `tailwind-merge`.
 
 - 690ddb9: bundle more deps
 - Updated dependencies [690ddb9]
-  - fumadocs-ui@16.7.13
-  - fumadocs-core@16.7.13
+  - kumodocs-ui@16.7.13
+  - kumodocs-core@16.7.13
 
 ## 5.2.2
 
@@ -211,8 +211,8 @@ Drop `tailwind-merge`.
 - a070650: fix `remarkAutoTypeTable` not serializing `deprecated` field to MDX output
 - Updated dependencies [5524927]
 - Updated dependencies [d47c4f1]
-  - fumadocs-core@16.7.11
-  - fumadocs-ui@16.7.11
+  - kumodocs-core@16.7.11
+  - kumodocs-ui@16.7.11
 
 ## 5.2.1
 
@@ -220,8 +220,8 @@ Drop `tailwind-merge`.
 
 - c64e406: fix `noUndefined` for union types in `getSimpleForm()`
 - Updated dependencies [f7e69a6]
-  - fumadocs-ui@16.7.8
-  - fumadocs-core@16.7.8
+  - kumodocs-ui@16.7.8
+  - kumodocs-core@16.7.8
 
 ## 5.2.0
 
@@ -237,8 +237,8 @@ Drop `tailwind-merge`.
 - Updated dependencies [3d17757]
 - Updated dependencies [f45d703]
 - Updated dependencies [45aa454]
-  - fumadocs-ui@16.7.0
-  - fumadocs-core@16.7.0
+  - kumodocs-ui@16.7.0
+  - kumodocs-core@16.7.0
 
 ## 5.1.5
 
@@ -246,8 +246,8 @@ Drop `tailwind-merge`.
 
 - 5453502: use Shiki.js v4
 - Updated dependencies [5453502]
-  - fumadocs-ui@16.6.8
-  - fumadocs-core@16.6.8
+  - kumodocs-ui@16.6.8
+  - kumodocs-core@16.6.8
 
 ## 5.1.4
 
@@ -256,19 +256,19 @@ Drop `tailwind-merge`.
 - 16360ef: fix tag parser
 - Updated dependencies [1a614de]
 - Updated dependencies [6ab6692]
-  - fumadocs-core@16.6.5
-  - fumadocs-ui@16.6.5
+  - kumodocs-core@16.6.5
+  - kumodocs-ui@16.6.5
 
 ## 5.1.3
 
 ### Patch Changes
 
 - 071347a: Support props passthrough for type tables
-- 20cd4d6: Support ID & `@fumadocsHref` tag in type tables
+- 20cd4d6: Support ID & `@kumodocsHref` tag in type tables
 - Updated dependencies [00c9a0f]
 - Updated dependencies [20cd4d6]
-  - fumadocs-core@16.6.1
-  - fumadocs-ui@16.6.1
+  - kumodocs-core@16.6.1
+  - kumodocs-ui@16.6.1
 
 ## 5.1.2
 
@@ -276,8 +276,8 @@ Drop `tailwind-merge`.
 
 - c22f6ee: bump tsdown
 - Updated dependencies [c22f6ee]
-  - fumadocs-ui@16.5.2
-  - fumadocs-core@16.5.2
+  - kumodocs-ui@16.5.2
+  - kumodocs-core@16.5.2
 
 ## 5.1.0
 
@@ -288,8 +288,8 @@ Drop `tailwind-merge`.
 ### Patch Changes
 
 - Updated dependencies [9ba1250]
-  - fumadocs-ui@16.6.0
-  - fumadocs-core@16.6.0
+  - kumodocs-ui@16.6.0
+  - kumodocs-core@16.6.0
 
 ## 5.0.1
 
@@ -301,8 +301,8 @@ Drop `tailwind-merge`.
 - Updated dependencies [98d38ff]
 - Updated dependencies [446631d]
 - Updated dependencies [b16a32f]
-  - fumadocs-core@16.4.2
-  - fumadocs-ui@16.4.2
+  - kumodocs-core@16.4.2
+  - kumodocs-ui@16.4.2
 
 ## 5.0.0
 
@@ -328,47 +328,47 @@ Drop `tailwind-merge`.
   import {
     createGenerator,
     createFileSystemGeneratorCache,
-  } from "fumadocs-typescript";
+  } from "kumodocs-typescript";
 
   const generator = createGenerator({
     // add this!
-    cache: createFileSystemGeneratorCache(".next/fumadocs-typescript"),
+    cache: createFileSystemGeneratorCache(".next/kumodocs-typescript"),
   });
   ```
 
 ### Patch Changes
 
 - Updated dependencies [7c78045]
-  - fumadocs-ui@16.3.2
-  - fumadocs-core@16.3.2
+  - kumodocs-ui@16.3.2
+  - kumodocs-core@16.3.2
 
 ## 4.0.14
 
 ### Patch Changes
 
-- f728e67: Support customising full type with `@fumadocsType` tag
+- f728e67: Support customising full type with `@kumodocsType` tag
 - Updated dependencies [da87713]
 - Updated dependencies [d17499b]
-  - fumadocs-core@16.2.4
-  - fumadocs-ui@16.2.4
+  - kumodocs-core@16.2.4
+  - kumodocs-ui@16.2.4
 
 ## 4.0.13
 
 ### Patch Changes
 
-- ca09b6a: Core: Support accessing MDX plugins separately at `fumadocs-core/mdx-plugins/*`
+- ca09b6a: Core: Support accessing MDX plugins separately at `kumodocs-core/mdx-plugins/*`
 - Updated dependencies [bc97236]
 - Updated dependencies [ca09b6a]
 - Updated dependencies [c0df2c4]
 - Updated dependencies [117ad86]
-  - fumadocs-core@16.0.8
-  - fumadocs-ui@16.0.8
+  - kumodocs-core@16.0.8
+  - kumodocs-ui@16.0.8
 
 ## 4.0.12
 
 ### Patch Changes
 
-- 5210f18: Support Fumadocs 16 in `peerDependencies`.
+- 5210f18: Support Kumodocs 16 in `peerDependencies`.
 - Updated dependencies [1494340]
 - Updated dependencies [230c6bf]
 - Updated dependencies [851897c]
@@ -381,8 +381,8 @@ Drop `tailwind-merge`.
 - Updated dependencies [42f09c3]
 - Updated dependencies [55afd8a]
 - Updated dependencies [5966e23]
-  - fumadocs-ui@16.0.0
-  - fumadocs-core@16.0.0
+  - kumodocs-ui@16.0.0
+  - kumodocs-core@16.0.0
 
 ## 4.0.11
 
@@ -391,8 +391,8 @@ Drop `tailwind-merge`.
 - a3a14e7: Bump deps
 - Updated dependencies [a3a14e7]
 - Updated dependencies [7b0d839]
-  - fumadocs-core@15.8.3
-  - fumadocs-ui@15.8.3
+  - kumodocs-core@15.8.3
+  - kumodocs-ui@15.8.3
 
 ## 4.0.10
 
@@ -404,8 +404,8 @@ Drop `tailwind-merge`.
 - Updated dependencies [90cf1fe]
 - Updated dependencies [6c3bde5]
 - Updated dependencies [747bdbc]
-  - fumadocs-ui@15.8.2
-  - fumadocs-core@15.8.2
+  - kumodocs-ui@15.8.2
+  - kumodocs-core@15.8.2
 
 ## 4.0.9
 
@@ -418,17 +418,17 @@ Drop `tailwind-merge`.
 - Updated dependencies [6548a59]
 - Updated dependencies [51268ec]
 - Updated dependencies [51268ec]
-  - fumadocs-core@15.8.0
-  - fumadocs-ui@15.8.0
+  - kumodocs-core@15.8.0
+  - kumodocs-ui@15.8.0
 
 ## 4.0.8
 
 ### Patch Changes
 
-- 0d55667: Enforce `peerDeps` on Fumadocs deps
+- 0d55667: Enforce `peerDeps` on Kumodocs deps
 - Updated dependencies [c948f59]
-  - fumadocs-core@15.7.10
-  - fumadocs-ui@15.7.10
+  - kumodocs-core@15.7.10
+  - kumodocs-ui@15.7.10
 
 ## 4.0.7
 
@@ -483,7 +483,7 @@ Drop `tailwind-merge`.
   Create a generator instance:
 
   ```ts
-  import { createGenerator } from "fumadocs-typescript";
+  import { createGenerator } from "kumodocs-typescript";
 
   const generator = createGenerator(tsconfig);
   ```
@@ -491,7 +491,7 @@ Drop `tailwind-merge`.
   Refactor:
 
   ```tsx
-  import { remarkAutoTypeTable, createTypeTable } from 'fumadocs-typescript';
+  import { remarkAutoTypeTable, createTypeTable } from 'kumodocs-typescript';
 
   generateDocumentation('./file.ts', 'MyClass', fs.readFileSync('./file.ts').toString())
   generateMDX('content', {...})
@@ -507,7 +507,7 @@ Drop `tailwind-merge`.
   To:
 
   ```tsx
-  import { AutoTypeTable, remarkAutoTypeTable } from "fumadocs-typescript";
+  import { AutoTypeTable, remarkAutoTypeTable } from "kumodocs-typescript";
 
   generator.generateDocumentation({path: './file.ts'}, 'MyClass')
   generateMDX(generator, 'content', { ... })
@@ -592,10 +592,10 @@ Drop `tailwind-merge`.
 
 ### Major Changes
 
-- f75287d: **Introduce `fumadocs-docgen` package.**
+- f75287d: **Introduce `kumodocs-docgen` package.**
 
   Offer a better authoring experience for advanced use cases.
-  - Move `remark-dynamic-content` and `remark-install` plugins to the new package `fumadocs-docgen`.
+  - Move `remark-dynamic-content` and `remark-install` plugins to the new package `kumodocs-docgen`.
   - Support Typescript generator by default
 
   **Usage**
@@ -603,7 +603,7 @@ Drop `tailwind-merge`.
   Add the `remarkDocGen` plugin to your remark plugins.
 
   ```ts
-  import { remarkDocGen, fileGenerator } from "fumadocs-docgen";
+  import { remarkDocGen, fileGenerator } from "kumodocs-docgen";
 
   remark().use(remarkDocGen, { generators: [fileGenerator()] });
   ```
@@ -633,7 +633,7 @@ Drop `tailwind-merge`.
   For `remarkInstall`, it remains the same:
 
   ```ts
-  import { remarkInstall } from "fumadocs-docgen";
+  import { remarkInstall } from "kumodocs-docgen";
   ```
 
 ## 1.0.2

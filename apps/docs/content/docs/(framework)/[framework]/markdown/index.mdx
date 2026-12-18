@@ -1,6 +1,6 @@
 ---
 title: Markdown
-description: The Markdown syntax of Fumadocs pages.
+description: The Markdown syntax of Kumodocs pages.
 ---
 
 import { Building, HomeIcon, Rocket } from 'lucide-react';
@@ -52,7 +52,7 @@ To add frontmatter properties, define the [`schema`](/docs/mdx/collections#schem
 
 <show when={props.framework === 'astro'}>
 
-To add frontmatter properties, give the content collection a `schema` that extends `pageSchema` from `fumadocs-core/source/schema`.
+To add frontmatter properties, give the content collection a `schema` that extends `pageSchema` from `kumodocs-core/source/schema`.
 
 </show>
 
@@ -100,8 +100,8 @@ Mark lines with comments, which are removed from the output:
 ```tsx
 <div>Hello World</div> // [\!code highlight]
 
-// [\!code word:Fumadocs]
-<div>Fumadocs</div>
+// [\!code word:Kumodocs]
+<div>Kumodocs</div>
 
 console.log('hewwo'); // [\!code --]
 console.log('hello'); // [\!code ++]
@@ -113,8 +113,8 @@ return new ResizeObserver(() => {}) // [\!code focus]
 ```tsx tab="Output"
 <div>Hello World</div> // [!code highlight]
 
-// [!code word:Fumadocs]
-<div>Fumadocs</div>
+// [!code word:Kumodocs]
+<div>Kumodocs</div>
 
 console.log('hewwo'); // [!code --]
 console.log('hello'); // [!code ++]
@@ -150,20 +150,20 @@ Tab groups with the same `tab-group` on their first code block switch together, 
 
 ````mdx
 ```bash tab="npm" tab-group="package-manager"
-npm i fumadocs-core
+npm i kumodocs-core
 ```
 
 ```bash tab="pnpm"
-pnpm add fumadocs-core
+pnpm add kumodocs-core
 ```
 ````
 
 ```bash tab="npm" tab-group="package-manager"
-npm i fumadocs-core
+npm i kumodocs-core
 ```
 
 ```bash tab="pnpm"
-pnpm add fumadocs-core
+pnpm add kumodocs-core
 ```
 
 To write MDX in tab names, enable `parseMdx`:
@@ -171,7 +171,7 @@ To write MDX in tab names, enable `parseMdx`:
 <show when={props.framework !== 'astro'}>
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -183,7 +183,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -200,11 +200,11 @@ export default defineConfig({
 
 ```js title="astro.config.mjs"
 import { defineConfig } from 'astro/config';
-import fumadocs from '@fumadocs/astro';
+import kumodocs from '@kumodocs/astro';
 
 export default defineConfig({
   integrations: [
-    fumadocs({
+    kumodocs({
       remarkCodeTabOptions: {
         parseMdx: true,
       },

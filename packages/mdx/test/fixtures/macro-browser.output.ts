@@ -1,4 +1,4 @@
-import * as __fdm from "fumadocs-mdx/runtime/macro.browser";
+import * as __fdm from "kumodocs-mdx/runtime/macro.browser";
 
 import { z } from 'zod';
 

@@ -9,7 +9,7 @@ export interface MacroLoaderOptions extends WebpackLoaderOptions {
 }
 
 /**
- * Expand macro calls (`fumadocs-mdx/macro`) into static imports of content files.
+ * Expand macro calls (`kumodocs-mdx/macro`) into static imports of content files.
  *
  * File filtering happens in the bundler configuration (`include` patterns as
  * Webpack rule conditions/Turbopack rule globs), the loader only skips modules

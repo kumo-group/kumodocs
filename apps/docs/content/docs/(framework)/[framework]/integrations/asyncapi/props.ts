@@ -1,6 +1,6 @@
-import type * as Operation from '@fumadocs/asyncapi/operation';
-import type * as PlaygroundModule from '@fumadocs/asyncapi/playground';
-import type * as UI from '@fumadocs/asyncapi/ui';
+import type * as Operation from '@kumodocs/asyncapi/operation';
+import type * as PlaygroundModule from '@kumodocs/asyncapi/playground';
+import type * as UI from '@kumodocs/asyncapi/ui';
 
 export type PageOperationProps = Operation.PageOperationProps;
 export type OperationInfo = Operation.OperationInfo;

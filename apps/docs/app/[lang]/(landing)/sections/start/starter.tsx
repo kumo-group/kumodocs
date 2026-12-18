@@ -8,7 +8,7 @@ import {
   use,
   useState,
 } from 'react';
-import { Card } from 'fumadocs-ui/components/card';
+import { Card } from 'kumodocs-ui/components/card';
 import { Play } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { Grille, Key } from '../../ui/material';
@@ -48,7 +48,7 @@ export function Starter({ templates }: { templates: Template[] }) {
   const [at, setAt] = use(Selected);
   const [used, setUsed] = useState(false);
   const template = templates[at];
-  const cards = [`Learn more about ${template.framework}`, 'Learn more about Fumadocs'];
+  const cards = [`Learn more about ${template.framework}`, 'Learn more about Kumodocs'];
 
   return (
     <Body

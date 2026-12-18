@@ -3,7 +3,7 @@ import { memo, useMemo, useState } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { Plug, Unplug, X } from 'lucide-react';
 import { useTranslations } from '@fuma-translate/react';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
 import { DialogPopup, PlaygroundTrigger } from 'shared-api/components/dialog';
 import { Spinner } from 'shared-api/components/spinner';
 import { iconButtonClassName, ViewSwitch } from 'shared-api/components/playground/panels';

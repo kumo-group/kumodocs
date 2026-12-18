@@ -31,7 +31,7 @@ import {
   matchesType,
   mergeAllOf,
   stringify,
-} from '@fumadocs/json-schema';
+} from '@kumodocs/json-schema';
 import {
   anyFields,
   type FieldInfo,
@@ -42,8 +42,8 @@ import {
 } from './schema';
 import { Select, SelectContent, SelectItem, SelectValue } from '../select';
 import { useTranslations } from '@fuma-translate/react';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
-import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
+import { useCopyButton } from 'kumodocs-ui/utils/use-copy-button';
 import { cn } from '@/utils/cn';
 
 type Schema = Exclude<JsonSchema, boolean>;

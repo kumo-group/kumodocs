@@ -2,11 +2,11 @@ import type { ComponentProps, ReactNode } from 'react';
 import { cva } from 'class-variance-authority';
 import { cn } from 'cn';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
 import { ChevronRight } from 'lucide-react';
-import type { Highlighter } from 'fumadocs-core/highlight';
-import { createHighlights } from 'fumadocs-core/highlight/highlights';
-import { toJsx } from 'fumadocs-core/utils/hast-to-jsx';
+import type { Highlighter } from 'kumodocs-core/highlight';
+import { createHighlights } from 'kumodocs-core/highlight/highlights';
+import { toJsx } from 'kumodocs-core/utils/hast-to-jsx';
 import { badgeVariants } from '../badge';
 
 const cardVariants = cva('bg-fd-card rounded-lg text-sm my-6 p-3 border');
@@ -158,4 +158,4 @@ export function PySourceCode({ children }: { children: ReactNode }) {
   );
 }
 
-export { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+export { Tab, Tabs } from 'kumodocs-ui/components/tabs';

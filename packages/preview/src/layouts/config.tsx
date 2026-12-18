@@ -1,9 +1,9 @@
 import type { ParsedAppConfig } from '@/config/global';
 import { getSource } from '@/lib/source';
-import type { DocsLayoutProps } from 'fumadocs-ui/layouts/docs';
-import type { HomeLayoutProps } from 'fumadocs-ui/layouts/home';
-import { FumadocsLogo } from '@/components/logo';
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { DocsLayoutProps } from 'kumodocs-ui/layouts/docs';
+import type { HomeLayoutProps } from 'kumodocs-ui/layouts/home';
+import { KumodocsLogo } from '@/components/logo';
+import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 import { getConfigRuntime } from '@/config/load-runtime';
 
 export function layoutConfig(config: ParsedAppConfig) {
@@ -20,7 +20,7 @@ export function layoutConfig(config: ParsedAppConfig) {
         nav: {
           title: (
             <>
-              <FumadocsLogo className="size-5" />
+              <KumodocsLogo className="size-5" />
               Fumapress
             </>
           ),

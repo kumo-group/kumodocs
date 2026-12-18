@@ -10,17 +10,17 @@ import { spacious } from './layouts.story';
 <spacious.WithControl />
 
 <Callout title="Radix UI では利用不可">
-  Spacious レイアウトは、Fumadocs UI の [Radix UI 版](/docs/ui/component-library)では利用できません。
+  Spacious レイアウトは、Kumodocs UI の [Radix UI 版](/docs/ui/component-library)では利用できません。
 </Callout>
 
 <Customization />
 
 ## 使い方 [#usage]
 
-`fumadocs-ui/layouts/spacious` を使用して、Spacious レイアウトを有効にします。
+`kumodocs-ui/layouts/spacious` を使用して、Spacious レイアウトを有効にします。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious'; // [!code highlight]
+import { DocsLayout } from 'kumodocs-ui/layouts/spacious'; // [!code highlight]
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -37,8 +37,8 @@ export default function Layout({ children }: { children: ReactNode }) {
 ページのインポートも忘れずに更新してください。
 
 ```tsx title="page.tsx"
-import { ... } from 'fumadocs-ui/layouts/docs/page'; // [!code --]
-import { ... } from 'fumadocs-ui/layouts/spacious/page'; // [!code ++]
+import { ... } from 'kumodocs-ui/layouts/docs/page'; // [!code --]
+import { ... } from 'kumodocs-ui/layouts/spacious/page'; // [!code ++]
 ```
 
 ### スタイル [#styles]
@@ -48,9 +48,9 @@ Glass レイアウトと同様に、Spacious レイアウトのスタイルは C
 ```css title="Tailwind CSS"
 @import 'tailwindcss';
 /* [!code ++] */
-@import 'fumadocs-ui/css/generated/spacious.css';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/generated/spacious.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 ```
 
 <Callout title="注意事項">
@@ -70,7 +70,7 @@ Glass レイアウトと同様に、Spacious レイアウトのスタイルは C
 [レイアウトタブ](/docs/ui/layouts/docs#layout-tabs)は `tabs` prop で設定します。追加方法はリンク先のドキュメントを参照してください。タブはサイドバー上部にドロップダウンとして表示されます。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
+import { DocsLayout } from 'kumodocs-ui/layouts/spacious';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -100,7 +100,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ```tsx title="layout.tsx"
 'use client';
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
+import { DocsLayout } from 'kumodocs-ui/layouts/spacious';
 import { useState } from 'react';
 
 export function Layout({ children }) {
@@ -133,7 +133,7 @@ Spacious レイアウトには、共通のスロット(`navTitle`、`themeSwitch
 | `actions` | ページ右上のアクション群です。言語切り替えやオプションメニューなどが含まれます。                   |
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
+import { DocsLayout } from 'kumodocs-ui/layouts/spacious';
 
 <DocsLayout
   slots={{

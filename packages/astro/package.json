@@ -1,18 +1,18 @@
 {
-  "name": "@fumadocs/astro",
+  "name": "@kumodocs/astro",
   "version": "0.5.0",
-  "description": "The Astro integration for Fumadocs",
+  "description": "The Astro integration for Kumodocs",
   "keywords": [
     "Astro",
     "Docs",
     "astro-integration",
-    "fumadocs",
+    "kumodocs",
     "withastro"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "dist"
   ],
@@ -37,7 +37,7 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
-    "@fumadocs/satteri": "workspace:^",
+    "@kumodocs/satteri": "workspace:^",
     "@fumari/oxc-wasm": "workspace:^",
     "devalue": "^6.0.4",
     "satteri": "^0.11.7"
@@ -53,8 +53,8 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "astro": "^7.4.14",
-    "fumadocs-core": "workspace:*",
-    "fumadocs-ui": "workspace:*",
+    "kumodocs-core": "workspace:*",
+    "kumodocs-ui": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tsconfig": "workspace:*",
@@ -67,7 +67,7 @@
     "@astrojs/react": "^7.0.0",
     "@types/mdx": "*",
     "astro": "^7.4.0",
-    "fumadocs-core": "^16.18.3 || ^17.0.0",
+    "kumodocs-core": "^16.18.3 || ^17.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

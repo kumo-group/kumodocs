@@ -1,7 +1,7 @@
 'use client';
 import { apiHighlighter } from '@/lib/highlighter';
 import { preload } from 'react-dom';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   highlighter: apiHighlighter,

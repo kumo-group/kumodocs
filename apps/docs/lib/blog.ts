@@ -1,5 +1,5 @@
-import { createGetUrl, type Page } from 'fumadocs-core/source';
-import { pageSchema } from 'fumadocs-core/source/schema';
+import { createGetUrl, type Page } from 'kumodocs-core/source';
+import { pageSchema } from 'kumodocs-core/source/schema';
 import { z } from 'zod';
 
 export const blogPageSchema = pageSchema.extend({

@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import type { HastPluginDefinition, MdastPluginDefinition } from 'satteri';
-import { defineCollections } from 'fumadocs-mdx/macro';
-import { pageSchema } from 'fumadocs-core/source/schema';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins/rehype-code.core';
-import { rehypeCodeFromHighlighter } from '@fumadocs/satteri/rehype-code';
-import { transformerTwoslash } from 'fumadocs-twoslash';
-import { createFileSystemTypesCache } from 'fumadocs-twoslash/cache-fs';
+import { defineCollections } from 'kumodocs-mdx/macro';
+import { pageSchema } from 'kumodocs-core/source/schema';
+import { rehypeCodeDefaultOptions } from 'kumodocs-core/mdx-plugins/rehype-code.core';
+import { rehypeCodeFromHighlighter } from '@kumodocs/satteri/rehype-code';
+import { transformerTwoslash } from 'kumodocs-twoslash';
+import { createFileSystemTypesCache } from 'kumodocs-twoslash/cache-fs';
 import { highlighter } from '@/lib/highlighter';
 
 declare module 'satteri' {

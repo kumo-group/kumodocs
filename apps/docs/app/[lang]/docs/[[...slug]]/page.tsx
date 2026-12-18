@@ -12,7 +12,7 @@ import {
   MarkdownCopyButton,
   ViewOptionsPopover,
   DocsPageProps,
-} from 'fumadocs-ui/layouts/spacious/page';
+} from 'kumodocs-ui/layouts/spacious/page';
 import { getPageComponents } from '@/components/mdx/page';
 import { AsyncAPIPageLazy, GraphQLPageLazy, OpenAPIPageLazy } from './lazy';
 import { SponsorsMarquee } from '@fumari/sponsors/client';

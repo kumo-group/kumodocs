@@ -1,7 +1,7 @@
 'use client';
 import { createContext, type ReactNode, use, useMemo, useSyncExternalStore } from 'react';
 import { useTranslations } from '@fuma-translate/react';
-import { sample } from '@fumadocs/json-schema';
+import { sample } from '@kumodocs/json-schema';
 import { joinURL } from 'shared-api/utils/url';
 import { getRaw } from '@scalar/json-magic/magic-proxy';
 import type {

@@ -1,9 +1,9 @@
 import { cn } from 'cn';
-import type { CalloutType } from 'fumadocs-ui/components/callout';
+import type { CalloutType } from 'kumodocs-ui/components/callout';
 import type { NotionColor } from './blocks';
 
 /**
- * Notion's palette is mapped onto Fumadocs UI's semantic tokens rather than a Notion-specific
+ * Notion's palette is mapped onto Kumodocs UI's semantic tokens rather than a Notion-specific
  * theme, so content inherits the site's colors. `data-notion-color` keeps the original value
  * available for sites that do want to restyle it.
  */

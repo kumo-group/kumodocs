@@ -13,10 +13,10 @@ import { glass } from './layouts.story';
 
 ## 使用方式 [#usage]
 
-透過 `fumadocs-ui/layouts/glass` 啟用 Glass 版面配置。
+透過 `kumodocs-ui/layouts/glass` 啟用 Glass 版面配置。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/glass'; // [!code highlight]
+import { DocsLayout } from 'kumodocs-ui/layouts/glass'; // [!code highlight]
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -33,8 +33,8 @@ export default function Layout({ children }: { children: ReactNode }) {
 請記得也要更新頁面中的匯入：
 
 ```tsx title="page.tsx"
-import { ... } from 'fumadocs-ui/layouts/docs/page'; // [!code --]
-import { ... } from 'fumadocs-ui/layouts/glass/page'; // [!code ++]
+import { ... } from 'kumodocs-ui/layouts/docs/page'; // [!code --]
+import { ... } from 'kumodocs-ui/layouts/glass/page'; // [!code ++]
 ```
 
 ### 樣式 [#styles]
@@ -44,14 +44,14 @@ import { ... } from 'fumadocs-ui/layouts/glass/page'; // [!code ++]
 ```css title="Tailwind CSS"
 @import 'tailwindcss';
 /* [!code ++] */
-@import 'fumadocs-ui/css/generated/glass.css';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/generated/glass.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 ```
 
 <Callout title="重要須知">
   * Glass 版面配置是**用戶端元件**，您無法從伺服器元件傳入無法序列化的 props。
-  * 此版面配置的設計較為固定：側邊欄與頁首的彈性不如預設版面配置，如需自訂，請使用 Fumadocs CLI 或 `slots` 選項。
+  * 此版面配置的設計較為固定：側邊欄與頁首的彈性不如預設版面配置，如需自訂，請使用 Kumodocs CLI 或 `slots` 選項。
 </Callout>
 
 ## 設定 [#configurations]
@@ -66,7 +66,7 @@ import { ... } from 'fumadocs-ui/layouts/glass/page'; // [!code ++]
 請透過 `tabs` prop 設定[版面配置頁籤](/docs/ui/layouts/docs#layout-tabs)，新增方式請參閱連結的文件。頁籤會以下拉選單的形式顯示在側邊欄中。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/glass';
+import { DocsLayout } from 'kumodocs-ui/layouts/glass';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -94,7 +94,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ```tsx title="layout.tsx"
 'use client';
-import { DocsLayout } from 'fumadocs-ui/layouts/glass';
+import { DocsLayout } from 'kumodocs-ui/layouts/glass';
 import { useState } from 'react';
 
 export function Layout({ children }) {
@@ -116,7 +116,7 @@ export function Layout({ children }) {
 與其他版面配置相同，Glass 版面配置提供 `slots` 選項，除了共用的 slot (`navTitle`、`themeSwitch`、`searchTrigger`、`languageSelect`) 之外，也可用來覆寫內建的 `header`、`sidebar` 和 `sidebarDrawer` (行動版) 元件。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/glass';
+import { DocsLayout } from 'kumodocs-ui/layouts/glass';
 
 <DocsLayout
   slots={{

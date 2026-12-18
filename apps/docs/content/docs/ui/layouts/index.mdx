@@ -5,7 +5,7 @@ description: A list of layout components.
 
 ## Overview
 
-Fumadocs UI provides essential layouts to display content.
+Kumodocs UI provides essential layouts to display content.
 
 <DocsCategory />
 
@@ -16,7 +16,7 @@ Each layout supports a shared set of options.
 It is recommended to store these options into a file, and pass them to the layouts.
 
 ```tsx tab="Shared Options" title="lib/layout.shared.tsx"
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -28,7 +28,7 @@ export function baseOptions(): BaseLayoutProps {
 ```
 
 ```tsx tab="Docs Layout" title="app/docs/layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -47,7 +47,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 ```
 
 ```tsx tab="Home Layout" title="app/(home)/layout.tsx"
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { HomeLayout } from 'kumodocs-ui/layouts/home';
 import { baseOptions } from '@/lib/layout.shared';
 import type { ReactNode } from 'react';
 

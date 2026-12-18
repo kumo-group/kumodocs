@@ -7,7 +7,7 @@ import { Edit } from 'lucide-react';
 import { Footer } from './slots/footer';
 import { Breadcrumb } from './slots/breadcrumb';
 import { TOC, type TOCProps, TOCProvider } from './slots/toc';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { TOCItemType } from 'kumodocs-core/toc';
 
 export interface DocsPageProps extends ComponentProps<'article'> {
   toc?: TOCItemType[];
@@ -30,7 +30,7 @@ export function useDocsPage() {
   const context = use(PageContext);
   if (!context)
     throw new Error(
-      'Please use page components under <DocsPage /> (`fumadocs-ui/layouts/glass/page`).',
+      'Please use page components under <DocsPage /> (`kumodocs-ui/layouts/glass/page`).',
     );
   return context;
 }

@@ -18,17 +18,17 @@ import {
 import { useTranslations, T } from '@fuma-translate/react';
 import { cn } from '@/utils/cn';
 import { Dialog } from '@base-ui/react/dialog';
-import type { ReactSortedResult } from 'fumadocs-core/search';
+import type { ReactSortedResult } from 'kumodocs-core/search';
 import {
   useHighlightQuery,
   type SearchResult,
   type SearchResultItem,
   type SearchResultRecord,
   type SearchResultTable,
-} from 'fumadocs-core/search/client';
-import { toJsx, type ToJsxOptions } from 'fumadocs-core/utils/hast-to-jsx';
+} from 'kumodocs-core/search/client';
+import { toJsx, type ToJsxOptions } from 'kumodocs-core/utils/hast-to-jsx';
 import { cva } from 'class-variance-authority';
-import { useRouter } from 'fumadocs-core/framework';
+import { useRouter } from 'kumodocs-core/framework';
 import type { SharedProps } from '@/contexts/search';
 import scrollIntoView from 'scroll-into-view-if-needed';
 import { buttonVariants } from '@/components/ui/button';
@@ -57,7 +57,7 @@ interface TableProps {
   onSelect: (item: SearchItemType) => void;
 }
 
-/** @deprecated import it from `fumadocs-ui/contexts/search` */
+/** @deprecated import it from `kumodocs-ui/contexts/search` */
 export type { SharedProps };
 
 export interface SearchDialogProps extends SharedProps {

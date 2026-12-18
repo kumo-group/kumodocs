@@ -151,7 +151,7 @@ await asyncapi.staticSource({
 ページを MDX ファイルとして書き出すには、次のようなスクリプトを作成します。
 
 ```ts title="scripts/generate-docs.ts"
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 import { asyncapi } from '@/lib/asyncapi';
 
 void generateFiles({
@@ -214,7 +214,7 @@ bun ./scripts/generate-docs.ts
   }
 
   export default function Page({ loaderData }: Route.ComponentProps) {
-    const { path, pageTree, preloaded } = useFumadocsLoader(loaderData); // [!code highlight]
+    const { path, pageTree, preloaded } = useKumodocsLoader(loaderData); // [!code highlight]
 
     return (
       <DocsLayout {...baseOptions()} tree={pageTree}>
@@ -237,7 +237,7 @@ bun ./scripts/generate-docs.ts
   import type { MDXComponents } from 'mdx/types';
   import { asyncapi } from '@/lib/asyncapi';
   import { AsyncAPIPage } from '@/components/api-page';
-  import type { AsyncAPI } from '@fumadocs/asyncapi';
+  import type { AsyncAPI } from '@kumodocs/asyncapi';
 
   // [!code ++:7]
   // サーバー関数の戻り値に対する型レベルのチェックでは AsyncAPI ドキュメントを検証できないため、
@@ -322,9 +322,9 @@ bun ./scripts/generate-docs.ts
 
 ```ts title="lib/source.ts"
 import { asyncapi } from '@/lib/asyncapi';
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   // [!code ++:2] 任意: ページツリー内の各ページ項目にメッセージの方向を追加します
   plugins: [asyncapi.loaderPlugin()],
 });
@@ -337,7 +337,7 @@ export const source = loader(docs.toFumadocsSource(), {
 生成されたページへのリンクカードを含むインデックスファイルを生成します。
 
 ```ts
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 
 void generateFiles({
   index: {
@@ -365,7 +365,7 @@ void generateFiles({
 生成される MDX ファイルにカスタムインポートを追加します。生成されるドキュメントでコンポーネントやユーティリティ、その他の依存関係を使用したい場合に便利です。
 
 ```ts
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 
 void generateFiles({
   imports: [
@@ -393,11 +393,11 @@ MDX ファイルのフロントマターをカスタマイズします。
 | ------------- | ------------------------------ |
 | `title`       | ページのタイトル                       |
 | `description` | ページの説明                         |
-| `full`        | 常に `true`。Fumadocs UI 用に追加されます |
+| `full`        | 常に `true`。Kumodocs UI 用に追加されます |
 | `_asyncapi`   | 内部プロパティ                        |
 
 ```ts
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 
 void generateFiles({
   frontmatter: (title, description) => ({
@@ -411,7 +411,7 @@ void generateFiles({
 生成されたファイルの先頭に、自動生成されたファイルであることを示すコメントを追加します。
 
 ```ts
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 
 void generateFiles({
   // デフォルトのコメントを追加

@@ -877,7 +877,7 @@ test('Loader: Serialize data', async () => {
   const { data, ...rest } = await result.serializePageTree(result.pageTree);
   expect({ ...rest, data: JSON.parse(data) }).toMatchInlineSnapshot(`
     {
-      "$fumadocs_loader": "page-tree",
+      "$kumodocs_loader": "page-tree",
       "data": {
         "$id": "root",
         "children": [

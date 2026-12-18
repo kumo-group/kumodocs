@@ -21,14 +21,14 @@ When the product has no brand, write its name as text and pick one accent color.
 | `lib/layout.shared.tsx` | `nav.title` takes JSX: the logo as an inline SVG of about 20px before the name, or alone when it spells the name. One color logos use `fill="currentColor"`                                                  |
 | The favicon             | The mark of the logo, square, at the place the project facts below name                                                                                                                                      |
 
-Links in the navbar and other layout options: https://fumadocs.dev/docs/ui/layouts/links.md
+Links in the navbar and other layout options: https://dev.kumose.cc/docs/ui/layouts/links.md
 
 ## Art Style
 
 An art style is a designed home page, `components/home-page.tsx`, and the typefaces of the site, `theme.css`. Pick the one that suits the brand:
 
 ```bash
-npx @fumadocs/cli@latest feature home --yes --template <template>
+npx @kumodocs/cli@latest feature home --yes --template <template>
 ```
 
 | Template         | Style |
@@ -41,7 +41,7 @@ When the product already has a website, redirect the home page to the docs and l
 
 ## Colors
 
-Keep the gray preset that the global CSS file imports, `fumadocs-ui/css/neutral.css`. Set the primary color to the brand color after the imports, where it also replaces the color an art style sets in `theme.css`. It colors the active sidebar item, buttons and highlighted lines of code:
+Keep the gray preset that the global CSS file imports, `kumodocs-ui/css/neutral.css`. Set the primary color to the brand color after the imports, where it also replaces the color an art style sets in `theme.css`. It colors the active sidebar item, buttons and highlighted lines of code:
 
 ```css
 @theme {
@@ -55,9 +55,9 @@ Keep the gray preset that the global CSS file imports, `fumadocs-ui/css/neutral.
 }
 ```
 
-Set `--color-fd-primary-foreground` too when the text on buttons is hard to read. Other presets and all variables: https://fumadocs.dev/docs/ui/theme.md
+Set `--color-fd-primary-foreground` too when the text on buttons is hard to read. Other presets and all variables: https://dev.kumose.cc/docs/ui/theme.md
 
-Open Graph images have their own color. In the file that imports `fumadocs-ui/og`, pass a translucent tint of the brand color as `primaryColor`, like `rgba(37, 99, 235, 0.3)`, and the logo as `icon`.
+Open Graph images have their own color. In the file that imports `kumodocs-ui/og`, pass a translucent tint of the brand color as `primaryColor`, like `rgba(37, 99, 235, 0.3)`, and the logo as `icon`.
 
 ## Layout
 
@@ -68,13 +68,13 @@ Open Graph images have their own color. In the file that imports `fumadocs-ui/og
 | `flux`     | Small sites that want a minimal, floating navigation              |
 | `glass`    | Brands with a strong visual style: floating, translucent panels   |
 
-To switch, change `fumadocs-ui/layouts/docs` in the docs layout file and `fumadocs-ui/layouts/docs/page` in the docs page file to the other layout, like `fumadocs-ui/layouts/notebook` and `fumadocs-ui/layouts/notebook/page`. Options: https://fumadocs.dev/docs/ui/layouts.md
+To switch, change `kumodocs-ui/layouts/docs` in the docs layout file and `kumodocs-ui/layouts/docs/page` in the docs page file to the other layout, like `kumodocs-ui/layouts/notebook` and `kumodocs-ui/layouts/notebook/page`. Options: https://dev.kumose.cc/docs/ui/layouts.md
 
 ## Checking
 
 ```bash
 {build}
-npx @fumadocs/cli@latest agent
+npx @kumodocs/cli@latest agent
 ```
 
 Then open the home page and a docs page in light and dark mode. The logo must be visible in both, and the primary color readable as text.

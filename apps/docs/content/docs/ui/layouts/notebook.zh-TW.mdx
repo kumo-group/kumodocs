@@ -13,10 +13,10 @@ import { notebook } from './layouts.story';
 
 ## 使用方式 [#usage]
 
-透過 `fumadocs-ui/layouts/notebook` 啟用 Notebook 版面配置。
+透過 `kumodocs-ui/layouts/notebook` 啟用 Notebook 版面配置。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/notebook'; // [!code highlight]
+import { DocsLayout } from 'kumodocs-ui/layouts/notebook'; // [!code highlight]
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -33,8 +33,8 @@ export default function Layout({ children }: { children: ReactNode }) {
 請記得一併更新頁面中的匯入：
 
 ```tsx title="page.tsx"
-import { ... } from 'fumadocs-ui/layouts/docs/page'; // [!code --]
-import { ... } from 'fumadocs-ui/layouts/notebook/page'; // [!code ++]
+import { ... } from 'kumodocs-ui/layouts/docs/page'; // [!code --]
+import { ... } from 'kumodocs-ui/layouts/notebook/page'; // [!code ++]
 ```
 
 ## 設定 [#configurations]
@@ -51,7 +51,7 @@ import { ... } from 'fumadocs-ui/layouts/notebook/page'; // [!code ++]
 ![Notebook](/docs/notebook-tab-mode.png)
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
+import { DocsLayout } from 'kumodocs-ui/layouts/notebook';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -78,7 +78,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 ![Notebook](/docs/notebook-nav-mode.png)
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
+import { DocsLayout } from 'kumodocs-ui/layouts/notebook';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';

@@ -1,8 +1,8 @@
 import { type ComponentProps, createElement, type FC, type ReactElement } from 'react';
 import { describe, expect, test } from 'vitest';
-import type { PluginContext } from 'fumadocs-core/framework/plugin';
-import { asMarkdown } from 'fumadocs-core/server';
-import { loader } from 'fumadocs-core/source';
+import type { PluginContext } from 'kumodocs-core/framework/plugin';
+import { asMarkdown } from 'kumodocs-core/server';
+import { loader } from 'kumodocs-core/source';
 import type { MDXComponents, MDXProps } from 'mdx/types';
 import mdxPlugin, { type MdxPluginOptions } from '@/press';
 import { doc, docAsync } from '@/runtime/macro';
@@ -36,7 +36,7 @@ async function createSite(async: boolean, options?: MdxPluginOptions) {
     withBase: (pathname) => pathname,
     getLoader: () => source,
   };
-  const source = loader(docs.toFumadocsSource(), { baseUrl: '/' });
+  const source = loader(docs.toKumodocsSource(), { baseUrl: '/' });
   return { ctx, plugin, page: source.getPages()[0] };
 }
 
@@ -73,8 +73,8 @@ describe('mdxPlugin()', () => {
     expect(link.type).toBe(a);
     expect(link.props.href).toBe('/#intro');
     expect(
-      (Link({ href: 'https://fumadocs.dev' }) as ReactElement<ComponentProps<'a'>>).props.href,
-    ).toBe('https://fumadocs.dev');
+      (Link({ href: 'https://dev.kumose.cc' }) as ReactElement<ComponentProps<'a'>>).props.href,
+    ).toBe('https://dev.kumose.cc');
   });
 
   test('leaves other pages to other plugins', async () => {

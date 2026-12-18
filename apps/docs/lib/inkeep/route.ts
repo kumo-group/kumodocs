@@ -1,7 +1,7 @@
 import { ProvideLinksToolSchema } from '@/lib/inkeep/inkeep-qa-schema';
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import { $routeHandler } from 'fuma-cli/macros/route-handler';
-import type { AIChatClientData } from '@fumadocs/ai-chat';
+import type { AIChatClientData } from '@kumodocs/ai-chat';
 import {
   convertToModelMessages,
   createUIMessageStreamResponse,

@@ -1,5 +1,5 @@
-import type { Plugin } from 'fumadocs-core/framework/plugin';
-import type { LoaderConfig, Page, PageData } from 'fumadocs-core/source';
+import type { Plugin } from 'kumodocs-core/framework/plugin';
+import type { LoaderConfig, Page, PageData } from 'kumodocs-core/source';
 import {
   blocksToPlainText,
   blocksToStructuredData,

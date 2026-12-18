@@ -9,7 +9,7 @@ staticParams:
 
 Readers often cannot find the page they need, or they have a question that the search box does not answer. They leave, or they open a support ticket.
 
-[Asyntai](https://asyntai.com/documentation/integrations/nextjs/) adds an AI chat assistant to your Fumadocs site. It reads your published pages and answers readers from them, in more than 80 languages. The [`nextjs-ai-chatbot`](https://www.npmjs.com/package/nextjs-ai-chatbot) package adds the chat widget with one component. There is a free plan.
+[Asyntai](https://asyntai.com/documentation/integrations/nextjs/) adds an AI chat assistant to your Kumodocs site. It reads your published pages and answers readers from them, in more than 80 languages. The [`nextjs-ai-chatbot`](https://www.npmjs.com/package/nextjs-ai-chatbot) package adds the chat widget with one component. There is a free plan.
 
 ## Setup
 
@@ -26,7 +26,7 @@ nextjs-ai-chatbot
 Put `<AsyntaiChatbot />` at the end of the `<body>` in your root layout. It works in Server Components. Keep the rest of your layout as it is.
 
 ```tsx title="app/layout.tsx"
-import { RootProvider } from 'fumadocs-ui/provider/next';
+import { RootProvider } from 'kumodocs-ui/provider/next';
 import { AsyntaiChatbot } from 'nextjs-ai-chatbot';
 import type { ReactNode } from 'react';
 
@@ -42,7 +42,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 }
 ```
 
-The widget loads after the page's `load` event, so your docs always render first. Fumadocs changes pages without a full reload, and the chat stays on screen while the reader moves through your docs.
+The widget loads after the page's `load` event, so your docs always render first. Kumodocs changes pages without a full reload, and the chat stays on screen while the reader moves through your docs.
 
 ### 3. Add your docs in the dashboard
 

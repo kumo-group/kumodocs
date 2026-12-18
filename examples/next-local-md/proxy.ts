@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
+import { isMarkdownPreferred, rewritePath } from 'kumodocs-core/negotiation';
 import { docsRoute } from '@/lib/shared';
 
 const { rewrite: rewriteDocs } = rewritePath(

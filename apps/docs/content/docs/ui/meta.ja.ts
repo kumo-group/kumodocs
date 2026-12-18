@@ -1,7 +1,7 @@
 import { PanelsTopLeft } from 'lucide-static';
 
 export default {
-  title: 'Fumadocs UI',
+  title: 'Kumodocs UI',
   description: 'デフォルトのテーマ',
   icon: PanelsTopLeft,
   root: true,

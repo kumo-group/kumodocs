@@ -53,7 +53,7 @@ export async function highlightCode(tree: Root, options: ProcessHtmlOptions): Pr
   if (options.highlighter) {
     const [{ unified }, { rehypeCodeFromHighlighter }] = await Promise.all([
       import('unified'),
-      import('fumadocs-core/mdx-plugins/rehype-code.core'),
+      import('kumodocs-core/mdx-plugins/rehype-code.core'),
     ]);
 
     return unified()
@@ -63,7 +63,7 @@ export async function highlightCode(tree: Root, options: ProcessHtmlOptions): Pr
 
   const [{ unified }, { rehypeCode }] = await Promise.all([
     import('unified'),
-    import('fumadocs-core/mdx-plugins/rehype-code'),
+    import('kumodocs-core/mdx-plugins/rehype-code'),
   ]);
 
   return unified()

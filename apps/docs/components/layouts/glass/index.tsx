@@ -3,7 +3,7 @@ import { source } from '@/lib/source';
 import { AIChat } from '@/components/inkeep/search';
 import { getSection } from '@/lib/source/navigation';
 import type { CSSProperties } from 'react';
-import { getLayoutTabs } from 'fumadocs-ui/layouts/shared';
+import { getLayoutTabs } from 'kumodocs-ui/layouts/shared';
 import { ClientGlassLayout } from './client';
 import 'katex/dist/katex.min.css';
 
@@ -47,7 +47,7 @@ export async function Glass({ params, children }: LayoutProps<'/[lang]/docs'>) {
           title: (
             <>
               {logo}
-              <span className="font-medium in-[.uwu]:hidden max-md:hidden">Fumadocs</span>
+              <span className="font-medium in-[.uwu]:hidden max-md:hidden">Kumodocs</span>
             </>
           ),
         }}

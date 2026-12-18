@@ -1,6 +1,6 @@
 import { defineMdastPlugin, mdxToMdast, type MdastNode, type MdastVisitorContext } from 'satteri';
 import type { Parents, Root } from 'mdast';
-import { parseCodeBlockAttributes } from 'fumadocs-core/mdx-plugins/codeblock-utils';
+import { parseCodeBlockAttributes } from 'kumodocs-core/mdx-plugins/codeblock-utils';
 import { groupCodeTabs, type CodeTabType } from '../../shared/code-tab';
 import { listParent } from '../../shared/show';
 

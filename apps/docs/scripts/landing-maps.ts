@@ -1,7 +1,7 @@
 /**
  * Bakes the light maps of the landing's materials into `ui/maps/`. Run after changing a profile or
  * the light, `node ./scripts/landing-maps.ts` (the grain needs `cwebp`), and commit what it writes.
- * The profiles, lights and grain are those of `poster/build.py` in fumadocs-promotion.
+ * The profiles, lights and grain are those of `poster/build.py` in kumodocs-promotion.
  */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';

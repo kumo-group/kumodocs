@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Afrikaans',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'Vra KI',
   'Back to Home(404 not found page)': 'Terug na Tuisblad',
   'Choose a language(language switcher)': "Kies 'n taal",
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Veranderlikes',
   '{count} items(playground)': '{count} items',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     "Voeg dit by die toegelate herleidings-URI's van u OAuth-toepassing.",
   'Authenticate using username and password.(OAuth dialog)':
@@ -261,7 +261,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     "U sal 'n kode ontvang om op die verifikasiebladsy in te voer.",
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API-sleutel',
   'Address Parameters(operation page)': 'Adresparameters',
   'Asymmetric encryption(security scheme)': 'Asimmetriese enkripsie',
@@ -344,7 +344,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} stuur hierdie boodskappe aan u',
   '{length} bytes(playground)': '{length} grepe',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '+{count} meer',
   'Argument of(type page)': 'Argument van',
   'Arguments(graphql schema ui)': 'Argumente',
@@ -405,7 +405,7 @@ const translations = {
   'Variables(operation page)': 'Veranderlikes',
   'Waiting for events.(graphql playground)': 'Wag op gebeurtenisse.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 item',
   'Add Item(story arguments form)': 'Voeg Item by',
   'Back(story controls)': 'Terug',
@@ -428,7 +428,7 @@ const translations = {
   'Variant(story controls)': 'Variant',
   '{count} items(story arguments form)': '{count} items',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 resultaat',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Antwoorde kom uit die dokumentasie; AI kan foute maak.',

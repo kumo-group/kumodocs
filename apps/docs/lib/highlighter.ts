@@ -1,4 +1,4 @@
-import { createHighlights } from 'fumadocs-core/highlight/highlights';
+import { createHighlights } from 'kumodocs-core/highlight/highlights';
 import githubLight from '@pierre/highlights/themes/github-light';
 import vesper from '@pierre/highlights/themes/vesper';
 import catppuccinLatte from '@pierre/highlights/themes/catppuccin-latte';

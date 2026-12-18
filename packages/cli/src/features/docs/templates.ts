@@ -17,7 +17,7 @@ export type Template = (input: TemplateInput) => Record<string, string>;
 const wrapper = (children: string) =>
   `<div className="flex flex-col min-h-screen">${children}</div>`;
 
-const i18nConfig = (optionalLocale: boolean) => `import { defineI18n } from 'fumadocs-core/i18n';
+const i18nConfig = (optionalLocale: boolean) => `import { defineI18n } from 'kumodocs-core/i18n';
 
 export const i18n = defineI18n({
   defaultLanguage: 'en',
@@ -28,24 +28,24 @@ export const i18n = defineI18n({
 const sharedConstants = `export const docsRoute = '/docs';
 `;
 
-const source = (i18n: boolean, client: boolean) => `import { loader } from 'fumadocs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro';
+const source = (i18n: boolean, client: boolean) => `import { loader } from 'kumodocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
 import { docsRoute } from './shared';
 ${i18n ? "import { i18n } from '@/lib/i18n';\n" : ''}
 const docs = defineDocs({
   dir: 'content/docs',
 });
 ${client ? '\nexport const docsClient = docs.client();\n' : ''}
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: docsRoute,${i18n ? '\n  i18n,' : ''}
 });
 `;
 
 const layoutShared = (i18n: I18nInfo | null) =>
   i18n
-    ? `import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { uiTranslations } from 'fumadocs-ui/i18n';
-import { zhTW } from '@fumadocs/language/zh-tw';
+    ? `import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
+import { uiTranslations } from 'kumodocs-ui/i18n';
+import { zhTW } from '@kumodocs/language/zh-tw';
 import { i18n } from '@/lib/i18n';
 
 export const translations = i18n.translations().extend(uiTranslations()).preset('cn', zhTW());
@@ -59,7 +59,7 @@ export function baseOptions(locale: string = i18n.defaultLanguage): BaseLayoutPr
   };
 }
 `
-    : `import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+    : `import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -70,7 +70,7 @@ export function baseOptions(): BaseLayoutProps {
 }
 `;
 
-const mdx = `import defaultMdxComponents from 'fumadocs-ui/mdx';
+const mdx = `import defaultMdxComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -97,10 +97,10 @@ import {
   SearchDialogInput,
   SearchDialogList,
   SearchDialogOverlay,
-} from 'fumadocs-ui/components/dialog/search';
-import type { SharedProps } from 'fumadocs-ui/contexts/search';
-import { useStaticSearch } from 'fumadocs-core/search/client';
-${i18n ? "import { useI18n } from 'fumadocs-ui/contexts/i18n';\n" : ''}
+} from 'kumodocs-ui/components/dialog/search';
+import type { SharedProps } from 'kumodocs-ui/contexts/search';
+import { useStaticSearch } from 'kumodocs-core/search/client';
+${i18n ? "import { useI18n } from 'kumodocs-ui/contexts/i18n';\n" : ''}
 export default function DefaultSearchDialog(props: SharedProps) {
 ${i18n ? '  const { locale } = useI18n();\n' : ''}  const search = useStaticSearch(${i18n ? '{ locale }' : ''});
 
@@ -140,7 +140,7 @@ const providerImports = (input: TemplateInput) =>
   `import { RootProvider } from '${input.provider}';
 ${searchImport(input)}${
     input.i18n
-      ? `import { i18nProvider } from 'fumadocs-ui/i18n';
+      ? `import { i18nProvider } from 'kumodocs-ui/i18n';
 import { translations } from '@/lib/layout.shared';
 `
       : ''
@@ -180,11 +180,11 @@ const clientContent = `function Content({
 
 const searchRoute = {
   next: (input: TemplateInput) => `import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 ${input.static ? '\nexport const revalidate = false;\n' : ''}
 export const { ${input.static ? 'staticGET: GET' : 'GET'} } = createFromSource(source);
 `,
-  waku: `import { createFromSource } from 'fumadocs-core/search/server';
+  waku: `import { createFromSource } from 'kumodocs-core/search/server';
 import { source } from '@/lib/source';
 
 export const { GET } = createFromSource(source);
@@ -222,7 +222,7 @@ ${i18n ? '  const { lang } = await params;\n\n' : ''}  return (
 }
 `,
       [`${dir}/docs/layout.tsx`]: `import { source } from '@/lib/source';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
 
 export default ${i18n ? 'async ' : ''}function Layout({ ${i18n ? 'params, ' : ''}children }: LayoutProps<'${route}/docs'>) {
@@ -234,11 +234,11 @@ ${i18n ? '  const { lang } = await params;\n\n' : ''}  return (
 }
 `,
       [`${dir}/docs/[[...slug]]/page.tsx`]: `import { source } from '@/lib/source';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
-import { createRelativeLink } from 'fumadocs-ui/mdx';
+import { createRelativeLink } from 'kumodocs-ui/mdx';
 
 export default async function Page(props: PageProps<'${route}/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -297,11 +297,11 @@ ${i18n ? '  const { lang = i18n.defaultLanguage } = useParams();\n\n' : ''}  ret
 }
 `,
       'routes/docs/page.tsx': `import type { Route } from './+types/page';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 import { docsClient, source } from '@/lib/source';
 import { baseOptions } from '@/lib/layout.shared';
-import { useFumadocsLoader } from 'fumadocs-core/source/client';
+import { useKumodocsLoader } from 'kumodocs-core/source/client';
 import { useMDXComponents } from '@/components/mdx';
 import { use } from 'react';
 
@@ -322,7 +322,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 ${clientContent.replace('<DocsPage toc={toc}>', '<DocsPage toc={toc}>\n      <title>{title}</title>\n      <meta name="description" content={description} />')}
 
 export default function Page({ loaderData${i18n ? ', params' : ''} }: Route.ComponentProps) {
-  const { pageTree, ...page } = useFumadocsLoader(loaderData);
+  const { pageTree, ...page } = useKumodocsLoader(loaderData);
 
   return (
     <DocsLayout {...baseOptions(${i18n ? 'params.lang' : ''})} tree={pageTree}>
@@ -332,7 +332,7 @@ export default function Page({ loaderData${i18n ? ', params' : ''} }: Route.Comp
 }
 `,
       'routes/docs/search.ts': `import type { Route } from './+types/search';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 import { source } from '@/lib/source';
 
 const server = createFromSource(source);
@@ -365,8 +365,8 @@ ${i18n ? '  const { lang = i18n.defaultLanguage } = useParams({ strict: false })
 `,
       [`routes/_docs/${seg}docs/route.tsx`]: `import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { useFumadocsLoader } from 'fumadocs-core/source/client';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+import { useKumodocsLoader } from 'kumodocs-core/source/client';
 import { source } from '@/lib/source';
 import { baseOptions } from '@/lib/layout.shared';
 
@@ -385,7 +385,7 @@ const serverLoader = createServerFn({
   }));
 
 function Layout() {
-${i18n ? '  const { lang } = Route.useParams();\n' : ''}  const { pageTree } = useFumadocsLoader(Route.useLoaderData());
+${i18n ? '  const { lang } = Route.useParams();\n' : ''}  const { pageTree } = useKumodocsLoader(Route.useLoaderData());
 
   return (
     <DocsLayout {...baseOptions(${i18n ? 'lang' : ''})} tree={pageTree}>
@@ -397,7 +397,7 @@ ${i18n ? '  const { lang } = Route.useParams();\n' : ''}  const { pageTree } = u
       [`routes/_docs/${seg}docs/$.tsx`]: `import { createFileRoute, notFound } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 import { docsClient, source } from '@/lib/source';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 import { Suspense, use } from 'react';
 import { useMDXComponents } from '@/components/mdx';
 
@@ -443,7 +443,7 @@ function Page() {
 `,
       'routes/api/search.ts': `import { createFileRoute } from '@tanstack/react-router';
 import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 
 const server = createFromSource(source);
 
@@ -463,10 +463,10 @@ export const Route = createFileRoute('/api/search')({
     const page = `import { source } from '@/lib/source';
 import type { PageProps } from 'waku/router';
 import { unstable_notFound } from 'waku/router/server';
-import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { createRelativeLink } from 'kumodocs-ui/mdx';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 import { getMDXComponents } from '@/components/mdx';
-${i18n ? "import { DocsLayout } from 'fumadocs-ui/layouts/docs';\nimport { baseOptions } from '@/lib/layout.shared';\n" : ''}
+${i18n ? "import { DocsLayout } from 'kumodocs-ui/layouts/docs';\nimport { baseOptions } from '@/lib/layout.shared';\n" : ''}
 export default async function Page({ slug${i18n ? ', lang' : ''} }: PageProps<'${i18n ? '/[lang]' : ''}/docs/[...slug]'>) {
   const page = source.getPage(slug${i18n ? ', lang' : ''});
   if (!page) unstable_notFound();
@@ -549,7 +549,7 @@ export function Provider({ children }: { children: ReactNode }) {
           }
         : {
             'pages/(docs)/docs/_layout.tsx': `import type { ReactNode } from 'react';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import { source } from '@/lib/source';
 import { baseOptions } from '@/lib/layout.shared';
 
@@ -572,19 +572,19 @@ export default function Layout({ children }: { children: ReactNode }) {
     return {
       ...shared(input),
       'lib/source.ts': `import { getCollection } from 'astro:content';
-import { loader } from 'fumadocs-core/source';
-import { toFumadocsSource } from '@fumadocs/astro/source';
+import { loader } from 'kumodocs-core/source';
+import { toKumodocsSource } from '@kumodocs/astro/source';
 import { docsRoute } from './shared';
 ${i18n ? i18nImport : ''}
 export const source = loader(
-  toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
+  toKumodocsSource(await getCollection('docs'), await getCollection('meta')),
   {
     baseUrl: docsRoute,${i18n ? '\n    i18n,' : ''}
   },
 );
 `,
-      'components/mdx.tsx': `import defaultMdxComponents from 'fumadocs-ui/mdx';
-${i18n ? "import { DynamicLink } from 'fumadocs-core/dynamic-link';\n" : ''}import { DocsBody } from 'fumadocs-ui/layouts/docs/page';
+      'components/mdx.tsx': `import defaultMdxComponents from 'kumodocs-ui/mdx';
+${i18n ? "import { DynamicLink } from 'kumodocs-core/dynamic-link';\n" : ''}import { DocsBody } from 'kumodocs-ui/layouts/docs/page';
 import type { MDXComponents } from 'mdx/types';
 ${i18n ? "import { ContentProvider, type ProviderProps } from '@/components/provider';\n" : ''}
 export function getMDXComponents(components?: MDXComponents) {
@@ -596,7 +596,7 @@ export function getMDXComponents(components?: MDXComponents) {
 
 ${
   i18n
-    ? `// for the Fumadocs integration, \`wrapper\` receives the props of \`<Content />\`
+    ? `// for the Kumodocs integration, \`wrapper\` receives the props of \`<Content />\`
 export default getMDXComponents({
   wrapper: ({ children, ...props }: ProviderProps) => (
     <ContentProvider {...props}>
@@ -604,7 +604,7 @@ export default getMDXComponents({
     </ContentProvider>
   ),
 });`
-    : `// for the Fumadocs integration, \`wrapper\` gives the content its prose styles
+    : `// for the Kumodocs integration, \`wrapper\` gives the content its prose styles
 export default getMDXComponents({ wrapper: DocsBody });`
 }
 `,
@@ -649,10 +649,10 @@ export function ContentProvider({ lang, pathname, params, children }: ProviderPr
 `
     : ''
 }`,
-      'components/docs.tsx': `import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+      'components/docs.tsx': `import { type SerializedPageTree, useKumodocsLoader } from 'kumodocs-core/source/client';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+import { DocsDescription, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 import { Provider, type ProviderProps } from '@/components/provider';
 import { baseOptions } from '@/lib/layout.shared';
 
@@ -664,7 +664,7 @@ export interface DocsProps extends ProviderProps {
 }
 
 export function Docs({ tree, title, description, toc, children, ...props }: DocsProps) {
-  const data = useFumadocsLoader({ tree });
+  const data = useKumodocsLoader({ tree });
 
   return (
     <Provider {...props}>
@@ -712,7 +712,7 @@ ${i18n ? 'const provider = { lang, pathname: Astro.url.pathname, params: Astro.p
 </Layout>
 `,
       'pages/api/search.ts': `import type { APIRoute } from 'astro';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 import { source } from '@/lib/source';
 
 const server = createFromSource(source);
@@ -724,7 +724,7 @@ ${input.static ? 'export const GET: APIRoute = () => server.staticGET();' : 'exp
 };
 
 export const astroContentConfig = `import { defineCollection } from 'astro:content';
-import { metaLoader, pageLoader } from '@fumadocs/astro/loaders';
+import { metaLoader, pageLoader } from '@kumodocs/astro/loaders';
 
 export const collections = {
   docs: defineCollection({ loader: pageLoader() }),
@@ -732,7 +732,7 @@ export const collections = {
 };
 `;
 
-export const nextProxy = `import { createI18nMiddleware } from 'fumadocs-core/i18n/middleware';
+export const nextProxy = `import { createI18nMiddleware } from 'kumodocs-core/i18n/middleware';
 import { i18n } from '@/lib/i18n';
 
 export default createI18nMiddleware(i18n);
@@ -753,7 +753,7 @@ Welcome to the docs! You can edit this page in \`content/docs/index.mdx\`.
 ## Heading
 
 <Cards>
-  <Card title="Learn more about Fumadocs" href="https://fumadocs.dev" />
+  <Card title="Learn more about Kumodocs" href="https://dev.kumose.cc" />
 </Cards>
 `;
 

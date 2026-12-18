@@ -1,7 +1,7 @@
 import type { LinearClient, LinearDocument } from '@linear/sdk';
-import type { RehypeCodeOptions } from 'fumadocs-core/mdx-plugins/rehype-code';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import type { DynamicSource, MetaData, PageData, VirtualFile } from 'fumadocs-core/source';
+import type { RehypeCodeOptions } from 'kumodocs-core/mdx-plugins/rehype-code';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import type { DynamicSource, MetaData, PageData, VirtualFile } from 'kumodocs-core/source';
 import type { PluggableList } from 'unified';
 import {
   createCompiler,
@@ -66,7 +66,7 @@ interface DocumentsQuery {
   };
 }
 
-const documentsQuery = `query FumadocsDocuments($filter: DocumentFilter, $after: String) {
+const documentsQuery = `query KumodocsDocuments($filter: DocumentFilter, $after: String) {
   documents(filter: $filter, after: $after, first: 100) {
     nodes { id slugId title icon content url createdAt updatedAt sortOrder subDocumentSortOrder parentDocument { id } }
     pageInfo { hasNextPage endCursor }
@@ -119,7 +119,7 @@ export function createLinear({
         DocumentsQuery,
         { filter: LinearDocument.DocumentFilter; after?: string }
       >(documentsQuery, { filter: { or }, after });
-      if (!data) throw new Error('[@fumadocs/linear] Linear returned no documents');
+      if (!data) throw new Error('[@kumodocs/linear] Linear returned no documents');
       documents.push(...data.documents.nodes);
       const { hasNextPage, endCursor } = data.documents.pageInfo;
       after = hasNextPage ? (endCursor ?? undefined) : undefined;

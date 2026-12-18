@@ -1,8 +1,8 @@
 'use client';
-import * as PageTree from 'fumadocs-core/page-tree';
-import { usePathname } from 'fumadocs-core/framework';
+import * as PageTree from 'kumodocs-core/page-tree';
+import { usePathname } from 'kumodocs-core/framework';
 import { type ReactNode, useMemo, useRef, createContext, use } from 'react';
-import { searchPath } from 'fumadocs-core/breadcrumb';
+import { searchPath } from 'kumodocs-core/breadcrumb';
 import type { LayoutTab } from '@/layouts/shared';
 
 type MakeRequired<O, K extends keyof O> = Omit<O, K> & Pick<Required<O>, K>;

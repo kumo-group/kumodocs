@@ -6,20 +6,20 @@ description: Receive feedback from your users
 ## Overview
 
 Feedback tells you what readers think of your docs and which pages need improvement.
-Fumadocs provides components to collect feedback on pages and on blocks of content.
+Kumodocs provides components to collect feedback on pages and on blocks of content.
 
 ## Installation
 
-Install it with **Fumadocs CLI**. It also adds the component to your docs page when it finds one:
+Install it with **Kumodocs CLI**. It also adds the component to your docs page when it finds one:
 
 ```npm
-npx @fumadocs/cli feature feedback
+npx @kumodocs/cli feature feedback
 ```
 
 Or install the component only:
 
 ```npm
-npx @fumadocs/cli@latest add feedback
+npx @kumodocs/cli@latest add feedback
 ```
 
 ### Page Feedback
@@ -31,7 +31,7 @@ Add `<Feedback />` to the bottom of your docs page. The `onSendAction` callback 
 Handle the feedback in a server action. For example, report it as an `on_rate_docs` event to PostHog:
 
 ```tsx
-import { DocsPage } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPage } from 'kumodocs-ui/layouts/docs/page';
 import { Feedback } from '@/components/feedback/client';
 
 export default async function Page() {
@@ -59,7 +59,7 @@ Handle the feedback in a server function. For example, report it as an `on_rate_
 
 ```tsx
 import { createServerFn } from '@tanstack/react-start';
-import { DocsPage } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPage } from 'kumodocs-ui/layouts/docs/page';
 import { Feedback } from '@/components/feedback/client';
 import { type PageFeedback, pageFeedback } from '@/components/feedback/schema';
 
@@ -87,7 +87,7 @@ function Content() {
 Send the feedback to an endpoint in your app:
 
 ```tsx
-import { DocsPage } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPage } from 'kumodocs-ui/layouts/docs/page';
 import { Feedback } from '@/components/feedback/client';
 
 function Content() {
@@ -180,8 +180,8 @@ Add `remarkBlockId`, a remark plugin that gives each block an ID:
 import {
   remarkBlockId,
   type RemarkBlockIdOptions,
-} from 'fumadocs-core/mdx-plugins/remark-block-id';
-import { defineConfig } from 'fumadocs-mdx/config';
+} from 'kumodocs-core/mdx-plugins/remark-block-id';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 const blockIdOptions: RemarkBlockIdOptions = {
   addDataAttribute: 'feedback',
@@ -198,8 +198,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { remarkBlockId } from '@fumadocs/satteri/remark-block-id';
-import { defineConfig } from 'fumadocs-mdx/config';
+import { remarkBlockId } from '@kumodocs/satteri/remark-block-id';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -217,12 +217,12 @@ export default defineConfig({
 
 ```js title="astro.config.mjs"
 import { defineConfig } from 'astro/config';
-import fumadocs from '@fumadocs/astro';
-import { remarkBlockId } from '@fumadocs/satteri/remark-block-id';
+import kumodocs from '@kumodocs/astro';
+import { remarkBlockId } from '@kumodocs/satteri/remark-block-id';
 
 export default defineConfig({
   integrations: [
-    fumadocs({
+    kumodocs({
       // [!code ++]
       mdastPlugins: [remarkBlockId({ addDataAttribute: 'feedback' })],
     }),
@@ -237,7 +237,7 @@ Then wrap your page content in `<FeedbackText />`. The `onSendAction` callback r
 <show when={props.framework === 'next' || props.framework === 'waku'}>
 
 ```tsx
-import { DocsPage } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPage } from 'kumodocs-ui/layouts/docs/page';
 import { FeedbackText } from '@/components/feedback/client';
 
 export default async function Page() {
@@ -264,7 +264,7 @@ export default async function Page() {
 
 ```tsx
 import { createServerFn } from '@tanstack/react-start';
-import { DocsPage } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPage } from 'kumodocs-ui/layouts/docs/page';
 import { FeedbackText } from '@/components/feedback/client';
 import { type BlockFeedback, blockFeedback } from '@/components/feedback/schema';
 
@@ -291,7 +291,7 @@ function Content() {
 <show when={props.framework === 'react-router' || props.framework === 'astro'}>
 
 ```tsx
-import { DocsPage } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPage } from 'kumodocs-ui/layouts/docs/page';
 import { FeedbackText } from '@/components/feedback/client';
 
 function Content() {

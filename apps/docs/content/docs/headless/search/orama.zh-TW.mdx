@@ -1,9 +1,9 @@
 ---
 title: 內建搜尋
-description: Fumadocs 的內建文件搜尋功能
+description: Kumodocs 的內建文件搜尋功能
 ---
 
-Fumadocs 支援透過 [ZBSearch](https://www.zbsearch.dev) 進行文件搜尋。這是預設且推薦的選項，因為您可以免費自行架設。
+Kumodocs 支援透過 [ZBSearch](https://www.zbsearch.dev) 進行文件搜尋。這是預設且推薦的選項，因為您可以免費自行架設。
 
 ## 設定 [#setup]
 
@@ -31,7 +31,7 @@ Fumadocs 支援透過 [ZBSearch](https://www.zbsearch.dev) 進行文件搜尋。
 
 ```ts tab="Astro" title="src/pages/api/search.ts"
 import type { APIRoute } from 'astro';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 import { source } from '@/lib/source';
 
 // 每次請求時算繪，需要轉接器
@@ -46,12 +46,12 @@ export const GET: APIRoute = ({ request }) => server.GET(request);
 
 從搜尋索引建立伺服器。每個索引都需要一個 `structuredData` 欄位。
 
-此欄位通常由您的內容來源 (例如 Fumadocs MDX) 提供。您也可以使用 [Remark Structure](/docs/headless/mdx/structure) 外掛，從 Markdown/MDX 文件中擷取。
+此欄位通常由您的內容來源 (例如 Kumodocs MDX) 提供。您也可以使用 [Remark Structure](/docs/headless/mdx/structure) 外掛，從 Markdown/MDX 文件中擷取。
 
 將[搜尋路由](#from-source)中的 `createFromSource(source)` 替換為 `createSearchAPI()`：
 
 ```ts
-import { createSearchAPI } from 'fumadocs-core/search/server';
+import { createSearchAPI } from 'kumodocs-core/search/server';
 import { source } from '@/lib/source';
 
 const server = createSearchAPI('advanced', {
@@ -72,16 +72,16 @@ const server = createSearchAPI('advanced', {
 
 您可以透過以下方式搜尋文件：
 
-* **Fumadocs UI**：已內建支援，詳情請參閱[搜尋 UI](/docs/search/orama)。
+* **Kumodocs UI**：已內建支援，詳情請參閱[搜尋 UI](/docs/search/orama)。
 * **搜尋用戶端**：
 
 ```ts twoslash
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 
 const { search, onSearchChange, isLoading, data } = useFetchSearch();
 ```
 
-<auto-type-table type="import(&#x22;fumadocs-core/search/client/fetch&#x22;).FetchOptions" />
+<auto-type-table type="import(&#x22;kumodocs-core/search/client/fetch&#x22;).FetchOptions" />
 
 ## 設定 [#configurations]
 
@@ -91,7 +91,7 @@ const { search, onSearchChange, isLoading, data } = useFetchSearch();
 
 ```ts
 import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 
 const server = createFromSource(source, {
   async buildIndex(page) {
@@ -110,11 +110,11 @@ const server = createFromSource(source, {
 
 並更新您的搜尋用戶端：
 
-* **Fumadocs UI**：在搜尋 UI 中設定[標籤篩選](/docs/search/orama#tag-filter)。
+* **Kumodocs UI**：在搜尋 UI 中設定[標籤篩選](/docs/search/orama#tag-filter)。
 * **搜尋用戶端**：將標籤傳入 `useFetchSearch()`。
 
 ```ts
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 
 const { search, onSearchChange, isLoading, data } = useFetchSearch({
   tag: '<value>', // [!code ++]
@@ -127,7 +127,7 @@ const { search, onSearchChange, isLoading, data } = useFetchSearch({
 
 ```ts tab="Next.js" title="app/api/search/route.ts"
 import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 
 // 靜態快取 [!code highlight:3]
 export const revalidate = false;
@@ -174,7 +174,7 @@ export default defineConfig({
 
 ```ts tab="Waku" title="src/pages/_api/api/search.ts"
 import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 
 // [!code highlight]
 export const { staticGET: GET } = createFromSource(source);
@@ -187,7 +187,7 @@ export const getConfig = async () => ({
 
 ```ts tab="Astro" title="src/pages/api/search.ts"
 import type { APIRoute } from 'astro';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 import { source } from '@/lib/source';
 
 const server = createFromSource(source);
@@ -200,17 +200,17 @@ export const GET: APIRoute = () => server.staticGET();
 
 接著更新您的搜尋用戶端：
 
-* **Fumadocs UI**：在搜尋 UI 中使用[靜態用戶端](/docs/search/orama#static)。
+* **Kumodocs UI**：在搜尋 UI 中使用[靜態用戶端](/docs/search/orama#static)。
 
 * **搜尋用戶端**：改用 `useStaticSearch()` 取代 `useFetchSearch()`。
 
   ```ts
-  import { useStaticSearch } from 'fumadocs-core/search/client';
+  import { useStaticSearch } from 'kumodocs-core/search/client';
 
   const { search, onSearchChange, isLoading, data } = useStaticSearch();
   ```
 
-  <auto-type-table type="import(&#x22;fumadocs-core/search/client/orama-static&#x22;).StaticOptions" />
+  <auto-type-table type="import(&#x22;kumodocs-core/search/client/orama-static&#x22;).StaticOptions" />
 
 <Callout type="warn" title="請注意">
   靜態搜尋需要用戶端下載匯出的搜尋索引。
@@ -225,7 +225,7 @@ export const GET: APIRoute = () => server.staticGET();
 
 ```ts title="app/api/search/route.ts" tab="From Source"
 import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 
 // i18n 不需要額外設定
 const server = createFromSource(source);
@@ -233,7 +233,7 @@ const server = createFromSource(source);
 
 ```ts tab="From Search Indexes"
 import { source } from '@/lib/source';
-import { createI18nSearchAPI } from 'fumadocs-core/search/server';
+import { createI18nSearchAPI } from 'kumodocs-core/search/server';
 import { i18n } from '@/lib/i18n';
 
 const server = createI18nSearchAPI('advanced', {
@@ -254,12 +254,12 @@ const server = createI18nSearchAPI('advanced', {
 
 並更新您的搜尋用戶端：
 
-* **Fumadocs UI**：無需任何變更，只要正確設定 i18n，Fumadocs UI 就會自動處理。
+* **Kumodocs UI**：無需任何變更，只要正確設定 i18n，Kumodocs UI 就會自動處理。
 * **搜尋用戶端**：
   在搜尋用戶端加入 `locale`，讓使用者只能搜尋到指定語系的頁面。
 
 ```ts
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 
 const { search, onSearchChange, isLoading, data } = useFetchSearch({
   locale: 'cn',
@@ -276,7 +276,7 @@ const { search, onSearchChange, isLoading, data } = useFetchSearch({
 
   ```ts
   import { source } from '@/lib/source';
-  import { createFromSource } from 'fumadocs-core/search/server';
+  import { createFromSource } from 'kumodocs-core/search/server';
   import { stemmer } from '@zbsearch/stemmers/english';
 
   const server = createFromSource(source, {
@@ -295,7 +295,7 @@ const { search, onSearchChange, isLoading, data } = useFetchSearch({
 您也可以將搜尋伺服器架設在其他後端上，例如 Express 或 Elysia。
 
 ```ts
-import { initAdvancedSearch } from 'fumadocs-core/search/server';
+import { initAdvancedSearch } from 'kumodocs-core/search/server';
 
 const server = initAdvancedSearch({
   // 您仍需傳入索引

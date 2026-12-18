@@ -6,7 +6,7 @@ description: ハイライトされたコードブロックを表示します
 <Wrapper>
   <div className="bg-fd-background rounded-lg prose-no-margin">
     ```js title="config.js"
-    import createMDX from 'fumadocs-mdx/config';
+    import createMDX from 'kumodocs-mdx/config';
 
     const withMDX = createMDX();
 
@@ -39,9 +39,9 @@ description: ハイライトされたコードブロックを表示します
 pre 要素を `<CodeBlock />` で囲みます。`<CodeBlock />` はコードブロックのラッパーとして機能します。
 
 ```tsx title="components/mdx.tsx"
-import defaultComponents from 'fumadocs-ui/mdx';
+import defaultComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
-import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock';
+import { CodeBlock, Pre } from 'kumodocs-ui/components/codeblock';
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -62,7 +62,7 @@ export function getMDXComponents(components?: MDXComponents) {
 テーマの背景色を使用します。
 
 ```tsx
-import { Pre, CodeBlock } from 'fumadocs-ui/components/codeblock';
+import { Pre, CodeBlock } from 'kumodocs-ui/components/codeblock';
 
 <CodeBlock keepBackground {...props}>
   <Pre>{props.children}</Pre>

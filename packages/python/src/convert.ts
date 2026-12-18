@@ -1,6 +1,6 @@
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
-import { getSlugs } from 'fumadocs-core/source';
+import { getSlugs } from 'kumodocs-core/source';
 import type { ModuleInterface } from './generated';
 import { buildPages, mdx, type BuiltPage } from './build';
 import type { PythonGroupBy } from './source';

@@ -5,9 +5,9 @@
  */
 import type { Context, Meta } from '@content-collections/core';
 import { compileMDX as baseCompileMDX, type Options as MDXOptions } from '@content-collections/mdx';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins';
-import * as Plugins from 'fumadocs-core/mdx-plugins';
-import { metaSchema as baseMetaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins';
+import * as Plugins from 'kumodocs-core/mdx-plugins';
+import { metaSchema as baseMetaSchema, pageSchema } from 'kumodocs-core/source/schema';
 import { z, z as Zod } from 'zod';
 import { resolvePlugin, resolvePlugins, type ResolvePlugins } from '@/resolve-plugins';
 
@@ -82,7 +82,7 @@ export async function transformMDX<D extends BaseDoc>(
 
   return context.cache(
     {
-      type: 'fumadocs',
+      type: 'kumodocs',
       document,
     },
     async () => {
@@ -153,7 +153,7 @@ export function createDocSchema(z: typeof Zod) {
     description: z.string().optional(),
     icon: z.string().optional(),
     full: z.boolean().optional(),
-    // Fumadocs OpenAPI generated
+    // Kumodocs OpenAPI generated
     _openapi: z.record(z.string(), z.any()).optional(),
   };
 }

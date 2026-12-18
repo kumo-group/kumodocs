@@ -1,6 +1,6 @@
 ---
 title: Themes
-description: Add Theme to Fumadocs UI
+description: Add Theme to Kumodocs UI
 ---
 
 import { WidthTrigger } from './theme.client';
@@ -10,24 +10,24 @@ export const frontmatter = { icon: Palette };
 
 ## Overview
 
-Fumadocs UI adds its own colors, animations, and utilities with Tailwind CSS preset.
+Kumodocs UI adds its own colors, animations, and utilities with Tailwind CSS preset.
 
 ### Setup
 
-Only Tailwind CSS v4 is supported, the preset will also include source to Fumadocs UI itself:
+Only Tailwind CSS v4 is supported, the preset will also include source to Kumodocs UI itself:
 
 ```css title="Tailwind CSS"
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 ```
 
-For **Shadcn UI**, you can use the `shadcn` preset instead. Fumadocs UI will adopt colors from your Shadcn UI theme.
+For **Shadcn UI**, you can use the `shadcn` preset instead. Kumodocs UI will adopt colors from your Shadcn UI theme.
 
 ```css
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/shadcn.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/shadcn.css';
+@import 'kumodocs-ui/css/preset.css';
 ```
 
 See [Colors](#colors) for details.
@@ -39,7 +39,7 @@ colors will be changed.
 
 ### Light/Dark Modes
 
-Fumadocs supports light/dark modes with [`next-themes`](https://github.com/pacocoursey/next-themes), it is included in Root Provider.
+Kumodocs supports light/dark modes with [`next-themes`](https://github.com/pacocoursey/next-themes), it is included in Root Provider.
 
 See [Root Provider](/docs/ui/layouts/root-provider#theme-provider) to learn more.
 
@@ -50,7 +50,7 @@ RTL (Right-to-left) layout is supported.
 To enable RTL, set the `dir` prop to `rtl` in body and root provider.
 
 ```tsx
-import { RootProvider } from 'fumadocs-ui/provider/<framework>';
+import { RootProvider } from 'kumodocs-ui/provider/<framework>';
 import type { ReactNode } from 'react';
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -81,8 +81,8 @@ Customize the max width of docs layout with CSS Variables.
 It comes with many presets out-of-the-box, you can pick one you prefer.
 
 ```css
-@import 'fumadocs-ui/css/<theme>.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/<theme>.css';
+@import 'kumodocs-ui/css/preset.css';
 ```
 
 <Tabs items={['neutral', 'black', 'vitepress', 'dusk', 'catppuccin', 'ocean', 'purple', 'solar', 'emerald', 'ruby', 'aspen']}>
@@ -215,7 +215,7 @@ Use `prose-sm` or `prose-xs` alongside `prose` for the font size and line height
 <div className="prose prose-sm">...</div>
 ```
 
-> The plugin is supposed to work with Fumadocs UI's MDX components, it may conflict with `@tailwindcss/typography`.
+> The plugin is supposed to work with Kumodocs UI's MDX components, it may conflict with `@tailwindcss/typography`.
 >
 > If you need to use `@tailwindcss/typography` over the default plugin, [set a `className` option](https://github.com/tailwindlabs/tailwindcss-typography/blob/main/README.md#changing-the-default-class-name) to avoid conflicts.
 >

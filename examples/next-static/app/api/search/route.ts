@@ -1,5 +1,5 @@
 import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 
 export const revalidate = false;
 

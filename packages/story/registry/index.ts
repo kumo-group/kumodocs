@@ -22,12 +22,12 @@ export const registry: Registry = {
     'utils/cn.ts': { alias: '../../ui/src/utils/cn' },
   },
   dependencies: {
-    'fumadocs-core': null,
-    'fumadocs-ui': null,
-    '@fumadocs/story': null,
+    'kumodocs-core': null,
+    'kumodocs-ui': null,
+    '@kumodocs/story': null,
     '@fumari/stf': null,
     react: null,
-    // dev dependency of `@fumadocs/story` (inlined on build), but needed by vendored files
+    // dev dependency of `@kumodocs/story` (inlined on build), but needed by vendored files
     'react-error-boundary': '^6.1.5',
   },
 };

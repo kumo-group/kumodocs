@@ -15,8 +15,8 @@ const templates = [
   'tanstack-start-spa',
   'react-router-spa',
   'waku',
-  ['next', '+next+fuma-docs-mdx'],
-  ['next-static', '+next+fuma-docs-mdx+static'],
+  ['next', '+next+kumo-docs-mdx'],
+  ['next-static', '+next+kumo-docs-mdx+static'],
 ];
 
 async function rm(files: string[]) {
@@ -79,7 +79,7 @@ async function main() {
     }),
   );
 
-  console.log('updated create-fumadocs-app');
+  console.log('updated create-kumodocs-app');
 }
 
 void main();

@@ -36,7 +36,7 @@ export function slugsPlugin({ baseSlugs = [], slugs: slugFn }: SlugsPluginOption
   }
 
   return {
-    name: 'fumadocs:slugs',
+    name: 'kumodocs:slugs',
     transformStorage({ storage }) {
       const indexFiles: string[] = [];
       const taken = new Map<string, string>();

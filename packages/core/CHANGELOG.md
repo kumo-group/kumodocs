@@ -1,13 +1,13 @@
-## fumadocs-core@17.0.1
+## kumodocs-core@17.0.1
 
 ### Removed deprecated APIs
 
 - Removed `Source`, `configure` and `multiple()`: use `StaticSource`, `configureDynamic` and a record of sources in `loader()`.
 - Removed `remarkAdmonition`: use `remarkDirectiveAdmonition` with `remark-directive`.
 - Removed `createRehypeCode`: use `rehypeCodeFromHighlighter()` with `createHighlights()`.
-- Removed `mdxAsPlaceholder` of `remarkLLMs`, `renderPlaceholder()` and `fumadocs-core/mdx-plugins/remark-llms.runtime`: use `output: 'function'` with `asMarkdown()`.
+- Removed `mdxAsPlaceholder` of `remarkLLMs`, `renderPlaceholder()` and `kumodocs-core/mdx-plugins/remark-llms.runtime`: use `output: 'function'` with `asMarkdown()`.
 - Removed `useDocsSearch()`: use the hook of your search provider, like `useFetchSearch()`.
-- Removed `fumadocs-core/search/client/mixedbread`: query `createMixedbreadSearchAPI()` with `useFetchSearch()`.
+- Removed `kumodocs-core/search/client/mixedbread`: query `createMixedbreadSearchAPI()` with `useFetchSearch()`.
 - Removed `HighlightedText` and `createContentHighlighter()`: use `useHighlightQuery()`.
 - Removed `localeMap` of the ZBSearch server, as the default tokenizer supports every language.
 - Removed `initOrama`: use `initDB`.
@@ -17,12 +17,12 @@
 ### Removed legacy APIs
 
 - Removed the search client factories, like `fetchClient()`, and the `SearchClient` type: use the search hooks, or `experimental_useSearch()` with a search function.
-- Removed `fumadocs-core/source/plugins/slugs`: use the `slugs` and `baseSlugs` options of `loader()`.
+- Removed `kumodocs-core/source/plugins/slugs`: use the `slugs` and `baseSlugs` options of `loader()`.
 - Removed `remarkFeedbackBlock`: use `remarkBlockId({ addDataAttribute: 'feedback' })`.
 
-### Dropped `fumadocs-docgen`
+### Dropped `kumodocs-docgen`
 
-- Moved `remarkTypeScriptToJavaScript` to `fumadocs-core/mdx-plugins/remark-ts2js`, which needs `@fumari/oxc-wasm` installed.
+- Moved `remarkTypeScriptToJavaScript` to `kumodocs-core/mdx-plugins/remark-ts2js`, which needs `@fumari/oxc-wasm` installed.
 - Replaced `remarkDocGen` and `fileGenerator()` with `<include>`.
 - Replaced `remarkInstall` and `remarkShow` with `remarkNpm` and `<show when>`.
 
@@ -31,16 +31,16 @@
 - Code is highlighted with [Highlights](https://diffs.com/highlights) instead of Shiki, which is no longer installed.
 - `rehypeCode` keeps its options, including `theme`, `themes`, `defaultColor`, `fallbackLanguage`, `langAlias`, and Shiki `transformers`.
 - Removed `lazy` and `engine` from `rehypeCode`, along with Shiki TextMate themes and grammars (`langs` now takes custom Highlights `Language` objects): use Shiki through `createShikiHighlighter()` to keep TextMate themes or grammars.
-- `createShikiHighlighter()` from `fumadocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
+- `createShikiHighlighter()` from `kumodocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
 - Removed `getHighlighter()`, `createShikiFactory()`, `highlight/shiki/full`, `highlight/shiki/react` and `highlight/client`: use `createHighlights()`, or Shiki's `createHighlighter()` with `createShikiHighlighter()`.
 - `createHighlights()` loads only the languages in use, also in the browser: call `loadLanguage()` before `codeToHast()`.
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
 - `highlight()`, `highlightHast()` and `ServerCodeBlock` accept `HighlightsOptions` directly or a `highlighter` instance, removing Shiki-only options like `engine`.
 - Refactored `DynamicCodeBlock` of `dynamic-codeblock.core` to take a `highlighter` and `components`.
-- `fumadocs-python` highlights with Highlights by default and requires `fumadocs-core` 17.
-- `@fumadocs/local-html` and `fumadocs-twoslash` no longer need `shiki`.
+- `kumodocs-python` highlights with Highlights by default and requires `kumodocs-core` 17.
+- `@kumodocs/local-html` and `kumodocs-twoslash` no longer need `shiki`.
 
-## fumadocs-core@16.20.6
+## kumodocs-core@16.20.6
 
 ### Match language ranges with script and region subtags
 
@@ -50,30 +50,30 @@
 
 - Link a root section's first child back to the section index.
 
-## fumadocs-core@16.20.4
+## kumodocs-core@16.20.4
 
 ### Search records and processed Markdown
 
 - A plugin that rewrites a link URL or an element attribute no longer leaves broken text like `](url` in search records and processed Markdown.
 - `<br />` keeps text apart in search records, like code spans in table cells.
-- `@fumadocs/satteri/stringifier` exports `replaceSource()`, `embedSource()` and `replaceNode()`, to edit the Markdown of Sätteri plugins.
+- `@kumodocs/satteri/stringifier` exports `replaceSource()`, `embedSource()` and `replaceNode()`, to edit the Markdown of Sätteri plugins.
 
-## fumadocs-core@16.20.3
+## kumodocs-core@16.20.3
 
 ### Smaller page trees
 
 - Pages send a smaller page tree to the client on Next.js.
-- `serializePageTree()` returns the tree as a string, which is faster to prerender. Pass it to `deserializePageTree()` or `useFumadocsLoader()` as before.
+- `serializePageTree()` returns the tree as a string, which is faster to prerender. Pass it to `deserializePageTree()` or `useKumodocsLoader()` as before.
 - Serialized page trees keep a `description` that is a React element.
 
 ### Smaller highlighted code in MDX
 
 - MDX pages compile the tokens of code blocks into HTML, so pages are smaller and build faster: about 45% less build time on a 300-page site.
 - The `span` of MDX components no longer applies to tokens, and `code` gets the HTML of a code block instead of children. Set `rehypeCodeOptions: { tokens: 'jsx' }` to keep them.
-- `rehypeCode()` of `fumadocs-core` accepts the `tokens` option, and Sätteri uses it instead of its own.
-- Deprecated `HighlightCompileOptions` of `@fumadocs/satteri/rehype-code`, use `RehypeCodeFromHighlighterOptions`.
+- `rehypeCode()` of `kumodocs-core` accepts the `tokens` option, and Sätteri uses it instead of its own.
+- Deprecated `HighlightCompileOptions` of `@kumodocs/satteri/rehype-code`, use `RehypeCodeFromHighlighterOptions`.
 
-## fumadocs-core@16.20.2
+## kumodocs-core@16.20.2
 
 ### Name the root breadcrumb after its root folder
 
@@ -104,36 +104,36 @@
 
 - `useMeilisearch()`, `useStaticSearch()` and `useFlexsearchStatic()` filter by a tag containing a comma, like `Ops,EMEA`, instead of splitting it into two tags.
 
-## fumadocs-core@16.20.1
+## kumodocs-core@16.20.1
 
 ### Optional page titles
 
 - `title` is optional in `pageSchema`, a page without one is named after its file instead of its first `#` heading.
 
-## fumadocs-core@16.20.0
+## kumodocs-core@16.20.0
 
 ### Faster builds and page loads
 
-- `fumadocs-mdx` compiles a content file once for all environments of a Vite build, like the client and the server of React Router.
+- `kumodocs-mdx` compiles a content file once for all environments of a Vite build, like the client and the server of React Router.
 - `serializePageTree()` serializes each page tree once, instead of on every page load.
 - The built-in search index uses less than a third of its previous memory on the server, and its static export is about 30% smaller.
 
 ### Icons and other values in frontmatter code
 
-- `fumadocs-mdx`: frontmatter in code and meta files in code are part of the compiled page, so they can hold any value, like `icon: <RocketIcon />`.
-- `fumadocs-mdx`: meta files in code can be `meta.tsx` or `meta.jsx`.
-- `fumadocs-core`: refactored `icon` of `pageSchema`, `metaSchema`, `PageData` and `MetaData` to accept a React element as well as an icon name.
-- `@fumadocs/satteri`: `collectExports()` of plugins can replace the `frontmatter` export.
-- `@fumadocs/astro`: frontmatter in code imports the components that it uses as JSX tags.
+- `kumodocs-mdx`: frontmatter in code and meta files in code are part of the compiled page, so they can hold any value, like `icon: <RocketIcon />`.
+- `kumodocs-mdx`: meta files in code can be `meta.tsx` or `meta.jsx`.
+- `kumodocs-core`: refactored `icon` of `pageSchema`, `metaSchema`, `PageData` and `MetaData` to accept a React element as well as an icon name.
+- `@kumodocs/satteri`: `collectExports()` of plugins can replace the `frontmatter` export.
+- `@kumodocs/astro`: frontmatter in code imports the components that it uses as JSX tags.
 - Templates set page icons in frontmatter code, without `lucideIconsPlugin()`.
 
 ### Removed dynamic mode
 
-- `fumadocs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `fumadocs-mdx/runtime/dynamic`. Use [local-md](https://fumadocs.dev/docs/integrations/content/local-md) for content compiled at runtime.
-- `fumadocs-mdx`: removed `fumadocs-mdx/node/loader`.
-- `fumadocs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `fumadocs-mdx/config`: import `pageSchema` and `metaSchema` from `fumadocs-core/source/schema`.
-- `fumadocs-mdx`: removed the deprecated `components` option of `getText('processed')`: pass components as page props with the `props` option of `getPage()`.
-- `fumadocs-mdx`: `mdxOptions` and `satteriOptions` functions no longer receive the build environment.
+- `kumodocs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `kumodocs-mdx/runtime/dynamic`. Use [local-md](https://dev.kumose.cc/docs/integrations/content/local-md) for content compiled at runtime.
+- `kumodocs-mdx`: removed `kumodocs-mdx/node/loader`.
+- `kumodocs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `kumodocs-mdx/config`: import `pageSchema` and `metaSchema` from `kumodocs-core/source/schema`.
+- `kumodocs-mdx`: removed the deprecated `components` option of `getText('processed')`: pass components as page props with the `props` option of `getPage()`.
+- `kumodocs-mdx`: `mdxOptions` and `satteriOptions` functions no longer receive the build environment.
 
 ### Keep server HTML while hydrating on small screens
 
@@ -141,18 +141,18 @@
 
 ### Index breadcrumbs for Algolia and Orama Cloud
 
-- `toDocuments()` of `fumadocs-core/search/algolia` and `fumadocs-core/search/orama-cloud` now includes page breadcrumbs, like Meilisearch, so search results show them.
+- `toDocuments()` of `kumodocs-core/search/algolia` and `kumodocs-core/search/orama-cloud` now includes page breadcrumbs, like Meilisearch, so search results show them.
 
 ### Async collections and processed Markdown by default
 
-- `fumadocs-mdx`: doc collections are async by default. Their content loads when a page renders: read `body` and `toc` from `await page.data.load()`. Set `async: false` to load every page upfront.
-- `fumadocs-mdx`: `page.data.lastModified` is available before the content loads, and `load()` no longer returns it.
-- `fumadocs-mdx`: `includeProcessedMarkdown` is on by default, so `getText('processed')` works without config.
-- `fumadocs-mdx`: removed `includeMDAST` and `getMDAST()`.
-- `@fumadocs/astro`: refactored `includeProcessedMarkdown` to default to `true`.
-- `fumadocs-core`: deprecated `mdxAsPlaceholder` of `remarkLLMs` and `renderPlaceholder()`: use `output: 'function'` with `asMarkdown()`.
-- `@fumadocs/cli`: generated code matches the `async` option of your collection.
-- `@fumadocs/cli`: no longer edits collection configs to enable processed Markdown. AI chat, `llms.txt`, MCP, WebMCP and EPUB refuse to install on a collection with `includeProcessedMarkdown: false`.
+- `kumodocs-mdx`: doc collections are async by default. Their content loads when a page renders: read `body` and `toc` from `await page.data.load()`. Set `async: false` to load every page upfront.
+- `kumodocs-mdx`: `page.data.lastModified` is available before the content loads, and `load()` no longer returns it.
+- `kumodocs-mdx`: `includeProcessedMarkdown` is on by default, so `getText('processed')` works without config.
+- `kumodocs-mdx`: removed `includeMDAST` and `getMDAST()`.
+- `@kumodocs/astro`: refactored `includeProcessedMarkdown` to default to `true`.
+- `kumodocs-core`: deprecated `mdxAsPlaceholder` of `remarkLLMs` and `renderPlaceholder()`: use `output: 'function'` with `asMarkdown()`.
+- `@kumodocs/cli`: generated code matches the `async` option of your collection.
+- `@kumodocs/cli`: no longer edits collection configs to enable processed Markdown. AI chat, `llms.txt`, MCP, WebMCP and EPUB refuse to install on a collection with `includeProcessedMarkdown: false`.
 - Templates read page content with `load()`.
 
 ### Tree-shakable `loader()`
@@ -166,16 +166,16 @@
 
 ### Nearest `staticParams` of path params
 
-- `fumadocs-core`: refactored path params: each `[name]` takes its values from the nearest list, so a page's own `staticParams` replace the list of its folder instead of narrowing it.
-- `fumadocs-core`: the `staticParams` of shared meta files (`meta.$.json`) apply to path params.
-- `fumadocs-core`: a shared `meta.$.json` next to a localized meta file like `meta.cn.json` no longer throws in a dynamic folder, and works like in a normal folder.
-- `fumadocs-core`: refactored file priority with i18n: a file of the locale takes priority over a shared file (`$`), and a shared file over a file of the fallback locale, regardless of their order in the source.
-- `fumadocs-core`: added `getFolderParams()`, which lists the params of dynamic folders for content sources that run meta files ahead of the loader.
-- `fumadocs-mdx`: meta files in code run for each folder generated for the pages of their folder.
-- `@fumadocs/local-content`: meta files in code run for each folder generated for the pages of their folder.
-- `@fumadocs/astro`: meta files in code run for each folder generated for the pages of their folder, and outside dynamic folders like in Fumadocs MDX.
+- `kumodocs-core`: refactored path params: each `[name]` takes its values from the nearest list, so a page's own `staticParams` replace the list of its folder instead of narrowing it.
+- `kumodocs-core`: the `staticParams` of shared meta files (`meta.$.json`) apply to path params.
+- `kumodocs-core`: a shared `meta.$.json` next to a localized meta file like `meta.cn.json` no longer throws in a dynamic folder, and works like in a normal folder.
+- `kumodocs-core`: refactored file priority with i18n: a file of the locale takes priority over a shared file (`$`), and a shared file over a file of the fallback locale, regardless of their order in the source.
+- `kumodocs-core`: added `getFolderParams()`, which lists the params of dynamic folders for content sources that run meta files ahead of the loader.
+- `kumodocs-mdx`: meta files in code run for each folder generated for the pages of their folder.
+- `@kumodocs/local-content`: meta files in code run for each folder generated for the pages of their folder.
+- `@kumodocs/astro`: meta files in code run for each folder generated for the pages of their folder, and outside dynamic folders like in Kumodocs MDX.
 
-## fumadocs-core@16.19.11
+## kumodocs-core@16.19.11
 
 ### Filter Algolia search results by locale
 
@@ -197,7 +197,7 @@
 
 - `` ## 2. `npm install` `` and `## 3. **Configure** it` are steps, like `## 1. Install`.
 
-## fumadocs-core@16.19.10
+## kumodocs-core@16.19.10
 
 ### Relative documentation links
 
@@ -207,7 +207,7 @@
 
 - A page like `c#.mdx` gets the URL `/docs/c%23` instead of one the browser cuts at the `#`.
 
-## fumadocs-core@16.19.9
+## kumodocs-core@16.19.9
 
 ### Steps and code tabs inside `<show>`
 
@@ -233,7 +233,7 @@
 
 - With `pageTree.sort.by: 'name'`, a folder without a `meta.json` title or an index page title is sorted by the name it is shown with, not by its path.
 
-## fumadocs-core@16.19.8
+## kumodocs-core@16.19.8
 
 ### Folders without a meta file
 
@@ -243,9 +243,9 @@
 ### Orama Cloud `locale` option
 
 - Deprecated the `locale` option of the Orama Cloud search clients, it never had an effect. Each locale has its own index, search it with `params.datasources`.
-- The Orama Cloud search dialog from `@fumadocs/cli` no longer passes `locale`.
+- The Orama Cloud search dialog from `@kumodocs/cli` no longer passes `locale`.
 
-## fumadocs-core@16.19.7
+## kumodocs-core@16.19.7
 
 ### Agent tools and i18n fixes
 
@@ -255,7 +255,7 @@
 - CLI: the MCP route builds its search index once, not on every search.
 - CLI: the WebMCP `read_page` tool reads search results with a heading hash, and Strict Mode no longer logs unhandled `AbortError`s.
 
-## fumadocs-core@16.19.6
+## kumodocs-core@16.19.6
 
 ### Directive admonitions in processed Markdown
 
@@ -266,7 +266,7 @@
 - The records of a page take the ids `<page id>#<n>`, so they no longer collide with another page's id, like `/blog/v3` and `/blog/v3-2`. Re-sync Algolia and Orama Cloud indexes to pick up the new ids.
 - `sync()` and `syncI18n()` of Orama Cloud return their transactions, so you can commit or roll back an index synced with `autoDeploy: false`.
 
-## fumadocs-core@16.19.5
+## kumodocs-core@16.19.5
 
 ### Clearer error for unknown code languages
 
@@ -277,7 +277,7 @@
 
 - A source with `baseDir` keeps its languages with `parser: 'dir'`.
 
-## fumadocs-core@16.19.4
+## kumodocs-core@16.19.4
 
 ### Fix authored code in outputs rendered at runtime
 
@@ -286,7 +286,7 @@
 - Member tags in expressions, like `{<Tabs.Tab />}`, render in Markdown and search like other components.
 - Sätteri: a component with an object attribute in a heading, like `<Badge style={{ color: 'red' }}>`, compiles, and an object expression in a heading shows in the TOC title.
 
-## fumadocs-core@16.19.3
+## kumodocs-core@16.19.3
 
 ### Unique heading IDs next to custom IDs
 
@@ -300,7 +300,7 @@
 
 - `flexsearchFromSource()` and `flexsearchI18n()` build the index of a locale when it is first searched, instead of every locale on the first request.
 
-## fumadocs-core@16.19.2
+## kumodocs-core@16.19.2
 
 ### Sections of `llms()` from the page tree
 
@@ -310,7 +310,7 @@
 - The CLI serves the `llms.txt` of collapsed sections on every framework.
 - The `AGENTS.md` of new projects links the Customize UI guide and the theme docs.
 
-## fumadocs-core@16.19.1
+## kumodocs-core@16.19.1
 
 ### Files for agents
 
@@ -326,16 +326,16 @@
 
 - CLI prompts don't wait without a terminal: a missing choice fails with the flag and its values, confirmations take their default, and existing files are kept unless `--yes` is passed.
 - The CLI fails with a clear message where it finds no supported framework, instead of setting up Next.js.
-- The CLI detects Radix UI from a plain `fumadocs-ui` dependency.
+- The CLI detects Radix UI from a plain `kumodocs-ui` dependency.
 - `init --i18n` on a static Next.js site keeps the locale in URLs and writes no proxy.
 - The duplicated slugs error names both files.
-- The macro error of Fumadocs MDX explains how to load content outside the bundler.
-- New projects include an `AGENTS.md` that links the Fumadocs docs for AI agents.
-- The CLI and `create-fumadocs-app` print plain lines instead of spinner frames without a terminal.
-- `create-fumadocs-app` names the file to set the site name and GitHub repository, and names the package after the current folder when created in `.`.
+- The macro error of Kumodocs MDX explains how to load content outside the bundler.
+- New projects include an `AGENTS.md` that links the Kumodocs docs for AI agents.
+- The CLI and `create-kumodocs-app` print plain lines instead of spinner frames without a terminal.
+- `create-kumodocs-app` names the file to set the site name and GitHub repository, and names the package after the current folder when created in `.`.
 - The `path` that a collection schema function receives is documented as absolute.
 
-## fumadocs-core@16.19.0
+## kumodocs-core@16.19.0
 
 ### Path params at runtime
 
@@ -345,20 +345,20 @@
 - Headings with expressions get their IDs from the rendered text, and duplicate IDs only count the headings that show.
 - Added the `props` option of `getPage()`: the content and outputs of the page follow these props, with its path params.
 - Processed Markdown and search records resolve JSX elements like the page, with the components that it imports or declares and the MDX components of its props.
-- Search records of Fumadocs MDX keep the elements of every component by default, set `filterElement` of `remarkStructure` to choose them.
+- Search records of Kumodocs MDX keep the elements of every component by default, set `filterElement` of `remarkStructure` to choose them.
 - Deprecated the `components` option of `getText()`, pass MDX components as page props.
 - Added `unstable_runtimeOutputs` in file data for custom content sources: the plugins export the outputs of a page as functions of its props. Without it, a document with `<show>` fails to compile.
-- Added `rehypeHeading`, which gives headings their IDs from code. Fumadocs MDX, `@fumadocs/astro` and local Markdown enable it.
+- Added `rehypeHeading`, which gives headings their IDs from code. Kumodocs MDX, `@kumodocs/astro` and local Markdown enable it.
 - Added `slugImportSource` of `remarkHeading`: a module that slugs heading IDs from the rendered text, for a custom `slug`.
-- The client loader of Fumadocs MDX takes the params of a page: `preload(path, params)`, `getComponent(path, params)` and `useContent(path, props, params)`.
+- The client loader of Kumodocs MDX takes the params of a page: `preload(path, params)`, `getComponent(path, params)` and `useContent(path, props, params)`.
 - Table of contents titles resolve MDX components from the page props.
-- Loading a page of an async collection or of `@fumadocs/astro` no longer renders its structured data: `structuredData` of the loaded page is read without rendering, `structuredData()` renders it.
+- Loading a page of an async collection or of `@kumodocs/astro` no longer renders its structured data: `structuredData` of the loaded page is read without rendering, `structuredData()` renders it.
 - Added the `search` target of `renderToMarkdown()`, which renders search records: `asMarkdown()` returns the target, so a component can give agents more than search indexes.
 - Added the `markdown` namespace of `replaceSource()`, for edits of processed Markdown only.
 - Search records no longer include the imports of included files.
-- The frontmatter in code of Fumadocs MDX can use imports declared after it, and keeps the other variables declared in its statement.
-- `@fumadocs/astro` supports frontmatter in code and meta files in code, like `meta.ts`.
-- Async pages of Fumadocs MDX load their content once, and render without suspending again once loaded.
+- The frontmatter in code of Kumodocs MDX can use imports declared after it, and keeps the other variables declared in its statement.
+- `@kumodocs/astro` supports frontmatter in code and meta files in code, like `meta.ts`.
+- Async pages of Kumodocs MDX load their content once, and render without suspending again once loaded.
 
 ### Pierre Highlights Peer Range
 
@@ -371,7 +371,7 @@
 - Fixed a heading like `## 1. Title` not becoming a step after a list of `###` steps.
 - Sätteri `remarkSteps` supports steps inside a step, and is faster on pages without steps.
 
-## fumadocs-core@16.18.3
+## kumodocs-core@16.18.3
 
 ### Frontmatter and Meta Files in Code
 
@@ -394,13 +394,13 @@
 
 - Inline styles follow `hast-util-to-jsx-runtime` 2.3.7: property names are lowercased, custom properties keep their case, and only `url()` keeps a `;` inside parentheses.
 
-## fumadocs-core@16.18.1
+## kumodocs-core@16.18.1
 
 ### Fix same-page anchors on React Router
 
 - Same-page anchors like TOC items and heading links now create history entries with their own key, so `<ScrollRestoration />` no longer overrides their scroll and restores the right position on back and forward.
 
-## fumadocs-core@16.18.0
+## kumodocs-core@16.18.0
 
 ### Typed loaders fit `LoaderOutput`
 
@@ -418,7 +418,7 @@
 
 ### Framework plugins
 
-- Added `fumadocs-core/framework/plugin`: the plugin API for integrations to add routes and page content to frameworks.
+- Added `kumodocs-core/framework/plugin`: the plugin API for integrations to add routes and page content to frameworks.
 - Integrations export their plugin as the default export of `/press`: `openapiPlugin()`, `asyncapiPlugin()`, `graphqlPlugin()`, `notionPlugin()`, `obsidianPlugin()` and `sanityPlugin()`.
 - The pages of `staticSource()` and `dynamicSource()` of OpenAPI, AsyncAPI and GraphQL have `full: true` in their page data, like generated files.
 
@@ -430,33 +430,33 @@
 
 - `llms()` accepts `renderUrl` to change the links of pages.
 
-## fumadocs-core@16.17.9
+## kumodocs-core@16.17.9
 
 ### Copy the page tree on deserialization
 
-- `deserializePageTree()` and `useFumadocsLoader()` no longer mutate the serialized page tree.
+- `deserializePageTree()` and `useKumodocsLoader()` no longer mutate the serialized page tree.
 
 ### Keep the AsyncAPI data of generated pages
 
-- `pageSchema` keeps `_asyncapi` in the frontmatter of pages generated by Fumadocs AsyncAPI, like `_openapi`.
+- `pageSchema` keeps `_asyncapi` in the frontmatter of pages generated by Kumodocs AsyncAPI, like `_openapi`.
 
 ### TanStack links with a hash or search params
 
 - Links like `/docs/page#heading` or `/docs/page?q=1` preload and open the right page in the TanStack adapter.
 
-Fix [#3758](https://github.com/fuma-nama/fumadocs/issues/3758)
+Fix [#3758](https://github.com/fuma-cli/issues/3758)
 
-## fumadocs-core@16.17.8
+## kumodocs-core@16.17.8
 
-### `remarkInclude` in `fumadocs-core`
+### `remarkInclude` in `kumodocs-core`
 
-`<include>` moved from Fumadocs MDX to `fumadocs-core/mdx-plugins/remark-include`, a unified plugin for any MDX or Markdown pipeline.
+`<include>` moved from Kumodocs MDX to `kumodocs-core/mdx-plugins/remark-include`, a unified plugin for any MDX or Markdown pipeline.
 
-- `fumadocs-mdx/config` still exports `remarkInclude`, forwarded from `fumadocs-core`.
+- `kumodocs-mdx/config` still exports `remarkInclude`, forwarded from `kumodocs-core`.
 - `getProcessor` parses included files by their format, like a `.md` file included in an `.mdx` page.
 - Headings in an included section get IDs unique among the page's own headings.
 - Circular includes throw instead of hanging, and included code files no longer end with an empty line.
-- `fumadocs-mdx` requires `fumadocs-core` 16.17.8.
+- `kumodocs-mdx` requires `kumodocs-core` 16.17.8.
 
 ### Processed Markdown links page-relative images at their served URLs
 
@@ -469,26 +469,26 @@ Fix [#3758](https://github.com/fuma-nama/fumadocs/issues/3758)
 
 Shiki stays the default, and isn't loaded when you highlight code with another highlighter.
 
-- `fumadocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `fumadocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `fumadocs-core/highlight/shiki`, `override()` creates one with other options.
-- `rehypeCodeFromHighlighter` from `fumadocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Fumadocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@fumadocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
-- `createServerCodeBlock()` and `createDynamicCodeBlock()` in Fumadocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
-- `toJsx()` from `fumadocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Fumadocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
+- `kumodocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `kumodocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `kumodocs-core/highlight/shiki`, `override()` creates one with other options.
+- `rehypeCodeFromHighlighter` from `kumodocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Kumodocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@kumodocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
+- `createServerCodeBlock()` and `createDynamicCodeBlock()` in Kumodocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
+- `toJsx()` from `kumodocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Kumodocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
 - Twoslash loads the languages of code blocks in popups before highlighting, an unknown language there no longer fails the code block.
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
 - Deprecated `shiki` and `shikiOptions` of the API pages and `shiki` of type tables, pass a `highlighter` instead.
-- Integrations require `fumadocs-core` 16.17.8, the API pages and shadcn also require `fumadocs-ui` 16.17.8.
+- Integrations require `kumodocs-core` 16.17.8, the API pages and shadcn also require `kumodocs-ui` 16.17.8.
 
-## fumadocs-core@16.17.7
+## kumodocs-core@16.17.7
 
 ### Imports across Windows drives
 
 - `remarkImage` and generated `.source` files import files on another drive or a UNC path by their absolute path.
 - Generated imports of files in dot-folders are prefixed with `./`.
 
-Fix [#3723](https://github.com/fuma-nama/fumadocs/issues/3723)
+Fix [#3723](https://github.com/fuma-cli/issues/3723)
 
-## fumadocs-core@16.17.6
+## kumodocs-core@16.17.6
 
 ### i18n `parser: 'none'`
 
@@ -499,9 +499,9 @@ Fix [#3723](https://github.com/fuma-nama/fumadocs/issues/3723)
 - Virtual files accept a `locale`, `$` for every language, instead of parsing it from their path.
 - Pages from `staticSource()` and `dynamicSource()` of OpenAPI, AsyncAPI and GraphQL are shared with every language of `loader()`.
 
-Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
+Fix [#3720](https://github.com/fuma-cli/issues/3720)
 
-## fumadocs-core@16.17.5
+## kumodocs-core@16.17.5
 
 ### Faster API pages and search indexes
 
@@ -510,7 +510,7 @@ Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
 - TypeScript definitions of bodies are generated when copied.
 - Search indexes take breadcrumbs from one walk of the page tree, instead of a search for each page.
 
-## fumadocs-core@16.17.2
+## kumodocs-core@16.17.2
 
 ### Faster `loader()`
 
@@ -519,15 +519,15 @@ Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
 - Fallback page trees of i18n sources keep the locale in URLs and IDs.
 - A page listed in `pages` is no longer duplicated when another folder takes it with a higher priority, like `pagesIndex`.
 
-## fumadocs-core@16.17.1
+## kumodocs-core@16.17.1
 
 ### Format generated Markdown tables
 
 - Generated tables have aligned columns: the type tables of `auto-type-table`, the tables of `renderToMarkdown()` and the table rows of search records.
-- `markdownTable()` from `fumadocs-core/mdx-plugins/stringifier` creates a formatted table for your plugins.
-- `fumadocs-typescript` requires `fumadocs-core` 16.17.1.
+- `markdownTable()` from `kumodocs-core/mdx-plugins/stringifier` creates a formatted table for your plugins.
+- `kumodocs-typescript` requires `kumodocs-core` 16.17.1.
 
-## fumadocs-core@16.17.0
+## kumodocs-core@16.17.0
 
 ### Restore sync `index()` and `indexNode()` in `llms()`
 
@@ -535,7 +535,7 @@ Since 16.15.9, `index()` and `indexNode()` of `llms()` returned a promise, so co
 
 ### Highlight search results with CSS
 
-Search results no longer wrap matches in `<mark>`, `content` is the indexed Markdown. The search dialog highlights matches with the [CSS Custom Highlight API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API), style them with `::highlight(fd-search)`. Custom search UIs can use `useHighlightQuery()` from `fumadocs-core/search/client`.
+Search results no longer wrap matches in `<mark>`, `content` is the indexed Markdown. The search dialog highlights matches with the [CSS Custom Highlight API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API), style them with `::highlight(fd-search)`. Custom search UIs can use `useHighlightQuery()` from `kumodocs-core/search/client`.
 
 - `createContentHighlighter()` is deprecated.
 - Removed `contentWithHighlights` from search results, and the `renderHighlights` prop of `<SearchDialogListItem />`.
@@ -543,7 +543,7 @@ Search results no longer wrap matches in `<mark>`, `content` is the indexed Mark
 
 ### Search hooks for each provider
 
-`fumadocs-core/search/client` exports a hook for each search client, like `useFetchSearch()`. They return the props of `<SearchDialog />`:
+`kumodocs-core/search/client` exports a hook for each search client, like `useFetchSearch()`. They return the props of `<SearchDialog />`:
 
 ```tsx
 const search = useFetchSearch({ locale });
@@ -562,14 +562,14 @@ const search = useFetchSearch({ locale });
 - `useSearchList()` is removed, `useSearch()` returns `getActive()`, `setActive()` and `subscribeActive()` for the active item.
 - `<SearchDialogListItem />` renders a `div` instead of a `button`, table rows render their cells only.
 - `renderMarkdown` of `<SearchDialogListItem />` renders `content` instead of `hastContent`. Without it, the string content of custom items is shown as text.
-- The templates of Fumadocs CLI and Create Fumadocs App use the new hooks.
+- The templates of Kumodocs CLI and Create Kumodocs App use the new hooks.
 
 ### Index tables by row
 
 Structured data records each table row as a Markdown table of its header row and itself, instead of a record per cell. Type tables from `auto-type-table` record a row for each prop instead of the `TypeTable` element. Re-sync your search indexes to pick them up.
 
 - `remarkStructure()` defaults `types` to `table` instead of `tableCell`.
-- `tableRowToStructuredData()` from `fumadocs-core/search` creates the structured data of a table row, `typeTableToStructuredData()` from `fumadocs-typescript` of a type table.
+- `tableRowToStructuredData()` from `kumodocs-core/search` creates the structured data of a table row, `typeTableToStructuredData()` from `kumodocs-typescript` of a type table.
 - Search hooks group the rows of a table into a `table` item, `<SearchDialogList />` renders it with `Table`, `<SearchDialogListTable />` by default.
 - Algolia and Orama Cloud link to the anchor of every record, like the props of type tables.
 - Orama Cloud searches `title`, `section` and `content` by default, set `params.properties` to search other fields.
@@ -577,35 +577,35 @@ Structured data records each table row as a Markdown table of its header row and
 
 ### Markdown and search records from the authored source
 
-`remarkLLMs()` and `remarkStructure()` of `fumadocs-core` slice their Markdown from the authored source like Sätteri, instead of stringifying the syntax tree. It is much faster, Markdown is no longer escaped or reformatted, and local images keep their addresses. Re-sync your search indexes to pick up the new records.
+`remarkLLMs()` and `remarkStructure()` of `kumodocs-core` slice their Markdown from the authored source like Sätteri, instead of stringifying the syntax tree. It is much faster, Markdown is no longer escaped or reformatted, and local images keep their addresses. Re-sync your search indexes to pick up the new records.
 
-- Plugins record the Markdown of content they replace with `replaceSource()` or `embedSource()` from `fumadocs-core/mdx-plugins/stringifier`, in place of `data._stringify`, and add search records with `data.structuredData`. Nodes they insert otherwise are left out. A `namespace` limits an edit to the stringifiers of that namespace, like `search` for search records.
+- Plugins record the Markdown of content they replace with `replaceSource()` or `embedSource()` from `kumodocs-core/mdx-plugins/stringifier`, in place of `data._stringify`, and add search records with `data.structuredData`. Nodes they insert otherwise are left out. A `namespace` limits an edit to the stringifiers of that namespace, like `search` for search records.
 - Search records are always Markdown, also in Sätteri. `filterElement` replaces `stringify.filterElement`, it chooses the JSX elements kept as HTML tags (`File`, `TypeTable`, `Callout` and `Card` by default) that search dialogs render as components. Other elements and links are replaced by their content, images are removed, and an element on one line is recorded like a paragraph.
 - Removed `defaultStringifier()` (use `createStringifier()`), `StringifyOptions`, `allowedMdxAttributes`, `filterMdxAttributes`, `placeholder()` (use `mdxAsPlaceholder`), and the `stringify` and `mdast-util-to-markdown` options of both plugins.
 - Included content goes through the plugins like the document's own, Sätteri includes `.md` files as Markdown.
-- `<auto-files>` shows its files in a code block, `auto-type-table` its props in a Markdown table, created by `typeTableToMarkdown()` from `fumadocs-typescript`.
-- `remarkShow()` and `fileGenerator()` of `fumadocs-docgen` record their Markdown, generators receive the `file` to do the same.
-- Records of `fumadocs-obsidian` resolve wikilinks, and leave comments, block IDs, callout markers and embeds out. Comments are removed before parsing, so they no longer split a paragraph.
-- Pages of `fumadocs-python` compile from their MDX, so they have Markdown and search records.
-- `fumadocs-mdx`, `fumadocs-docgen` and `fumadocs-obsidian` require `fumadocs-core` 16.17.0.
+- `<auto-files>` shows its files in a code block, `auto-type-table` its props in a Markdown table, created by `typeTableToMarkdown()` from `kumodocs-typescript`.
+- `remarkShow()` and `fileGenerator()` of `kumodocs-docgen` record their Markdown, generators receive the `file` to do the same.
+- Records of `kumodocs-obsidian` resolve wikilinks, and leave comments, block IDs, callout markers and embeds out. Comments are removed before parsing, so they no longer split a paragraph.
+- Pages of `kumodocs-python` compile from their MDX, so they have Markdown and search records.
+- `kumodocs-mdx`, `kumodocs-docgen` and `kumodocs-obsidian` require `kumodocs-core` 16.17.0.
 
-Fix [#3662](https://github.com/fuma-nama/fumadocs/issues/3662)
+Fix [#3662](https://github.com/fuma-cli/issues/3662)
 
 ### Fix Markdown output and search records
 
 - `remarkImage()` with `onError: 'hide'` removes the right images when a paragraph has several, and Sätteri removes them from the Markdown too.
 - `files` code blocks of `remarkMdxFiles()` nest the entries under the last item of a folder (after `└──`), and trees indented with spaces only.
 - The remark and rehype plugins no longer slow down quadratically on large documents, like `rehypeToc()` taking 17 ms instead of 239 ms on a 5 MB page.
-- `fumadocs-epub` removes every unresolved image, the second of two adjacent ones was kept.
+- `kumodocs-epub` removes every unresolved image, the second of two adjacent ones was kept.
 - Sätteri: headings with expression props, like `<Badge value={1} />` or local images, compile again, without these elements in their `toc` entry.
-- Sätteri: `remarkStructure()` records every node type listed in `types`, like `fumadocs-core`. A blockquote is one search record instead of two. In the Markdown, includes and type tables stay inside their list item or blockquote, heading IDs no longer break setext and closed ATX headings, and nested replacements no longer duplicate the source after them.
+- Sätteri: `remarkStructure()` records every node type listed in `types`, like `kumodocs-core`. A blockquote is one search record instead of two. In the Markdown, includes and type tables stay inside their list item or blockquote, heading IDs no longer break setext and closed ATX headings, and nested replacements no longer duplicate the source after them.
 
 ### Sync Mixedbread stores with `sync()`
 
-- `sync()` and `toDocuments()` from `fumadocs-core/search/mixedbread` upload a file for each page, whose chunks are its title, headings and paragraphs. Results link to their headings and render tables like other search integrations.
+- `sync()` and `toDocuments()` from `kumodocs-core/search/mixedbread` upload a file for each page, whose chunks are its title, headings and paragraphs. Results link to their headings and render tables like other search integrations.
 - Stores synced with `mxbai store sync` need a re-sync, the frontmatter of pages is no longer read.
 - Tag filters match the tags of pages, `locale` filters results by language, and the `limit` of requests can only lower `topK`.
-- The Mixedbread template of Fumadocs CLI syncs a pre-rendered `static.json` with `sync()`, debounces searches by 300 ms, and reads the API key from `MXBAI_API_KEY`.
+- The Mixedbread template of Kumodocs CLI syncs a pre-rendered `static.json` with `sync()`, debounces searches by 300 ms, and reads the API key from `MXBAI_API_KEY`.
 
 ### Ignore unsupported locale cookies
 
@@ -616,14 +616,14 @@ With `hideLocale: 'always'`, `createI18nMiddleware()` ignores locale cookies tha
 - Without a `limit` in the request, it returns up to 60 results instead of every matched record.
 - The `limit` in its `search` option applies to requests without one.
 
-## fumadocs-core@16.15.18
+## kumodocs-core@16.15.18
 
 ### Meilisearch integration
 
 Search your docs with [Meilisearch](https://www.meilisearch.com), self-hosted or on Meilisearch Cloud.
 
-- `toDocuments()` and `sync()` from `fumadocs-core/search/meilisearch` export your pages and replace the documents of an index, old documents stay searchable until the new ones are indexed.
-- `meilisearchClient()` from `fumadocs-core/search/client/meilisearch` searches from the browser with `useDocsSearch()`, filtered by tag and locale.
+- `toDocuments()` and `sync()` from `kumodocs-core/search/meilisearch` export your pages and replace the documents of an index, old documents stay searchable until the new ones are indexed.
+- `meilisearchClient()` from `kumodocs-core/search/client/meilisearch` searches from the browser with `useDocsSearch()`, filtered by tag and locale.
 
 ```tsx
 const client = new Meilisearch({ host, apiKey: searchKey });
@@ -633,25 +633,25 @@ useDocsSearch({
 });
 ```
 
-Set it up with `npx @fumadocs/cli feature search --provider meilisearch`, or choose it in `create-fumadocs-app`.
+Set it up with `npx @kumodocs/cli feature search --provider meilisearch`, or choose it in `create-kumodocs-app`.
 
-Fix [#3627](https://github.com/fuma-nama/fumadocs/issues/3627)
+Fix [#3627](https://github.com/fuma-cli/issues/3627)
 
-## fumadocs-core@16.15.16
+## kumodocs-core@16.15.16
 
 ### Get pages by decoded slugs
 
 `getPage()` accepts both URI encoded and decoded slugs. React Router and TanStack Router pass decoded params, so pages with spaces or non-ASCII characters in their slugs were not found.
 
-Fix [#3613](https://github.com/fuma-nama/fumadocs/issues/3613)
+Fix [#3613](https://github.com/fuma-cli/issues/3613)
 
-## fumadocs-core@16.15.15
+## kumodocs-core@16.15.15
 
 ### Fix infinite recursion in the MDX stringifier with `mdast-util-to-markdown@2.1.3`
 
 The stringifier wraps every `toMarkdown` handler but dropped their `attention` and `peek` properties, which `mdast-util-to-markdown@2.1.3` relies on to serialize bold and italic text. Pages containing them overflowed the stack during build.
 
-## fumadocs-core@16.15.13
+## kumodocs-core@16.15.13
 
 ### Keep TOC step numbers after an HTML re-parse
 
@@ -666,7 +666,7 @@ A later `rehype-raw` pass re-parses the tree from HTML, so the property came bac
 
 Use `useSyncExternalStore()` from React.
 
-## fumadocs-core@16.15.12
+## kumodocs-core@16.15.12
 
 ### Fix `filterElement` being ignored by `remarkLLMs`
 
@@ -681,9 +681,9 @@ remarkLLMs({
 
 Your function now runs for every node except `mdxjsEsm`, which stays excluded either way.
 
-Fumadocs MDX passes this option through `postprocess.includeProcessedMarkdown`.
+Kumodocs MDX passes this option through `postprocess.includeProcessedMarkdown`.
 
-## fumadocs-core@16.15.10
+## kumodocs-core@16.15.10
 
 ### Fix same-page anchors on Tanstack Start
 
@@ -693,7 +693,7 @@ Tanstack Router's `Link` takes a pathname in `to` and reads the hash from a sepa
 Jump to [Installation](#installation).
 ```
 
-## fumadocs-core@16.15.9
+## kumodocs-core@16.15.9
 
 ### `getPageByUrl()` on the loader
 
@@ -711,7 +711,7 @@ Without the `language` argument every language is looked up, unlike `getPageByHr
 `llms()` used to build the `llms.txt` index only, turning a page into Markdown was left to your own `getLLMText()`. Pass `renderPage` and it covers both:
 
 ```ts
-import { llms } from 'fumadocs-core/source';
+import { llms } from 'kumodocs-core/source';
 
 export const docsLlms = llms(source, {
   renderPage: async (page) => `# ${page.data.title} (${page.url})
@@ -728,16 +728,16 @@ ${await page.data.getText('processed')}`,
 export const GET = async () => new Response(await docsLlms.full());
 ```
 
-Both methods exist only when `renderPage` is given, in types and at runtime. Fumadocs cannot know how your content source exposes Markdown: `page.data.getText('processed')` on Fumadocs MDX, `page.data.content` on `@fumadocs/local-md`.
+Both methods exist only when `renderPage` is given, in types and at runtime. Kumodocs cannot know how your content source exposes Markdown: `page.data.getText('processed')` on Kumodocs MDX, `page.data.content` on `@kumodocs/local-md`.
 
-### `fumadocs-core/mcp`: docs tools for your MCP server
+### `kumodocs-core/mcp`: docs tools for your MCP server
 
-Register the docs tools on a server you own, rather than on a handler Fumadocs builds for you:
+Register the docs tools on a server you own, rather than on a handler Kumodocs builds for you:
 
 ```ts
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
-import { registerSearchTool, registerSourceTools } from 'fumadocs-core/mcp';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { registerSearchTool, registerSourceTools } from 'kumodocs-core/mcp';
+import { createFromSource } from 'kumodocs-core/search/server';
 import { docsLlms, source } from '@/lib/source';
 
 const handler = createMcpHandler(() => {
@@ -769,7 +769,7 @@ Build the search indexes of every page, instead of mapping pages by hand:
 
 ```ts
 // app/static.json/route.ts
-import { toDocuments } from 'fumadocs-core/search/algolia';
+import { toDocuments } from 'kumodocs-core/search/algolia';
 import { source } from '@/lib/source';
 
 export const GET = async () => Response.json(await toDocuments(source));
@@ -781,23 +781,23 @@ It awaits `structuredData` when your collection is async (React Router and TanSt
 toDocuments(source, { tag: (page) => page.slugs[0] });
 ```
 
-Exported from `fumadocs-core/search/algolia` and `fumadocs-core/search/orama-cloud`.
+Exported from `kumodocs-core/search/algolia` and `kumodocs-core/search/orama-cloud`.
 
 ### Marked as side-effect free
 
-`fumadocs-core` now declares `"sideEffects": false`. No module in the package imports for side effects or ships CSS, so bundlers that rely on the hint (webpack in particular) can drop unused modules instead of keeping them alive:
+`kumodocs-core` now declares `"sideEffects": false`. No module in the package imports for side effects or ships CSS, so bundlers that rely on the hint (webpack in particular) can drop unused modules instead of keeping them alive:
 
 ```ts
-import { createGetUrl } from 'fumadocs-core/source';
+import { createGetUrl } from 'kumodocs-core/source';
 ```
 
-## fumadocs-core@16.15.7
+## kumodocs-core@16.15.7
 
 ### Async `_fd_prepare` hook for Shiki transformers
 
 `rehype-code` awaits `transformer._fd_prepare(code, options)` on every transformer before highlighting a code block. Transformers can run async work (or coalesce work across the code blocks being highlighted concurrently) and serve it from the synchronous Shiki hooks afterwards.
 
-## fumadocs-core@16.15.5
+## kumodocs-core@16.15.5
 
 ### Root types: version your docs with `root: "<type>"`
 
@@ -819,7 +819,7 @@ import { createGetUrl } from 'fumadocs-core/source';
 
 The sidebar only shows the opened version, and docs layouts render a dropdown to switch between them. Switching keeps your place: it navigates to the same page in the other version (`/docs/v1/guide` to `/docs/v2/guide`), or its index page when the page doesn't exist there.
 
-`root: true` is simply the default type, displayed as tabs. See [Versioning](https://fumadocs.dev/docs/versioning) for the guide and [Root Type](https://fumadocs.dev/docs/page-conventions#root-type) for the reference.
+`root: true` is simply the default type, displayed as tabs. See [Versioning](https://dev.kumose.cc/docs/versioning) for the guide and [Root Type](https://dev.kumose.cc/docs/page-conventions#root-type) for the reference.
 
 ### Tabs are grouped by root folder
 
@@ -830,39 +830,39 @@ Layout tabs are now grouped by the root folders on the current page's path, with
 - `getLayoutTabs()` includes typed root folders too, so a custom `transform` also decorates them. Custom `tabs` entries bound to a page tree folder are grouped the same way, other entries are appended to the `root: true` dropdown.
 - `tabs={false}` disables the dropdowns of typed root folders as well.
 
-### `findProjection()` in `fumadocs-core/page-tree`
+### `findProjection()` in `kumodocs-core/page-tree`
 
 Find the structural projection of a page in another root folder, the page at the same file path relative to the root folder:
 
 ```ts
-import { findProjection } from 'fumadocs-core/page-tree';
+import { findProjection } from 'kumodocs-core/page-tree';
 
 findProjection(v1, v2, page)?.url;
 ```
 
-## fumadocs-core@16.15.3
+## kumodocs-core@16.15.3
 
 ### Fix duplicated search result for pages whose description repeats in the content
 
-Pages generated by Fumadocs OpenAPI emit the operation description as both the page description and a content section, so every endpoint page listed the same line twice in the search dialog. Search indexing now skips the page description when an identical content record exists, keeping the record with the heading anchor.
+Pages generated by Kumodocs OpenAPI emit the operation description as both the page description and a content section, so every endpoint page listed the same line twice in the search dialog. Search indexing now skips the page description when an identical content record exists, keeping the record with the heading anchor.
 
-Fix [#3509](https://github.com/fuma-nama/fumadocs/issues/3509)
+Fix [#3509](https://github.com/fuma-cli/issues/3509)
 
 ### Remark LLMs: export a component with `output: "function"`
 
 With `output: "function"`, `_markdown` becomes a component instead of a string: Markdown content is still stringified at compile time, while JSX elements stay as JSX, receiving their original props.
 
 ```ts
-// fumadocs-mdx collection config
+// kumodocs-mdx collection config
 postprocess: {
   includeProcessedMarkdown: { output: 'function' },
 },
 ```
 
-Render it with `renderToMarkdown` from `fumadocs-core/server`. Elements resolve from `props.components`: a component can call `asMarkdown()` to output its own Markdown form, other components (including missing ones) are serialized as JSX syntax.
+Render it with `renderToMarkdown` from `kumodocs-core/server`. Elements resolve from `props.components`: a component can call `asMarkdown()` to output its own Markdown form, other components (including missing ones) are serialized as JSX syntax.
 
 ```tsx
-import { renderToMarkdown } from 'fumadocs-core/server';
+import { renderToMarkdown } from 'kumodocs-core/server';
 
 const { _markdown: Content } = await page.data.load();
 const text = await renderToMarkdown(<Content components={getMDXComponents()} />);
@@ -874,14 +874,14 @@ const text = await renderToMarkdown(<Content components={getMDXComponents()} />)
 const text = await page.data.getText('processed', { components: getMDXComponents() });
 ```
 
-Supported in bundler collections with both compilers, and in `dynamic: true` collections & `@fumadocs/satteri/local-md` with the Sätteri compiler.
+Supported in bundler collections with both compilers, and in `dynamic: true` collections & `@kumodocs/satteri/local-md` with the Sätteri compiler.
 
-### `fumadocs-core/server`: render React trees into Markdown
+### `kumodocs-core/server`: render React trees into Markdown
 
-The Markdown renderer of Fumapress is now part of Fumadocs core. `renderToMarkdown()` converts RSC output into Markdown, and calling `asMarkdown()` is how a server component opts in with its own Markdown form:
+The Markdown renderer of Fumapress is now part of Kumodocs core. `renderToMarkdown()` converts RSC output into Markdown, and calling `asMarkdown()` is how a server component opts in with its own Markdown form:
 
 ```tsx
-import { asMarkdown, md, renderToMarkdown } from 'fumadocs-core/server';
+import { asMarkdown, md, renderToMarkdown } from 'kumodocs-core/server';
 
 async function Callout({ title, children }) {
   if (asMarkdown()) return md.linePrefix('> ')`**${title}**\n${children}`;
@@ -903,9 +903,9 @@ Components that never call `asMarkdown()` are kept as JSX syntax with their seri
 
 `renderRoute()` renders a page element only when its component opts in, for giving arbitrary routes a Markdown version. In the browser the module resolves to a stub where `asMarkdown()` is always `false`.
 
-## fumadocs-core@16.15.1
+## kumodocs-core@16.15.1
 
-### Forward dynamic loader from `fumadocs-core/source`
+### Forward dynamic loader from `kumodocs-core/source`
 
 
 
@@ -919,7 +919,7 @@ const structuredData = await page.data.structuredData();
 
 The renderer returned by `load()` still carries `structuredData`, existing code keeps working.
 
-## fumadocs-core@16.15.0
+## kumodocs-core@16.15.0
 
 ### Redesign source API
 
@@ -974,7 +974,7 @@ The dynamic loader's `files()`, Notion's page `load()`, `createFromSource`'s ind
 
 `limit` bounds the returned hits, so search now stops at that many results instead of highlighting every matched page and slicing afterwards.
 
-## fumadocs-core@16.14.5
+## kumodocs-core@16.14.5
 
 ### Loader: `next` parameter for custom `slugs` function
 
@@ -991,7 +991,7 @@ loader({
 
 **Behavior change:** conflicting cases like `dir/index.mdx` vs `dir.mdx` are now resolved for custom slugs functions as well. Index files are always processed after other pages, and receive an `index` suffix when their slugs (custom or default) collide with an existing page — previously, custom slugs functions that produced such collisions threw a `Duplicated slugs` error.
 
-## fumadocs-core@16.14.4
+## kumodocs-core@16.14.4
 
 ### Introduce `@fumari/image-size`, replacing `image-size` in `remarkImage`
 
@@ -1006,13 +1006,13 @@ await probe('https://example.com/banner.png', { timeout: 5000 });
 imageSize(bytes); // the same result, or `null`
 ```
 
-`remarkImage` now uses it in both `fumadocs-core` and `@fumadocs/satteri`. Remote images are no longer downloaded in full just to be measured, and redirects are followed. Sizes are always in pixels, so an SVG sized in `em` or `pt` is converted instead of being skipped. Remote requests also time out after 30 seconds by default.
+`remarkImage` now uses it in both `kumodocs-core` and `@kumodocs/satteri`. Remote images are no longer downloaded in full just to be measured, and redirects are followed. Sizes are always in pixels, so an SVG sized in `em` or `pt` is converted instead of being skipped. Remote requests also time out after 30 seconds by default.
 
 One behaviour difference worth knowing: the supported formats are avif/heic/heif, bmp, gif, ico, jpeg, png, psd, svg, tiff and webp. Sizes for jxl, tga, pnm, dds, icns, cur, ktx and jp2 can no longer be resolved and go through `onError` instead.
 
 Sequential scanning stops after 512 KB, but that never loses an image: the one format that stores its dimensions past that point — TIFF with a trailing IFD — is resolved by following the header's pointer with a targeted read, using an HTTP `Range` request for remote files (and skipping through the body when the server ignores ranges).
 
-## fumadocs-core@16.14.1
+## kumodocs-core@16.14.1
 
 ### Fix unusable `tokenizer` search option
 
@@ -1028,14 +1028,14 @@ createFromSource(source, {
 });
 ```
 
-## fumadocs-core@16.14.0
+## kumodocs-core@16.14.0
 
 ### Replace Orama with ZBSearch, zero-config i18n search
 
 The built-in search engine moved from `@orama/orama` to [ZBSearch](https://www.zbsearch.dev), a near drop-in successor. All module paths and APIs are unchanged, and search now works with **every language out of the box**: the new default `multilingual` mode uses Unicode word segmentation, so i18n search needs zero config.
 
 ```ts
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 
 // no `localeMap`, no `@orama/tokenizers`, CJK included
 export const { GET } = createFromSource(source);
@@ -1044,7 +1044,7 @@ export const { GET } = createFromSource(source);
 All locales now share a single search database — results are filtered by the locale of your pages at query time. Same for static mode:
 
 ```ts
-import { staticClient } from 'fumadocs-core/search/client/orama-static';
+import { staticClient } from 'kumodocs-core/search/client/orama-static';
 
 const client = staticClient({ locale });
 ```
@@ -1061,10 +1061,10 @@ const client = staticClient({ locale });
 ### Notes for advanced usage
 
 - `language`, `components`, `plugins` and `search` options are now typed against ZBSearch instead of `@orama/orama` — custom tokenizers or plugins written for Orama must be swapped to their ZBSearch equivalents.
-- The exported static search data is now a ZBSearch database (i18n exports became a single unified database), so server and client should be on the same fumadocs-core version.
-- `@orama/orama` and `@orama/tokenizers` can be removed from your dependencies unless you use them directly. Orama **Cloud** integrations (`fumadocs-core/search/orama-cloud`) are unaffected.
+- The exported static search data is now a ZBSearch database (i18n exports became a single unified database), so server and client should be on the same kumodocs-core version.
+- `@orama/orama` and `@orama/tokenizers` can be removed from your dependencies unless you use them directly. Orama **Cloud** integrations (`kumodocs-core/search/orama-cloud`) are unaffected.
 
-## fumadocs-core@16.13.0
+## kumodocs-core@16.13.0
 
 ### Respect quality values in `isMarkdownPreferred`
 
@@ -1082,31 +1082,31 @@ are unaffected.
 The negotiation examples and templates now also set `Vary: Accept` on the negotiated Markdown
 response, so shared caches key on the header the representation was selected by.
 
-## fumadocs-core@16.12.1
+## kumodocs-core@16.12.1
 
 ### Obsidian content source v1
 
-Render Obsidian vaults directly through static or dynamic Fumadocs sources, with lazy in-memory compilation and local content hot reload. Remove the old generated-file and remark-plugin integrations.
+Render Obsidian vaults directly through static or dynamic Kumodocs sources, with lazy in-memory compilation and local content hot reload. Remove the old generated-file and remark-plugin integrations.
 
 Resolve URL-encoded relative file links against their decoded source paths.
 
-## fumadocs-core@16.12.0
+## kumodocs-core@16.12.0
 
 ### Introduce Glass Layout
 
 A new layout for docs, a smooth, beautiful variant built around floating, translucent panels.
 
-## fumadocs-core@16.11.4
+## kumodocs-core@16.11.4
 
 ### Migrate from `js-yaml` to `yaml`
 
-## fumadocs-core@16.11.2
+## kumodocs-core@16.11.2
 
 ### Add Astro framework support
 
 Add Astro as a supported framework with React islands, including framework providers, an example app, create-app template support, search integration, OG image generation, and documentation.
 
-## fumadocs-core@16.11.0
+## kumodocs-core@16.11.0
 
 ### Default to Base UI
 
@@ -1116,7 +1116,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 Use `noCopy` to remove copy button from codeblocks.
 
-## fumadocs-core@16.10.6
+## kumodocs-core@16.10.6
 
 ### Migrate to `cnfast`
 
@@ -1126,13 +1126,13 @@ Drop `tailwind-merge`.
 
 The default search URL endpoint will auto include the base path.
 
-## fumadocs-core@16.10.4
+## kumodocs-core@16.10.4
 
 ### React Router v8 support
 
 The peer dependencies now include v8, note that previous versions can also work with v8 seamlessly, this is only updating the peer dependency range.
 
-# fumadocs-core
+# kumodocs-core
 
 ## 16.10.3
 
@@ -1477,7 +1477,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Patch Changes
 
-- 5dec9d0: `useFumadocsLoader()` support other names of the serialized page tree
+- 5dec9d0: `useKumodocsLoader()` support other names of the serialized page tree
 
 ## 16.4.6
 
@@ -1531,7 +1531,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Patch Changes
 
-- 7292424: Support MDX preset in Fumadocs Core
+- 7292424: Support MDX preset in Kumodocs Core
 
 ## 16.2.4
 
@@ -1570,11 +1570,11 @@ The peer dependencies now include v8, note that previous versions can also work 
   For creating fully typed plugins (with custom properties), use the following pattern:
 
   ```ts
-  import { loader } from "fumadocs-core/source";
+  import { loader } from "kumodocs-core/source";
   import { docs } from "collections/
-  import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
+  import { lucideIconsPlugin } from "kumodocs-core/source/lucide-icons";
 
-  export const source = loader(docs.toFumadocsSource(), {
+  export const source = loader(docs.toKumodocsSource(), {
     baseUrl: "/docs",
     plugins: ({ typedPlugin }) => [
       lucideIconsPlugin(),
@@ -1636,7 +1636,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 ### Patch Changes
 
 - bc97236: Fix `rehypeCode()` tsdoc for `lazy` option
-- ca09b6a: Core: Support accessing MDX plugins separately at `fumadocs-core/mdx-plugins/*`
+- ca09b6a: Core: Support accessing MDX plugins separately at `kumodocs-core/mdx-plugins/*`
 - 117ad86: Add support for using a custom GitHub API base URL
 
 ## 16.0.7
@@ -1682,37 +1682,37 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Major Changes
 
-- 851897c: **Remove `fumadocs-core/sidebar` API**
+- 851897c: **Remove `kumodocs-core/sidebar` API**
 
-  why: no longer used by Fumadocs UI, and the abstraction isn't good enough.
+  why: no longer used by Kumodocs UI, and the abstraction isn't good enough.
 
   migrate: The original component is mostly a wrapper of `react-remove-scroll`, you can use Shadcn UI for pre-built sidebars.
 
-- 4049ccc: **Remove `fumadocs-core/server` export**
-  - **`getGithubLastEdit`:** Moved to `fumadocs-core/content/github`.
-  - **`getTableOfContents`:** Moved to `fumadocs-core/content/toc`.
-  - **`PageTree` and page tree utilities:** Moved to `fumadocs-core/page-tree`.
-  - **`TOCItemType`, `TableOfContents`:** Moved to `fumadocs-core/toc`.
+- 4049ccc: **Remove `kumodocs-core/server` export**
+  - **`getGithubLastEdit`:** Moved to `kumodocs-core/content/github`.
+  - **`getTableOfContents`:** Moved to `kumodocs-core/content/toc`.
+  - **`PageTree` and page tree utilities:** Moved to `kumodocs-core/page-tree`.
+  - **`TOCItemType`, `TableOfContents`:** Moved to `kumodocs-core/toc`.
   - **`createMetadataImage`:** Use the Next.js Metadata API instead.
 
 - 429c41a: **Switch to Shiki JavaScript Regex engine by default**
 
   This is important for Cloudflare Worker compatibility, JavaScript engine is the new default over Oniguruma (WASM).
   - `rehype-code`: replaced the `experimentalJSEngine` option with `engine: js | oniguruma`.
-  - `fumadocs-core/highlight`: use JS engine by default, drop custom engine support, use Shiki directly instead.
+  - `kumodocs-core/highlight`: use JS engine by default, drop custom engine support, use Shiki directly instead.
 
 - 5210f18: **Set minimal React.js version to 19.2.0**
 
-  19.2 has multiple crucial updates that can improve Fumadocs' performance, and it should work seamlessly on mainstream React.js frameworks.
+  19.2 has multiple crucial updates that can improve Kumodocs' performance, and it should work seamlessly on mainstream React.js frameworks.
 
-  As a consequence, Next.js 16 is now the minimal version when using Fumadocs UI because Next.js always uses the internal canary version of React.js.
+  As a consequence, Next.js 16 is now the minimal version when using Kumodocs UI because Next.js always uses the internal canary version of React.js.
 
 - 42f09c3: **Remove deprecated APIs**
-  - `fumadocs-ui/page`:
+  - `kumodocs-ui/page`:
     - removed `<DocsCategory />`.
     - removed `breadcrumbs.full` option from `<DocsPage />`.
-  - `fumadocs-core/search/algolia`: renamed option `document` to `indexName`.
-  - `fumadocs-core/search`:
+  - `kumodocs-core/search/algolia`: renamed option `document` to `indexName`.
+  - `kumodocs-core/search`:
     - remove deprecated signature of `createFromSource()`: migrate to newer usage instead.
       ```ts
       export function createFromSource<S extends LoaderOutput<LoaderConfig>>(
@@ -1722,9 +1722,9 @@ The peer dependencies now include v8, note that previous versions can also work 
       ): SearchAPI;
       ```
     - remove deprecated parameters in `useSearch()`, pass them in the client object instead.
-  - `fumadocs-core/highlight`: remove deprecated `withPrerenderScript` and `loading` options from `useShiki()`.
-  - `fumadocs-core/i18n`: removed `createI18nMiddleware`, import from `fumadocs-core/i18n/middleware` instead.
-  - `fumadocs-core/source`:
+  - `kumodocs-core/highlight`: remove deprecated `withPrerenderScript` and `loading` options from `useShiki()`.
+  - `kumodocs-core/i18n`: removed `createI18nMiddleware`, import from `kumodocs-core/i18n/middleware` instead.
+  - `kumodocs-core/source`:
     - removed deprecated `transformers`, `pageTree.attach*` options from `loader()`.
     - removed deprecated `page.file` property.
     - removed `FileInfo` & `parseFilePath` utilities.
@@ -1733,10 +1733,10 @@ The peer dependencies now include v8, note that previous versions can also work 
 
   `@orama/core` is the new version of Orama Cloud client. See [their docs](https://docs.orama.com/docs/cloud/data-sources/rest-APIs/official-SDK/introduction) for details.
 
-  When using Fumadocs' Orama Cloud integration, you need to use the new client instead:
+  When using Kumodocs' Orama Cloud integration, you need to use the new client instead:
 
   ```ts
-  import { sync } from "fumadocs-core/search/orama-cloud";
+  import { sync } from "kumodocs-core/search/orama-cloud";
   import { OramaCloud } from "@orama/core";
 
   // update this
@@ -1753,7 +1753,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Minor Changes
 
-- cbc93e9: Disable `single` by default on `fumadocs-core/toc` API
+- cbc93e9: Disable `single` by default on `kumodocs-core/toc` API
 
 ### Patch Changes
 
@@ -1776,15 +1776,15 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Patch Changes
 
-- ad9a004: **Deprecate `fumadocs-core/server` export**
+- ad9a004: **Deprecate `kumodocs-core/server` export**
 
-  It will be removed on Fumadocs 16, as some APIs under the `/server` export are actually available (and even used) under browser environment.
+  It will be removed on Kumodocs 16, as some APIs under the `/server` export are actually available (and even used) under browser environment.
 
   A more modularized design will be introduced over the original naming.
-  - **`getGithubLastEdit`:** Moved to `fumadocs-core/content/github`.
-  - **`getTableOfContents`:** Moved to `fumadocs-core/content/toc`.
-  - **`PageTree` and page tree utilities:** Moved to `fumadocs-core/page-tree`.
-  - **`TOCItemType`, `TableOfContents`:** Moved to `fumadocs-core/toc`.
+  - **`getGithubLastEdit`:** Moved to `kumodocs-core/content/github`.
+  - **`getTableOfContents`:** Moved to `kumodocs-core/content/toc`.
+  - **`PageTree` and page tree utilities:** Moved to `kumodocs-core/page-tree`.
+  - **`TOCItemType`, `TableOfContents`:** Moved to `kumodocs-core/toc`.
   - **`createMetadataImage`:** Deprecated, use the Next.js Metadata API instead.
 
 - 90cf1fe: Support Negotiation API
@@ -1801,7 +1801,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Minor Changes
 
-- d1ae3e8: **Move `SortedResult` and other search-related types to `fumadocs-core/search`**
+- d1ae3e8: **Move `SortedResult` and other search-related types to `kumodocs-core/search`**
 
   This also exposed the search result highlighter API, you may now use it for highlighting results of your own search integration
 
@@ -1996,7 +1996,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
   ```ts
   // lib/source.ts
-  import { defineI18n } from "fumadocs-core/i18n";
+  import { defineI18n } from "kumodocs-core/i18n";
 
   export const i18n = defineI18n({
     defaultLanguage: "en",
@@ -2006,7 +2006,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
   ```tsx
   // root layout
-  import { defineI18nUI } from "fumadocs-ui/i18n";
+  import { defineI18nUI } from "kumodocs-ui/i18n";
   import { i18n } from "@/lib/i18n";
 
   const { provider } = defineI18nUI(i18n, {
@@ -2030,7 +2030,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
   ```ts
   // here!
-  import { createI18nMiddleware } from "fumadocs-core/i18n/middleware";
+  import { createI18nMiddleware } from "kumodocs-core/i18n/middleware";
   import { i18n } from "@/lib/i18n";
 
   export default createI18nMiddleware(i18n);
@@ -2040,7 +2040,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 - e254c65: Simplify Source API storage management
 - ec75601: Support `ReactNode` for icons in page tree
-- 67df155: `createFromSource` support async `buildIndex` and Fumadocs MDX Async Mode
+- 67df155: `createFromSource` support async `buildIndex` and Kumodocs MDX Async Mode
 - b109d06: Redesign `useShiki` & `<DynamicCodeBlock />` to use React 19 hooks
 
 ## 15.6.12
@@ -2054,13 +2054,13 @@ The peer dependencies now include v8, note that previous versions can also work 
 - 569bc26: Improve `remark-image`: (1) append public URL to output `src` if it is a URL. (2) ignore if failed to obtain SVG size.
 - 817c237: Support search result highlighting.
 
-  Result nodes now have a `contentWithHighlights` property, you can render it with custom renderer, or a default one provided on Fumadocs UI.
+  Result nodes now have a `contentWithHighlights` property, you can render it with custom renderer, or a default one provided on Kumodocs UI.
 
 ## 15.6.9
 
 ### Patch Changes
 
-- 0ab2cdd: remove waku & tanstack peer dependency temporarily (see https://github.com/fuma-nama/fumadocs/issues/2144)
+- 0ab2cdd: remove waku & tanstack peer dependency temporarily (see https://github.com/fuma-cli/issues/2144)
 
 ## 15.6.8
 
@@ -2113,7 +2113,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   </CodeBlockTabs>
   ```
 
-  The old usage is not deprecated, you can still use them while Fumadocs' remark plugins will generate codeblock tabs using the new way.
+  The old usage is not deprecated, you can still use them while Kumodocs' remark plugins will generate codeblock tabs using the new way.
 
 ### Patch Changes
 
@@ -2149,14 +2149,14 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Patch Changes
 
-- b4916d2: Move `hide-if-empty` component to Fumadocs Core
+- b4916d2: Move `hide-if-empty` component to Kumodocs Core
 - 8738b9c: Always encode generated slugs for non-ASCII characters in `loader()`
 - a66886b: **Deprecate other parameters for `useDocsSearch()`**
 
   The new usage passes options to a single object, improving the readability:
 
   ```ts
-  import { useDocsSearch } from "fumadocs-core/search/client";
+  import { useDocsSearch } from "kumodocs-core/search/client";
 
   const { search, setSearch, query } = useDocsSearch({
     type: "fetch",
@@ -2189,7 +2189,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
   ```ts
   import { algoliasearch } from "algoliasearch";
-  import { sync } from "fumadocs-core/search/algolia";
+  import { sync } from "kumodocs-core/search/algolia";
   const client = algoliasearch("id", "key");
 
   void sync(client, {
@@ -2204,8 +2204,8 @@ The peer dependencies now include v8, note that previous versions can also work 
   "use client";
 
   import { liteClient } from "algoliasearch/lite";
-  import type { SharedProps } from "fumadocs-ui/components/dialog/search";
-  import SearchDialog from "fumadocs-ui/components/dialog/search-algolia";
+  import type { SharedProps } from "kumodocs-ui/components/dialog/search";
+  import SearchDialog from "kumodocs-ui/components/dialog/search-algolia";
 
   const client = liteClient(appId, apiKey);
 
@@ -2279,7 +2279,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
   ```ts
   import { source } from "@/lib/source";
-  import { createFromSource } from "fumadocs-core/search/server";
+  import { createFromSource } from "kumodocs-core/search/server";
 
   // from
   export const { GET } = createFromSource(
@@ -2434,7 +2434,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Patch Changes
 
-- 3534a10: Move `fumadocs-core` highlighting utils to `fumadocs-core/highlight` and `fumadocs-core/highlight/client`
+- 3534a10: Move `kumodocs-core` highlighting utils to `kumodocs-core/highlight` and `kumodocs-core/highlight/client`
 - 93952db: Generate a `$id` attribute to page tree nodes
 
 ## 15.0.11
@@ -2483,7 +2483,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   **before:**
 
   ````mdx
-  import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+  import { Tab, Tabs } from "kumodocs-ui/components/tabs";
 
   <Tabs items={["Tab 1", "Tab 2"]}>
 
@@ -2501,7 +2501,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   **after:**
 
   ````mdx
-  import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+  import { Tab, Tabs } from "kumodocs-ui/components/tabs";
 
   ```ts tab="Tab 1"
   console.log("A");
@@ -2673,9 +2673,9 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Major Changes
 
-- e45bc67: **Remove deprecated `fumadocs-core/middleware` export**
+- e45bc67: **Remove deprecated `kumodocs-core/middleware` export**
 
-  **migrate:** Use `fumadocs-core/i18n`.
+  **migrate:** Use `kumodocs-core/i18n`.
 
 - d9e908e: **Remove deprecated `languages` and `defaultLanguage` option from loader**
 
@@ -2690,7 +2690,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   Pass client option, it can be algolia, static, or fetch (default).
 
   ```ts
-  import { useDocsSearch } from "fumadocs-core/search/client";
+  import { useDocsSearch } from "kumodocs-core/search/client";
 
   const { search, setSearch, query } = useDocsSearch({
     type: "fetch",
@@ -2705,7 +2705,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   **migrate:**
 
   ```ts
-  import { useDocsSearch } from "fumadocs-core/search/client";
+  import { useDocsSearch } from "kumodocs-core/search/client";
 
   const { search, setSearch, query } = useDocsSearch({
     type: "algolia",
@@ -2714,9 +2714,9 @@ The peer dependencies now include v8, note that previous versions can also work 
   });
   ```
 
-- 9a0b09f: **Refactor import path of `fumadocs-core/search-algolia/server` to `fumadocs-core/search/algolia`**
+- 9a0b09f: **Refactor import path of `kumodocs-core/search-algolia/server` to `kumodocs-core/search/algolia`**
 - d9e908e: Improved usage for `createI18nSearchAPI` (replaced `createI18nSearchAPIExperimental`)
-- d9e908e: Replace `fumadocs-core/search/shared` with `fumadocs-core/server`
+- d9e908e: Replace `kumodocs-core/search/shared` with `kumodocs-core/server`
 
 ### Minor Changes
 
@@ -2813,7 +2813,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 - fd46eb6: Export new `createI18nSearchAPIExperimental` API for i18n config
 - fd46eb6: Introduce `i18n` config for Core APIs
 - fd46eb6: Deprecated `languages` and `defaultLanguage` option on Source API, replaced with `i18n` config
-- fd46eb6: Move I18n middleware to `fumadocs-core/i18n`
+- fd46eb6: Move I18n middleware to `kumodocs-core/i18n`
 - 9aae448: Support multiple toc active items
 - c542561: Use cookie to store active locale on `always` mode
 
@@ -2826,7 +2826,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 ### Patch Changes
 
 - 36b771b: Remark Image: Support relative import path
-- 61b91fa: Improve Fumadocs OpenAPI support
+- 61b91fa: Improve Kumodocs OpenAPI support
 
 ## 13.2.1
 
@@ -2893,7 +2893,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   Instead of
 
   ```tsx
-  import * as Base from "fumadocs-core/toc";
+  import * as Base from "kumodocs-core/toc";
 
   return (
     <Base.TOCProvider>
@@ -2905,7 +2905,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   Use
 
   ```tsx
-  import * as Base from "fumadocs-core/toc";
+  import * as Base from "kumodocs-core/toc";
 
   return (
     <Base.AnchorProvider>
@@ -3036,7 +3036,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 - 0a377a9: **Support writing code blocks as a `<Tab />` element.**
 
   ````mdx
-  import { Tabs } from "fumadocs-ui/components/tabs";
+  import { Tabs } from "kumodocs-ui/components/tabs";
 
   <Tabs items={["Tab 1", "Tab 2"]}>
 
@@ -3181,7 +3181,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Patch Changes
 
-- 7b61b2f: Migrate `fumadocs-ui` to fully ESM, adding support for ESM `tailwind.config` file
+- 7b61b2f: Migrate `kumodocs-ui` to fully ESM, adding support for ESM `tailwind.config` file
 
 ## 11.0.3
 
@@ -3225,10 +3225,10 @@ The peer dependencies now include v8, note that previous versions can also work 
   });
   ```
 
-- f75287d: **Introduce `fumadocs-docgen` package.**
+- f75287d: **Introduce `kumodocs-docgen` package.**
 
   Offer a better authoring experience for advanced use cases.
-  - Move `remark-dynamic-content` and `remark-install` plugins to the new package `fumadocs-docgen`.
+  - Move `remark-dynamic-content` and `remark-install` plugins to the new package `kumodocs-docgen`.
   - Support Typescript generator by default
 
   **Usage**
@@ -3236,7 +3236,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   Add the `remarkDocGen` plugin to your remark plugins.
 
   ```ts
-  import { remarkDocGen, fileGenerator } from "fumadocs-docgen";
+  import { remarkDocGen, fileGenerator } from "kumodocs-docgen";
 
   remark().use(remarkDocGen, { generators: [fileGenerator()] });
   ```
@@ -3266,7 +3266,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   For `remarkInstall`, it remains the same:
 
   ```ts
-  import { remarkInstall } from "fumadocs-docgen";
+  import { remarkInstall } from "kumodocs-docgen";
   ```
 
 - 2d8df75: Remove support for `getTableOfContentsFromPortableText`
@@ -3311,7 +3311,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Patch Changes
 
-- 10e099a: Remove deprecated options from `fumadocs-core/toc`
+- 10e099a: Remove deprecated options from `kumodocs-core/toc`
 
 ## 10.0.1
 
@@ -3325,15 +3325,15 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Major Changes
 
-- 321d1e1f: **Move Typescript integrations to `fumadocs-typescript`**
+- 321d1e1f: **Move Typescript integrations to `kumodocs-typescript`**
 
   why: It is now a stable feature
 
-  migrate: Use `fumadocs-typescript` instead.
+  migrate: Use `kumodocs-typescript` instead.
 
   ```diff
-  - import { AutoTypeTable } from "fumadocs-ui/components/auto-type-table"
-  + import { AutoTypeTable } from "fumadocs-typescript/ui"
+  - import { AutoTypeTable } from "kumodocs-ui/components/auto-type-table"
+  + import { AutoTypeTable } from "kumodocs-typescript/ui"
   ```
 
 ### Minor Changes
@@ -3372,7 +3372,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Patch Changes
 
-- 6c5a39a: Rename Git repository to `fumadocs`
+- 6c5a39a: Rename Git repository to `kumodocs`
 
 ## 8.0.0
 
@@ -3407,31 +3407,31 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 - cdff313: **Separate Contentlayer integration into another package**
 
-  why: As Fumadocs MDX is the preferred default source, Contentlayer should be optional.
+  why: As Kumodocs MDX is the preferred default source, Contentlayer should be optional.
 
   migrate:
 
-  Install `fumadocs-contentlayer`.
+  Install `kumodocs-contentlayer`.
 
   ```diff
-  - import { createContentlayerSource } from "fumadocs-core/contentlayer"
-  + import { createContentlayerSource } from "fumadocs-contentlayer"
+  - import { createContentlayerSource } from "kumodocs-core/contentlayer"
+  + import { createContentlayerSource } from "kumodocs-contentlayer"
 
-  - import { createConfig } from "fumadocs-core/contentlayer/configuration"
-  + import { createConfig } from "fumadocs-contentlayer/configuration"
+  - import { createConfig } from "kumodocs-core/contentlayer/configuration"
+  + import { createConfig } from "kumodocs-contentlayer/configuration"
   ```
 
-- 2b11c20: **Rename to Fumadocs**
+- 2b11c20: **Rename to Kumodocs**
 
-  `next-docs-zeta` -> `fumadocs-core`
+  `next-docs-zeta` -> `kumodocs-core`
 
-  `next-docs-ui` -> `fumadocs-ui`
+  `next-docs-ui` -> `kumodocs-ui`
 
-  `next-docs-mdx` -> `fumadocs-mdx`
+  `next-docs-mdx` -> `kumodocs-mdx`
 
-  `@fuma-docs/openapi` -> `fumadocs-openapi`
+  `@kumo-docs/openapi` -> `kumodocs-openapi`
 
-  `create-next-docs-app` -> `create-fumadocs-app`
+  `create-next-docs-app` -> `create-kumodocs-app`
 
 ### Minor Changes
 

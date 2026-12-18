@@ -1,9 +1,9 @@
 import type { Document } from '@/types';
 import { upgrade } from '@scalar/openapi-upgrader';
-import { bundle } from '@fumadocs/json-schema/bundle';
+import { bundle } from '@kumodocs/json-schema/bundle';
 
 /**
- * Process input document to a Fumadocs OpenAPI compatible format
+ * Process input document to a Kumodocs OpenAPI compatible format
  */
 export async function loadDocument(input: string | Document): Promise<{
   bundled: Document;

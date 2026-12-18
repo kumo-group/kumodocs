@@ -29,7 +29,7 @@ export {
 
 export interface CreateGraphQLPageOptions extends Omit<CreateGraphQLRendererOptions, 'components'> {
   /**
-   * Replace parts of the UI, e.g. the ones installed with Fumadocs CLI.
+   * Replace parts of the UI, e.g. the ones installed with Kumodocs CLI.
    */
   components?: Partial<CreateGraphQLRendererOptions['components']>;
 }

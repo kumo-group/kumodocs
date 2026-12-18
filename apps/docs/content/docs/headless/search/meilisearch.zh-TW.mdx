@@ -1,6 +1,6 @@
 ---
 title: Meilisearch
-description: 將 Meilisearch 與 Fumadocs 整合
+description: 將 Meilisearch 與 Kumodocs 整合
 ---
 
 [Meilisearch](https://www.meilisearch.com) 是一款開源搜尋引擎，支援錯字容忍度與篩選功能。您可以自行架設，也可以使用 Meilisearch Cloud。
@@ -37,13 +37,13 @@ MEILISEARCH_ADMIN_KEY="Default Admin API Key"
 
 實作 UI 時，您可以考慮以下幾種方式：
 
-* 使用 [Fumadocs UI 搜尋對話方塊](/docs/search/meilisearch)。
+* 使用 [Kumodocs UI 搜尋對話方塊](/docs/search/meilisearch)。
 
 * 使用內建的搜尋用戶端 hook 自行打造：
 
   ```ts twoslash
   import { Meilisearch } from 'meilisearch';
-  import { useMeilisearch } from 'fumadocs-core/search/client';
+  import { useMeilisearch } from 'kumodocs-core/search/client';
 
   const client = new Meilisearch({
     host: 'host url',
@@ -56,7 +56,7 @@ MEILISEARCH_ADMIN_KEY="Default Admin API Key"
   });
   ```
 
-  <auto-type-table type="import(&#x22;fumadocs-core/search/client/meilisearch&#x22;).MeilisearchOptions" />
+  <auto-type-table type="import(&#x22;kumodocs-core/search/client/meilisearch&#x22;).MeilisearchOptions" />
 
 * 直接使用 Meilisearch 的官方用戶端。
 
@@ -72,11 +72,11 @@ toDocuments(source, { tag: (page) => page.slugs[0] });
 
 接著更新您的搜尋用戶端：
 
-* **Fumadocs UI**：在搜尋 UI 中啟用[標籤篩選](/docs/search/meilisearch#tag-filter)。
+* **Kumodocs UI**：在搜尋 UI 中啟用[標籤篩選](/docs/search/meilisearch#tag-filter)。
 * **搜尋用戶端**：將標籤傳入 `useMeilisearch()`。
 
   ```ts
-  import { useMeilisearch } from 'fumadocs-core/search/client';
+  import { useMeilisearch } from 'kumodocs-core/search/client';
 
   const { search, onSearchChange, isLoading, data } = useMeilisearch({
     tag: '<your tag value>', // [!code ++]
@@ -89,8 +89,8 @@ toDocuments(source, { tag: (page) => page.slugs[0] });
 文件會包含所屬頁面的語系，傳入 `locale` 即可搜尋特定語言：
 
 ```ts
-import { useI18n } from 'fumadocs-ui/contexts/i18n';
-import { useMeilisearch } from 'fumadocs-core/search/client';
+import { useI18n } from 'kumodocs-ui/contexts/i18n';
+import { useMeilisearch } from 'kumodocs-core/search/client';
 
 const { locale } = useI18n();
 const { search, onSearchChange, isLoading, data } = useMeilisearch({

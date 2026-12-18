@@ -1,6 +1,6 @@
 'use client';
-import { type BreadcrumbOptions, getBreadcrumbItemsFromPath } from 'fumadocs-core/breadcrumb';
-import Link from 'fumadocs-core/link';
+import { type BreadcrumbOptions, getBreadcrumbItemsFromPath } from 'kumodocs-core/breadcrumb';
+import Link from 'kumodocs-core/link';
 import { type ComponentProps, Fragment, useMemo } from 'react';
 import { useTreeContext, useTreePath } from '@/contexts/tree';
 import { cn } from '@/utils/cn';

@@ -40,7 +40,7 @@ export interface RehypeTocOptions {
 declare module 'vfile' {
   interface DataMap {
     /**
-     * [Fumadocs: rehype-toc] output data.
+     * [Kumodocs: rehype-toc] output data.
      */
     rehypeToc?: RehypeTOCItemType[];
   }
@@ -136,7 +136,7 @@ export function rehypeToc(
         const id = file.data._headingIds?.[url.slice(1)];
         let code = `{depth: ${depth}, url: ${id ? `"#" + ${id}` : JSON.stringify(url)}`;
         if (step) code += `, _step: ${step}`;
-        list.push({ code: `${code}, title: _fumadocs${i - 1}}`, when });
+        list.push({ code: `${code}, title: _kumodocs${i - 1}}`, when });
       }
       // like in the content, the other components of titles are MDX components: without them, their content
       const declaration = componentsCode(

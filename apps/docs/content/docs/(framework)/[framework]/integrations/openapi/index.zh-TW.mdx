@@ -10,7 +10,7 @@ description: 為 OpenAPI schema 產生文件。
 請安裝所需的套件。
 
 ```npm
-npm i fumadocs-openapi
+npm i kumodocs-openapi
 ```
 
 ### 產生樣式 [#generate-styles]
@@ -19,10 +19,10 @@ npm i fumadocs-openapi
 
 ```css title="Tailwind CSS"
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 /* [!code ++] */
-@import 'fumadocs-openapi/css/preset.css';
+@import 'kumodocs-openapi/css/preset.css';
 ```
 
 ### 設定外掛 [#configure-plugin]
@@ -30,7 +30,7 @@ npm i fumadocs-openapi
 建立 OpenAPI 伺服器實例及 `<OpenAPIPage />` 元件。
 
 ```ts tab="lib/openapi.ts"
-import { createOpenAPI } from 'fumadocs-openapi/server';
+import { createOpenAPI } from 'kumodocs-openapi/server';
 
 // 注意：這是伺服器端 API
 export const openapi = createOpenAPI({
@@ -41,7 +41,7 @@ export const openapi = createOpenAPI({
 
 ```tsx tab="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 
 export const OpenAPIPage = createOpenAPIPage();
 ```
@@ -58,8 +58,8 @@ export const OpenAPIPage = createOpenAPIPage();
 
 <show when={props.framework === 'next'}>
   ```ts title="lib/source.ts"
-  import { loader } from 'fumadocs-core/source';
-  import { defineDocs } from 'fumadocs-mdx/macro';
+  import { loader } from 'kumodocs-core/source';
+  import { defineDocs } from 'kumodocs-mdx/macro';
   import { openapi } from '@/lib/openapi'; // [!code ++]
 
   const docs = defineDocs({
@@ -69,7 +69,7 @@ export const OpenAPIPage = createOpenAPIPage();
   export const source = loader(
     // [!code ++:6]
     {
-      docs: docs.toFumadocsSource(),
+      docs: docs.toKumodocsSource(),
       openapi: await openapi.staticSource({
         baseDir: 'openapi',
       }),
@@ -85,8 +85,8 @@ export const OpenAPIPage = createOpenAPIPage();
 
 <show when={props.framework === 'react-router'}>
   ```ts tab="app/lib/source.ts"
-  import { loader } from 'fumadocs-core/source';
-  import { defineDocs } from 'fumadocs-mdx/macro'; // [!code --]
+  import { loader } from 'kumodocs-core/source';
+  import { defineDocs } from 'kumodocs-mdx/macro'; // [!code --]
   // [!code ++:2]
   import { docs } from '@/lib/collections';
   import { openapi } from '@/lib/openapi';
@@ -102,7 +102,7 @@ export const OpenAPIPage = createOpenAPIPage();
   export const source = loader(
     // [!code ++:6]
     {
-      docs: docs.toFumadocsSource(),
+      docs: docs.toKumodocsSource(),
       openapi: await openapi.staticSource({
         baseDir: 'openapi',
       }),
@@ -116,7 +116,7 @@ export const OpenAPIPage = createOpenAPIPage();
   ```
 
   ```ts tab="app/lib/collections.ts"
-  import { defineDocs } from 'fumadocs-mdx/macro';
+  import { defineDocs } from 'kumodocs-mdx/macro';
 
   export const docs = defineDocs({
     dir: 'content/docs',
@@ -128,8 +128,8 @@ export const OpenAPIPage = createOpenAPIPage();
 
 <show when={props.framework === 'tanstack-start'}>
   ```ts tab="src/lib/source.ts"
-  import { loader } from 'fumadocs-core/source';
-  import { defineDocs } from 'fumadocs-mdx/macro'; // [!code --]
+  import { loader } from 'kumodocs-core/source';
+  import { defineDocs } from 'kumodocs-mdx/macro'; // [!code --]
   // [!code ++:2]
   import { docs } from '@/lib/collections';
   import { openapi } from '@/lib/openapi';
@@ -145,7 +145,7 @@ export const OpenAPIPage = createOpenAPIPage();
   export const source = loader(
     // [!code ++:6]
     {
-      docs: docs.toFumadocsSource(),
+      docs: docs.toKumodocsSource(),
       openapi: await openapi.staticSource({
         baseDir: 'openapi',
       }),
@@ -159,7 +159,7 @@ export const OpenAPIPage = createOpenAPIPage();
   ```
 
   ```ts tab="src/lib/collections.ts"
-  import { defineDocs } from 'fumadocs-mdx/macro';
+  import { defineDocs } from 'kumodocs-mdx/macro';
 
   export const docs = defineDocs({
     dir: 'content/docs',
@@ -171,8 +171,8 @@ export const OpenAPIPage = createOpenAPIPage();
 
 <show when={props.framework === 'waku'}>
   ```ts title="src/lib/source.ts"
-  import { loader } from 'fumadocs-core/source';
-  import { defineDocs } from 'fumadocs-mdx/macro';
+  import { loader } from 'kumodocs-core/source';
+  import { defineDocs } from 'kumodocs-mdx/macro';
   import { openapi } from '@/lib/openapi'; // [!code ++]
 
   const docs = defineDocs({
@@ -182,7 +182,7 @@ export const OpenAPIPage = createOpenAPIPage();
   export const source = loader(
     // [!code ++:6]
     {
-      docs: docs.toFumadocsSource(),
+      docs: docs.toKumodocsSource(),
       openapi: await openapi.staticSource({
         baseDir: 'openapi',
       }),
@@ -199,14 +199,14 @@ export const OpenAPIPage = createOpenAPIPage();
 <show when={props.framework === 'astro'}>
   ```ts title="src/lib/source.ts"
   import { getCollection } from 'astro:content';
-  import { loader } from 'fumadocs-core/source';
-  import { toFumadocsSource } from '@fumadocs/astro/source';
+  import { loader } from 'kumodocs-core/source';
+  import { toKumodocsSource } from '@kumodocs/astro/source';
   import { openapi } from '@/lib/openapi'; // [!code ++]
 
   export const source = loader(
     // [!code ++:6]
     {
-      docs: toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
+      docs: toKumodocsSource(await getCollection('docs'), await getCollection('meta')),
       openapi: await openapi.staticSource({
         baseDir: 'openapi',
       }),
@@ -225,7 +225,7 @@ export const OpenAPIPage = createOpenAPIPage();
 **`source` 的頁面現在分為 `docs` 與 `openapi` 兩種類型。** 請更新所有使用 `source` 的地方，例如回傳文字給 LLM 的位置：
 
 ```ts
-import { llms } from 'fumadocs-core/source';
+import { llms } from 'kumodocs-core/source';
 import { source } from '@/lib/source';
 
 export const docsLlms = llms(source, {
@@ -303,7 +303,7 @@ export const docsLlms = llms(source, {
   }
 
   export default function Page({ loaderData }: Route.ComponentProps) {
-    const data = useFumadocsLoader(loaderData);
+    const data = useKumodocsLoader(loaderData);
 
     return (
       <DocsLayout {...baseOptions()} tree={data.pageTree}>
@@ -451,13 +451,13 @@ export const docsLlms = llms(source, {
   ```
 
   ```tsx tab="src/components/openapi-docs.tsx"
-  import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { type SerializedPageTree, useKumodocsLoader } from 'kumodocs-core/source/client';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+  import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
   import { OpenAPIPage } from '@/components/api-page';
   import { Provider, type ProviderProps } from '@/components/provider';
   import { baseOptions } from '@/lib/layout.shared';
-  import type { OpenAPIPageProps } from 'fumadocs-openapi/ui';
+  import type { OpenAPIPageProps } from 'kumodocs-openapi/ui';
 
   export function OpenAPIDocs({
     tree,
@@ -465,7 +465,7 @@ export const docsLlms = llms(source, {
     props,
     ...rest
   }: ProviderProps & { tree: SerializedPageTree; title?: string; props: OpenAPIPageProps }) {
-    const data = useFumadocsLoader({ tree });
+    const data = useKumodocsLoader({ tree });
 
     return (
       <Provider {...rest}>

@@ -12,10 +12,10 @@ A list of built-in plugins:
 - **Lucide Icons**: use icons from [Lucide React](https://lucide.dev) (require `lucide-react` to be installed).
 
   ```ts
-  import { loader } from 'fumadocs-core/source';
-  import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
+  import { loader } from 'kumodocs-core/source';
+  import { lucideIconsPlugin } from 'kumodocs-core/source/lucide-icons';
 
-  export const source = loader(docs.toFumadocsSource(), {
+  export const source = loader(docs.toKumodocsSource(), {
     // ...
     plugins: [lucideIconsPlugin()],
   });
@@ -26,9 +26,9 @@ A list of built-in plugins:
 Each plugin is an object:
 
 ```ts tab="Strictly Typed"
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   plugins: ({ typedPlugin }) => [
     typedPlugin({
@@ -39,9 +39,9 @@ export const source = loader(docs.toFumadocsSource(), {
 ```
 
 ```ts tab="Simple"
-import { loader, type LoaderPlugin } from 'fumadocs-core/source';
+import { loader, type LoaderPlugin } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   plugins: [myPlugin()],
 });
@@ -68,9 +68,9 @@ During the process, your input source files will be parsed and form a virtual st
 To perform virtual file-system operations before processing, you can hook `transformStorage`.
 
 ```ts
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   plugins: ({ typedPlugin }) => [
     typedPlugin({
@@ -89,9 +89,9 @@ The page tree is generated from your file system, some unnecessary information (
 You can customize it using the `transformPageTree`, such as attaching custom properties to nodes, or customising the display name of pages.
 
 ```tsx
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   plugins: ({ typedPlugin }) => [
     typedPlugin({

@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Soomaali',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'Weydii AI',
   'Back to Home(404 not found page)': 'Ku noqo bogga hore',
   'Choose a language(language switcher)': 'Dooro luqad',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Doorsoomayaal',
   '{count} items(playground)': '{count} walxood',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'Tan ku dar URI-yada dib-u-jeedinta ee loo oggol yahay barnaamijkiinna OAuth.',
   'Authenticate using username and password.(OAuth dialog)':
@@ -263,7 +263,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Waxaad heli doontaa kood aad geliso bogga xaqiijinta.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'Furaha API',
   'Address Parameters(operation page)': 'Halbeegyada Cinwaanka',
   'Asymmetric encryption(security scheme)': 'Sirgelin aan isu dheellitirnayn',
@@ -345,7 +345,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} ayaa farriimahan kuu soo dira',
   '{length} bytes(playground)': '{length} bayt',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '+{count} dheeraad ah',
   'Argument of(type page)': 'Gelinta loogu talagalay',
   'Arguments(graphql schema ui)': 'Gelinnada',
@@ -406,7 +406,7 @@ const translations = {
   'Variables(operation page)': 'Doorsoomayaal',
   'Waiting for events.(graphql playground)': 'Waxaa la sugayaa dhacdooyin.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 shay',
   'Add Item(story arguments form)': 'Ku dar Shay',
   'Back(story controls)': 'Dib',
@@ -429,7 +429,7 @@ const translations = {
   'Variant(story controls)': 'Kala duwanaansho',
   '{count} items(story arguments form)': '{count} shay',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 natiijo',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Jawaabuhu waxay ka yimaadaan dukumentiyada, AI-na wuu khaldami karaa.',

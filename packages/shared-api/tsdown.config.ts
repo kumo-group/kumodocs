@@ -19,7 +19,7 @@ export default defineConfig({
   sourcemap: false,
   plugins: [
     packageTranslationsPlugin({
-      // `generateSchemaUI` moved to `@fumadocs/json-schema`, its labels are still our keys
+      // `generateSchemaUI` moved to `@kumodocs/json-schema`, its labels are still our keys
       input: ['src/**/*.ts', 'src/**/*.tsx', '../json-schema/src/react.ts'],
     }),
   ],

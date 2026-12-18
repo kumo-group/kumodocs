@@ -5,26 +5,26 @@ description: ドキュメントページにコントリビューターと Git �
 
 > これはコミュニティがメンテナンスしているインテグレーションです。
 
-[fumadocs-page-history](https://github.com/shenxianovo/fumadocs-page-history) は、各ページの末尾にコントリビューターと、折りたたみ可能な変更履歴を表示します。Git の履歴はビルド時に読み込まれます。
+[kumodocs-page-history](https://github.com/shenxianovo/kumodocs-page-history) は、各ページの末尾にコントリビューターと、折りたたみ可能な変更履歴を表示します。Git の履歴はビルド時に読み込まれます。
 
-[ライブデモ](https://fumadocs-page-history.vercel.app/docs/demo)をお試しください。GitHub のアバター表示、名前を変更したページへの対応、翻訳については、[パッケージのドキュメント](https://fumadocs-page-history.vercel.app/docs)を参照してください。
+[ライブデモ](https://kumodocs-page-history.vercel.app/docs/demo)をお試しください。GitHub のアバター表示、名前を変更したページへの対応、翻訳については、[パッケージのドキュメント](https://kumodocs-page-history.vercel.app/docs)を参照してください。
 
 ## セットアップ [#setup]
 
-Node.js 24.14 以降と Fumadocs 16.17 以降が必要です。
+Node.js 24.14 以降と Kumodocs 16.17 以降が必要です。
 
 ### 1. パッケージのインストール [#install-the-package]
 
 ```package-install
-fumadocs-page-history
+kumodocs-page-history
 ```
 
 ### 2. スタイルをインポートする [#import-the-styles]
 
-Fumadocs のスタイルの後に、このスタイルシートを追加します。
+Kumodocs のスタイルの後に、このスタイルシートを追加します。
 
 ```css title="global.css"
-@import 'fumadocs-page-history/css/preset.css';
+@import 'kumodocs-page-history/css/preset.css';
 ```
 
 ### 3. プラグインを登録する [#register-the-plugin]
@@ -33,8 +33,8 @@ Fumadocs のスタイルの後に、このスタイルシートを追加しま�
   リポジトリの URL を指定してプラグインを登録します。unified では remark プラグイン、Sätteri では mdast プラグインとして動作します。
 
   ```ts tab="unified" title="source.config.ts"
-  import { defineConfig } from 'fumadocs-mdx/config';
-  import { remarkGitChangelog } from 'fumadocs-page-history/remark';
+  import { defineConfig } from 'kumodocs-mdx/config';
+  import { remarkGitChangelog } from 'kumodocs-page-history/remark';
 
   export default defineConfig({
     mdxOptions: {
@@ -46,8 +46,8 @@ Fumadocs のスタイルの後に、このスタイルシートを追加しま�
   ```
 
   ```ts tab="Sätteri" title="source.config.ts"
-  import { defineConfig } from 'fumadocs-mdx/config';
-  import { gitChangelog } from 'fumadocs-page-history/satteri';
+  import { defineConfig } from 'kumodocs-mdx/config';
+  import { gitChangelog } from 'kumodocs-page-history/satteri';
 
   export default defineConfig({
     satteriOptions: {
@@ -64,12 +64,12 @@ Fumadocs のスタイルの後に、このスタイルシートを追加しま�
 
   ```js tab="astro.config.mjs"
   import { defineConfig } from 'astro/config';
-  import fumadocs from '@fumadocs/astro';
-  import { gitChangelog } from 'fumadocs-page-history/satteri';
+  import kumodocs from '@kumodocs/astro';
+  import { gitChangelog } from 'kumodocs-page-history/satteri';
 
   export default defineConfig({
     integrations: [
-      fumadocs({
+      kumodocs({
         components: './src/components/mdx.tsx',
         mdastPlugins: [gitChangelog({ repository: { url: 'https://github.com/owner/repository' } })],
       }),
@@ -78,9 +78,9 @@ Fumadocs のスタイルの後に、このスタイルシートを追加しま�
   ```
 
   ```tsx tab="src/components/mdx.tsx"
-  import defaultMdxComponents from 'fumadocs-ui/mdx';
-  import { DocsBody } from 'fumadocs-ui/layouts/docs/page';
-  import { gitChangelogComponents } from 'fumadocs-page-history/ui'; // [!code ++]
+  import defaultMdxComponents from 'kumodocs-ui/mdx';
+  import { DocsBody } from 'kumodocs-ui/layouts/docs/page';
+  import { gitChangelogComponents } from 'kumodocs-page-history/ui'; // [!code ++]
   import type { MDXComponents } from 'mdx/types';
 
   export function getMDXComponents(components?: MDXComponents) {

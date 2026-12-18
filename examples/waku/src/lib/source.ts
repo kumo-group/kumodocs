@@ -1,7 +1,7 @@
-import { llms, loader } from 'fumadocs-core/source';
+import { llms, loader } from 'kumodocs-core/source';
 import { docsRoute } from './shared';
-import { defineDocs } from 'fumadocs-mdx/macro';
-import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import { defineDocs } from 'kumodocs-mdx/macro';
+import { metaSchema, pageSchema } from 'kumodocs-core/source/schema';
 
 const docs = defineDocs({
   dir: 'content/docs',
@@ -13,7 +13,7 @@ const docs = defineDocs({
   },
 });
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: docsRoute,
 });
 

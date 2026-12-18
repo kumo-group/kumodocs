@@ -79,7 +79,7 @@ export interface StoryFactoryOptions {
   cache?: Cache | false;
 
   /**
-   * Replace the UI of stories, e.g. the one installed with Fumadocs CLI.
+   * Replace the UI of stories, e.g. the one installed with Kumodocs CLI.
    */
   WithControl?: FC<WithControlProps>;
 
@@ -110,7 +110,7 @@ export function defineStoryFactory(factoryOptions: StoryFactoryOptions = {}): St
 
     return cached(cache, getHash(`controls:${filePath}:${name}:${fileContent}`), () => {
       const { tsconfigPath = './tsconfig.json' } = factoryOptions.tsc ?? {};
-      const mode = '@fumadocs/story/next/client';
+      const mode = '@kumodocs/story/next/client';
       const alias = getControlsAlias(mode, name);
       const file = path.resolve(filePath);
       const content = fileContent.includes(alias.code)

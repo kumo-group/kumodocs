@@ -5,7 +5,7 @@ description: 在文件中算繪圖表
 
 ## 設定 [#setup]
 
-Fumadocs 並未內建 Mermaid 包裝元件，建議您直接使用 `mermaid`。
+Kumodocs 並未內建 Mermaid 包裝元件，建議您直接使用 `mermaid`。
 
 您可以自行選擇要設定的 Mermaid 算繪器：
 
@@ -95,7 +95,7 @@ npm install pele
   ./components/mdx/mermaid.tsx
 </include>
 
-將它的字型與色彩對應到 Fumadocs，讓圖表隨淺色／深色模式切換：
+將它的字型與色彩對應到 Kumodocs，讓圖表隨淺色／深色模式切換：
 
 <include cwd meta="title=&#x22;global.css&#x22;">
   ./app/global.css#pele
@@ -110,7 +110,7 @@ npm install beautiful-mermaid
 ```
 
 ```tsx title="components/mdx/mermaid.tsx"
-import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock';
+import { CodeBlock, Pre } from 'kumodocs-ui/components/codeblock';
 import { renderMermaidSVG } from 'beautiful-mermaid';
 
 export function Mermaid({ chart }: { chart: string }) {
@@ -138,7 +138,7 @@ export function Mermaid({ chart }: { chart: string }) {
 將此元件加入為 MDX 元件：
 
 ```tsx title="components/mdx.tsx"
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 import { Mermaid } from '@/components/mdx/mermaid'; // [!code ++]
 import type { MDXComponents } from 'mdx/types';
 
@@ -226,8 +226,8 @@ Sit down: 5: Me
 您可以使用 remark 外掛 `remarkMdxMermaid`，將 `mermaid` 程式碼區塊轉換為 MDX 的寫法。
 
 ```ts tab="unified" title="source.config.ts"
-import { remarkMdxMermaid } from 'fumadocs-core/mdx-plugins';
-import { defineConfig } from 'fumadocs-mdx/config';
+import { remarkMdxMermaid } from 'kumodocs-core/mdx-plugins';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -237,8 +237,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { remarkMdxMermaid } from '@fumadocs/satteri/remark-mdx-mermaid';
-import { defineConfig } from 'fumadocs-mdx/config';
+import { remarkMdxMermaid } from '@kumodocs/satteri/remark-mdx-mermaid';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {

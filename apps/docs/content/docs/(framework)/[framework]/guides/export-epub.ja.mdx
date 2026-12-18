@@ -5,16 +5,16 @@ description: ドキュメントを電子書籍リーダー向けの EPUB 形式�
 
 ## はじめに [#introduction]
 
-EPUB インテグレーションを使うと、Fumadocs のドキュメントを EPUB ファイルとしてエクスポートできます。読者はドキュメントを手軽にダウンロードし、電子書籍リーダーやタブレット、EPUB 対応のアプリで読めるようになります。
+EPUB インテグレーションを使うと、Kumodocs のドキュメントを EPUB ファイルとしてエクスポートできます。読者はドキュメントを手軽にダウンロードし、電子書籍リーダーやタブレット、EPUB 対応のアプリで読めるようになります。
 
 MDX コンテンツを HTML に変換し、画像を解決したうえで、目次付きの標準規格に準拠した EPUB を生成します。
 
 ## セットアップ [#setup]
 
-Fumadocs CLI を使うと、セットアップを自動で行えます。`EXPORT_SECRET` で保護されたエクスポート用のルートが作成されます。
+Kumodocs CLI を使うと、セットアップを自動で行えます。`EXPORT_SECRET` で保護されたエクスポート用のルートが作成されます。
 
 ```package-install
-npx @fumadocs/cli feature epub
+npx @kumodocs/cli feature epub
 ```
 
 または、手動で設定することもできます。
@@ -22,7 +22,7 @@ npx @fumadocs/cli feature epub
 ### インストール [#installation]
 
 ```npm
-npm install fumadocs-epub
+npm install kumodocs-epub
 ```
 
 ### エクスポートルートを作成する [#create-export-route]
@@ -32,7 +32,7 @@ npm install fumadocs-epub
 <show when={props.framework === 'next'}>
   ```ts title="app/export/epub/route.ts"
   import { source } from '@/lib/source';
-  import { createEpubExportAPI } from 'fumadocs-epub';
+  import { createEpubExportAPI } from 'kumodocs-epub';
 
   export const revalidate = false;
 
@@ -51,7 +51,7 @@ npm install fumadocs-epub
   ```ts tab="app/routes/export.epub.ts"
   import type { Route } from './+types/export.epub';
   import { source } from '@/lib/source';
-  import { createEpubExportAPI } from 'fumadocs-epub';
+  import { createEpubExportAPI } from 'kumodocs-epub';
 
   const api = createEpubExportAPI({
     source,
@@ -78,7 +78,7 @@ npm install fumadocs-epub
   ```ts title="src/routes/export/epub.ts"
   import { createFileRoute } from '@tanstack/react-router';
   import { source } from '@/lib/source';
-  import { createEpubExportAPI } from 'fumadocs-epub';
+  import { createEpubExportAPI } from 'kumodocs-epub';
 
   const api = createEpubExportAPI({
     source,
@@ -99,7 +99,7 @@ npm install fumadocs-epub
 <show when={props.framework === 'waku'}>
   ```ts title="src/pages/_api/export/epub.ts"
   import { source } from '@/lib/source';
-  import { createEpubExportAPI } from 'fumadocs-epub';
+  import { createEpubExportAPI } from 'kumodocs-epub';
 
   export const { GET } = createEpubExportAPI({
     source,
@@ -113,7 +113,7 @@ npm install fumadocs-epub
   ```ts title="src/pages/export/epub.ts"
   import type { APIRoute } from 'astro';
   import { source } from '@/lib/source';
-  import { createEpubExportAPI } from 'fumadocs-epub';
+  import { createEpubExportAPI } from 'kumodocs-epub';
   import { getSecret } from 'astro:env/server';
 
   // リクエストごとにレンダリングするため、アダプターが必要です
@@ -133,11 +133,11 @@ npm install fumadocs-epub
 
 ### CLI を使用する [#using-the-cli]
 
-Fumadocs CLI を使用して EPUB をエクスポートすることもできます。
+Kumodocs CLI を使用して EPUB をエクスポートすることもできます。
 
 <show when={props.framework === 'next'}>
   ```bash
-  fumadocs export epub --framework next
+  kumodocs export epub --framework next
   ```
 
   ポート `3000` (または `PORT`) で実行中のサーバーからファイルを取得します。シークレットには環境変数 `EXPORT_SECRET` が使用されます。
@@ -145,7 +145,7 @@ Fumadocs CLI を使用して EPUB をエクスポートすることもできま�
 
 <show when={props.framework === 'astro'}>
   ```bash
-  fumadocs export epub --framework astro
+  kumodocs export epub --framework astro
   ```
 
   ポート `4321` (または `PORT`) で実行中のサーバーからファイルを取得します。シークレットには環境変数 `EXPORT_SECRET` が使用されます。
@@ -153,19 +153,19 @@ Fumadocs CLI を使用して EPUB をエクスポートすることもできま�
 
 <show when={props.framework === 'react-router'}>
   ```bash
-  fumadocs export epub --framework react-router
+  kumodocs export epub --framework react-router
   ```
 </show>
 
 <show when={props.framework === 'tanstack-start'}>
   ```bash
-  fumadocs export epub --framework tanstack-start
+  kumodocs export epub --framework tanstack-start
   ```
 </show>
 
 <show when={props.framework === 'waku'}>
   ```bash
-  fumadocs export epub --framework waku
+  kumodocs export epub --framework waku
   ```
 </show>
 
@@ -200,7 +200,7 @@ Fumadocs CLI を使用して EPUB をエクスポートすることもできま�
 デフォルトの EPUB スタイルは、次のように上書きできます。
 
 ```ts
-import { exportEpub, defaultEpubStyles } from 'fumadocs-epub';
+import { exportEpub, defaultEpubStyles } from 'kumodocs-epub';
 
 const buffer = await exportEpub({
   source,

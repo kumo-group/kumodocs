@@ -19,14 +19,14 @@ Create the server from source object.
 
 ```ts tab="Next.js" title="app/api/search/route.ts"
 import { source } from '@/lib/source';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 
 export const { GET } = flexsearchFromSource(source);
 ```
 
 ```ts tab="React Router" title="app/routes/search.ts"
 import type { Route } from './+types/search';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 import { source } from '@/lib/source';
 
 const server = flexsearchFromSource(source);
@@ -38,7 +38,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 ```ts tab="TanStack Start" title="src/routes/api/search.ts"
 import { createFileRoute } from '@tanstack/react-router';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 import { source } from '@/lib/source';
 
 const server = flexsearchFromSource(source);
@@ -54,14 +54,14 @@ export const Route = createFileRoute('/api/search')({
 
 ```ts tab="Waku" title="src/pages/_api/api/search.ts"
 import { source } from '@/lib/source';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 
 export const { GET } = flexsearchFromSource(source);
 ```
 
 ```ts tab="Astro" title="src/pages/api/search.ts"
 import type { APIRoute } from 'astro';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 import { source } from '@/lib/source';
 
 // render per request, needs an adapter
@@ -76,13 +76,13 @@ export const GET: APIRoute = ({ request }) => server.GET(request);
 
 Create the server from search indexes. Each index needs a `structuredData` field.
 
-Usually, it is provided by your content source (e.g. Fumadocs MDX). You can also extract it from Markdown/MDX document using the [Remark Structure](/docs/headless/mdx/structure) plugin.
+Usually, it is provided by your content source (e.g. Kumodocs MDX). You can also extract it from Markdown/MDX document using the [Remark Structure](/docs/headless/mdx/structure) plugin.
 
 Serve it from your search route in place of `flexsearchFromSource()`:
 
 ```ts
 import { source } from '@/lib/source';
-import { flexsearch } from 'fumadocs-core/search/flexsearch';
+import { flexsearch } from 'kumodocs-core/search/flexsearch';
 
 const server = flexsearch({
   indexes: () =>
@@ -102,16 +102,16 @@ const server = flexsearch({
 
 You can search documents using:
 
-- **Fumadocs UI**: Supported out-of-the-box, see [Search UI](/docs/search/flexsearch) for details.
+- **Kumodocs UI**: Supported out-of-the-box, see [Search UI](/docs/search/flexsearch) for details.
 - **Search Client**:
 
 ```ts twoslash
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 
 const { search, onSearchChange, isLoading, data } = useFetchSearch();
 ```
 
-<auto-type-table type='import("fumadocs-core/search/client/fetch").FetchOptions' />
+<auto-type-table type='import("kumodocs-core/search/client/fetch").FetchOptions' />
 
 ## Configurations
 
@@ -121,7 +121,7 @@ Support filtering results by tag, it's useful for implementing multi-docs simila
 
 ```ts
 import { source } from '@/lib/source';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 
 const server = flexsearchFromSource(source, {
   async buildIndex(page) {
@@ -140,11 +140,11 @@ const server = flexsearchFromSource(source, {
 
 and update your search client:
 
-- **Fumadocs UI**: Configure [Tag Filter](/docs/search/flexsearch#tag-filter) on Search UI.
+- **Kumodocs UI**: Configure [Tag Filter](/docs/search/flexsearch#tag-filter) on Search UI.
 - **Search Client**: pass a tag to `useFetchSearch()`.
 
 ```ts
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 
 const { search, onSearchChange, isLoading, data } = useFetchSearch({
   tag: '<value>', // [!code ++]
@@ -157,7 +157,7 @@ To support usage with static site, use `staticGET` from search server and make t
 
 ```ts tab="Next.js" title="app/api/search/route.ts"
 import { source } from '@/lib/source';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 
 // statically cached [!code highlight:3]
 export const revalidate = false;
@@ -204,7 +204,7 @@ export default defineConfig({
 
 ```ts tab="Waku" title="src/pages/_api/api/search.ts"
 import { source } from '@/lib/source';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 
 // [!code highlight]
 export const { staticGET: GET } = flexsearchFromSource(source);
@@ -217,7 +217,7 @@ export const getConfig = async () => ({
 
 ```ts tab="Astro" title="src/pages/api/search.ts"
 import type { APIRoute } from 'astro';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 import { source } from '@/lib/source';
 
 const server = flexsearchFromSource(source);
@@ -230,12 +230,12 @@ export const GET: APIRoute = () => server.staticGET();
 
 and update your search clients:
 
-- **Fumadocs UI**: use [static client](/docs/search/flexsearch#static) on Search UI.
+- **Kumodocs UI**: use [static client](/docs/search/flexsearch#static) on Search UI.
 
 - **Search Client**: change your client adapter.
 
   ```ts
-  import { useFlexsearchStatic } from 'fumadocs-core/search/client/flexsearch-static';
+  import { useFlexsearchStatic } from 'kumodocs-core/search/client/flexsearch-static';
 
   const { search, onSearchChange, isLoading, data } = useFlexsearchStatic({
     // optional: pass tag & locale
@@ -243,7 +243,7 @@ and update your search clients:
   });
   ```
 
-  <auto-type-table type='import("fumadocs-core/search/client/flexsearch-static").FlexsearchStaticOptions' />
+  <auto-type-table type='import("kumodocs-core/search/client/flexsearch-static").FlexsearchStaticOptions' />
 
 <Callout type='warn' title="Be Careful">
 
@@ -260,7 +260,7 @@ Flexsearch doesn't require configurations to work for other languages, but you c
 
 ```ts tab="From Source"
 import { source } from '@/lib/source';
-import { flexsearchFromSource } from 'fumadocs-core/search/flexsearch';
+import { flexsearchFromSource } from 'kumodocs-core/search/flexsearch';
 import { Charset } from 'flexsearch';
 
 const server = flexsearchFromSource(source, {
@@ -273,7 +273,7 @@ const server = flexsearchFromSource(source, {
 
 ```ts tab="From Search Indexes"
 import { source } from '@/lib/source';
-import { flexsearchI18n } from 'fumadocs-core/search/flexsearch';
+import { flexsearchI18n } from 'kumodocs-core/search/flexsearch';
 import { i18n } from '@/lib/i18n';
 import { Charset } from 'flexsearch';
 

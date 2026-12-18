@@ -1,6 +1,6 @@
 'use client';
 import { preload } from 'react-dom';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import { apiHighlighter } from '@/lib/highlighter';
 
 /** the docs' API page, laid out to fit one screen: the response lives in the playground */

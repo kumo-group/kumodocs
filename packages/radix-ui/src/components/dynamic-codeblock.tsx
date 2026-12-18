@@ -4,8 +4,8 @@ import {
   createHighlights,
   type HighlightsHighlighter,
   type HighlightsOptions,
-} from 'fumadocs-core/highlight/highlights';
-import type { HighlightOptions } from 'fumadocs-core/highlight';
+} from 'kumodocs-core/highlight/highlights';
+import type { HighlightOptions } from 'kumodocs-core/highlight';
 import * as Base from './dynamic-codeblock.core';
 
 export interface DynamicCodeblockProps extends Omit<

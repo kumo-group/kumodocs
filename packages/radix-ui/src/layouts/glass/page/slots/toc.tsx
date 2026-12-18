@@ -14,8 +14,8 @@ import {
   type CSSProperties,
 } from 'react';
 import { TOCScrollArea, useTOCItems } from '@/components/toc';
-import { TOCItem } from 'fumadocs-core/toc';
-import { useOnChange } from 'fumadocs-core/utils/use-on-change';
+import { TOCItem } from 'kumodocs-core/toc';
+import { useOnChange } from 'kumodocs-core/utils/use-on-change';
 import { useGlassLayout } from '../..';
 
 export type TOCProviderProps = Base.TOCProviderProps;

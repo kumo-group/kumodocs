@@ -10,7 +10,7 @@ import { parse } from '@fumari/oxc-wasm';
 import type { JSXElement, JSXFragment, Node } from '@oxc-project/types';
 import { showCondition } from '../../shared/show';
 
-const islandName = '_FumadocsIsland';
+const islandName = '_KumodocsIsland';
 
 type JsxElement = MdxJsxFlowElementHast | MdxJsxTextElementHast;
 
@@ -20,7 +20,7 @@ type JsxElement = MdxJsxFlowElementHast | MdxJsxTextElementHast;
  *
  * The tree is serialized as `IslandNode` of `island.tsx`, evaluated by the MDX module.
  *
- * @param module - the module exporting `FumadocsIsland` of the collection
+ * @param module - the module exporting `KumodocsIsland` of the collection
  * @param runtime - the runtime of compiled MDX files, `mdx-runtime.ts`
  */
 export function islandPlugin(module: string, runtime: string): HastPluginDefinition {
@@ -28,7 +28,7 @@ export function islandPlugin(module: string, runtime: string): HastPluginDefinit
   const locals = new Set<string>();
 
   return {
-    name: 'fumadocs-astro-island',
+    name: 'kumodocs-astro-island',
     mdxjsEsm(node) {
       const program = node.parseExpression();
       if (program) collectLocals(program, locals);
@@ -55,7 +55,7 @@ export function islandPlugin(module: string, runtime: string): HastPluginDefinit
       for (const node of body) ctx.removeNode(node);
       ctx.prependChild(root, {
         type: 'mdxjsEsm',
-        value: `import { FumadocsIsland as ${islandName} } from ${JSON.stringify(module)};
+        value: `import { KumodocsIsland as ${islandName} } from ${JSON.stringify(module)};
 import { ContentIsland as _ContentIsland, Slot as _Slot } from ${JSON.stringify(runtime)};`,
       });
     },
@@ -65,7 +65,7 @@ import { ContentIsland as _ContentIsland, Slot as _Slot } from ${JSON.stringify(
 /**
  * The island rendering `nodes`, with the slots it uses.
  *
- * @param attributes - attributes of `FumadocsIsland`
+ * @param attributes - attributes of `KumodocsIsland`
  */
 function contentIsland(
   nodes: HastNode[],

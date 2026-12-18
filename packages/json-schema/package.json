@@ -1,15 +1,15 @@
 {
-  "name": "@fumadocs/json-schema",
+  "name": "@kumodocs/json-schema",
   "version": "0.3.11",
   "description": "JSON Schema toolkit: dereference, merge, sample and stringify schemas",
   "keywords": [
-    "Fumadocs",
+    "Kumodocs",
     "JSON Schema"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "dist"
   ],

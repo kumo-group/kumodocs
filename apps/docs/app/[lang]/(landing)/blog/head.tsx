@@ -7,7 +7,7 @@ import { signs } from '../ui/signs';
 import { Stage } from '../ui/stage';
 
 // without the scheme, so the plate fits a 320 px phone; feed readers take the bare address
-const feed = 'fumadocs.dev/blog/rss.xml';
+const feed = 'kumodocs.dev/blog/rss.xml';
 
 /**
  * The head of the blog's indexes: the print centred beside the machine from `md`. On a phone the

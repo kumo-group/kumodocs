@@ -29,7 +29,7 @@ With lazy loading, bundlers with lazy compilation, like Vite, compile a page in 
 On Next.js and Waku, await `load()` in a server component:
 
 ```tsx title="components/page-content.tsx"
-import type { InferPageType } from 'fumadocs-core/source';
+import type { InferPageType } from 'kumodocs-core/source';
 import { source } from '@/lib/source';
 import { getMDXComponents } from '@/components/mdx';
 
@@ -52,7 +52,7 @@ On React Router and TanStack Start, a client component renders the content. See 
 Set `async: false` to bundle the content of every page upfront. `page.data` then includes the content, like `body` and `toc`, without `load()`.
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',

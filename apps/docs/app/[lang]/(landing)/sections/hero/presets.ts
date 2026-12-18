@@ -31,7 +31,7 @@ export async function loadPresets(): Promise<Preset[]> {
     (Object.keys(names) as Preset['id'][]).map(async (id) => ({
       id,
       name: names[id],
-      css: (await readFile(`./node_modules/fumadocs-ui/css/${id}.css`, 'utf8')).replace(
+      css: (await readFile(`./node_modules/kumodocs-ui/css/${id}.css`, 'utf8')).replace(
         /@theme(?: static)?(?= *\{)/g,
         ':root',
       ),

@@ -1,8 +1,8 @@
 'use client';
 import type { PageOperationProps } from '@/operation';
 import type { PlaygroundTransport } from '@/playground';
-import { createHighlights } from 'fumadocs-core/highlight/highlights';
-import type { Highlighter } from 'fumadocs-core/highlight';
+import { createHighlights } from 'kumodocs-core/highlight/highlights';
+import type { Highlighter } from 'kumodocs-core/highlight';
 import { createPageComponents, type PageComponents } from 'shared-api/components/defaults';
 import type { GeneratedPageProps, OperationItem } from '@/utils/pages/builder';
 import { createContext, type FC, type ReactNode, use, useMemo } from 'react';
@@ -14,7 +14,7 @@ import {
   dereferenceBundledDocument,
 } from '@/utils/document/dereference';
 import type { CodeUsageGeneratorRegistry } from '@/codegen';
-import type { JsonSchema } from '@fumadocs/json-schema';
+import type { JsonSchema } from '@kumodocs/json-schema';
 import Slugger from 'github-slugger';
 import { getOperation, getOperationDisplayName, getServers } from './schema';
 import {
@@ -34,7 +34,7 @@ export interface AsyncAPIRuntimeOptions {
    *
    * Useful when using multiple AsyncAPI instances to prevent state conflicts.
    *
-   * @defaultValue `fumadocs-asyncapi-`
+   * @defaultValue `kumodocs-asyncapi-`
    */
   storageKeyPrefix?: string;
 }
@@ -191,7 +191,7 @@ export function useRenderContext(): RenderContext {
  */
 export function AsyncAPIProvider({
   document: input,
-  storageKeyPrefix = 'fumadocs-asyncapi-',
+  storageKeyPrefix = 'kumodocs-asyncapi-',
   highlighter,
   content,
   playground,
@@ -301,7 +301,7 @@ export function createAsyncAPIRenderer({
     if (!document) {
       if (!props.document || !loadDocument)
         throw new Error(
-          `[Fumadocs AsyncAPI] the document "${props.document}" is not in the page props, pass \`loadDocument\` to \`createAsyncAPIPage()\``,
+          `[Kumodocs AsyncAPI] the document "${props.document}" is not in the page props, pass \`loadDocument\` to \`createAsyncAPIPage()\``,
         );
       // loaded outside of the provider, which suspends on it
       document = load(props.document, loadDocument);

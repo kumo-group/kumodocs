@@ -1,6 +1,6 @@
 ---
 title: Content Collections
-description: 在 Fumadocs 中使用 Content Collections
+description: 在 Kumodocs 中使用 Content Collections
 ---
 
 [Content Collections](https://www.content-collections.dev) 是一個函式庫，能將您的內容轉換成型別安全的資料集合。
@@ -15,7 +15,7 @@ description: 在 Fumadocs 中使用 Content Collections
 npm i @content-collections/mdx
 ```
 
-若要與 Fumadocs 整合，請在您的 `content-collections.ts` 中加入以下內容。
+若要與 Kumodocs 整合，請在您的 `content-collections.ts` 中加入以下內容。
 
 <include cwd meta="title=&#x22;content-collections.ts&#x22;">
   ../../examples/content-collections/content-collections.ts
@@ -50,7 +50,7 @@ page?.data.structuredData;
 
 ```ts
 import { defineCollection } from '@content-collections/core';
-import { transformMDX } from '@fumadocs/content-collections/configuration';
+import { transformMDX } from '@kumodocs/content-collections/configuration';
 
 const docs = defineCollection({
   transform: (document, context) =>
@@ -62,7 +62,7 @@ const docs = defineCollection({
 
 ### 匯入元件 [#import-components]
 
-若要使用其他套件 (例如 Fumadocs UI) 提供的元件，請將這些元件傳入您的 `<MDXContent />` 元件。
+若要使用其他套件 (例如 Kumodocs UI) 提供的元件，請將這些元件傳入您的 `<MDXContent />` 元件。
 
 ```tsx
 import { MDXContent } from '@content-collections/mdx/react';
@@ -76,7 +76,7 @@ return <MDXContent code={page.data.body} components={getMDXComponents()} />;
 <Callout title="深入探討：為什麼？">
   Content Collections 使用 `mdx-bundler` 來打包 MDX 檔案。
 
-  為了支援從 node modules 匯入套件，Fumadocs 為 MDX Bundler 的 `cwd` 選項加入了預設值。
+  為了支援從 node modules 匯入套件，Kumodocs 為 MDX Bundler 的 `cwd` 選項加入了預設值。
   雖然這樣運作良好，但我們仍然**不**建議在 MDX 檔案中匯入元件。
 
   原因如下：

@@ -1,5 +1,5 @@
 import { registerHooks } from 'node:module';
-import mdx from 'fumadocs-mdx/rolldown';
+import mdx from 'kumodocs-mdx/rolldown';
 import { unrun } from 'unrun';
 
 // assets imported by components in MDX aren't used by the lint

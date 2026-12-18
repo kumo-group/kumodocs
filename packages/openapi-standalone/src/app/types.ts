@@ -1,6 +1,6 @@
-import type { SerializedPageTree } from 'fumadocs-core/source/client';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import type { GeneratedPageProps } from 'fumadocs-openapi';
+import type { SerializedPageTree } from 'kumodocs-core/source/client';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import type { GeneratedPageProps } from 'kumodocs-openapi';
 
 /** what the client fetches to render any page, the server renders from the same data */
 export interface SiteData {

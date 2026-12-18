@@ -10,10 +10,10 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
-    "@fumadocs/astro": "workspace:*",
+    "@kumodocs/astro": "workspace:*",
     "astro": "^7.4.14",
-    "fumadocs-core": "workspace:*",
-    "fumadocs-ui": "workspace:*",
+    "kumodocs-core": "workspace:*",
+    "kumodocs-ui": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

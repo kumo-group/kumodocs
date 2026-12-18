@@ -1,6 +1,6 @@
 import type { ProcessorOptions } from '@mdx-js/mdx';
 import type { Pluggable } from 'unified';
-import type * as Plugins from 'fumadocs-core/mdx-plugins';
+import type * as Plugins from 'kumodocs-core/mdx-plugins';
 
 type ResolvePlugins = Pluggable[] | ((v: Pluggable[]) => Pluggable[]);
 
@@ -38,7 +38,7 @@ function pluginOption(
 }
 
 export type MDXPresetOptions =
-  | ({ preset?: 'fumadocs' } & DefaultMDXOptions)
+  | ({ preset?: 'kumodocs' } & DefaultMDXOptions)
   | ({
       preset: 'minimal';
     } & ProcessorOptions);
@@ -50,7 +50,7 @@ export function applyMdxPreset(options: MDXPresetOptions = {}): () => Promise<Pr
   return async () => {
     if (options.preset === 'minimal') return options;
 
-    const plugins = await import('fumadocs-core/mdx-plugins');
+    const plugins = await import('kumodocs-core/mdx-plugins');
     const {
       valueToExport = [],
       rehypeCodeOptions,

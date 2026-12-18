@@ -9,10 +9,10 @@ import { expect, test } from 'vitest';
 import * as path from 'node:path';
 import * as fs from 'node:fs/promises';
 import { createProcessor } from '@mdx-js/mdx';
-import { remarkHeading } from 'fumadocs-core/mdx-plugins/remark-heading';
-import { remarkStructure } from 'fumadocs-core/mdx-plugins/remark-structure';
-import { remarkLLMs } from 'fumadocs-core/mdx-plugins/remark-llms';
-import type { Highlighter } from 'fumadocs-core/highlight';
+import { remarkHeading } from 'kumodocs-core/mdx-plugins/remark-heading';
+import { remarkStructure } from 'kumodocs-core/mdx-plugins/remark-structure';
+import { remarkLLMs } from 'kumodocs-core/mdx-plugins/remark-llms';
+import type { Highlighter } from 'kumodocs-core/highlight';
 
 const relative = (s: string): string => path.resolve(fileURLToPath(new URL(s, import.meta.url)));
 

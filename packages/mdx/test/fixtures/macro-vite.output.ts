@@ -1,5 +1,5 @@
-import * as __fdm from "fumadocs-mdx/runtime/macro";
-import * as __fdm_schema from "fumadocs-core/source/schema";
+import * as __fdm from "kumodocs-mdx/runtime/macro";
+import * as __fdm_schema from "kumodocs-core/source/schema";
 
 import { z } from 'zod';
 

@@ -17,11 +17,11 @@ import {
 import { useTranslations } from '@fuma-translate/react';
 import { cn } from '@/utils/cn';
 import { SelectTabs, SelectTabTrigger, SelectTab } from 'shared-api/components/select-tab';
-import { Callout } from 'fumadocs-ui/components/callout';
+import { Callout } from 'kumodocs-ui/components/callout';
 import { AnchorSection, useAnchorLink } from 'shared-api/auto-anchor';
 import { Heading } from '@/ui/components/heading';
 import { Markdown } from '../components/markdown';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
 import { ChevronRight, Plus, X } from 'lucide-react';
 import { CopyTypeScript } from 'shared-api/components/copy-typescript';
 import { EndpointBar } from '@/ui/components/endpoint';

@@ -2,10 +2,10 @@ import { parse } from 'devalue';
 import type { Expression, Program } from 'estree-jsx';
 import type { ElementContent, Properties, Root } from 'hast';
 import type { MDXComponents } from 'mdx/types';
-import { type Evaluator, toJsx } from 'fumadocs-core/utils/hast-to-jsx';
+import { type Evaluator, toJsx } from 'kumodocs-core/utils/hast-to-jsx';
 import type { Slot } from './mdx-runtime';
 
-export interface FumadocsIslandProps {
+export interface KumodocsIslandProps {
   /** the root children from `ContentIsland`, as {@link IslandNode} */
   tree: string;
   /** props of `<Content />`, passed to `wrapper`. Not on what the `components` of `<Content />` wrap, which aren't the layout of content */
@@ -31,7 +31,7 @@ export function createIsland(components: MDXComponents) {
       if (expression.type === 'Identifier') {
         if (!Object.hasOwn(components, expression.name))
           throw new Error(
-            `Component "${expression.name}" is not in the MDX components of Fumadocs, add it to the \`components\` module of the collection.`,
+            `Component "${expression.name}" is not in the MDX components of Kumodocs, add it to the \`components\` module of the collection.`,
           );
         return components[expression.name];
       }
@@ -53,7 +53,7 @@ export function createIsland(components: MDXComponents) {
   // like MDX, `wrapper` is the layout of content
   const Wrapper = components.wrapper;
 
-  return function FumadocsIsland({ tree, props, ...slots }: FumadocsIslandProps) {
+  return function KumodocsIsland({ tree, props, ...slots }: KumodocsIslandProps) {
     const nodes: IslandNode[] = parse(tree, {
       // own slots only, names like `constructor` aren't slots
       slot: (name: string) => (Object.hasOwn(slots, name) ? slots[name] : undefined),

@@ -85,7 +85,7 @@ describe('Rehype Code (custom highlighter)', () => {
     '```',
   ].join('\n');
 
-  test('a function is created with the transformers and icons of Fumadocs', async () => {
+  test('a function is created with the transformers and icons of Kumodocs', async () => {
     const processor = remark()
       .use(remarkRehype)
       .use(rehypeCodeFromHighlighter, ({ transformers }) => createHighlights({ transformers }), {

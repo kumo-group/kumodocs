@@ -1,14 +1,14 @@
 ---
 title: Meilisearch
-description: Using Meilisearch with Fumadocs UI.
+description: Using Meilisearch with Kumodocs UI.
 ---
 
 ## Setup
 
-Fumadocs CLI can set it up for you, it creates the search dialog, the `static.json` route and a script to sync the search index after each build:
+Kumodocs CLI can set it up for you, it creates the search dialog, the `static.json` route and a script to sync the search index after each build:
 
 ```package-install
-npx @fumadocs/cli feature search --provider meilisearch
+npx @kumodocs/cli feature search --provider meilisearch
 ```
 
 Or manually:
@@ -35,10 +35,10 @@ import {
   SearchDialogOverlay,
   TagsList,
   TagsListItem,
-} from 'fumadocs-ui/components/dialog/search';
-import type { SharedProps } from 'fumadocs-ui/contexts/search';
+} from 'kumodocs-ui/components/dialog/search';
+import type { SharedProps } from 'kumodocs-ui/contexts/search';
 import { useState } from 'react';
-import { useMeilisearch } from 'fumadocs-core/search/client';
+import { useMeilisearch } from 'kumodocs-core/search/client';
 
 export default function CustomSearchDialog(props: SharedProps) {
   // [!code ++]

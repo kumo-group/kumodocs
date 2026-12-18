@@ -33,7 +33,7 @@ export const internalPrefix = ({
     ? '/llms.mdx'
     : '';
 
-/** runtime content sources expose raw Markdown as `page.data.content`, Fumadocs MDX processes it */
+/** runtime content sources expose raw Markdown as `page.data.content`, Kumodocs MDX processes it */
 export const docsLlms = ({ dynamic, ref }: SourceRef, prefix = '') => `
 export const docsLlms = llms(${ref}, {
   renderPage: ${dynamic ? '(page)' : 'async (page)'} => \`# \${page.data.title} (\${page.url})
@@ -77,7 +77,7 @@ export const middleware = [llmsMiddleware];
 `;
 
 const wakuMiddleware = `import type { MiddlewareHandler } from 'hono';
-import { isMarkdownPreferred } from 'fumadocs-core/negotiation';
+import { isMarkdownPreferred } from 'kumodocs-core/negotiation';
 ${imports}
 
 /** serve the files of \`docsLlms\` at their paths, and docs pages as Markdown to clients that prefer it */
@@ -275,7 +275,7 @@ export const llms: Feature = {
     const prefix = internalPrefix(ctx.project);
     if (await addExport(ctx, sourceFile, 'docsLlms', docsLlms(sourceRef(source.dynamic), prefix))) {
       await ctx.source(sourceFile, (file) =>
-        addImport(file, { from: 'fumadocs-core/source', named: ['llms'] }),
+        addImport(file, { from: 'kumodocs-core/source', named: ['llms'] }),
       );
     }
 
@@ -297,7 +297,7 @@ export const llms: Feature = {
             if (file.code.includes('docsLlms')) return;
             if (/export const middleware\b/.test(file.code)) return false;
             file.s.append(reactRouterMiddleware);
-            addImport(file, { from: 'fumadocs-core/negotiation', named: ['isMarkdownPreferred'] });
+            addImport(file, { from: 'kumodocs-core/negotiation', named: ['isMarkdownPreferred'] });
             addImport(file, { from: '@/lib/source', named: ['docsLlms'] });
           },
           `Add this middleware to your root route:\n${reactRouterMiddleware}`,
@@ -319,10 +319,10 @@ export const llms: Feature = {
     // SPA mode only serves prerendered files
     if (ctx.project.static && (framework === 'react-router' || framework === 'tanstack-start'))
       ctx.note(
-        'Prerender the files of `docsLlms`, see https://fumadocs.dev/docs/integrations/llms#static-output.',
+        'Prerender the files of `docsLlms`, see https://dev.kumose.cc/docs/integrations/llms#static-output.',
       );
     ctx.note(
-      `Add page actions to your docs page with \`MarkdownCopyButton\` and \`ViewOptionsPopover\` from 'fumadocs-ui/layouts/docs/page', the Markdown URL of a page is \`${prefix}\${page.url}.md\`.`,
+      `Add page actions to your docs page with \`MarkdownCopyButton\` and \`ViewOptionsPopover\` from 'kumodocs-ui/layouts/docs/page', the Markdown URL of a page is \`${prefix}\${page.url}.md\`.`,
     );
   },
 };

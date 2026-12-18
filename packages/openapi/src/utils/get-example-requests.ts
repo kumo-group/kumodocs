@@ -3,9 +3,9 @@ import type { RawRequestData, RequestData } from '@/requests/types';
 import type { HttpMethods, ParameterObject, RequestBodyObject } from '@/types';
 import type { MediaAdapter } from '@/requests/media/adapter';
 import { getExampleValue, getPreferredType, pickExample } from '@/utils/schema';
-import type { JsonSchema } from '@fumadocs/json-schema';
-import { sample } from '@fumadocs/json-schema';
-import { dereference } from '@fumadocs/json-schema';
+import type { JsonSchema } from '@kumodocs/json-schema';
+import { sample } from '@kumodocs/json-schema';
+import { dereference } from '@kumodocs/json-schema';
 import { getRaw } from '@scalar/json-magic/magic-proxy';
 
 export interface ExampleRequestItem {

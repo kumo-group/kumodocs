@@ -1,6 +1,6 @@
 'use client';
 import { useTranslations } from '@fuma-translate/react';
-import { dereference } from '@fumadocs/json-schema';
+import { dereference } from '@kumodocs/json-schema';
 import {
   type ServerOption,
   ServerPopover,

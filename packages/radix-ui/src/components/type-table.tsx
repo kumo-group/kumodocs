@@ -1,7 +1,7 @@
 'use client';
 
 import { ChevronDown } from 'lucide-react';
-import Link from 'fumadocs-core/link';
+import Link from 'kumodocs-core/link';
 import { cva } from 'class-variance-authority';
 import { cn } from '@/utils/cn';
 import { getHash } from '@/utils/urls';

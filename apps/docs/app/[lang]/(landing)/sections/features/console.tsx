@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react';
 import { ArrowRight } from 'lucide-react';
-import type { AsyncAPIPageProps } from '@fumadocs/asyncapi/ui';
+import type { AsyncAPIPageProps } from '@kumodocs/asyncapi/ui';
 import { Feedback } from '@/components/feedback/client';
 import { cn } from '@/lib/cn';
 import { Grille, Key } from '../../ui/material';

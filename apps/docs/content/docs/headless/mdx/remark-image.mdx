@@ -7,7 +7,7 @@ A remark plugin that adds `width` and `height` attributes to your image elements
 
 ## Usage
 
-Fumadocs MDX enables it by default. Pass options with `remarkImageOptions`. The options are the same on unified and Sätteri.
+Kumodocs MDX enables it by default. Pass options with `remarkImageOptions`. The options are the same on unified and Sätteri.
 
 Supported:
 
@@ -17,7 +17,7 @@ Supported:
 
 ### How It Works
 
-With `useImport`, local images become **static imports** for your bundler to handle. Fumadocs MDX enables it by default.
+With `useImport`, local images become **static imports** for your bundler to handle. Kumodocs MDX enables it by default.
 On Next.js, the built-in image loader handles them, which supports the `placeholder` option of Next.js Image.
 
 Otherwise, it uses the file system or an HTTP request to download the image and obtain its size.
@@ -58,7 +58,7 @@ Where `./public/hello.png` points to the image in public directory.
 For Next.js, you can disable static imports on local images.
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -70,7 +70,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -110,7 +110,7 @@ For images in public directory, you can just reference them without relative pat
 Customize the path of public directory.
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 import path from 'node:path';
 
 export default defineConfig({
@@ -123,7 +123,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 import path from 'node:path';
 
 export default defineConfig({

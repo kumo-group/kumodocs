@@ -5,11 +5,11 @@ description: The component for rendering GraphQL docs content
 
 ## Overview
 
-Fumadocs GraphQL uses a `<GraphQLPage />` component to render page contents, it should be a client component.
+Kumodocs GraphQL uses a `<GraphQLPage />` component to render page contents, it should be a client component.
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   // config
@@ -22,7 +22,7 @@ Operation pages get a playground when you configure an endpoint: readers edit th
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   playground: {
@@ -47,7 +47,7 @@ Queries and mutations are sent over HTTP POST, you can replace their fetcher, e.
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   playground: {
@@ -77,7 +77,7 @@ Or replace the playground UI entirely with `render`, it takes the place of the s
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   playground: {
@@ -99,7 +99,7 @@ On subscription pages, the playground subscribes to `subscriptionUrl` and logs t
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   playground: {
@@ -127,7 +127,7 @@ import {
   createCodeUsageGeneratorRegistry,
   createGraphQLPage,
   registerDefaultCodeUsages,
-} from '@fumadocs/graphql/ui';
+} from '@kumodocs/graphql/ui';
 
 // leave out the defaults to start from scratch
 const codeUsages = registerDefaultCodeUsages(createCodeUsageGeneratorRegistry());
@@ -157,7 +157,7 @@ You can also resolve the links yourself:
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   typeLinks(name) {
@@ -181,7 +181,7 @@ You can customize how operation and type pages are laid out.
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   content: {
@@ -218,7 +218,7 @@ export const GraphQLPage = createGraphQLPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   content: {
@@ -259,7 +259,7 @@ Customize how types are rendered.
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   schemaUI: {
@@ -276,9 +276,9 @@ export const GraphQLPage = createGraphQLPage({
 Assuming you have configured [Internationalization](/docs/internationalization) at UI level:
 
 ```tsx title="layout.shared.tsx"
-import { defineI18n } from 'fumadocs-core/i18n';
-import { uiTranslations } from 'fumadocs-ui/i18n';
-import { graphqlTranslations } from '@fumadocs/graphql/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
+import { uiTranslations } from 'kumodocs-ui/i18n';
+import { graphqlTranslations } from '@kumodocs/graphql/i18n';
 
 const i18n = defineI18n({
   languages: ['en', 'cn'],
@@ -307,7 +307,7 @@ GraphQL pages highlight code blocks with Highlights. Pass a [highlighter](/docs/
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 import { highlighter } from '@/lib/highlighter';
 
 export const GraphQLPage = createGraphQLPage({ highlighter });
@@ -319,7 +319,7 @@ Override the default heading, code block and Markdown components.
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   components: {
@@ -336,14 +336,14 @@ export const GraphQLPage = createGraphQLPage({
 
 ## Customise UI
 
-For customisations beyond the available options, you can install the UI into your codebase with [Fumadocs CLI](/docs/cli).
+For customisations beyond the available options, you can install the UI into your codebase with [Kumodocs CLI](/docs/cli).
 
 ### Full UI
 
 The entire UI of GraphQL pages, built on [the headless layer](/docs/integrations/graphql/headless).
 
 ```npm
-npx @fumadocs/cli add graphql/page
+npx @kumodocs/cli add graphql/page
 ```
 
 It installs `<GraphQLPage />` itself, so `components/api-page.tsx` is no longer needed. Update the imports of `<GraphQLPage />`:
@@ -366,7 +366,7 @@ Install only the pieces you want to edit, and pass them back through `components
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 import { Operation } from '@/components/graphql/operation';
 import { TypeDocs } from '@/components/graphql/type-docs';
 

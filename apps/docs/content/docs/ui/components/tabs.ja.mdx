@@ -13,8 +13,8 @@ import { UrlBar } from './tabs.client';
 MDX コンポーネントを追加します。
 
 ```tsx title="components/mdx.tsx"
-import defaultMdxComponents from 'fumadocs-ui/mdx';
-import * as TabsComponents from 'fumadocs-ui/components/tabs';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
+import * as TabsComponents from 'kumodocs-ui/components/tabs';
 import type { MDXComponents } from 'mdx/types';
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -45,7 +45,7 @@ export function getMDXComponents(components?: MDXComponents) {
 `value` を指定しない場合は、子要素のインデックスから判別されます。再レンダリング時にエラーが発生する可能性があるため、タブが変化しうる場合は推奨されません。
 
 ```mdx
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+import { Tab, Tabs } from 'kumodocs-ui/components/tabs';
 
 <Tabs items={['Javascript', 'Rust']}>
   <Tab>Javascript is weird</Tab>

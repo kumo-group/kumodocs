@@ -1,10 +1,10 @@
 'use client';
 import { type ComponentProps, type ReactNode, useMemo } from 'react';
-import { AnchorProvider, type TOCItemType, useActiveAnchors } from 'fumadocs-core/toc';
+import { AnchorProvider, type TOCItemType, useActiveAnchors } from 'kumodocs-core/toc';
 import { cn } from '@/lib/cn';
-import { useTreeContext } from 'fumadocs-ui/contexts/tree';
-import { Link, usePathname } from 'fumadocs-core/framework';
-import type * as PageTree from 'fumadocs-core/page-tree';
+import { useTreeContext } from 'kumodocs-ui/contexts/tree';
+import { Link, usePathname } from 'kumodocs-core/framework';
+import type * as PageTree from 'kumodocs-core/page-tree';
 
 export interface DocsPageProps {
   toc?: TOCItemType[];

@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Српски',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'Питајте ВИ',
   'Back to Home(404 not found page)': 'Назад на почетну',
   'Choose a language(language switcher)': 'Изаберите језик',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Променљиве',
   '{count} items(playground)': '{count} ставки',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'Додајте ово међу дозвољене URI адресе за преусмеравање ваше OAuth апликације.',
   'Authenticate using username and password.(OAuth dialog)':
@@ -260,7 +260,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Добићете кôд који треба да унесете на страници за верификацију.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API кључ',
   'Address Parameters(operation page)': 'Параметри адресе',
   'Asymmetric encryption(security scheme)': 'Асиметрично шифровање',
@@ -342,7 +342,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} вам шаље ове поруке',
   '{length} bytes(playground)': '{length} бајтова',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '+{count} још',
   'Argument of(type page)': 'Аргумент за',
   'Arguments(graphql schema ui)': 'Аргументи',
@@ -402,7 +402,7 @@ const translations = {
   'Variables(operation page)': 'Променљиве',
   'Waiting for events.(graphql playground)': 'Чекање на догађаје.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 ставка',
   'Add Item(story arguments form)': 'Додајте ставку',
   'Back(story controls)': 'Назад',
@@ -425,7 +425,7 @@ const translations = {
   'Variant(story controls)': 'Варијанта',
   '{count} items(story arguments form)': 'Број ставки: {count}',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 резултат',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Одговори се заснивају на документацији, AI може да погреши.',

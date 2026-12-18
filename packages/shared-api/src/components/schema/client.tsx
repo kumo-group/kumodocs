@@ -2,16 +2,16 @@
 import { createContext, Fragment, type ReactNode, use, useCallback, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useTranslations } from '@fuma-translate/react';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
-import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
+import { useCopyButton } from 'kumodocs-ui/utils/use-copy-button';
 import { Menu } from '@base-ui/react/menu';
 import { CheckIcon, ChevronRightIcon, FilterIcon, FilterXIcon, LinkIcon } from 'lucide-react';
-import type { SchemaData, SchemaUIGeneratedData } from '@fumadocs/json-schema/react';
+import type { SchemaData, SchemaUIGeneratedData } from '@kumodocs/json-schema/react';
 import {
   SchemaUIProvider,
   type SchemaUnion,
   useSchemaUI,
-} from '@fumadocs/json-schema/react/client';
+} from '@kumodocs/json-schema/react/client';
 import { cn } from '@/utils/cn';
 import { Collapsible, CollapsibleContent } from '../collapsible';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../select';

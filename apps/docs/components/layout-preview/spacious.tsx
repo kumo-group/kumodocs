@@ -1,6 +1,6 @@
 'use client';
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
-import * as Page from 'fumadocs-ui/layouts/spacious/page';
+import { DocsLayout } from 'kumodocs-ui/layouts/spacious';
+import * as Page from 'kumodocs-ui/layouts/spacious/page';
 import { createTree, getLayoutOptions, type PreviewProps } from './demo';
 import { DemoPage } from './page';
 

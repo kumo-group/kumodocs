@@ -1,6 +1,6 @@
 'use client';
 import { type FieldKey, useFieldValue } from '@fumari/stf';
-import type { JsonSchema } from '@fumadocs/json-schema';
+import type { JsonSchema } from '@kumodocs/json-schema';
 import { useResolvedSchema } from './schema';
 import { cn } from '@/utils/cn';
 

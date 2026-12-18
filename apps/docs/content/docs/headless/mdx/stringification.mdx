@@ -1,6 +1,6 @@
 ---
 title: Stringification
-description: How Fumadocs turns your documents into Markdown.
+description: How Kumodocs turns your documents into Markdown.
 ---
 
 [Remark LLMs](/docs/headless/mdx/remark-llms) and [Remark Structure](/docs/headless/mdx/structure) output Markdown, for LLMs and search. Instead of stringifying the syntax tree, they slice your authored source:
@@ -26,7 +26,7 @@ A plugin replacing authored content records the Markdown of its node with `repla
 import type { Root } from 'mdast';
 import type { VFile } from 'vfile';
 import { visit } from 'unist-util-visit';
-import { replaceSource } from 'fumadocs-core/mdx-plugins/stringifier';
+import { replaceSource } from 'kumodocs-core/mdx-plugins/stringifier';
 
 export function remarkNote() {
   return (tree: Root, file: VFile) => {
@@ -42,7 +42,7 @@ export function remarkNote() {
 
 ```ts tab="Sätteri" title="remark-note.ts"
 import { defineMdastPlugin } from 'satteri';
-import { replaceSource } from '@fumadocs/satteri/stringifier';
+import { replaceSource } from '@kumodocs/satteri/stringifier';
 
 export function remarkNote() {
   return defineMdastPlugin({
@@ -61,7 +61,7 @@ export function remarkNote() {
 - A function runs after every plugin. `s.stringify(node)` and `s.inner(node)` (its children) give their Markdown, with the edits inside.
 - When a node is edited more than once, the last edit wins.
 
-On Sätteri, the helpers on this page are in `@fumadocs/satteri/stringifier` and take the visitor context `ctx` in place of `file`.
+On Sätteri, the helpers on this page are in `@kumodocs/satteri/stringifier` and take the visitor context `ctx` in place of `file`.
 
 To edit one output only, pass its namespace as the last argument: `search` for the records of Remark Structure, `markdown` for Remark LLMs.
 
@@ -90,7 +90,7 @@ replaceSource(file, node, (s) => `![alt](${s.expression(url, './image.png')})`);
 On Sätteri, a plugin replacing an authored node with generated nodes uses `replaceNode()` instead of `ctx.replaceNode()`. The generated nodes take the place of the authored node, so `s.inner()` of their parent covers them:
 
 ```ts
-import { replaceNode } from '@fumadocs/satteri/stringifier';
+import { replaceNode } from '@kumodocs/satteri/stringifier';
 
 // in a `code` visitor: a Mermaid code block becomes a `<Mermaid>` element
 replaceNode(ctx, node, {
@@ -108,7 +108,7 @@ Their Markdown is the authored source of the node. To replace it, pass the Markd
 Nodes parsed from another source, like an [included file](/docs/mdx/include), have positions in that source. Embed them with `embedSource()` to stringify them like your own content:
 
 ```ts
-import { embedSource } from 'fumadocs-core/mdx-plugins/stringifier';
+import { embedSource } from 'kumodocs-core/mdx-plugins/stringifier';
 
 // replaces `node` with the nodes parsed from `otherSource`
 embedSource(file, node, otherSource, otherTree.children);

@@ -1,4 +1,4 @@
-import { createGetUrl } from 'fumadocs-core/source';
+import { createGetUrl } from 'kumodocs-core/source';
 
 export const appName = 'Waku';
 export const docsRoute = '/docs';
@@ -7,8 +7,8 @@ export const docsContentRoute = '/llms.mdx/docs';
 
 // fill this with your actual GitHub info, for example:
 export const gitConfig = {
-  user: 'fuma-nama',
-  repo: 'fumadocs',
+  user: 'kumo-group',
+  repo: 'kumodocs',
   branch: 'main',
 };
 

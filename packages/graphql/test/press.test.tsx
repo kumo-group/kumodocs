@@ -1,9 +1,9 @@
 import { fileURLToPath } from 'node:url';
 import { isValidElement, type ReactElement } from 'react';
 import { describe, expect, test } from 'vitest';
-import type { PluginContext } from 'fumadocs-core/framework/plugin';
-import type { I18nConfig } from 'fumadocs-core/i18n';
-import { dynamicLoader, type _Internal } from 'fumadocs-core/source';
+import type { PluginContext } from 'kumodocs-core/framework/plugin';
+import type { I18nConfig } from 'kumodocs-core/i18n';
+import { dynamicLoader, type _Internal } from 'kumodocs-core/source';
 import { createGraphQL, type GraphQLOptions } from '@/server';
 import graphqlPlugin, { type GraphQLPluginOptions } from '@/press';
 import { GraphQLPage } from '@/ui/press';

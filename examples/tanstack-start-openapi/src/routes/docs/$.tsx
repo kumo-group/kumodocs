@@ -9,7 +9,7 @@ import {
   DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/notebook/page';
+} from 'kumodocs-ui/layouts/notebook/page';
 import { gitConfig } from '@/lib/shared';
 import { Suspense, use } from 'react';
 import { useMDXComponents } from '@/components/mdx';

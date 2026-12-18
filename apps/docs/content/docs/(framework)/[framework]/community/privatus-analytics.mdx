@@ -9,7 +9,7 @@ staticParams:
 
 You want to know which docs pages people read and where they come from. Many analytics tools use cookies, so in many countries you must show a cookie pop-up first. Many visitors click no, and they never show up in your numbers.
 
-[Privatus Analytics](https://privatusanalytics.com) counts visits without cookies and keeps no IP addresses. Known bots are left out. The [`@privatus-analytics/next`](https://www.npmjs.com/package/@privatus-analytics/next) package adds its script to your Fumadocs site with one tag. There is a free plan with 10,000 events a month on up to 3 sites, and it needs no card.
+[Privatus Analytics](https://privatusanalytics.com) counts visits without cookies and keeps no IP addresses. Known bots are left out. The [`@privatus-analytics/next`](https://www.npmjs.com/package/@privatus-analytics/next) package adds its script to your Kumodocs site with one tag. There is a free plan with 10,000 events a month on up to 3 sites, and it needs no card.
 
 ## Setup
 
@@ -34,7 +34,7 @@ Set it where you run `next build`, not only where the site runs. Pages that Next
 Put `<PrivatusAnalyticsTag />` in the `<head>` of your root layout. It works in Server Components. Keep the rest of your layout as it is.
 
 ```tsx title="app/layout.tsx"
-import { RootProvider } from 'fumadocs-ui/provider/next';
+import { RootProvider } from 'kumodocs-ui/provider/next';
 import { PrivatusAnalyticsTag } from '@privatus-analytics/next/server';
 import type { ReactNode } from 'react';
 
@@ -52,7 +52,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 }
 ```
 
-The tag only prints in production (`next build` and `next start`). It prints nothing in `next dev`, so your own visits while you write are not counted. Fumadocs changes pages without a full reload, and the script notices each page change by itself.
+The tag only prints in production (`next build` and `next start`). It prints nothing in `next dev`, so your own visits while you write are not counted. Kumodocs changes pages without a full reload, and the script notices each page change by itself.
 
 ## Without the package
 

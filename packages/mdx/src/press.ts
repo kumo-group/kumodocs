@@ -1,5 +1,5 @@
-import type { Plugin, PluginContext } from 'fumadocs-core/framework/plugin';
-import type { LoaderConfig, Page } from 'fumadocs-core/source';
+import type { Plugin, PluginContext } from 'kumodocs-core/framework/plugin';
+import type { LoaderConfig, Page } from 'kumodocs-core/source';
 import type { MDXComponents } from 'mdx/types';
 import { createElement, type ComponentProps } from 'react';
 import type { DocData, DocMethods, MacroAsyncDocEntry } from '@/runtime/macro';
@@ -14,11 +14,11 @@ export interface MdxPluginOptions<P extends Page = Page> {
   components?: MDXComponents | ((page: P) => MDXComponents);
 }
 
-/** a page of a Fumadocs MDX collection, loaded on demand or eagerly with `async: false` */
+/** a page of a Kumodocs MDX collection, loaded on demand or eagerly with `async: false` */
 type Entry = DocMethods & (DocData | Pick<MacroAsyncDocEntry, 'load' | 'structuredData'>);
 
 /**
- * Render the pages of Fumadocs MDX collections: their body, Markdown, table of contents, structured data and dates.
+ * Render the pages of Kumodocs MDX collections: their body, Markdown, table of contents, structured data and dates.
  */
 export default function mdxPlugin<Config extends LoaderConfig = LoaderConfig>({
   components: componentsOption,

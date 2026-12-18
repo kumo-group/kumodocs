@@ -5,17 +5,17 @@ description: 不含 UI 的 API 頁面狀態與邏輯。
 
 ## 概覽 [#overview]
 
-除了 `fumadocs-openapi/ui` 之外，其餘皆為無頭式。
+除了 `kumodocs-openapi/ui` 之外，其餘皆為無頭式。
 
 | 路徑                                     | 模組                              |
 | -------------------------------------- | ------------------------------- |
-| `fumadocs-openapi`                     | 頁面：文件、伺服器以及您的元件                 |
-| `fumadocs-openapi/operation`           | operation：詳細資訊、範例請求與程式碼使用範例     |
-| `fumadocs-openapi/playground`          | API 互動測試區：表單、驗證與請求              |
-| `fumadocs-openapi/requests`            | 將範例資料編碼為實際請求                    |
-| `fumadocs-openapi/requests/generators` | 將該請求轉換為程式碼使用範例                  |
-| `@fumadocs/json-schema/react`          | 結構描述 UI：已針對 UI 扁平化的 JSON schema |
-| `@fumadocs/json-schema/react/client`   | 結構描述 UI 的狀態                     |
+| `kumodocs-openapi`                     | 頁面：文件、伺服器以及您的元件                 |
+| `kumodocs-openapi/operation`           | operation：詳細資訊、範例請求與程式碼使用範例     |
+| `kumodocs-openapi/playground`          | API 互動測試區：表單、驗證與請求              |
+| `kumodocs-openapi/requests`            | 將範例資料編碼為實際請求                    |
+| `kumodocs-openapi/requests/generators` | 將該請求轉換為程式碼使用範例                  |
+| `@kumodocs/json-schema/react`          | 結構描述 UI：已針對 UI 扁平化的 JSON schema |
+| `@kumodocs/json-schema/react/client`   | 結構描述 UI 的狀態                     |
 
 ## 頁面 [#page]
 
@@ -23,7 +23,7 @@ description: 不含 UI 的 API 頁面狀態與邏輯。
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { type CodeBlockProps, createOpenAPIRenderer } from 'fumadocs-openapi';
+import { type CodeBlockProps, createOpenAPIRenderer } from 'kumodocs-openapi';
 import { Operation } from '@/components/my-operation';
 import { SchemaUI } from '@/components/my-schema';
 
@@ -72,7 +72,7 @@ import {
   useCodeUsage,
   useOperation,
   useResponseExamples,
-} from 'fumadocs-openapi/operation';
+} from 'kumodocs-openapi/operation';
 
 export function Operation(props: PageOperationProps) {
   return (
@@ -127,9 +127,9 @@ function CodeUsage({ id }: { id: string }) {
 ```tsx title="components/my-schema.tsx"
 'use client';
 import { useMemo } from 'react';
-import { generateSchemaUI } from '@fumadocs/json-schema/react';
-import { SchemaUIProvider, useSchemaUI } from '@fumadocs/json-schema/react/client';
-import type { OpenAPIComponents } from 'fumadocs-openapi';
+import { generateSchemaUI } from '@kumodocs/json-schema/react';
+import { SchemaUIProvider, useSchemaUI } from '@kumodocs/json-schema/react/client';
+import type { OpenAPIComponents } from 'kumodocs-openapi';
 
 export const SchemaUI: OpenAPIComponents['SchemaUI'] = ({ client, ...options }) => {
   const generated = useMemo(() => generateSchemaUI(options), [options.root]);
@@ -198,8 +198,8 @@ function Schema() {
 ```tsx title="components/my-playground.tsx"
 'use client';
 import { StfProvider, useFieldValue } from '@fumari/stf';
-import { useOperation } from 'fumadocs-openapi/operation';
-import { usePlayground } from 'fumadocs-openapi/playground';
+import { useOperation } from 'kumodocs-openapi/operation';
+import { usePlayground } from 'kumodocs-openapi/playground';
 
 export function MyPlayground() {
   const { parameters } = useOperation();
@@ -249,7 +249,7 @@ function ParameterInput({ location, name }: { location: string; name: string }) 
 | 匯出                        | 用途                                                                                 |
 | ------------------------- | ---------------------------------------------------------------------------------- |
 | `createBrowserFetcher()`  | 從瀏覽器傳送請求，若有設定 `proxyUrl` 則經由它傳送；其回應包含 `duration`、`mediaType`、`fileName` 與 `text()` |
-| `encodeRequestData()`     | 將範例的資料轉換為 body、headers 與 query，由 `fumadocs-openapi/requests` 匯出                    |
+| `encodeRequestData()`     | 將範例的資料轉換為 body、headers 與 query，由 `kumodocs-openapi/requests` 匯出                    |
 | `resolveMediaAdapter()`   | 取得媒體類型的轉接器，不支援時為 `undefined`                                                       |
 | `useAuthFields()`         | operation 的驗證欄位，以及這些欄位編碼後的請求資料                                                     |
 | `usePlaygroundAuth()`     | 頁面的驗證值位於 `stf`，返回該頁面的流程位於 `returned`                                               |

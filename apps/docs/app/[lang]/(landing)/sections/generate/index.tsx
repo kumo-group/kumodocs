@@ -1,6 +1,6 @@
-import { asMarkdown } from 'fumadocs-core/server';
-import { createCodeUsageGeneratorRegistry } from 'fumadocs-openapi/requests/generators';
-import { registerDefault } from 'fumadocs-openapi/requests/generators/all';
+import { asMarkdown } from 'kumodocs-core/server';
+import { createCodeUsageGeneratorRegistry } from 'kumodocs-openapi/requests/generators';
+import { registerDefault } from 'kumodocs-openapi/requests/generators/all';
 import { docsPage, row } from '../../markdown';
 import { fine, Go, heavy, Section } from '../../ui/story';
 import { Stage } from '../../ui/stage';

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
-import core from 'fumadocs-core/package.json';
-import { asMarkdown, md } from 'fumadocs-core/server';
+import core from 'kumodocs-core/package.json';
+import { asMarkdown, md } from 'kumodocs-core/server';
 import { langs } from '@pierre/highlights/langs';
 import { cn } from '@/lib/cn';
 import { row } from '../../markdown';
@@ -8,7 +8,7 @@ import { Pen, Section, text } from '../../ui/story';
 import { signs } from '../../ui/signs';
 import { framed, Stage } from '../../ui/stage';
 import { copy } from '../../content';
-import { Callout } from 'fumadocs-ui/components/callout';
+import { Callout } from 'kumodocs-ui/components/callout';
 import { Card } from './card';
 import { page } from './data';
 import { machine, pose } from './pose';
@@ -39,7 +39,7 @@ export async function Write() {
     );
 
   const gutter = String(error.code.length).length + 1;
-  // `fumadocs-core` ships each remark and rehype plugin as its own export
+  // `kumodocs-core` ships each remark and rehype plugin as its own export
   let plugins = 0;
   for (const entry of Object.keys(core.exports))
     if (/^\.\/mdx-plugins\/(remark|rehype)-[a-z-]+$/.test(entry)) plugins++;

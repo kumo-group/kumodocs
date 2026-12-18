@@ -59,7 +59,7 @@ export function TypeProvider({ name, children }: TypeProviderProps) {
   const { schema } = useGraphQL();
   const info = useMemo<NamedTypeInfo>(() => {
     const type = schema.getType(name);
-    if (!type) throw new Error(`[Fumadocs GraphQL] Type not found in schema: ${name}`);
+    if (!type) throw new Error(`[Kumodocs GraphQL] Type not found in schema: ${name}`);
 
     return {
       name,

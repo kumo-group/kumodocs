@@ -3,10 +3,10 @@ import { render } from 'astro:content';
 import type { DataStore } from 'astro/loaders';
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 import type { MDXComponents } from 'mdx/types';
-import { root } from 'virtual:fumadocs/config';
-import type { MetaData, PageData, StaticSource, VirtualFile } from 'fumadocs-core/source';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import { root } from 'virtual:kumodocs/config';
+import type { MetaData, PageData, StaticSource, VirtualFile } from 'kumodocs-core/source';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import { pageOutputs, recordsOf, renderMarkdown, type PageOutputs } from './mdx-runtime';
 import { readStructuredData, renderStructuredData } from '../../shared/structured-data';
 import { dataKey } from './shared';
@@ -49,7 +49,7 @@ export type AstroPageData<Entry extends PageEntry = PageEntry> = Entry['data'] &
   /**
    * Get the content of page:
    * - `raw`: the source file, without frontmatter.
-   * - `processed`: the Markdown processed by Fumadocs, unless `includeProcessedMarkdown` is disabled.
+   * - `processed`: the Markdown processed by Kumodocs, unless `includeProcessedMarkdown` is disabled.
    */
   getText: (type: 'raw' | 'processed', options?: GetTextOptions) => Promise<string>;
   /** the links of content, with `extractLinkReferences` */
@@ -68,7 +68,7 @@ export interface GetTextOptions {
   components?: MDXComponents;
 }
 
-/** the config of the source from `toFumadocsSource()` */
+/** the config of the source from `toKumodocsSource()` */
 interface AstroSourceConfig<Page extends PageEntry, Meta extends MetaEntry> {
   pageData: AstroPageData<Page>;
   metaData: Meta['data'];
@@ -78,15 +78,15 @@ interface AstroSourceConfig<Page extends PageEntry, Meta extends MetaEntry> {
 export class NoProcessedMarkdownError extends Error {
   constructor() {
     super(
-      "getText('processed') requires `includeProcessedMarkdown`, which is disabled in the options of the Fumadocs integration.",
+      "getText('processed') requires `includeProcessedMarkdown`, which is disabled in the options of the Kumodocs integration.",
     );
   }
 }
 
 /**
- * Create a Fumadocs source from Astro content collections, loaded by `pageLoader()` and `metaLoader()`.
+ * Create a Kumodocs source from Astro content collections, loaded by `pageLoader()` and `metaLoader()`.
  */
-export function toFumadocsSource<Page extends PageEntry, Meta extends MetaEntry>(
+export function toKumodocsSource<Page extends PageEntry, Meta extends MetaEntry>(
   pages: Page[],
   meta: Meta[] = [],
   options?: Pick<StaticSource, 'baseDir'>,
@@ -132,7 +132,7 @@ function pageData<Data extends PageEntry['data']>(
     const outputs = pageOutputs.get(remarkPluginFrontmatter[dataKey]);
     if (!outputs)
       throw new Error(
-        `"${entry.filePath ?? entry.id}" is not processed by Fumadocs, which only processes the MDX files of its \`collections\`.`,
+        `"${entry.filePath ?? entry.id}" is not processed by Kumodocs, which only processes the MDX files of its \`collections\`.`,
       );
     return { Content, outputs };
   }

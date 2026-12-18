@@ -5,7 +5,7 @@ description: 內容協商工具函式。
 
 ## 概覽 [#overview]
 
-若您使用的 React 框架支援中介軟體，可以透過 Fumadocs 的協商 API 實作基本功能。
+若您使用的 React 框架支援中介軟體，可以透過 Kumodocs 的協商 API 實作基本功能。
 在 Waku 上，請在 `src/middleware` 的 [Hono 中介軟體](https://hono.dev/docs/guides/middleware)中使用它。
 在 Astro 上，請在[中介軟體](https://docs.astro.build/en/guides/middleware)中使用它；此中介軟體只會在依請求算繪的頁面上執行。
 
@@ -15,7 +15,7 @@ description: 內容協商工具函式。
 
 ```ts tab="Next.js" title="proxy.ts"
 import { NextRequest, NextResponse } from 'next/server';
-import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
+import { isMarkdownPreferred, rewritePath } from 'kumodocs-core/negotiation';
 
 const { rewrite: rewriteLLM } = rewritePath('/docs/*path', '/llms.mdx/*path');
 
@@ -34,7 +34,7 @@ export default function proxy(request: NextRequest) {
 
 ```tsx tab="React Router" title="app/root.tsx"
 import type { Route } from './+types/root';
-import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
+import { isMarkdownPreferred, rewritePath } from 'kumodocs-core/negotiation';
 
 const { rewrite: rewriteLLM } = rewritePath('/docs/*path', '/llms.mdx/*path');
 
@@ -58,7 +58,7 @@ export const middleware = [serverMiddleware];
 ```ts tab="TanStack Start" title="src/start.ts"
 import { createMiddleware, createStart } from '@tanstack/react-start';
 import { redirect } from '@tanstack/react-router';
-import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
+import { isMarkdownPreferred, rewritePath } from 'kumodocs-core/negotiation';
 
 const { rewrite: rewriteLLM } = rewritePath('/docs/*path', '/llms.mdx/*path');
 

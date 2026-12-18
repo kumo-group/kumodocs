@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { generateOGImage } from 'fumadocs-ui/og/takumi';
+import { generateOGImage } from 'kumodocs-ui/og/takumi';
 import { source } from '@/lib/source';
 import { appName } from '@/lib/shared';
 

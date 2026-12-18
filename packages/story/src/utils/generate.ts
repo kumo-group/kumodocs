@@ -2,7 +2,7 @@ import type { Project } from 'typescript/sync';
 import { createTypeTreeBuilder, literalEnumHandler } from '../type-tree/builder';
 import type { TypeNode } from '../type-tree/types';
 
-export type Mode = '@fumadocs/story/vite/client' | '@fumadocs/story/next/client';
+export type Mode = '@kumodocs/story/vite/client' | '@kumodocs/story/next/client';
 
 /**
  * The type alias declaration to append to story files, for resolving the props of a story.

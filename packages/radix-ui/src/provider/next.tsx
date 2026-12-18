@@ -1,8 +1,8 @@
 'use client';
 import type { ComponentProps } from 'react';
 import { RootProvider as BaseProvider } from '@/provider/base';
-import { NextProvider } from 'fumadocs-core/framework/next';
-import type { Framework } from 'fumadocs-core/framework';
+import { NextProvider } from 'kumodocs-core/framework/next';
+import type { Framework } from 'kumodocs-core/framework';
 
 export interface RootProviderProps extends ComponentProps<typeof BaseProvider> {
   /**

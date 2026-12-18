@@ -5,9 +5,9 @@ import { expect, test } from 'vitest';
 import { createElement, type FC, type ReactNode } from 'react';
 import * as JsxRuntime from 'react/jsx-runtime';
 import { renderToStaticMarkup } from 'react-dom/server';
-import * as server from 'fumadocs-core/server';
-import * as headingRuntime from 'fumadocs-core/mdx-plugins/remark-heading.runtime';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
+import * as server from 'kumodocs-core/server';
+import * as headingRuntime from 'kumodocs-core/mdx-plugins/remark-heading.runtime';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
 import {
   readStructuredData,
   renderStructuredData,
@@ -21,7 +21,7 @@ import { remarkSteps } from '@/remark-steps';
 
 const AsyncFunction: new (...args: string[]) => (...args: unknown[]) => Promise<unknown> =
   Object.getPrototypeOf(async function () {}).constructor;
-// the generated imports of Fumadocs read from the scope
+// the generated imports of Kumodocs read from the scope
 const scope = { ...JsxRuntime, ...server, ...headingRuntime };
 
 const source = `# Deploy on {props.framework}

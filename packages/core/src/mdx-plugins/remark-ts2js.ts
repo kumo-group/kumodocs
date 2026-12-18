@@ -6,7 +6,7 @@ import { walk } from './utils';
 
 export interface TypeScriptToJavaScriptOptions {
   /**
-   * Persist Tab value (Fumadocs UI only)
+   * Persist Tab value (Kumodocs UI only)
    *
    * @defaultValue false
    */

@@ -1,6 +1,6 @@
 import type { AsyncAPIObject } from '@/types';
 import { createMagicProxy } from '@scalar/json-magic/magic-proxy';
-import { dereference, type DereferencedShallow } from '@fumadocs/json-schema';
+import { dereference, type DereferencedShallow } from '@kumodocs/json-schema';
 
 export interface DereferencedDocument {
   /**

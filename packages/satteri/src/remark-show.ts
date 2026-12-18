@@ -10,7 +10,7 @@ import { showCondition, showDeclaration, showElement } from '../../shared/show';
 
 type Element = MdxJsxFlowElement | MdxJsxTextElement;
 
-/** Sätteri port of `remarkShow()` from `fumadocs-core/mdx-plugins/remark-show` */
+/** Sätteri port of `remarkShow()` from `kumodocs-core/mdx-plugins/remark-show` */
 export function remarkShow(): (
   document: PluginFactoryContext,
 ) => MdastPluginDefinition | undefined {

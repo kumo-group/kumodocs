@@ -29,7 +29,7 @@ const { body: MDX, toc } = await page!.data.load();
 在 Next.js 與 Waku 中，請在伺服器元件內 await `load()`：
 
 ```tsx title="components/page-content.tsx"
-import type { InferPageType } from 'fumadocs-core/source';
+import type { InferPageType } from 'kumodocs-core/source';
 import { source } from '@/lib/source';
 import { getMDXComponents } from '@/components/mdx';
 
@@ -52,7 +52,7 @@ export async function PageContent({ page }: { page: InferPageType<typeof source>
 設定 `async: false`，即可預先打包所有頁面的內容。如此一來，`page.data` 便會直接包含 `body` 與 `toc` 等內容，無需呼叫 `load()`。
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',

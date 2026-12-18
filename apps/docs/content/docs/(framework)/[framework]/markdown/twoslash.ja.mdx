@@ -5,11 +5,11 @@ description: ドキュメントで TypeScript Twoslash を使う
 
 ## 使い方 [#usage]
 
-`fumadocs-twoslash` は、トランスフォーマーを使ってコードブロックに [Twoslash](https://twoslash.netlify.app) を追加します。
+`kumodocs-twoslash` は、トランスフォーマーを使ってコードブロックに [Twoslash](https://twoslash.netlify.app) を追加します。
 型情報は、ネイティブの TypeScript 7 コンパイラによって、プロジェクトの作業ディレクトリを基準に解決されます。
 
 ```package-install
-fumadocs-twoslash
+kumodocs-twoslash
 ```
 
 <show when={props.framework === 'next'}>
@@ -27,9 +27,9 @@ fumadocs-twoslash
 `transformerTwoslash` は Shiki のトランスフォーマーです。[Rehype Code](/docs/headless/mdx/rehype-code#transformers) の `transformers` に追加してください。
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
-import { transformerTwoslash } from 'fumadocs-twoslash';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+import { defineConfig } from 'kumodocs-mdx/config';
+import { transformerTwoslash } from 'kumodocs-twoslash';
+import { rehypeCodeDefaultOptions } from 'kumodocs-core/mdx-plugins';
 
 export default defineConfig({
   mdxOptions: {
@@ -41,9 +41,9 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
-import { transformerTwoslash } from 'fumadocs-twoslash';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+import { defineConfig } from 'kumodocs-mdx/config';
+import { transformerTwoslash } from 'kumodocs-twoslash';
+import { rehypeCodeDefaultOptions } from 'kumodocs-core/mdx-plugins';
 
 export default defineConfig({
   satteriOptions: {
@@ -57,14 +57,14 @@ export default defineConfig({
 スタイルを追加します。Tailwind CSS v4 が必要です。
 
 ```css title="Tailwind CSS"
-@import 'fumadocs-twoslash/twoslash.css';
+@import 'kumodocs-twoslash/twoslash.css';
 ```
 
 MDX コンポーネントを追加します。
 
 ```tsx title="components/mdx.tsx"
-import * as Twoslash from 'fumadocs-twoslash/ui'; // [!code ++]
-import defaultComponents from 'fumadocs-ui/mdx';
+import * as Twoslash from 'kumodocs-twoslash/ui'; // [!code ++]
+import defaultComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -90,8 +90,8 @@ console.log('Hello World');
 必要に応じて、`typesCache` オプションでファイルシステムキャッシュを有効にできます。
 
 ```ts twoslash title="source.config.ts"
-import { transformerTwoslash } from 'fumadocs-twoslash';
-import { createFileSystemTypesCache } from 'fumadocs-twoslash/cache-fs';
+import { transformerTwoslash } from 'kumodocs-twoslash';
+import { createFileSystemTypesCache } from 'kumodocs-twoslash/cache-fs';
 
 transformerTwoslash({
   typesCache: createFileSystemTypesCache(),

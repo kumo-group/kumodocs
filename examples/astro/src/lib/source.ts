@@ -1,10 +1,10 @@
 import { getCollection } from 'astro:content';
-import { llms, loader } from 'fumadocs-core/source';
-import { toFumadocsSource } from '@fumadocs/astro/source';
+import { llms, loader } from 'kumodocs-core/source';
+import { toKumodocsSource } from '@kumodocs/astro/source';
 import { docsRoute } from './shared';
 
 export const source = loader(
-  toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
+  toKumodocsSource(await getCollection('docs'), await getCollection('meta')),
   {
     baseUrl: docsRoute,
   },

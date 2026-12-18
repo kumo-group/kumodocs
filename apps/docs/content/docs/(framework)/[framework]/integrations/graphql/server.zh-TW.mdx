@@ -5,7 +5,7 @@ description: GraphQL 伺服器實例。
 
 ## GraphQL 伺服器 [#graphql-server]
 
-Fumadocs GraphQL 的主要設定。
+Kumodocs GraphQL 的主要設定。
 
 > 請勿在瀏覽器環境中引用此設定。
 
@@ -21,7 +21,7 @@ record 形式的輸入可接受 SDL 檔案路徑／URL、SDL 文字、introspect
 只有列在此處的 schema 才能載入，若將其他 ID 傳入 `getSchema()` 則會擲出錯誤。
 
 ```ts tab="Basic"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: ['./schema.graphql'],
@@ -29,7 +29,7 @@ export const graphql = createGraphQL({
 ```
 
 ```ts tab="Record"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: {
@@ -48,7 +48,7 @@ export const graphql = createGraphQL({
 您可以傳入由多個 SDL 檔案組成的陣列，將它們合併為單一 schema，也支援型別擴充 (例如 `extend type Query`) 。
 
 ```ts
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: {
@@ -62,7 +62,7 @@ export const graphql = createGraphQL({
 取自 GraphQL 文件的範例 operation，可以是檔案路徑、URL 或 GraphQL 文字。
 
 ```ts tab="Basic"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: ['./schema.graphql'],
@@ -71,7 +71,7 @@ export const graphql = createGraphQL({
 ```
 
 ```ts tab="Record"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: {
@@ -113,7 +113,7 @@ query CustomerProfile($id: ID! = "cus_42") {
 停用已載入之 schema 與範例的快取。若 schema 與範例在開發期間經常變動，此選項會很實用。
 
 ```ts
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: ['./schema.graphql'],
@@ -126,7 +126,7 @@ export const graphql = createGraphQL({
 頁面會透過 props 接收完整的 schema，因此每次載入頁面、導覽或預先擷取時，都會再傳送一次。如果 schema 較大，建議不要傳入：
 
 ```ts title="lib/graphql.ts"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   // ID 會出現在 URL 中，請確保它們可安全用於 URL
@@ -143,7 +143,7 @@ export const graphql = createGraphQL({
   ```tsx title="components/api-page.tsx"
   'use client';
   import { preload } from 'react-dom';
-  import { createGraphQLPage } from '@fumadocs/graphql/ui';
+  import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
   export const GraphQLPage = createGraphQLPage({
     async loadSchema(id) {
@@ -163,7 +163,7 @@ export const graphql = createGraphQL({
   ```tsx title="components/api-page.tsx"
   'use client';
   import { preload } from 'react-dom';
-  import { createGraphQLPage } from '@fumadocs/graphql/ui';
+  import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
   export const GraphQLPage = createGraphQLPage({
     async loadSchema(id) {
@@ -274,7 +274,7 @@ export const graphql = createGraphQL({
   });
 
   function Page() {
-    const page = useFumadocsLoader(Route.useLoaderData());
+    const page = useKumodocsLoader(Route.useLoaderData());
     // 第一個頁面的 schema 也一併記錄
     if (page.type === 'graphql' && typeof window !== 'undefined')
       schemas.set(page.props.schema, page.props.payload.sdl!);
@@ -284,7 +284,7 @@ export const graphql = createGraphQL({
 </show>
 
 <show when={props.framework !== 'tanstack-start'}>
-  * 若使用[由 Fumadocs CLI 安裝的 UI](/docs/integrations/graphql/api-page#full-ui)，請將 `loadSchema` 傳入 `createGraphQLRenderer()`。
+  * 若使用[由 Kumodocs CLI 安裝的 UI](/docs/integrations/graphql/api-page#full-ui)，請將 `loadSchema` 傳入 `createGraphQLRenderer()`。
   * 瀏覽器會保留每個 schema，直到重新載入頁面為止。若使用 [`disableCache`](#disablecache)，請讓 `includeSchema` 維持開啟。
 </show>
 
@@ -299,7 +299,7 @@ export const graphql = createGraphQL({
 ```ts title="lib/source.ts"
 export const source = loader(
   {
-    docs: docs.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
     graphql: await graphql.staticSource({
       baseDir: 'graphql',
     }),
@@ -414,7 +414,7 @@ await graphql.staticSource({
 `page.data.getText()` 會以 Markdown 格式回傳頁面中的項目：operation 及其簽章、引數、範例，以及所用型別的 SDL；具名型別則包含其 SDL 與使用位置。例如在 [`docsLlms`](/docs/integrations/llms#markdown-for-llms) 中：
 
 ```ts
-import { llms } from 'fumadocs-core/source';
+import { llms } from 'kumodocs-core/source';
 import { source } from '@/lib/source';
 
 export const docsLlms = llms(source, {

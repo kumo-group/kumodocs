@@ -255,7 +255,7 @@ export async function generate(page: Page, { fonts }: ImageResponseOptions) {
               letterSpacing: '-0.055em',
             }}
           >
-            Fumadocs
+            Kumodocs
           </span>
         </div>
       </div>
@@ -269,7 +269,7 @@ export async function generate(page: Page, { fonts }: ImageResponseOptions) {
           textOverflow: 'ellipsis',
         }}
       >
-        fumadocs.dev{url}
+        kumodocs.dev{url}
       </span>
     </div>
   );
@@ -309,7 +309,7 @@ function circle(cx: number, cy: number, r: number) {
  * emblem scaled up.
  */
 export function banner() {
-  // Geist's "Fumadocs" at 700 and -0.055em is 4.5468em of ink, starting 0.074em in, with a cap
+  // Geist's "Kumodocs" at 700 and -0.055em is 4.5468em of ink, starting 0.074em in, with a cap
   // height of 0.71em: fitted between the margins, its baseline on the bottom margin
   const em = (sheet.width - 2 * margin.x) / 4.5468;
   const baseline = sheet.height - margin.y + 4;
@@ -380,7 +380,7 @@ export function banner() {
           fontSize={em}
           letterSpacing={-0.055 * em}
         >
-          Fumadocs
+          Kumodocs
         </text>
         <g fill="none" stroke={ink} strokeWidth={1.5}>
           <path d={ticks.short} opacity={0.45} />
@@ -494,7 +494,7 @@ export function banner() {
         }}
       >
         <span>{command}</span>
-        <span>fumadocs.dev</span>
+        <span>kumodocs.dev</span>
       </span>
     </div>
   );

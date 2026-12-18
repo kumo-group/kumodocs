@@ -46,7 +46,7 @@ export function PerfChart() {
     <Figure
       caption={
         <p className="text-pretty text-fd-muted-foreground">
-          Median time of the remark plugins (parsing excluded) on the Fumadocs docs, concatenated
+          Median time of the remark plugins (parsing excluded) on the Kumodocs docs, concatenated
           into one document. Apple M5 Max, Node.js 22.
         </p>
       }

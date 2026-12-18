@@ -1,5 +1,5 @@
 'use client';
-import * as Primitive from 'fumadocs-core/toc';
+import * as Primitive from 'kumodocs-core/toc';
 import { type ComponentProps, useCallback } from 'react';
 import { cn } from '@/utils/cn';
 

@@ -14,9 +14,9 @@ interface Input {
 
 export const component = ({ static: isStatic, i18n, prefix }: Input) => `'use client';
 import { useEffect } from 'react';
-import { useRouter } from 'fumadocs-core/framework';
-import { ${isStatic ? 'staticClient' : 'fetchClient'} } from 'fumadocs-core/search/client/${isStatic ? 'orama-static' : 'fetch'}';
-${i18n ? "import { useI18n } from 'fumadocs-ui/contexts/i18n';\n" : ''}
+import { useRouter } from 'kumodocs-core/framework';
+import { ${isStatic ? 'staticClient' : 'fetchClient'} } from 'kumodocs-core/search/client/${isStatic ? 'orama-static' : 'fetch'}';
+${i18n ? "import { useI18n } from 'kumodocs-ui/contexts/i18n';\n" : ''}
 interface ModelContextTool<Input> {
   name: string;
   title?: string;
@@ -157,7 +157,7 @@ export const webmcp: Feature = {
     );
 
     ctx.note(
-      'WebMCP is experimental, test it with the `#enable-webmcp-testing` flag of Chrome. The `search_docs` tool uses the search API route, see https://fumadocs.dev/docs/integrations/llms#webmcp.',
+      'WebMCP is experimental, test it with the `#enable-webmcp-testing` flag of Chrome. The `search_docs` tool uses the search API route, see https://dev.kumose.cc/docs/integrations/llms#webmcp.',
     );
   },
 };

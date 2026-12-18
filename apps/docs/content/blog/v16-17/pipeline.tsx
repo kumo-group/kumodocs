@@ -13,7 +13,7 @@ const source: Line[] = [
   '## Installation',
   '',
   '```npm',
-  'npm i fumadocs-core',
+  'npm i kumodocs-core',
   '```',
   '',
   '![Preview](./preview.png)',

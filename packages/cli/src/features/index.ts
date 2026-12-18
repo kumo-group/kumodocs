@@ -4,7 +4,7 @@ import { x } from 'tinyexec';
 import type { RegistryConnector } from 'fuma-cli/registry/connector';
 import type { Project } from '@/project';
 import { createSourceFile, type SourceFile } from '@/codemod';
-import { FumadocsComponentInstaller } from '@/registry/installer';
+import { KumodocsComponentInstaller } from '@/registry/installer';
 import { exists } from '@/utils/fs';
 
 export interface SelectOption<T> {
@@ -98,7 +98,7 @@ export async function runFeature<O extends object>(
   for (const dep of feature.requires ?? []) {
     if (dep.detect && !(await dep.detect(project)))
       throw new Error(
-        `"${feature.id}" requires "${dep.id}", run \`fumadocs feature ${dep.id}\` first.`,
+        `"${feature.id}" requires "${dep.id}", run \`kumodocs feature ${dep.id}\` first.`,
       );
   }
 
@@ -107,7 +107,7 @@ export async function runFeature<O extends object>(
   const devDeps: Record<string, string | null> = {};
   const env: string[] = [];
   const notes: string[] = [];
-  const installer = new FumadocsComponentInstaller(connector, project.config, cwd, {
+  const installer = new KumodocsComponentInstaller(connector, project.config, cwd, {
     confirmFileOverride: (file) => io.confirmOverwrite(path.relative(cwd, file.output)),
     onFileWritten: (file) => io.log(`installed ${path.relative(cwd, file.output)}`),
   });

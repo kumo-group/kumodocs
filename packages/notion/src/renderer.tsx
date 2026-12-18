@@ -1,10 +1,10 @@
 import type { RichTextItemResponse } from '@notionhq/client';
 import { cn } from 'cn';
-import { CalloutContainer } from 'fumadocs-ui/components/callout';
-import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock';
-import { createServerCodeBlock, ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
-import type { Highlighter } from 'fumadocs-core/highlight';
-import { Heading } from 'fumadocs-ui/components/heading';
+import { CalloutContainer } from 'kumodocs-ui/components/callout';
+import { CodeBlock, Pre } from 'kumodocs-ui/components/codeblock';
+import { createServerCodeBlock, ServerCodeBlock } from 'kumodocs-ui/components/codeblock.rsc';
+import type { Highlighter } from 'kumodocs-core/highlight';
+import { Heading } from 'kumodocs-ui/components/heading';
 import { ChevronRight } from 'lucide-react';
 import { Fragment, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import {

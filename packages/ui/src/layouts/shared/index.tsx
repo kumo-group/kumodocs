@@ -1,5 +1,5 @@
 import { type FC, useMemo, type ComponentProps, type ReactNode } from 'react';
-import * as PageTree from 'fumadocs-core/page-tree';
+import * as PageTree from 'kumodocs-core/page-tree';
 import { isActive, normalize } from '@/utils/urls';
 import type { BaseSlots } from './client';
 import type { ThemeSwitchProps } from './slots/theme-switch';

@@ -10,10 +10,10 @@ import {
   SearchDialogInput,
   SearchDialogList,
   SearchDialogOverlay,
-} from 'fumadocs-ui/components/dialog/search';
-import type { SharedProps } from 'fumadocs-ui/contexts/search';
-import { useFetchSearch } from 'fumadocs-core/search/client';
-import { useI18n } from 'fumadocs-ui/contexts/i18n';
+} from 'kumodocs-ui/components/dialog/search';
+import type { SharedProps } from 'kumodocs-ui/contexts/search';
+import { useFetchSearch } from 'kumodocs-core/search/client';
+import { useI18n } from 'kumodocs-ui/contexts/i18n';
 
 export default function CustomSearchDialog(props: SharedProps) {
   const { locale } = useI18n(); // (optional) for i18n

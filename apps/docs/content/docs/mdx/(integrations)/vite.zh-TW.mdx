@@ -1,17 +1,17 @@
 ---
 title: Vite
-description: 搭配 Vite 使用 Fumadocs MDX
+description: 搭配 Vite 使用 Kumodocs MDX
 ---
 
 ## 設定 [#setup]
 
-此外掛適用於 React Router、TanStack Start、Waku 及其他 Vite 應用程式。Next.js 有[專屬的設定方式](/docs/mdx/next)。Astro 則是透過 [`@fumadocs/astro`](/docs/astro/manual-installation) 使用其本身的內容集合，而非 Fumadocs MDX。
+此外掛適用於 React Router、TanStack Start、Waku 及其他 Vite 應用程式。Next.js 有[專屬的設定方式](/docs/mdx/next)。Astro 則是透過 [`@kumodocs/astro`](/docs/astro/manual-installation) 使用其本身的內容集合，而非 Kumodocs MDX。
 
 <div className="fd-steps [&_h3]:fd-step">
   ### 安裝 [#installation]
 
   ```npm
-  npm i fumadocs-mdx fumadocs-core @types/mdx
+  npm i kumodocs-mdx kumodocs-core @types/mdx
   ```
 
   加入 Vite 外掛：
@@ -19,11 +19,11 @@ description: 搭配 Vite 使用 Fumadocs MDX
   ```ts tab="React Router" title="vite.config.ts"
   import { defineConfig } from 'vite';
   import { reactRouter } from '@react-router/dev/vite';
-  import { fumadocsMdx } from 'fumadocs-mdx/vite';
+  import { kumodocsMdx } from 'kumodocs-mdx/vite';
 
   export default defineConfig({
     plugins: [
-      fumadocsMdx(), // [!code ++]
+      kumodocsMdx(), // [!code ++]
       reactRouter(),
     ],
   });
@@ -33,11 +33,11 @@ description: 搭配 Vite 使用 Fumadocs MDX
   import { defineConfig } from 'vite';
   import { tanstackStart } from '@tanstack/react-start/plugin/vite';
   import react from '@vitejs/plugin-react';
-  import { fumadocsMdx } from 'fumadocs-mdx/vite';
+  import { kumodocsMdx } from 'kumodocs-mdx/vite';
 
   export default defineConfig({
     plugins: [
-      fumadocsMdx(), // [!code ++]
+      kumodocsMdx(), // [!code ++]
       tanstackStart(),
       react(),
     ],
@@ -46,14 +46,14 @@ description: 搭配 Vite 使用 Fumadocs MDX
 
   ```ts tab="Waku" title="waku.config.ts"
   import { type Config, defineConfig } from 'waku/config';
-  import { fumadocsMdx } from 'fumadocs-mdx/vite';
+  import { kumodocsMdx } from 'kumodocs-mdx/vite';
   import type { UserConfig } from 'vite';
 
   export default defineConfig({
     vite: {
       plugins: [
         // [!code ++]
-        fumadocsMdx(),
+        kumodocsMdx(),
       ],
       resolve: {
         tsconfigPaths: true,
@@ -62,19 +62,19 @@ description: 搭配 Vite 使用 Fumadocs MDX
   });
   ```
 
-  ### 與 Fumadocs 整合 [#integrate-with-fumadocs]
+  ### 與 Kumodocs 整合 [#integrate-with-kumodocs]
 
   建立 `lib/source.ts` 檔案：
 
   ```ts title="lib/source.ts"
-  import { defineDocs } from 'fumadocs-mdx/macro';
-  import { loader } from 'fumadocs-core/source';
+  import { defineDocs } from 'kumodocs-mdx/macro';
+  import { loader } from 'kumodocs-core/source';
 
   export const docs = defineDocs({
     dir: 'content/docs',
   });
 
-  export const source = loader(docs.toFumadocsSource(), {
+  export const source = loader(docs.toKumodocsSource(), {
     baseUrl: '/docs',
   });
   ```
@@ -88,7 +88,7 @@ description: 搭配 Vite 使用 Fumadocs MDX
 
 <Cards>
   <Card title="Macro API" href="/docs/mdx/macro">
-    使用 `fumadocs-mdx/macro` 在應用程式模組中定義集合。
+    使用 `kumodocs-mdx/macro` 在應用程式模組中定義集合。
   </Card>
 
   <Card title="集合" href="/docs/mdx/collections">

@@ -13,7 +13,7 @@ import { esmScope, parse, readHeading } from './utils';
 
 export interface RemarkHeadingOptions {
   slug?: (heading: Heading, text: string) => string;
-  /** see `slugImportSource` of `remarkHeading()` from `fumadocs-core/mdx-plugins/remark-heading` */
+  /** see `slugImportSource` of `remarkHeading()` from `kumodocs-core/mdx-plugins/remark-heading` */
   slugImportSource?: string;
   customId?: boolean;
   generateToc?: boolean;
@@ -98,7 +98,7 @@ export function remarkHeading({
   };
 }
 
-/** Sätteri port of `rehypeHeading()` from `fumadocs-core/mdx-plugins/remark-heading` */
+/** Sätteri port of `rehypeHeading()` from `kumodocs-core/mdx-plugins/remark-heading` */
 export function rehypeHeading(): HastPluginInput {
   return () => ({
     name: 'rehype-heading',

@@ -1,8 +1,8 @@
 'use client';
 import type { PageOperationProps } from '@/operation';
 import type { PageTypeProps } from '@/type-docs';
-import { createHighlights } from 'fumadocs-core/highlight/highlights';
-import type { Highlighter } from 'fumadocs-core/highlight';
+import { createHighlights } from 'kumodocs-core/highlight/highlights';
+import type { Highlighter } from 'kumodocs-core/highlight';
 import { createPageComponents, type PageComponents } from 'shared-api/components/defaults';
 import type { GeneratedPageProps, GraphQLPageItem } from '@/utils/pages';
 import { createContext, type FC, type ReactNode, use, useMemo } from 'react';
@@ -135,7 +135,7 @@ export interface GraphQLRenderOptions {
      */
     fetcher?: (request: PlaygroundRequest, ctx: RenderContext) => Promise<PlaygroundResult>;
     /**
-     * replace the playground UI, e.g. the one installed with Fumadocs CLI.
+     * replace the playground UI, e.g. the one installed with Kumodocs CLI.
      */
     render?: (context: {
       kind: OperationKind;
@@ -380,7 +380,7 @@ export function createGraphQLRenderer({
     if (sdl === undefined) {
       if (!props.schema || !loadSchema)
         throw new Error(
-          `[Fumadocs GraphQL] the schema "${props.schema}" is not in the page props, pass \`loadSchema\` to \`createGraphQLPage()\``,
+          `[Kumodocs GraphQL] the schema "${props.schema}" is not in the page props, pass \`loadSchema\` to \`createGraphQLPage()\``,
         );
       // loaded outside of the provider, which suspends on it
       sdl = load(props.schema, loadSchema);

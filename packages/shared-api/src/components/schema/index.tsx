@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { useTranslations } from '@fuma-translate/react';
 import { SchemaUI, type SchemaUIProps } from './client';
-import { type GenerateSchemaUIOptions, generateSchemaUI } from '@fumadocs/json-schema/react';
+import { type GenerateSchemaUIOptions, generateSchemaUI } from '@kumodocs/json-schema/react';
 
 export { SchemaUI, type SchemaUIProps } from './client';
 

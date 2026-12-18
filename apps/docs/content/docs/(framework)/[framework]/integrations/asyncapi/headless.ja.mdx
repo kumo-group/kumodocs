@@ -5,13 +5,13 @@ description: UIを含まない、AsyncAPIページの状態とロジック。
 
 ## 概要 [#overview]
 
-`@fumadocs/asyncapi/ui` 以外はすべてヘッドレスです。
+`@kumodocs/asyncapi/ui` 以外はすべてヘッドレスです。
 
 | パス                              | モジュール                         |
 | ------------------------------- | ----------------------------- |
-| `@fumadocs/asyncapi`            | ページ：ドキュメント、サーバー、独自のコンポーネント    |
-| `@fumadocs/asyncapi/operation`  | オペレーション：チャンネル、パラメーター、メッセージ、応答 |
-| `@fumadocs/asyncapi/playground` | オペレーションのチャンネル上のセッション          |
+| `@kumodocs/asyncapi`            | ページ：ドキュメント、サーバー、独自のコンポーネント    |
+| `@kumodocs/asyncapi/operation`  | オペレーション：チャンネル、パラメーター、メッセージ、応答 |
+| `@kumodocs/asyncapi/playground` | オペレーションのチャンネル上のセッション          |
 
 ## ページ [#page]
 
@@ -19,7 +19,7 @@ description: UIを含まない、AsyncAPIページの状態とロジック。
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { type CodeBlockProps, createAsyncAPIRenderer } from '@fumadocs/asyncapi';
+import { type CodeBlockProps, createAsyncAPIRenderer } from '@kumodocs/asyncapi';
 import { Operation } from '@/components/my-operation';
 import { SchemaUI } from '@/components/my-schema';
 
@@ -68,7 +68,7 @@ import {
   type PageOperationProps,
   useOperation,
   useOperationSecurity,
-} from '@fumadocs/asyncapi/operation';
+} from '@kumodocs/asyncapi/operation';
 
 export function Operation(props: PageOperationProps) {
   return (
@@ -123,7 +123,7 @@ function Content() {
 
 ```tsx
 'use client';
-import { usePlayground } from '@fumadocs/asyncapi/playground';
+import { usePlayground } from '@kumodocs/asyncapi/playground';
 import { mqttTransport } from '@/lib/mqtt-transport';
 
 export function Playground() {

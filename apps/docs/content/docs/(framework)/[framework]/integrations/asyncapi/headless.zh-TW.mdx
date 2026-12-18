@@ -5,13 +5,13 @@ description: 不含 UI 的 AsyncAPI 頁面狀態與邏輯。
 
 ## 概覽 [#overview]
 
-除了 `@fumadocs/asyncapi/ui` 之外，其餘皆為無頭式。
+除了 `@kumodocs/asyncapi/ui` 之外，其餘皆為無頭式。
 
 | 路徑                              | 模組                        |
 | ------------------------------- | ------------------------- |
-| `@fumadocs/asyncapi`            | 頁面：文件、其伺服器，以及您的元件         |
-| `@fumadocs/asyncapi/operation`  | 單一 operation：其頻道、參數、訊息與回覆 |
-| `@fumadocs/asyncapi/playground` | operation 頻道上的工作階段        |
+| `@kumodocs/asyncapi`            | 頁面：文件、其伺服器，以及您的元件         |
+| `@kumodocs/asyncapi/operation`  | 單一 operation：其頻道、參數、訊息與回覆 |
+| `@kumodocs/asyncapi/playground` | operation 頻道上的工作階段        |
 
 ## 頁面 [#page]
 
@@ -19,7 +19,7 @@ description: 不含 UI 的 AsyncAPI 頁面狀態與邏輯。
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { type CodeBlockProps, createAsyncAPIRenderer } from '@fumadocs/asyncapi';
+import { type CodeBlockProps, createAsyncAPIRenderer } from '@kumodocs/asyncapi';
 import { Operation } from '@/components/my-operation';
 import { SchemaUI } from '@/components/my-schema';
 
@@ -68,7 +68,7 @@ import {
   type PageOperationProps,
   useOperation,
   useOperationSecurity,
-} from '@fumadocs/asyncapi/operation';
+} from '@kumodocs/asyncapi/operation';
 
 export function Operation(props: PageOperationProps) {
   return (
@@ -123,7 +123,7 @@ function Content() {
 
 ```tsx
 'use client';
-import { usePlayground } from '@fumadocs/asyncapi/playground';
+import { usePlayground } from '@kumodocs/asyncapi/playground';
 import { mqttTransport } from '@/lib/mqtt-transport';
 
 export function Playground() {

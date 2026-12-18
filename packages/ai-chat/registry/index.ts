@@ -15,8 +15,8 @@ export const registry: Registry = {
     '**': { type: 'components', target: '<dir>/ai/chat/*' },
   },
   dependencies: {
-    'fumadocs-core': null,
-    'fumadocs-ui': null,
+    'kumodocs-core': null,
+    'kumodocs-ui': null,
     react: null,
   },
 };

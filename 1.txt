@@ -1,0 +1,86 @@
+      const out: OpenAPIPageProps_Preloaded['preloaded'] = {
+        docs: {},
+        proxyUrl: options.proxyUrl,
+      };
+      const openapiMeta = (page.data as { _openapi?: InternalOpenAPIMeta })._openapi;
+      if (includeDocument && openapiMeta?.preload) {
+        out.docs = Object.fromEntries(
+          await Promise.all(
+            openapiMeta.preload.map(async (k) => [k, (await getSchema(k)).bundled]),
+          ),
+        );
+      }
+
+      return { preloaded: out };
+    },
+    getSchema,
+    getSchemas,
+    async staticSource(options = {}) {
+      return {
+        files: await getVirtualFiles(this, options),
+      };
+    },
+    dynamicSource(options = {}) {
+      const docFilesCache = new WeakMap<LoadedDocument, DocOutput>();
+      return {
+        cache: 'custom',
+        files: () => getVirtualFiles(this, options, docFilesCache),
+        invalidate() {
+          docCache.clear();
+        },
+      };
+    },
+    loaderPlugin,
+  };
+}
+
+function loaderPlugin(): LoaderPlugin {
+  return {
+    name: 'kumodocs:openapi',
+    enforce: 'pre',
+    transformPageTree: {
+      file(node, filePath) {
+        if (!filePath) return node;
+        const file = this.storage.read(filePath);
+        if (!file || file.format !== 'page') return node;
+
+        const openApiData = (file.data as { _openapi?: InternalOpenAPIMeta })._openapi;
+        if (!openApiData || typeof openApiData !== 'object') return node;
+
+        if (openApiData.deprecated) {
+          node.name = <span className="fd-page-tree-item-name line-through">{node.name}</span>;
+        }
+
+        if (openApiData.webhook) {
+          node.name = (
+            <>
+              {node.name}{' '}
+              <span className="ms-auto border border-current px-1 rounded-lg text-xs text-nowrap font-mono">
+                Webhook
+              </span>
+            </>
+          );
+        } else if (openApiData.method) {
+          node.name = (
+            <>
+              {node.name}{' '}
+              <MethodLabel className="ms-auto text-xs text-nowrap">
+                {openApiData.method}
+              </MethodLabel>
+            </>
+          );
+        }
+
+        return node;
+      },
+    },
+  };
+}
+
+/**
+ * Generate virtual pages for Kumodocs Source API
+ */
+export async function openapiSource(server: OpenAPIServer, options: OpenAPISourceOptions = {}) {
+  return server.staticSource(options);
+}
+

@@ -5,7 +5,7 @@ import {
   useCodeUsageId as useStoredCodeUsageId,
 } from 'shared-api/components/example';
 
-const storageKey = 'fumadocs-graphql-code-usage';
+const storageKey = 'kumodocs-graphql-code-usage';
 
 export function selectCodeUsage(id: string) {
   selectStoredCodeUsage(storageKey, id);

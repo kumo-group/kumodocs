@@ -1,42 +1,42 @@
-## @fumadocs/language@0.2.22
+## @kumodocs/language@0.2.22
 
 ### Add Arabic language pack
 
-- Add the `ar` preset for UI translations, importable from `@fumadocs/language/ar`.
+- Add the `ar` preset for UI translations, importable from `@kumodocs/language/ar`.
 
 ### Add 73 language packs
 
-- Add presets for 73 more languages, like `@fumadocs/language/de` and `@fumadocs/language/ko`.
+- Add presets for 73 more languages, like `@kumodocs/language/de` and `@kumodocs/language/ko`.
 - Fill in the missing UI strings of the `ar`, `ja`, `zh-cn` and `zh-tw` presets.
 
 ### Smaller installs
 
-- `fumadocs-preview` no longer bundles three copies of Shiki's languages and themes, about 30 MB less.
-- `fumadocs-preview` no longer depends on `dotenv`.
-- `@fumadocs/language` and the content source packages no longer ship source maps.
-- `create-fumadocs-app` is 28 KB smaller.
+- `kumodocs-preview` no longer bundles three copies of Shiki's languages and themes, about 30 MB less.
+- `kumodocs-preview` no longer depends on `dotenv`.
+- `@kumodocs/language` and the content source packages no longer ship source maps.
+- `create-kumodocs-app` is 28 KB smaller.
 
 ### Faster preview
 
-- `fumadocs-preview` highlights code blocks 5 to 8 times faster with `@pierre/highlights`.
+- `kumodocs-preview` highlights code blocks 5 to 8 times faster with `@pierre/highlights`.
 
-## @fumadocs/language@0.2.21
+## @kumodocs/language@0.2.21
 
 ### Chinese translations of AI chat
 
-- `zhTW()` and `zhCN()` translate `@fumadocs/ai-chat`.
+- `zhTW()` and `zhCN()` translate `@kumodocs/ai-chat`.
 
 ### Japanese language pack
 
-- `ja()` from `@fumadocs/language/ja` translates Fumadocs UI and its integrations into Japanese.
+- `ja()` from `@kumodocs/language/ja` translates Kumodocs UI and its integrations into Japanese.
 
-## @fumadocs/language@0.2.20
+## @kumodocs/language@0.2.20
 
 ### Playground translations
 
 - Translate the new playground strings in Chinese, and remove the ones the playground no longer shows.
 
-## @fumadocs/language@0.2.19
+## @kumodocs/language@0.2.19
 
 ### Accessibility fixes
 
@@ -48,19 +48,19 @@
 - TOC `single` mode highlights the clicked item and no longer skips headings while scrolling.
 - `DocsPage` `editOnGithub` defaults `sha` to `main` as documented.
 
-## @fumadocs/language@0.2.18
+## @kumodocs/language@0.2.18
 
 ### Unions of `const` members and `string` suggest their values
 
 - In the playground, a `oneOf`/`anyOf` of `const` strings and `string` is one input that suggests the `const` members, labelled by their `title` and filtered as you type, while it still takes any string, instead of a switch between members.
 
-## @fumadocs/language@0.2.17
+## @kumodocs/language@0.2.17
 
 ### Names of OpenAPI selects
 
 - Add Chinese translations for the names of the selects on operation pages and union schemas.
 
-## @fumadocs/language@0.2.16
+## @kumodocs/language@0.2.16
 
 ### Redesigned GraphQL pages
 
@@ -72,7 +72,7 @@
 - The playground runs subscriptions over graphql-ws or GraphQL over SSE (`subscriptionUrl`), and logs their events.
 - Directives applied in the schema show their definitions, `@oneOf` input objects are supported.
 - `getText()` returns pages in Markdown for LLMs, operations with the SDL of types they use.
-- Chinese translations of GraphQL pages in `@fumadocs/language`.
+- Chinese translations of GraphQL pages in `@kumodocs/language`.
 
 ### API changes
 
@@ -81,18 +81,18 @@
 | pages of named types by default                                         | `includeTypes: true`, also for `per: 'file'`               |
 | `useOperation().example`                                                | `examples`, with `selected` and `select()`                 |
 | `slots.relations` and `slots.scalar` of `renderTypeLayout`              | `slots.definition`, `usages` and `sdl`                     |
-| `@fumadocs/graphql/utils/snippets`                                      | the `codeUsages` option                                    |
+| `@kumodocs/graphql/utils/snippets`                                      | the `codeUsages` option                                    |
 | `inputTypeToJsonSchema(type, depth)`                                    | `inputTypeToJsonSchema(type)`, recursive inputs are shared |
 | `slots.directives` of `renderOperationLayout` and `renderTypeLayout`    | in `slots.playground` and `slots.definition`               |
 | `renderArguments` of `generateGraphQLSchemaUI()`, `SchemaViewRoot.args` | arguments open in their own panel                          |
 
-- Added `createCodeUsageGeneratorRegistry()` and `registerDefaultCodeUsages()` to `@fumadocs/graphql/ui`.
-- Added `usePlayground()`, `useRequestValues()` and `subscribeGraphQL()` to `@fumadocs/graphql/playground`, the installed playground runs on them.
-- Removed `HeaderItem`, `filterHeaderItems()`, `readStored()`, `writeStored()`, `getEndpointOrigin()` and `syncOperationVariables()` from `@fumadocs/graphql/playground`, `usePlayground()` keeps headers by endpoint origin.
+- Added `createCodeUsageGeneratorRegistry()` and `registerDefaultCodeUsages()` to `@kumodocs/graphql/ui`.
+- Added `usePlayground()`, `useRequestValues()` and `subscribeGraphQL()` to `@kumodocs/graphql/playground`, the installed playground runs on them.
+- Removed `HeaderItem`, `filterHeaderItems()`, `readStored()`, `writeStored()`, `getEndpointOrigin()` and `syncOperationVariables()` from `@kumodocs/graphql/playground`, `usePlayground()` keeps headers by endpoint origin.
 - Added `relations.unions` to `useNamedType()`.
 - The Schema UI root also takes a schema coordinate, like `Query.orders()` for the arguments of `Query.orders`.
 
-## @fumadocs/language@0.2.15
+## @kumodocs/language@0.2.15
 
 ### Redesigned AsyncAPI pages
 
@@ -135,13 +135,13 @@
 | `preloaded.proxyUrl` of `AsyncAPIPageProps_Preloaded`           | removed, it was never used          |
 | `meta.groupStyle` of `generateFiles()`                          | removed, use `folderStyle`          |
 
-- Added the `playground` option of `createAsyncAPIPage()` with `transports`, and `usePlayground()`, `usePlaygroundTransport()` and `sseTransport` from `@fumadocs/asyncapi/playground`.
+- Added the `playground` option of `createAsyncAPIPage()` with `transports`, and `usePlayground()`, `usePlaygroundTransport()` and `sseTransport` from `@kumodocs/asyncapi/playground`.
 - Added the `generateTypeScriptDefinitions` option, payloads and headers can be copied as TypeScript types.
-- Added the `codeUsages` option and `slots.usage` of `renderOperationLayout`, with `createCodeUsageGeneratorRegistry()` and `registerDefaultCodeUsages()` from `@fumadocs/asyncapi/ui`.
+- Added the `codeUsages` option and `slots.usage` of `renderOperationLayout`, with `createCodeUsageGeneratorRegistry()` and `registerDefaultCodeUsages()` from `@kumodocs/asyncapi/ui`.
 - Added `getText()` to the data of AsyncAPI pages, their operations in Markdown for LLMs.
 - Added `received` to `OperationMessage`, whether readers receive the message.
 
-## @fumadocs/language@0.2.14
+## @kumodocs/language@0.2.14
 
 ### All security schemes in the API playground
 
@@ -153,7 +153,7 @@
 - Playgrounds on a page share their auth values, `useAuthFields().mapValues()` reads them from the page.
 - The playground reopens after OAuth flows return in client-rendered sites.
 - Returning OAuth flows no longer switch the security requirement of other playgrounds.
-- Added translation keys to `@fumadocs/language`.
+- Added translation keys to `@kumodocs/language`.
 
 ### Redesign the example request and response
 
@@ -162,16 +162,16 @@
 - Webhook examples show their body and parameters in sections instead of accordions.
 - The playground shows its code usages under a Request header, in the language selected on the page.
 - The playground shows response descriptions in full, in the Response header.
-- Added translation keys to `@fumadocs/language`.
+- Added translation keys to `@kumodocs/language`.
 
-## @fumadocs/language@0.2.13
+## @kumodocs/language@0.2.13
 
 ### Lightbox for zoomable images
 
 Zoomable images inside `<Lightbox />` open in one viewer, browse them with arrow keys, swipes or the side buttons.
 
 ```tsx
-import { Lightbox } from 'fumadocs-ui/components/image-zoom';
+import { Lightbox } from 'kumodocs-ui/components/image-zoom';
 
 <Lightbox>
   <MDX components={getMDXComponents()} />
@@ -180,15 +180,15 @@ import { Lightbox } from 'fumadocs-ui/components/image-zoom';
 
 - The image title is shown as caption, pass `caption` to `<ImageZoom />` for rich content.
 - `rmiz` props don't apply inside `<Lightbox />`.
-- Added translation keys of the image viewer to `@fumadocs/language`.
+- Added translation keys of the image viewer to `@kumodocs/language`.
 
 ### Show failed searches in the search dialog
 
 - `<SearchDialog />` accepts the `error` of search hooks, `<SearchDialogList />` shows it above the previous results.
 
-Fix [#3698](https://github.com/fuma-nama/fumadocs/issues/3698)
+Fix [#3698](https://github.com/fuma-cli/issues/3698)
 
-## @fumadocs/language@0.2.12
+## @kumodocs/language@0.2.12
 
 ### Redesigned story controls
 
@@ -197,9 +197,9 @@ Fix [#3698](https://github.com/fuma-nama/fumadocs/issues/3698)
 - `fixed` values hide their controls with the Vite plugin and Turbopack loader too.
 - Switching back to a variant restores its default values.
 - `getDefaultValue()` leaves optional properties unset, `typeToString()` prints enums as their members.
-- Updated translation keys of the controls, see `@fumadocs/language` for the new ones.
+- Updated translation keys of the controls, see `@kumodocs/language` for the new ones.
 
-## @fumadocs/language@0.2.11
+## @kumodocs/language@0.2.11
 
 ### Fix images in descriptions, show the OAuth redirect URI
 
@@ -207,9 +207,9 @@ Fix [#3698](https://github.com/fuma-nama/fumadocs/issues/3698)
 - The OAuth panel of the playground shows the `redirect_uri` of the authorization code and implicit flows, with a button to copy it: the `oauthRedirectUrl` route when set, otherwise the current page.
 - The Authorize row of OAuth schemes in the playground is one button, filling the row.
 
-Fix [#3661](https://github.com/fuma-nama/fumadocs/issues/3661), [#3663](https://github.com/fuma-nama/fumadocs/issues/3663)
+Fix [#3661](https://github.com/fuma-cli/issues/3661), [#3663](https://github.com/fuma-cli/issues/3663)
 
-## @fumadocs/language@0.2.10
+## @kumodocs/language@0.2.10
 
 ### Schema UI in cards
 
@@ -231,7 +231,7 @@ On API pages:
 - Runtime expressions in routes, like `{$request.body#/url}`, are highlighted as a whole.
 - TypeScript definitions are copied from a button in the top of the body and response cards.
 
-## @fumadocs/language@0.2.9
+## @kumodocs/language@0.2.9
 
 ### Redesigned API playground
 
@@ -244,7 +244,7 @@ The playground moves into a dialog, opened from **Try in Playground** on the end
 - The response shows beside the code usages with its status, duration, size and headers. Until a request is sent, the documented response examples are shown instead.
 - Send requests with <kbd>Cmd/Ctrl</kbd> + <kbd>Enter</kbd>.
 
-`components.CollapsiblePanel` of the playground options is removed, with the `DefaultCollapsiblePanel` and `CollapsiblePanelProps` exports of `fumadocs-openapi/ui/playground/client`.
+`components.CollapsiblePanel` of the playground options is removed, with the `DefaultCollapsiblePanel` and `CollapsiblePanelProps` exports of `kumodocs-openapi/ui/playground/client`.
 
 Extra props of `<PlaygroundClient />` like `className` now go to its endpoint bar instead of a form, so form props like `onSubmit` are no longer accepted.
 
@@ -252,13 +252,13 @@ Extra props of `<PlaygroundClient />` like `className` now go to its endpoint ba
 
 A less compact version of Docs Layout, the page sits in an inset panel beside the sidebar, with page-level actions at the top of the panel.
 
-- Use it from `fumadocs-ui/layouts/spacious` and `fumadocs-ui/layouts/spacious/page`, and import the styles from `fumadocs-ui/css/generated/spacious.css`.
+- Use it from `kumodocs-ui/layouts/spacious` and `kumodocs-ui/layouts/spacious/page`, and import the styles from `kumodocs-ui/css/generated/spacious.css`.
 - Pass `aiChat.panel` to render your AI chat in the layout, docked beside the page on wide screens and floating over it on smaller ones.
-- Customize it with `npx @fumadocs/cli customize`, only available for Base UI.
+- Customize it with `npx @kumodocs/cli customize`, only available for Base UI.
 
-The Chinese presets of `@fumadocs/language` include translations for its new strings.
+The Chinese presets of `@kumodocs/language` include translations for its new strings.
 
-## @fumadocs/language@0.2.8
+## @kumodocs/language@0.2.8
 
 ### Download response bodies from the playground
 
@@ -266,36 +266,36 @@ The result panel of the API playground has a **Download** button for non-empty r
 
 For the browser to read `Content-Disposition`, cross-origin APIs have to list it in `Access-Control-Expose-Headers`, or be requested through the proxy.
 
-Fix [#3625](https://github.com/fuma-nama/fumadocs/issues/3625)
+Fix [#3625](https://github.com/fuma-cli/issues/3625)
 
-## @fumadocs/language@0.2.7
+## @kumodocs/language@0.2.7
 
 ### Name schema property link buttons for screen readers
 
 Give the icon-only property link button a translated label and announce when its link has been copied.
 Include Simplified and Traditional Chinese translations for both labels.
 
-## @fumadocs/language@0.2.6
+## @kumodocs/language@0.2.6
 
 ### Announce copy confirmation to screen readers
 
 Copy buttons are polite live regions whose label switches to "Copied" after a successful copy, so screen readers announce it. The code block's copy button no longer reports success when the clipboard write fails.
 
-## @fumadocs/language@0.2.5
+## @kumodocs/language@0.2.5
 
 ### Mark packages side-effect free
 
 All packages now declare `sideEffects` in `package.json`, so bundlers can tree-shake unused modules. Packages shipping stylesheets list them as side effects to keep CSS imports.
 
-## @fumadocs/language@0.2.4
+## @kumodocs/language@0.2.4
 
 ### Support HTTP Basic client authentication in OAuth password flow
 
 Some OAuth servers require client credentials in an HTTP Basic `Authorization` header instead of the request body. The password flow dialog now offers a Client Authentication select to choose between the two methods, as described in [RFC 6749, section 2.3.1](https://www.rfc-editor.org/rfc/rfc6749#section-2.3.1).
 
-Fix [#3506](https://github.com/fuma-nama/fumadocs/issues/3506)
+Fix [#3506](https://github.com/fuma-cli/issues/3506)
 
-## @fumadocs/language@0.2.3
+## @kumodocs/language@0.2.3
 
 ### Enhance result display of API playground
 
@@ -309,13 +309,13 @@ Client-side errors also show the request URL, making issues like a wrong server 
 
 For custom `ResultDisplay` components, `FetchResult` now carries a `url` field.
 
-`@fumadocs/language` includes translations for the new UI.
+`@kumodocs/language` includes translations for the new UI.
 
-## @fumadocs/language@0.2.2
+## @kumodocs/language@0.2.2
 
 ### Add new translation keys
 
-## @fumadocs/language@0.2.1
+## @kumodocs/language@0.2.1
 
 ### Expose sidebar trigger state to assistive technology
 
@@ -325,13 +325,13 @@ Previously, both the button opening the mobile sidebar and the one closing it we
 
 A new `Close Sidebar` translation key is available for customisation.
 
-## @fumadocs/language@0.2.0
+## @kumodocs/language@0.2.0
 
 ### Default to Base UI
 
 Internal packages & templates now use Base UI rather than Radix UI.
 
-# @fumadocs/language
+# @kumodocs/language
 
 ## 0.1.0
 
@@ -348,8 +348,8 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [0cc1fac]
 - Updated dependencies [74102c5]
 - Updated dependencies [779efff]
-  - fumadocs-core@16.10.0
-  - fumadocs-openapi@11.0.0
-  - fumadocs-ui@16.10.0
-  - @fumadocs/asyncapi@0.0.1
-  - @fumadocs/story@1.1.0
+  - kumodocs-core@16.10.0
+  - kumodocs-openapi@11.0.0
+  - kumodocs-ui@16.10.0
+  - @kumodocs/asyncapi@0.0.1
+  - @kumodocs/story@1.1.0

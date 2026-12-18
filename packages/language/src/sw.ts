@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Kiswahili',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'Uliza AI',
   'Back to Home(404 not found page)': 'Rudi mwanzo',
   'Choose a language(language switcher)': 'Chagua lugha',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Vigeu',
   '{count} items(playground)': 'Vipengee {count}',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'Ongeza hii kwenye URI za uelekezaji upya zinazoruhusiwa katika programu yako ya OAuth.',
   'Authenticate using username and password.(OAuth dialog)':
@@ -263,7 +263,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Utapata msimbo wa kuingiza kwenye ukurasa wa uthibitishaji.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'Ufunguo wa API',
   'Address Parameters(operation page)': 'Vigezo vya Anwani',
   'Asymmetric encryption(security scheme)': 'Usimbaji fiche wa funguo tofauti',
@@ -344,7 +344,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} hukutumia ujumbe huu',
   '{length} bytes(playground)': 'Baiti {length}',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '+{count} zaidi',
   'Argument of(type page)': 'Hoja ya',
   'Arguments(graphql schema ui)': 'Hoja',
@@ -403,7 +403,7 @@ const translations = {
   'Variables(operation page)': 'Vigeu',
   'Waiting for events.(graphql playground)': 'Inasubiri matukio.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': 'Kipengee 1',
   'Add Item(story arguments form)': 'Ongeza Kipengee',
   'Back(story controls)': 'Rudi',
@@ -426,7 +426,7 @@ const translations = {
   'Variant(story controls)': 'Toleo',
   '{count} items(story arguments form)': 'Vipengee {count}',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': 'Tokeo 1',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Majibu yanatokana na nyaraka, AI inaweza kufanya makosa.',

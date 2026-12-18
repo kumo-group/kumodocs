@@ -13,9 +13,9 @@ import { frameworkName } from '@/lib/framework';
   例如，下列來源只保留 frontmatter 中含有 `permission: public` 的頁面：
 
   ```ts title="lib/source.ts"
-  import { defineDocs } from 'fumadocs-mdx/macro';
-  import { loader, update } from 'fumadocs-core/source';
-  import { pageSchema } from 'fumadocs-core/source/schema';
+  import { defineDocs } from 'kumodocs-mdx/macro';
+  import { loader, update } from 'kumodocs-core/source';
+  import { pageSchema } from 'kumodocs-core/source/schema';
   import { z } from 'zod';
 
   const docs = defineDocs({
@@ -27,7 +27,7 @@ import { frameworkName } from '@/lib/framework';
     },
   });
 
-  const filteredSource = update(docs.toFumadocsSource())
+  const filteredSource = update(docs.toKumodocsSource())
     .files((files) =>
       files.filter((file) => {
         // 保留 meta 檔案（例如 `meta.json`）
@@ -49,7 +49,7 @@ import { frameworkName } from '@/lib/framework';
   ```ts title="lib/source.ts"
   // 未快取；實際應用中請為每種權限快取對應的載入器
   export function createSource(permission: 'public' | 'admin') {
-    const filteredSource = update(docs.toFumadocsSource())
+    const filteredSource = update(docs.toKumodocsSource())
       .files((files) =>
         files.filter((file) => {
           if (file.type === 'meta') return true;
@@ -71,11 +71,11 @@ import { frameworkName } from '@/lib/framework';
 
   ```ts title="src/lib/source.ts"
   import { getCollection } from 'astro:content';
-  import { loader, update } from 'fumadocs-core/source';
-  import { toFumadocsSource } from '@fumadocs/astro/source';
+  import { loader, update } from 'kumodocs-core/source';
+  import { toKumodocsSource } from '@kumodocs/astro/source';
 
   const filteredSource = update(
-    toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
+    toKumodocsSource(await getCollection('docs'), await getCollection('meta')),
   )
     .files((files) =>
       files.filter((file) => {
@@ -96,15 +96,15 @@ import { frameworkName } from '@/lib/framework';
 
   ```ts title="src/lib/source.ts"
   import { getCollection } from 'astro:content';
-  import { loader, update } from 'fumadocs-core/source';
-  import { toFumadocsSource } from '@fumadocs/astro/source';
+  import { loader, update } from 'kumodocs-core/source';
+  import { toKumodocsSource } from '@kumodocs/astro/source';
 
   const pages = await getCollection('docs');
   const metas = await getCollection('meta');
 
   // 未快取；實際應用中請為每種權限快取對應的載入器
   export function createSource(permission: 'public' | 'admin') {
-    const filteredSource = update(toFumadocsSource(pages, metas))
+    const filteredSource = update(toKumodocsSource(pages, metas))
       .files((files) =>
         files.filter((file) => {
           if (file.type === 'meta') return true;

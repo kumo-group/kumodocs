@@ -33,7 +33,7 @@ await openapi.staticSource({
 設為 `custom` 時，您可以傳入一個函式，完全自訂產生流程：
 
 ```ts title="Example"
-import type { OperationOutput } from 'fumadocs-openapi';
+import type { OperationOutput } from 'kumodocs-openapi';
 import { openapi } from '@/lib/openapi';
 
 await openapi.staticSource({
@@ -177,7 +177,7 @@ await openapi.staticSource({
 若要以 MDX 檔案撰寫頁面，請建立一個指令碼：
 
 ```ts title="scripts/generate-docs.ts"
-import { generateFiles } from 'fumadocs-openapi';
+import { generateFiles } from 'kumodocs-openapi';
 import { openapi } from '@/lib/openapi';
 
 void generateFiles({
@@ -240,7 +240,7 @@ bun ./scripts/generate-docs.ts
   }
 
   export default function Page({ loaderData }: Route.ComponentProps) {
-    const { path, pageTree, preloaded } = useFumadocsLoader(loaderData); // [!code highlight]
+    const { path, pageTree, preloaded } = useKumodocsLoader(loaderData); // [!code highlight]
 
     return (
       <DocsLayout {...baseOptions()} tree={pageTree}>
@@ -338,9 +338,9 @@ bun ./scripts/generate-docs.ts
 
 ```ts title="lib/source.ts"
 import { openapi } from '@/lib/openapi';
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   // [!code ++:2] 選用：為頁面樹中的每個頁面項目加上徽章
   plugins: [openapi.loaderPlugin()],
 });
@@ -353,7 +353,7 @@ export const source = loader(docs.toFumadocsSource(), {
 產生索引檔案，以卡片連結至已產生的頁面。
 
 ```ts
-import { generateFiles } from 'fumadocs-openapi';
+import { generateFiles } from 'kumodocs-openapi';
 
 void generateFiles({
   index: {
@@ -381,7 +381,7 @@ void generateFiles({
 在產生的 MDX 檔案中加入自訂匯入。若要在產生的文件中引入元件、工具函式或其他相依套件，這個選項會很實用。
 
 ```ts
-import { generateFiles } from 'fumadocs-openapi';
+import { generateFiles } from 'kumodocs-openapi';
 
 void generateFiles({
   imports: [
@@ -409,11 +409,11 @@ import { API_BASE_URL } from '@/constants';
 | ------------- | -------------------------- |
 | `title`       | 頁面標題                       |
 | `description` | 頁面描述                       |
-| `full`        | 一律為 true，為 Fumadocs UI 而加入 |
+| `full`        | 一律為 true，為 Kumodocs UI 而加入 |
 | `_openapi`    | 內部屬性                       |
 
 ```ts
-import { generateFiles } from 'fumadocs-openapi';
+import { generateFiles } from 'kumodocs-openapi';
 
 void generateFiles({
   frontmatter: (title, description) => ({
@@ -427,7 +427,7 @@ void generateFiles({
 在產生的檔案頂端加入註解，標示該檔案為自動產生。
 
 ```ts
-import { generateFiles } from 'fumadocs-openapi';
+import { generateFiles } from 'kumodocs-openapi';
 
 void generateFiles({
   // 加入預設註解

@@ -8,18 +8,18 @@ import {
   DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/docs/page';
+} from 'kumodocs-ui/layouts/docs/page';
 import { gitConfig } from '@/lib/shared';
 import { useMemo } from 'react';
 import { useMDXComponents } from '@/components/mdx';
-import { rendererFromSerialized } from '@fumadocs/local-md/client';
-import type { MarkdownRendererSerializedOptions } from '@fumadocs/local-md';
+import { rendererFromSerialized } from '@kumodocs/local-md/client';
+import type { MarkdownRendererSerializedOptions } from '@kumodocs/local-md';
 
 // TanStack Start validates that server function results are serializable, but its type-level
 // check cannot verify the HAST tree inside the payload: register it as a serializable type.
 declare module '@tanstack/router-core' {
   interface SerializableExtensions {
-    fumadocsMarkdownRenderer: MarkdownRendererSerializedOptions;
+    kumodocsMarkdownRenderer: MarkdownRendererSerializedOptions;
   }
 }
 

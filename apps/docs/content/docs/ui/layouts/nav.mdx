@@ -17,7 +17,7 @@ Options for navbar (header).
 To make the navbar background transparent, you can configure transparent mode.
 
 ```tsx tab="All" title="lib/layout.shared.tsx"
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -32,7 +32,7 @@ export function baseOptions(): BaseLayoutProps {
 
 ```tsx tab="Home Layout"
 import { baseOptions } from '@/lib/layout.shared';
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { HomeLayout } from 'kumodocs-ui/layouts/home';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -54,7 +54,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ```tsx tab="Docs Layout"
 import { baseOptions } from '@/lib/layout.shared';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -86,7 +86,7 @@ To replace the navbar, set the `header` slot of the layout to your own component
 
 ```tsx tab="Home Layout"
 import { baseOptions } from '@/lib/layout.shared';
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { HomeLayout } from 'kumodocs-ui/layouts/home';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -106,7 +106,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ```tsx tab="Docs Layout"
 import { baseOptions } from '@/lib/layout.shared';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -124,7 +124,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 }
 ```
 
-Fumadocs uses **CSS Variables** to share the size of layout components, and fit each layout component into appropriate position.
+Kumodocs uses **CSS Variables** to share the size of layout components, and fit each layout component into appropriate position.
 
 You need to override `--fd-nav-height` to the exact height of your custom navbar, this can be done with a CSS stylesheet (e.g. in `global.css`):
 

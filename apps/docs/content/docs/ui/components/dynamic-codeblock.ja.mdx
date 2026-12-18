@@ -9,7 +9,7 @@ preview: dynamicCodeBlock
 ### クライアントコンポーネント [#client-component]
 
 ```tsx
-import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
+import { DynamicCodeBlock } from 'kumodocs-ui/components/dynamic-codeblock';
 
 export function MyComp() {
   const code = `console.log("Hello World")`;
@@ -34,7 +34,7 @@ MDX の [`CodeBlock`](/docs/ui/components/codeblock) コンポーネントとは
 `options` には[ハイライターのオプション](/docs/headless/utils/shiki#options)を指定します。この値は初回レンダリング時に読み込まれます。
 
 ```tsx
-import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
+import { DynamicCodeBlock } from 'kumodocs-ui/components/dynamic-codeblock';
 
 <DynamicCodeBlock
   lang="ts"
@@ -56,7 +56,7 @@ import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
 サーバーコンポーネントで使用する場合は、RSC 版を使用してください。`themes` などの[ハイライターのオプション](/docs/headless/utils/shiki#options)や、独自の `highlighter` を渡すことができます。
 
 ```tsx
-import { ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
+import { ServerCodeBlock } from 'kumodocs-ui/components/codeblock.rsc';
 
 <ServerCodeBlock
   lang="ts"

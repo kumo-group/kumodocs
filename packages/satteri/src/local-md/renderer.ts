@@ -1,7 +1,7 @@
-import type { TOCItemType } from 'fumadocs-core/toc';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import { asMarkdown, jsxComponents } from 'fumadocs-core/server';
-import * as HeadingRuntime from 'fumadocs-core/mdx-plugins/remark-heading.runtime';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import { asMarkdown, jsxComponents } from 'kumodocs-core/server';
+import * as HeadingRuntime from 'kumodocs-core/mdx-plugins/remark-heading.runtime';
 import type { ReactNode } from 'react';
 import * as JsxRuntime from 'react/jsx-runtime';
 import type { MDXComponents, MDXContent } from 'mdx/types';

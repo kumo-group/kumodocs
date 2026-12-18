@@ -1,9 +1,9 @@
-import type { TOCItemType } from 'fumadocs-core/toc';
-import type { RehypeTOCItemType, StructuredData } from 'fumadocs-core/mdx-plugins';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import type { RehypeTOCItemType, StructuredData } from 'kumodocs-core/mdx-plugins';
 import type { ReactNode } from 'react';
 import * as JsxRuntime from 'react/jsx-runtime';
-import * as HeadingRuntime from 'fumadocs-core/mdx-plugins/remark-heading.runtime';
-import { type Components, type Evaluator, toJsx } from 'fumadocs-core/utils/hast-to-jsx';
+import * as HeadingRuntime from 'kumodocs-core/mdx-plugins/remark-heading.runtime';
+import { type Components, type Evaluator, toJsx } from 'kumodocs-core/utils/hast-to-jsx';
 import type { Root } from 'hast';
 import type { JSExecutor, JSExecutorConfig } from '@/js/executor';
 import type { MDXComponents, MDXContent } from 'mdx/types';

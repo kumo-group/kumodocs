@@ -1,26 +1,26 @@
 ---
 title: Notion
-description: Publish the pages of a Notion database with Fumadocs.
+description: Publish the pages of a Notion database with Kumodocs.
 staticParams:
   - framework: next
   - framework: waku
 ---
 
-`@fumadocs/notion` loads the pages of a Notion database as a [content source](/docs/headless/source-api), and renders their blocks on the server with Fumadocs UI.
+`@kumodocs/notion` loads the pages of a Notion database as a [content source](/docs/headless/source-api), and renders their blocks on the server with Kumodocs UI.
 
 ## Setup
 
 ```package-install
-@fumadocs/notion @notionhq/client
+@kumodocs/notion @notionhq/client
 ```
 
-Add its styles after the Fumadocs UI styles:
+Add its styles after the Kumodocs UI styles:
 
 ```css title="Tailwind CSS"
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 /* [!code ++] */
-@import '@fumadocs/notion/css/preset.css';
+@import '@kumodocs/notion/css/preset.css';
 ```
 
 ### Notion Database [step]
@@ -47,8 +47,8 @@ Create the source, and get its loader from `getSource()`:
 
 ```ts title="lib/source.ts"
 import { Client } from '@notionhq/client';
-import { dynamicLoader } from 'fumadocs-core/source';
-import { createNotion } from '@fumadocs/notion/source';
+import { dynamicLoader } from 'kumodocs-core/source';
+import { createNotion } from '@kumodocs/notion/source';
 
 export const notion = createNotion({
   client: new Client({ auth: process.env.NOTION_TOKEN }),
@@ -78,7 +78,7 @@ export async function getSource() {
 
 ```tsx tab="app/docs/layout.tsx"
 import { getSource } from '@/lib/source';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
 export default async function Layout({ children }: LayoutProps<'/docs'>) {
   const source = await getSource();
@@ -94,8 +94,8 @@ import {
   NotionRenderer,
   blocksToTableOfContents,
   createNotionFileUrlResolver,
-} from '@fumadocs/notion';
-import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+} from '@kumodocs/notion';
+import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 
 export default async function Page({ params }: PageProps<'/docs/[[...slug]]'>) {
   const { slug = [] } = await params;
@@ -126,7 +126,7 @@ export default async function Page({ params }: PageProps<'/docs/[[...slug]]'>) {
 
 ```tsx tab="src/pages/docs/_layout.tsx"
 import type { ReactNode } from 'react';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import { getSource } from '@/lib/source';
 
 export default async function Layout({ children }: { children: ReactNode }) {
@@ -144,8 +144,8 @@ import {
   NotionRenderer,
   blocksToTableOfContents,
   createNotionFileUrlResolver,
-} from '@fumadocs/notion';
-import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+} from '@kumodocs/notion';
+import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 
 export default async function Page({ slugs }: PageProps<'/docs/[...slugs]'>) {
   const source = await getSource();
@@ -180,7 +180,7 @@ Notion-hosted files, like images and PDFs, have URLs that expire after about an 
 <show when={props.framework === 'next'}>
 
 ```ts title="app/api/notion/file/route.ts"
-import { createNotionFileHandler } from '@fumadocs/notion';
+import { createNotionFileHandler } from '@kumodocs/notion';
 import { notion } from '@/lib/source';
 
 export const GET = createNotionFileHandler(notion);
@@ -191,7 +191,7 @@ export const GET = createNotionFileHandler(notion);
 <show when={props.framework === 'waku'}>
 
 ```ts title="src/pages/_api/api/notion/file.ts"
-import { createNotionFileHandler } from '@fumadocs/notion';
+import { createNotionFileHandler } from '@kumodocs/notion';
 import { notion } from '@/lib/source';
 
 export const GET = createNotionFileHandler(notion);

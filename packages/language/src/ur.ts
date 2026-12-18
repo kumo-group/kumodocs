@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'اردو',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'AI سے پوچھیں',
   'Back to Home(404 not found page)': 'مرکزی صفحے پر واپس جائیں',
   'Choose a language(language switcher)': 'زبان منتخب کریں',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'متغیرات',
   '{count} items(playground)': '{count} عناصر',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'اسے اپنی OAuth ایپلیکیشن کے اجازت یافتہ ری ڈائریکٹ URIs میں شامل کریں۔',
   'Authenticate using username and password.(OAuth dialog)':
@@ -259,7 +259,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'آپ کو تصدیقی صفحے پر درج کرنے کے لیے ایک کوڈ ملے گا۔',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API کلید',
   'Address Parameters(operation page)': 'پتے کے پیرامیٹرز',
   'Asymmetric encryption(security scheme)': 'غیر متناسب خفیہ کاری',
@@ -340,7 +340,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} یہ پیغامات آپ کو بھیجتی ہے',
   '{length} bytes(playground)': '{length} بائٹس',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '+{count} مزید',
   'Argument of(type page)': 'ان کا آرگومنٹ',
   'Arguments(graphql schema ui)': 'آرگومنٹس',
@@ -399,7 +399,7 @@ const translations = {
   'Variables(operation page)': 'متغیرات',
   'Waiting for events.(graphql playground)': 'واقعات کا انتظار ہے۔',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 آئٹم',
   'Add Item(story arguments form)': 'آئٹم شامل کریں',
   'Back(story controls)': 'واپس',
@@ -422,7 +422,7 @@ const translations = {
   'Variant(story controls)': 'متبادل صورت',
   '{count} items(story arguments form)': '{count} آئٹمز',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 نتیجہ',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'جوابات دستاویزات سے لیے جاتے ہیں، AI غلطیاں کر سکتا ہے۔',

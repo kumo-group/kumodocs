@@ -1,23 +1,23 @@
 import type { PageProps } from 'waku/router';
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 import { getPageImageUrl, getSource, type SourcePage } from '@/lib/source';
 import { layoutConfig } from '@/layouts/config';
 import { getConfigRuntime } from '@/config/load-runtime';
-import { Card, Cards } from 'fumadocs-ui/components/card';
+import { Card, Cards } from 'kumodocs-ui/components/card';
 import { type CompileResult, createMarkdownCompiler, plugin } from '@/lib/md';
-import { remarkHeading } from 'fumadocs-core/mdx-plugins/remark-heading';
-import { remarkGfm } from 'fumadocs-core/mdx-plugins/remark-gfm';
-import { remarkCodeTab } from 'fumadocs-core/mdx-plugins/remark-code-tab';
-import { remarkNpm } from 'fumadocs-core/mdx-plugins/remark-npm';
-import { rehypeCodeFromHighlighter } from 'fumadocs-core/mdx-plugins/rehype-code.core';
-import { createHighlights } from 'fumadocs-core/highlight/highlights';
-import { rehypeToc } from 'fumadocs-core/mdx-plugins';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import { remarkHeading } from 'kumodocs-core/mdx-plugins/remark-heading';
+import { remarkGfm } from 'kumodocs-core/mdx-plugins/remark-gfm';
+import { remarkCodeTab } from 'kumodocs-core/mdx-plugins/remark-code-tab';
+import { remarkNpm } from 'kumodocs-core/mdx-plugins/remark-npm';
+import { rehypeCodeFromHighlighter } from 'kumodocs-core/mdx-plugins/rehype-code.core';
+import { createHighlights } from 'kumodocs-core/highlight/highlights';
+import { rehypeToc } from 'kumodocs-core/mdx-plugins';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import { Fragment } from 'react/jsx-runtime';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
-import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock';
-import { remarkMdxMermaid } from 'fumadocs-core/mdx-plugins/remark-mdx-mermaid';
+import { CodeBlock, Pre } from 'kumodocs-ui/components/codeblock';
+import { remarkMdxMermaid } from 'kumodocs-core/mdx-plugins/remark-mdx-mermaid';
 import { Mermaid } from '@/components/mermaid';
 import type { ComponentProps, ReactNode } from 'react';
 import { Image } from '@/components/image';
@@ -65,10 +65,10 @@ function useMdxComponents(page: SourcePage) {
 }
 
 interface MdPresetComponents {
-  layout: typeof import('fumadocs-ui/layouts/docs') | typeof import('fumadocs-ui/layouts/flux');
+  layout: typeof import('kumodocs-ui/layouts/docs') | typeof import('kumodocs-ui/layouts/flux');
   page:
-    | typeof import('fumadocs-ui/layouts/docs/page')
-    | typeof import('fumadocs-ui/layouts/flux/page');
+    | typeof import('kumodocs-ui/layouts/docs/page')
+    | typeof import('kumodocs-ui/layouts/flux/page');
 }
 
 export default async function DocPage({ slugs }: PageProps<'/[...slugs]'>) {
@@ -80,13 +80,13 @@ export default async function DocPage({ slugs }: PageProps<'/[...slugs]'>) {
 
   if (mdPreset === 'docs') {
     mdPresetComponents = {
-      layout: await import('fumadocs-ui/layouts/docs'),
-      page: await import('fumadocs-ui/layouts/docs/page'),
+      layout: await import('kumodocs-ui/layouts/docs'),
+      page: await import('kumodocs-ui/layouts/docs/page'),
     };
   } else {
     mdPresetComponents = {
-      layout: await import('fumadocs-ui/layouts/flux'),
-      page: await import('fumadocs-ui/layouts/flux/page'),
+      layout: await import('kumodocs-ui/layouts/flux'),
+      page: await import('kumodocs-ui/layouts/flux/page'),
     };
   }
 

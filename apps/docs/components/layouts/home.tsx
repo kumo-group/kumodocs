@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { HomeLayout } from 'kumodocs-ui/layouts/home';
 import {
   NavbarMenu,
   NavbarMenuContent,
   NavbarMenuLink,
   NavbarMenuTrigger,
-} from 'fumadocs-ui/layouts/home/navbar';
-import Link from 'fumadocs-core/link';
+} from 'kumodocs-ui/layouts/home/navbar';
+import Link from 'kumodocs-core/link';
 import Image from 'next/image';
 import { Book, ComponentIcon, HistoryIcon, Pencil, PlusIcon, Server } from 'lucide-react';
 import { baseOptions, linkItems } from '@/components/layouts/shared';
@@ -64,7 +64,7 @@ export function SiteHomeLayout(props: { className?: string; children: ReactNode 
                   </div>
                   <p className="font-medium">Getting Started</p>
                   <p className="text-fd-muted-foreground text-sm">
-                    Learn to use Fumadocs on your docs site.
+                    Learn to use Kumodocs on your docs site.
                   </p>
                 </NavbarMenuLink>
 
@@ -88,7 +88,7 @@ export function SiteHomeLayout(props: { className?: string; children: ReactNode 
                   <Pencil className="bg-fd-primary text-fd-primary-foreground p-1 mb-2 rounded-md" />
                   <p className="font-medium">Markdown</p>
                   <p className="text-fd-muted-foreground text-sm">
-                    Learn the writing format/syntax of Fumadocs.
+                    Learn the writing format/syntax of Kumodocs.
                   </p>
                 </NavbarMenuLink>
 
@@ -99,7 +99,7 @@ export function SiteHomeLayout(props: { className?: string; children: ReactNode 
                   <PlusIcon className="bg-fd-primary text-fd-primary-foreground p-1 mb-2 rounded-md" />
                   <p className="font-medium">Manual Installation</p>
                   <p className="text-fd-muted-foreground text-sm">
-                    Setup Fumadocs for your existing React.js app.
+                    Setup Kumodocs for your existing React.js app.
                   </p>
                 </NavbarMenuLink>
 
@@ -110,7 +110,7 @@ export function SiteHomeLayout(props: { className?: string; children: ReactNode 
                   <HistoryIcon className="bg-fd-primary text-fd-primary-foreground p-1 rounded-md" />
                   <p className="font-medium">Changelog</p>
                   <p className="text-fd-muted-foreground text-sm">
-                    The latest releases of Fumadocs.
+                    The latest releases of Kumodocs.
                   </p>
                 </NavbarMenuLink>
               </NavbarMenuContent>

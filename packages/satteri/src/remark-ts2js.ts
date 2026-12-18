@@ -3,11 +3,11 @@ import { stripTypes } from '@fumari/oxc-wasm';
 import {
   generateCodeBlockTabs,
   parseCodeBlockAttributes,
-} from 'fumadocs-core/mdx-plugins/codeblock-utils';
+} from 'kumodocs-core/mdx-plugins/codeblock-utils';
 
 export interface RemarkTs2jsOptions {
   /**
-   * Persist Tab value (Fumadocs UI only)
+   * Persist Tab value (Kumodocs UI only)
    *
    * @defaultValue false
    */

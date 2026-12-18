@@ -8,11 +8,11 @@ description: 取得 GitHub 儲存庫中檔案的最後編輯時間
 請傳入您的儲存庫名稱及檔案路徑。
 
 ```ts
-import { getGithubLastEdit } from 'fumadocs-core/content/github';
+import { getGithubLastEdit } from 'kumodocs-core/content/github';
 
 const time = await getGithubLastEdit({
-  owner: 'fuma-nama',
-  repo: 'fumadocs',
+  owner: 'kumo-group',
+  repo: 'kumodocs',
   // 範例："content/docs/index.mdx"
   path: `content/docs/${page.path}`,
 });
@@ -26,7 +26,7 @@ const time = await getGithubLastEdit({
 [向 REST API 進行驗證](https://docs.github.com/en/rest/overview/authenticating-to-the-rest-api)。
 
 ```ts
-import { getGithubLastEdit } from 'fumadocs-core/content/github'
+import { getGithubLastEdit } from 'kumodocs-core/content/github'
 
  const time = await getGithubLastEdit({
     ...,
@@ -45,7 +45,7 @@ process.env.NODE_ENV === 'development'? null : getGithubLastEdit(...)
 如果您需要存取的 GitHub 執行個體位於 `https://api.github.com` 以外的 URL，可以覆寫基礎 URL：
 
 ```ts
-import { getGithubLastEdit } from 'fumadocs-core/content/github';
+import { getGithubLastEdit } from 'kumodocs-core/content/github';
 
 const time = await getGithubLastEdit({
   owner: 'your-org',

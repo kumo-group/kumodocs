@@ -95,22 +95,22 @@ const locales = [
 
 /** the comment of each package's keys in presets, and its folder: its build writes the keys */
 const packages: Record<string, string> = {
-  'fumadocs-ui': 'ui',
+  'kumodocs-ui': 'ui',
   'shared API components': 'shared-api',
-  'fumadocs-openapi': 'openapi',
-  '@fumadocs/asyncapi': 'asyncapi',
-  '@fumadocs/graphql': 'graphql',
-  '@fumadocs/story': 'story',
-  '@fumadocs/ai-chat': 'ai-chat',
+  'kumodocs-openapi': 'openapi',
+  '@kumodocs/asyncapi': 'asyncapi',
+  '@kumodocs/graphql': 'graphql',
+  '@kumodocs/story': 'story',
+  '@kumodocs/ai-chat': 'ai-chat',
 };
 
-const header = `import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+const header = `import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -202,7 +202,7 @@ async function writePreset(locale: string) {
         source: text,
         metadata: {
           dataFormat: 'ICU',
-          context: `a UI string of Fumadocs, a documentation framework${notes.length > 0 ? `, notes: ${notes.join(', ')}` : ''}`,
+          context: `a UI string of Kumodocs, a documentation framework${notes.length > 0 ? `, notes: ${notes.join(', ')}` : ''}`,
         },
       };
     }

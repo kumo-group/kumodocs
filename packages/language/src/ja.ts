@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: '日本語',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'AI に質問',
   'Back to Home(404 not found page)': 'ホームに戻る',
   'Choose a language(language switcher)': '言語を選択',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': '変数',
   '{count} items(playground)': '{count} 件',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'OAuth アプリケーションの許可済みリダイレクト URI に追加してください。',
   'Authenticate using username and password.(OAuth dialog)': 'ユーザー名とパスワードで認証します。',
@@ -262,7 +262,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     '確認ページで入力するコードが発行されます。',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API キー',
   'Address Parameters(operation page)': 'アドレスパラメーター',
   'Asymmetric encryption(security scheme)': '非対称暗号',
@@ -343,7 +343,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} がこれらのメッセージを送信します',
   '{length} bytes(playground)': '{length} バイト',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '他 {count} 件',
   'Argument of(type page)': '引数として使用',
   'Arguments(graphql schema ui)': '引数',
@@ -404,7 +404,7 @@ const translations = {
   'Variables(operation page)': '変数',
   'Waiting for events.(graphql playground)': 'イベントを待っています。',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 件',
   'Add Item(story arguments form)': '項目を追加',
   'Back(story controls)': '戻る',
@@ -427,7 +427,7 @@ const translations = {
   'Variant(story controls)': 'バリアント',
   '{count} items(story arguments form)': '{count} 件',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 件の結果',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     '回答はドキュメントに基づきますが、AI は間違えることがあります。',

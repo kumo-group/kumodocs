@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Melayu',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'Tanya AI',
   'Back to Home(404 not found page)': 'Kembali ke Laman Utama',
   'Choose a language(language switcher)': 'Pilih bahasa',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Pemboleh Ubah',
   '{count} items(playground)': '{count} item',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'Tambahkan ini pada URI pengalihan yang dibenarkan bagi aplikasi OAuth anda.',
   'Authenticate using username and password.(OAuth dialog)':
@@ -260,7 +260,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Anda akan menerima kod untuk dimasukkan pada halaman pengesahan.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'Kunci API',
   'Address Parameters(operation page)': 'Parameter Alamat',
   'Asymmetric encryption(security scheme)': 'Penyulitan asimetri',
@@ -341,7 +341,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} menghantar mesej ini kepada anda',
   '{length} bytes(playground)': '{length} bait',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '+{count} lagi',
   'Argument of(type page)': 'Argumen bagi',
   'Arguments(graphql schema ui)': 'Argumen',
@@ -401,7 +401,7 @@ const translations = {
   'Variables(operation page)': 'Pemboleh Ubah',
   'Waiting for events.(graphql playground)': 'Menunggu peristiwa.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 item',
   'Add Item(story arguments form)': 'Tambah Item',
   'Back(story controls)': 'Kembali',
@@ -424,7 +424,7 @@ const translations = {
   'Variant(story controls)': 'Varian',
   '{count} items(story arguments form)': '{count} item',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 hasil',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Jawapan diperoleh daripada dokumentasi, AI boleh membuat kesilapan.',

@@ -1,11 +1,11 @@
 import { fromHtml } from 'hast-util-from-html';
 import Slugger from 'github-slugger';
-import type { RehypeTOCItemType, StructuredData } from 'fumadocs-core/mdx-plugins';
+import type { RehypeTOCItemType, StructuredData } from 'kumodocs-core/mdx-plugins';
 import type { Element, ElementContent, Nodes, Properties, Root } from 'hast';
 import type { ShikiTransformer } from '@shikijs/types';
-import type { Highlighter } from 'fumadocs-core/highlight';
-import type { RehypeCodeOptions } from 'fumadocs-core/mdx-plugins/rehype-code';
-import type { RehypeCodeFromHighlighterOptions } from 'fumadocs-core/mdx-plugins/rehype-code.core';
+import type { Highlighter } from 'kumodocs-core/highlight';
+import type { RehypeCodeOptions } from 'kumodocs-core/mdx-plugins/rehype-code';
+import type { RehypeCodeFromHighlighterOptions } from 'kumodocs-core/mdx-plugins/rehype-code.core';
 import { highlightCode } from './highlight';
 import { walk } from './walk';
 

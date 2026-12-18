@@ -13,10 +13,10 @@ import { glass } from './layouts.story';
 
 ## 使い方 [#usage]
 
-`fumadocs-ui/layouts/glass` を使用して、Glass レイアウトを有効にします。
+`kumodocs-ui/layouts/glass` を使用して、Glass レイアウトを有効にします。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/glass'; // [!code highlight]
+import { DocsLayout } from 'kumodocs-ui/layouts/glass'; // [!code highlight]
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -33,8 +33,8 @@ export default function Layout({ children }: { children: ReactNode }) {
 ページの import も忘れずに更新してください。
 
 ```tsx title="page.tsx"
-import { ... } from 'fumadocs-ui/layouts/docs/page'; // [!code --]
-import { ... } from 'fumadocs-ui/layouts/glass/page'; // [!code ++]
+import { ... } from 'kumodocs-ui/layouts/docs/page'; // [!code --]
+import { ... } from 'kumodocs-ui/layouts/glass/page'; // [!code ++]
 ```
 
 ### スタイル [#styles]
@@ -44,14 +44,14 @@ import { ... } from 'fumadocs-ui/layouts/glass/page'; // [!code ++]
 ```css title="Tailwind CSS"
 @import 'tailwindcss';
 /* [!code ++] */
-@import 'fumadocs-ui/css/generated/glass.css';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/generated/glass.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 ```
 
 <Callout title="注意事項">
   * Glass レイアウトは**クライアントコンポーネント**であるため、サーバーコンポーネントからシリアライズできない props を渡すことはできません。
-  * 設計上の制約が強いレイアウトです。サイドバーとヘッダーはデフォルトのレイアウトよりも自由度が低いため、カスタマイズするには Fumadocs CLI または `slots` オプションを使用してください。
+  * 設計上の制約が強いレイアウトです。サイドバーとヘッダーはデフォルトのレイアウトよりも自由度が低いため、カスタマイズするには Kumodocs CLI または `slots` オプションを使用してください。
 </Callout>
 
 ## 設定 [#configurations]
@@ -66,7 +66,7 @@ import { ... } from 'fumadocs-ui/layouts/glass/page'; // [!code ++]
 [レイアウトタブ](/docs/ui/layouts/docs#layout-tabs)は `tabs` prop で設定します。追加方法はリンク先のドキュメントを参照してください。タブはサイドバー内にドロップダウンとして表示されます。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/glass';
+import { DocsLayout } from 'kumodocs-ui/layouts/glass';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import type { ReactNode } from 'react';
@@ -94,7 +94,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ```tsx title="layout.tsx"
 'use client';
-import { DocsLayout } from 'fumadocs-ui/layouts/glass';
+import { DocsLayout } from 'kumodocs-ui/layouts/glass';
 import { useState } from 'react';
 
 export function Layout({ children }) {
@@ -116,7 +116,7 @@ export function Layout({ children }) {
 他のレイアウトと同様に、Glass レイアウトには `slots` オプションがあり、共通のスロット (`navTitle`、`themeSwitch`、`searchTrigger`、`languageSelect`) に加えて、組み込みの `header`、`sidebar`、`sidebarDrawer` (モバイル) コンポーネントを上書きできます。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/glass';
+import { DocsLayout } from 'kumodocs-ui/layouts/glass';
 
 <DocsLayout
   slots={{

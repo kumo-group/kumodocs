@@ -1,4 +1,4 @@
-import { zhTW } from '@fumadocs/language/zh-tw';
+import { zhTW } from '@kumodocs/language/zh-tw';
 import {
   isRouteErrorResponse,
   Links,
@@ -8,10 +8,10 @@ import {
   ScrollRestoration,
   useParams,
 } from 'react-router';
-import { RootProvider } from 'fumadocs-ui/provider/react-router';
+import { RootProvider } from 'kumodocs-ui/provider/react-router';
 import type { Route } from './+types/root';
 import './app.css';
-import { i18nProvider, uiTranslations } from 'fumadocs-ui/i18n';
+import { i18nProvider, uiTranslations } from 'kumodocs-ui/i18n';
 import { i18n } from '@/lib/i18n';
 import { lazy } from 'react';
 

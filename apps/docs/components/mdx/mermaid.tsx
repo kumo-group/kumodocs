@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock';
+import { CodeBlock, Pre } from 'kumodocs-ui/components/codeblock';
 import { render } from 'pele';
 
 export function Mermaid({ chart }: { chart: string }) {

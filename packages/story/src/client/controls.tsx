@@ -4,7 +4,7 @@ import { ArrowLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { useDataEngine } from '@fumari/stf';
 import { stringifyFieldKey } from '@fumari/stf/lib/utils';
 import { useTranslations } from '@fuma-translate/react';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
 import {
   Select,
   SelectContent,

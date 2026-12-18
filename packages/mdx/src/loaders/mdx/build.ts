@@ -1,6 +1,6 @@
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
 import type { ExtractedReference } from './remark-postprocess';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import type { FC } from 'react';
 import type { MDXProps } from 'mdx/types';
 import type { CompilerOptions, Core } from '@/core';
@@ -41,7 +41,7 @@ export interface CompiledMDXProperties<Frontmatter = Record<string, unknown>> {
   /**
    * Unless disabled with the `postprocess` option.
    *
-   * A string, or for runtime output a component, render it with `renderToMarkdown` from `fumadocs-core/server`.
+   * A string, or for runtime output a component, render it with `renderToMarkdown` from `kumodocs-core/server`.
    */
   _markdown?: string | FC<MDXProps>;
 

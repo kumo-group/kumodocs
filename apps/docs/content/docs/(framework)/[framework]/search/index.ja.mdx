@@ -18,7 +18,7 @@ description: ドキュメントサイトに検索機能を実装します
 検索クライアントには、`useFetchSearch()` や `useAlgoliaSearch()` などの React フックが用意されています。これらのフックは `<SearchDialog />` の props を返します。
 
 ```tsx
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 
 const search = useFetchSearch();
 
@@ -38,8 +38,8 @@ const search = useFetchSearch();
 ```tsx
 'use client';
 import { useCallback } from 'react';
-import { experimental_useSearch } from 'fumadocs-core/search/client';
-import type { SortedResult } from 'fumadocs-core/search';
+import { experimental_useSearch } from 'kumodocs-core/search/client';
+import type { SortedResult } from 'kumodocs-core/search';
 
 export function useMySearch(locale: string) {
   const search = useCallback(

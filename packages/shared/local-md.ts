@@ -1,12 +1,12 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { StandardSchemaV1 } from '@standard-schema/spec';
-import { frontmatter as parseFrontmatter } from 'fumadocs-core/content/md/frontmatter';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
+import { frontmatter as parseFrontmatter } from 'kumodocs-core/content/md/frontmatter';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
 import { renderStructuredData, type StructuredRecords } from './structured-data';
-import { isDynamicPath, type MetaData, type PageData, type Params } from 'fumadocs-core/source';
-import * as defaultSchemas from 'fumadocs-core/source/schema';
-import { createLocalSource, type SourceFile } from '@fumadocs/local-content';
+import { isDynamicPath, type MetaData, type PageData, type Params } from 'kumodocs-core/source';
+import * as defaultSchemas from 'kumodocs-core/source/schema';
+import { createLocalSource, type SourceFile } from '@kumodocs/local-content';
 
 export const defaultInclude = ['**/*.{md,mdx,json}', '**/meta{,.*}.{js,ts}'];
 
@@ -53,7 +53,7 @@ interface MarkdownSourceConfig<
 }
 
 /**
- * The local Markdown source of `@fumadocs/local-md` and its Sätteri port, they differ in the compiler.
+ * The local Markdown source of `@kumodocs/local-md` and its Sätteri port, they differ in the compiler.
  *
  * A source of Markdown files and meta files. A page is a function of its params: its file compiles once, and the
  * content and outputs of the page at some params read them as props.
@@ -133,7 +133,7 @@ export function createMarkdownSource<
       description: data.description,
       icon: data.icon,
       staticParams: data.staticParams,
-      // for Fumadocs OpenAPI
+      // for Kumodocs OpenAPI
       ['_openapi' as never]: data._openapi,
 
       content: parsed.content,

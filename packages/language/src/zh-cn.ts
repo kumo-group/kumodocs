@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: '简体中文',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': '询问 AI',
   'Back to Home(404 not found page)': '返回首页',
   'Choose a language(language switcher)': '选择语言',
@@ -163,7 +163,7 @@ const translations = {
   'Variables(playground server select)': '变量',
   '{count} items(playground)': '{count} 项',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     '将其添加到你的 OAuth 应用程序允许的重定向 URI 中。',
   'Authenticate using username and password.(OAuth dialog)': '使用用户名和密码进行验证。',
@@ -252,7 +252,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     '你将获得一个代码，需在验证页面输入。',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API 密钥',
   'Address Parameters(operation page)': '地址参数',
   'Asymmetric encryption(security scheme)': '非对称加密',
@@ -332,7 +332,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} 向你发送这些消息',
   '{length} bytes(playground)': '{length} 字节',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '还有 {count} 项',
   'Argument of(type page)': '用作参数',
   'Arguments(graphql schema ui)': '参数',
@@ -389,7 +389,7 @@ const translations = {
   'Variables(operation page)': '变量',
   'Waiting for events.(graphql playground)': '正在等待事件。',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 项',
   'Add Item(story arguments form)': '添加项目',
   'Back(story controls)': '返回',
@@ -411,7 +411,7 @@ const translations = {
   'Variant(story controls)': '变体',
   '{count} items(story arguments form)': '{count} 项',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 个结果',
   'Answers come from the docs, AI can make mistakes.(AI chat)': '回答来自文档，AI 可能会出错。',
   'Ask AI(AI chat)': '询问 AI',

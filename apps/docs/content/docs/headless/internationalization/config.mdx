@@ -9,7 +9,7 @@ description: Shared i18n configuration
 
 ## Define Config
 
-Fumadocs core provides necessary middleware and utilities for i18n support.
+Kumodocs core provides necessary middleware and utilities for i18n support.
 
 You can define a config to share between utilities.
 
@@ -22,7 +22,7 @@ You can define a config to share between utilities.
 To hide the locale prefix (e.g. `/en/page` -> `/page`), use the `hideLocale` option.
 
 ```ts
-import { defineI18n } from 'fumadocs-core/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
 
 export const i18n = defineI18n({
   defaultLanguage: 'en',
@@ -52,7 +52,7 @@ The fallback language to use when translations are missing for a file, default t
 It accepts one of the languages in your `languages` array.
 
 ```ts
-import { defineI18n } from 'fumadocs-core/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
 
 export const i18n = defineI18n({
   languages: ['en', 'cn'],
@@ -65,7 +65,7 @@ export const i18n = defineI18n({
 To disable the fallback behaviour, set it to `null`:
 
 ```ts
-import { defineI18n } from 'fumadocs-core/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
 
 export const i18n = defineI18n({
   languages: ['en', 'cn'],

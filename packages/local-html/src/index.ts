@@ -5,10 +5,10 @@ import {
   type SourceFile,
   type SourceOptions,
   type WatchableSource,
-} from '@fumadocs/local-content';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins';
-import type { DynamicSource, MetaData, PageData, StaticSource } from 'fumadocs-core/source';
-import * as defaultSchemas from 'fumadocs-core/source/schema';
+} from '@kumodocs/local-content';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins';
+import type { DynamicSource, MetaData, PageData, StaticSource } from 'kumodocs-core/source';
+import * as defaultSchemas from 'kumodocs-core/source/schema';
 import type { Nodes, Root } from 'hast';
 import { parseHtml, processHtml, textOf, type ProcessHtmlOptions } from './html/compiler';
 import { fromAst, type HtmlRenderer } from './html/renderer';
@@ -27,10 +27,10 @@ export type LocalHtmlConfig<MetaSchema extends StandardSchemaV1> = ProcessHtmlOp
 export interface LocalHtml<MetaSchema extends StandardSchemaV1> extends WatchableSource {
   /**
    * Connect to the standalone dev server for hot reload. On Vite, prefer
-   * `watchWithVite()` from `@fumadocs/local-content/dev/vite`.
+   * `watchWithVite()` from `@kumodocs/local-content/dev/vite`.
    *
-   * @deprecated import `watchWithDevServer` from `@fumadocs/local-html/dev/ws`,
-   * or `watchWithVite` from `@fumadocs/local-html/dev/vite`, instead.
+   * @deprecated import `watchWithDevServer` from `@kumodocs/local-html/dev/ws`,
+   * or `watchWithVite` from `@kumodocs/local-html/dev/vite`, instead.
    */
   devServer: (url?: string) => Promise<void>;
   staticSource: (options?: SourceOptions) => Promise<
@@ -84,9 +84,9 @@ export function localHtml<MetaSchema extends StandardSchemaV1 = typeof defaultSc
 
     return {
       title:
-        metadata['fumadocs:title'] || title || path.basename(file.path, path.extname(file.path)),
-      description: metadata['fumadocs:description'] || metadata.description,
-      icon: metadata['fumadocs:icon'],
+        metadata['kumodocs:title'] || title || path.basename(file.path, path.extname(file.path)),
+      description: metadata['kumodocs:description'] || metadata.description,
+      icon: metadata['kumodocs:icon'],
 
       metadata,
       content,

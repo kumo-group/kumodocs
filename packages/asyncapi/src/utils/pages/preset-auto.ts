@@ -1,4 +1,4 @@
-import { PathUtils } from 'fumadocs-core/source';
+import { PathUtils } from 'kumodocs-core/source';
 import type {
   OperationItem,
   OperationOutput,
@@ -8,7 +8,7 @@ import type {
   PagesBuilderConfig,
 } from '@/utils/pages/builder';
 import type { DistributiveOmit, OperationObject, TagObject } from '@/types';
-import { dereference } from '@fumadocs/json-schema';
+import { dereference } from '@kumodocs/json-schema';
 import { getOperationDisplayName, getRefKey, getTagDisplayName } from '../schema';
 import { applyTraits } from '../traits';
 
@@ -233,7 +233,7 @@ function groupByTag(operations: ResolvedOperation[]): Map<string, ResolvedOperat
       if (!warned) {
         warned = true;
         console.warn(
-          '[Fumadocs AsyncAPI] found operations without tags, they will be grouped under "unknown".',
+          '[Kumodocs AsyncAPI] found operations without tags, they will be grouped under "unknown".',
         );
       }
       names = ['unknown'];

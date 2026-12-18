@@ -1,4 +1,4 @@
-import { PathUtils, type MetaData, type PageData, type VirtualFile } from 'fumadocs-core/source';
+import { PathUtils, type MetaData, type PageData, type VirtualFile } from 'kumodocs-core/source';
 
 export interface SourceOptions {
   baseDir?: string;

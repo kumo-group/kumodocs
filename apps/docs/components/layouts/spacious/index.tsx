@@ -3,7 +3,7 @@ import { source } from '@/lib/source';
 import { AIChat } from '@/components/inkeep/search';
 import { getSection } from '@/lib/source/navigation';
 import type { CSSProperties } from 'react';
-import { getLayoutTabs } from 'fumadocs-ui/layouts/shared';
+import { getLayoutTabs } from 'kumodocs-ui/layouts/shared';
 import { ClientSpaciousLayout } from './client';
 import 'katex/dist/katex.min.css';
 

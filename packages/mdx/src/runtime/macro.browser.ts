@@ -1,4 +1,4 @@
-import type { Params, StaticSource } from 'fumadocs-core/source';
+import type { Params, StaticSource } from 'kumodocs-core/source';
 import type { CompiledMDXProperties } from '@/loaders/mdx/build';
 import { browserMethods, merge, normalizePath, toDocData, track } from '@/utils/page';
 import type {
@@ -70,7 +70,7 @@ function createClient({ entries }: DocArgs, entry = false) {
 }
 
 /** a module that passes its collection to `loader()` runs in the browser too, without files */
-const toFumadocsSource = (): StaticSource => ({ files: [] });
+const toKumodocsSource = (): StaticSource => ({ files: [] });
 
 function getMeta(): never {
   throw new Error('[MDX] meta files are not available in the browser, read them on the server.');
@@ -78,7 +78,7 @@ function getMeta(): never {
 
 export function doc(args: DocArgs) {
   const client: MacroClientDocCollection = { get: createClient(args) };
-  return { get: createClient(args, true), client: () => client, entries: [], toFumadocsSource };
+  return { get: createClient(args, true), client: () => client, entries: [], toKumodocsSource };
 }
 
 export function docs(args: DocArgs) {
@@ -89,7 +89,7 @@ export function docs(args: DocArgs) {
     docs: [],
     meta: [],
     getMeta,
-    toFumadocsSource,
+    toKumodocsSource,
   };
 }
 

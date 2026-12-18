@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createElement, type FC, type ReactNode } from 'react';
-import { asMarkdown, md, renderToMarkdown } from 'fumadocs-core/server';
+import { asMarkdown, md, renderToMarkdown } from 'kumodocs-core/server';
 import { compileMdx } from '@/compile';
 import { applySatteriPreset } from '@/preset';
 import { remarkInclude } from '@/remark-include';
@@ -40,7 +40,7 @@ test('remark-llms keeps the authored source form', async () => {
       '## Title [#custom]',
       '',
       '```npm',
-      'npm i fumadocs-core',
+      'npm i kumodocs-core',
       '```',
       '',
       '![alt](/img.png)',
@@ -54,7 +54,7 @@ test('remark-llms keeps the authored source form', async () => {
     "## Title [#custom]
 
     \`\`\`npm
-    npm i fumadocs-core
+    npm i kumodocs-core
     \`\`\`
 
     ![alt](/img.png)
@@ -83,7 +83,7 @@ test('remark-llms splices included content', async () => {
 
 test('included content goes through the plugins', async () => {
   const options = await applySatteriPreset({ rehypeCodeOptions: false })('bundler');
-  // includes first, as in fumadocs-mdx
+  // includes first, as in kumodocs-mdx
   options.mdastPlugins = [remarkInclude(), ...(options.mdastPlugins ?? []), remarkLlms()];
 
   const result = await compileMdx({
@@ -109,7 +109,7 @@ test('remark-llms function output keeps replaced content in elements', async () 
 
   const result = await compileMdx({
     source:
-      '<Callout>\n  <include>./content.mdx</include>\n</Callout>\n\n<Step>\n\n```npm\nnpm i fumadocs-core\n```\n\n</Step>\n',
+      '<Callout>\n  <include>./content.mdx</include>\n</Callout>\n\n<Step>\n\n```npm\nnpm i kumodocs-core\n```\n\n</Step>\n',
     filePath: path.resolve(import.meta.dirname, './fixtures/remark-include/entry.mdx'),
     options,
   });
@@ -118,7 +118,7 @@ test('remark-llms function output keeps replaced content in elements', async () 
     'children: "\\n## Content Heading\\n\\nSome **bold-marker** content.\\n"',
   );
   // the code block replaced by `remarkNpm`
-  expect(result.code).toContain('children: "\\n```npm\\nnpm i fumadocs-core\\n```\\n"');
+  expect(result.code).toContain('children: "\\n```npm\\nnpm i kumodocs-core\\n```\\n"');
 });
 
 test('remark-llms composes nested edits', async () => {

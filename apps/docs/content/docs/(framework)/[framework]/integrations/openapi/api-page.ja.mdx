@@ -5,11 +5,11 @@ description: OpenAPI ドキュメントのコンテンツをレンダリング�
 
 ## 概要 [#overview]
 
-Fumadocs OpenAPI は、ページコンテンツのレンダリングに `<OpenAPIPage />` コンポーネントを使用します。このコンポーネントはクライアントコンポーネントにする必要があります。
+Kumodocs OpenAPI は、ページコンテンツのレンダリングに `<OpenAPIPage />` コンポーネントを使用します。このコンポーネントはクライアントコンポーネントにする必要があります。
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 
 export const OpenAPIPage = createOpenAPIPage({
   // 設定
@@ -22,12 +22,12 @@ export const OpenAPIPage = createOpenAPIPage({
 
 ```tsx title="components/api-page.tsx" twoslash
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import {
   createCodeUsageGeneratorRegistry,
   type CodeUsageGenerator,
-} from 'fumadocs-openapi/requests/generators';
-import { registerDefault } from 'fumadocs-openapi/requests/generators/all';
+} from 'kumodocs-openapi/requests/generators';
+import { registerDefault } from 'kumodocs-openapi/requests/generators/all';
 
 const codeUsages = createCodeUsageGeneratorRegistry();
 
@@ -71,9 +71,9 @@ paths:
 UI レベルで[国際化](/docs/internationalization)を設定済みの場合は、次のように設定します。
 
 ```tsx title="layout.shared.tsx"
-import { defineI18n } from 'fumadocs-core/i18n';
-import { uiTranslations } from 'fumadocs-ui/i18n';
-import { openapiTranslations } from 'fumadocs-openapi/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
+import { uiTranslations } from 'kumodocs-ui/i18n';
+import { openapiTranslations } from 'kumodocs-openapi/i18n';
 
 const i18n = defineI18n({
   languages: ['en', 'cn'],
@@ -107,8 +107,8 @@ export const translations = i18n
 
 ```tsx title="components/api-page.tsx" twoslash
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
-import type { MediaAdapter } from 'fumadocs-openapi';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
+import type { MediaAdapter } from 'kumodocs-openapi';
 
 const mediaAdapters: Record<string, MediaAdapter> = {
   // 例: カスタムの `application/json
@@ -147,9 +147,9 @@ Auth プロバイダーは、プレイグラウンドのセキュリティスキ
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
-import { Custom } from 'fumadocs-openapi/ui/playground/client';
-import type { AuthPanelProps } from 'fumadocs-openapi/playground';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
+import { Custom } from 'kumodocs-openapi/ui/playground/client';
+import type { AuthPanelProps } from 'kumodocs-openapi/playground';
 
 export const OpenAPIPage = createOpenAPIPage({
   playground: {
@@ -200,12 +200,12 @@ function SignIn({ field, close }: AuthPanelProps) {
     ページを離れる際は、`useAuthRedirect()` が返す関数を使用してください。ページが再読み込みされるとプレイグラウンドが再び開き、行は `onReturn` でデータを受け取ります。
 
     ```tsx
-    import { Custom } from 'fumadocs-openapi/ui/playground/client';
+    import { Custom } from 'kumodocs-openapi/ui/playground/client';
     import {
       type AuthPanelProps,
       type AuthRenderProps,
       useAuthRedirect,
-    } from 'fumadocs-openapi/playground';
+    } from 'kumodocs-openapi/playground';
 
     function Rows({ field, Value, Panel }: AuthRenderProps) {
       const { setValue } = Custom.useController(field.fieldName);
@@ -243,14 +243,14 @@ function SignIn({ field, close }: AuthPanelProps) {
 
 ## UIのカスタマイズ [#customise-ui]
 
-既存のオプションでは対応できないカスタマイズを行いたい場合は、[Fumadocs CLI](/docs/cli)を使ってUIをコードベースにインストールできます。
+既存のオプションでは対応できないカスタマイズを行いたい場合は、[Kumodocs CLI](/docs/cli)を使ってUIをコードベースにインストールできます。
 
 ### フル UI [#full-ui]
 
 API ページの UI 全体です。[ヘッドレスレイヤー](/docs/integrations/openapi/headless)をベースに構築されています。
 
 ```npm
-npx @fumadocs/cli add openapi/page
+npx @kumodocs/cli add openapi/page
 ```
 
 `<OpenAPIPage />` 自体もインストールされるため、`components/api-page.tsx` は不要になります。`<OpenAPIPage />` のインポートを次のように更新してください。
@@ -265,12 +265,12 @@ import { OpenAPIPage } from '@/components/openapi/page'; // [!code ++]
 プレイグラウンドの UI です。状態は [`usePlayground()`](/docs/integrations/openapi/headless#playground) から提供されます。
 
 ```npm
-npx @fumadocs/cli add openapi/playground
+npx @kumodocs/cli add openapi/playground
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import PlaygroundClient from '@/components/openapi/playground';
 
 export const OpenAPIPage = createOpenAPIPage({
@@ -285,12 +285,12 @@ export const OpenAPIPage = createOpenAPIPage({
 オペレーションと Webhook の UI です。
 
 ```npm
-npx @fumadocs/cli add openapi/operation
+npx @kumodocs/cli add openapi/operation
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import { Operation } from '@/components/openapi/operation';
 
 export const OpenAPIPage = createOpenAPIPage({
@@ -305,12 +305,12 @@ export const OpenAPIPage = createOpenAPIPage({
 JSON スキーマを表示する UI です。状態は [`<SchemaUIProvider />`](/docs/integrations/openapi/headless#schema-ui) から提供されます。
 
 ```npm
-npx @fumadocs/cli add api-docs/schema
+npx @kumodocs/cli add api-docs/schema
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import { Schema } from '@/components/api/schema';
 
 export const OpenAPIPage = createOpenAPIPage({

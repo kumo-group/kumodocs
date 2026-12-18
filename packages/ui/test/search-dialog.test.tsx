@@ -3,7 +3,7 @@ import { expect, onTestFinished, test, vi } from 'vitest';
 import { act, type ComponentProps } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createRoot } from 'react-dom/client';
-import { FrameworkProvider } from 'fumadocs-core/framework';
+import { FrameworkProvider } from 'kumodocs-core/framework';
 import * as base from '../src/components/dialog/search';
 import { SearchProvider, useSearchContext } from '../src/contexts/search';
 import { FullSearchTrigger, SearchTrigger } from '../src/layouts/shared/slots/search-trigger';

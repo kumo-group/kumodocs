@@ -1,6 +1,6 @@
 ---
 packages:
-  'fumadocs-mdx': patch
+  'kumodocs-mdx': patch
 ---
 
 ### Fix folders in `macro.include`

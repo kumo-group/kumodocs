@@ -1,6 +1,6 @@
 import type { MessageObject } from '@/types';
 import type { MessageSchema } from '@/utils/schema';
-import { type JsonSchema, sample } from '@fumadocs/json-schema';
+import { type JsonSchema, sample } from '@kumodocs/json-schema';
 import { getRaw } from '@scalar/json-magic/magic-proxy';
 
 export interface ExampleMessageItem {

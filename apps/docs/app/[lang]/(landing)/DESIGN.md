@@ -1,6 +1,6 @@
 # Landing design
 
-The landing is a sheet of the Fumadocs poster: paper, ink, one orange signal and a white docs machine. Every section shows the real product as an object a visitor can operate, and every number, label and mark on the page is real.
+The landing is a sheet of the Kumodocs poster: paper, ink, one orange signal and a white docs machine. Every section shows the real product as an object a visitor can operate, and every number, label and mark on the page is real.
 
 Each rule below comes with its reason.
 
@@ -10,7 +10,7 @@ Every section after the hero is built from the same parts:
 
 - **Print:** the `Heading`, a short paragraph, and the section's action, closed off from the paragraph by a perforation. The paragraph says what the stage can't show; a section whose stage already shows it has none.
 - **Spine band:** real metrics, one emblem of the family in a frame drawn by its corners, perforations and chevrons.
-- **Picture:** a product photograph. One white object of the machine's family, posed in 3D on a baked set lit by its own pattern of light. Most rows show a device with live Fumadocs UI on its screen. Others make the feature itself the object, so the page breaks its run of screens without leaving the machines' world: Write plugs a card of the page's MDX into the hero's machine, Details' device is the search dialog, and Proof hangs the real sites as a gallery wall.
+- **Picture:** a product photograph. One white object of the machine's family, posed in 3D on a baked set lit by its own pattern of light. Most rows show a device with live Kumodocs UI on its screen. Others make the feature itself the object, so the page breaks its run of screens without leaving the machines' world: Write plugs a card of the page's MDX into the hero's machine, Details' device is the search dialog, and Proof hangs the real sites as a gallery wall.
 
 A new section varies the arrangement of these parts, the stage's proportion, the camera, the set's light and the object's form. It never brings a new visual world: no flat panel of app UI, no paper prop standing in for the product, no other palette.
 
@@ -37,7 +37,7 @@ A new section varies the arrangement of these parts, the stage's proportion, the
 - Two voices at the extremes: a large heading and tiny mono readouts, with the paragraph quiet between them. Hierarchy comes from that gap, so no medium sizes or weights are added. In the hero and the `/showcase` head the object is the large voice, so their heading steps down to about 35 px.
 - Every paragraph is printed in the one ink, never in a muted grey: the poster has one ink. The second tone (the same ink at lower strength) is only for small marks and readouts.
 - Section headings are `Heading` in `ui/story.tsx`, shared by every section and the hero, as on the banner: Noto Serif Display semibold, a Didone whose heavy stems and hairlines are the reference's two pens, drawn by a type designer. Two lines at one size, the second in its italic, broken where the sentence turns to what the reader gets. Live text, never drawn letterforms. The orange wordmark is the hero's display voice.
-- Copy: a title is one sentence that gives a reason the product is good, in Fumadocs' "we" voice. A paragraph is one or two short sentences, about 25 words, on why it matters to the visitor. The figure carries the specifics, so the paragraph never lists what becomes what. Commands and code are always mono.
+- Copy: a title is one sentence that gives a reason the product is good, in Kumodocs' "we" voice. A paragraph is one or two short sentences, about 25 words, on why it matters to the visitor. The figure carries the specifics, so the paragraph never lists what becomes what. Commands and code are always mono.
 
 ## Drawing
 
@@ -55,11 +55,11 @@ Parts are DOM boxes measured in the machine's millimetres (`--mm`, with Tailwind
 - Parts take the body's own tone, white on white and graphite on graphite, and read by light and shadow alone. Orange, black or graphite caps are the loudest marks in a picture and pull the eye from the screen.
 - A device keeps only the parts that operate or report its row's feature: the control that changes it, and a readout only where it names what the screen doesn't show, such as Generate's schema revision and the change that made it. The body shrinks to them rather than leaving an empty plane. A grille may stay as the family's mark.
 - No text or brand on a body, only thin pictograms. Labels near objects use the mono readout style.
-- Real UI is Fumadocs' own, rendered by the page. A machine's screen renders the components themselves. A device that is one piece of UI, like Details' search dialog, ports that UI's markup and keeps only the headless hooks of `fumadocs-core`, so the page doesn't load a package's client UI for one picture.
+- Real UI is Kumodocs' own, rendered by the page. A machine's screen renders the components themselves. A device that is one piece of UI, like Details' search dialog, ports that UI's markup and keeps only the headless hooks of `kumodocs-core`, so the page doesn't load a package's client UI for one picture.
 
 ## Hero
 
-The hero is drawn as the banner is: one large object and everything else small, so size alone leads the eye. It reads left to right: the reader learns what Fumadocs is from the print and finds the first action, then tries the machine.
+The hero is drawn as the banner is: one large object and everything else small, so size alone leads the eye. It reads left to right: the reader learns what Kumodocs is from the print and finds the first action, then tries the machine.
 
 - The machine is the object, and the largest thing on the page: 62% of the grid from 1280 px, beside the print; below that it follows the print, centred at 76 to 84% of the grid on a tablet and across the grid on a phone, with the wordmark at its foot.
 - The DOM follows the reading order, so focus runs from the print to the machine. The print's heading is the page's `h1`, as on every page in this style, and the wordmark is hidden from assistive technology as the object's ground.
@@ -70,8 +70,8 @@ The hero is drawn as the banner is: one large object and everything else small, 
 - The print is small: the `Heading` at about 35 px (`small`: 22rem of measure, 26rem from 1536 px), a third under a row's, the paragraph in the prose size, and readouts. The gap between the machine and the print is the hero's size contrast.
 - From 1280 px the print keeps its own gaps and is centred on the machine's height, wordmark included.
 - The strengths are a grid of three, each its row's emblem over a two-line readout broken as a heading is (`headingBreak`), linking down to its row. Two lines at every width keep the three side by side down to 320 px.
-- The frameworks band is the banner's: a perforation whose chevrons point right at the machine, the frameworks' emblem (Fumadocs set into the framework under it) in a frame drawn by its corners, the count, and the names. The count is decoration of the band, as on the banner, and each name links to its installation guide.
-- The action is the print's footer, after the band: the go plate and the command's copy plate. It comes last because the reader acts after knowing what Fumadocs is.
+- The frameworks band is the banner's: a perforation whose chevrons point right at the machine, the frameworks' emblem (Kumodocs set into the framework under it) in a frame drawn by its corners, the count, and the names. The count is decoration of the band, as on the banner, and each name links to its installation guide.
+- The action is the print's footer, after the band: the go plate and the command's copy plate. It comes last because the reader acts after knowing what Kumodocs is.
 
 ## Stages
 
@@ -136,7 +136,7 @@ Details is the search dialog made a machine: one slab of the family's body with 
 
 Generate is a monitor facing the camera square on, its screen the real OpenAPI page of one endpoint. A visitor sees an API page first, then that it works (the schema opens, the playground runs), then that it follows the spec: a field lands in `openapi.json` and the page draws it in both places it shows.
 
-- The screen renders `fumadocs-openapi`'s page from `openapi.json`, a trimmed copy of Scalar's Galaxy API, laid out with `renderOperationLayout`: the endpoint bar and the response's Schema UI on the left, the example request and response on the right. Parameters and other operations are left out, since they add text and no point. The schema's root stays short enough for a phone's screen.
+- The screen renders `kumodocs-openapi`'s page from `openapi.json`, a trimmed copy of Scalar's Galaxy API, laid out with `renderOperationLayout`: the endpoint bar and the response's Schema UI on the left, the example request and response on the right. Parameters and other operations are left out, since they add text and no point. The schema's root stays short enough for a phone's screen.
 - The playground is the page's own dialog. Try in Playground opens it on the screen, and Send goes through `/api/proxy` to the real API, which returns the planet the example shows.
 - The monitor is about 3:2, centred in the panorama with the set around it: the screen in a 16 px margin, and a chin under it with the readout, the key beside it and the grille. The phone's monitor is the same face, upright. It leans back as far as the camera looks down, so its screen is flat to the lens. A soft key from the upper left and the sweep wall make it a photograph.
 - The page is laid out 882 px wide, the narrowest that keeps the schema beside a whole cURL line, and drawn at 0.82 with code lines at 1.5. The schema's filter stacks under its breadcrumbs. The example's lines sit 15.1 px apart at 1280 px and 17.0 px at 1440. On a phone the screen holds the endpoint bar and the schema, 392 px wide at 0.754, their lines 19.2 px apart at 390 px and 15.8 px at 320.

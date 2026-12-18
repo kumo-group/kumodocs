@@ -1,7 +1,7 @@
-## @fumadocs/changelog@0.1.0
+## @kumodocs/changelog@0.1.0
 
-### New package: `@fumadocs/changelog`
+### New package: `@kumodocs/changelog`
 
 - `ChangelogEntry` describes an entry of your changelog, like a release.
-- `githubReleases()` from `@fumadocs/changelog/github` gets a page of the published releases of a GitHub repository.
-- `npx @fumadocs/cli add changelog` installs a timeline to render the entries.
+- `githubReleases()` from `@kumodocs/changelog/github` gets a page of the published releases of a GitHub repository.
+- `npx @kumodocs/cli add changelog` installs a timeline to render the entries.

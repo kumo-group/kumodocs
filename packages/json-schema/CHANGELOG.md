@@ -1,4 +1,4 @@
-## @fumadocs/json-schema@0.3.11
+## @kumodocs/json-schema@0.3.11
 
 ### Keep declared fields in object examples
 
@@ -17,19 +17,19 @@
 - Example arrays without an item schema contain the minimum number of values.
 - Items after the `prefixItems` of a tuple follow its `items` schema.
 
-## @fumadocs/json-schema@0.3.10
+## @kumodocs/json-schema@0.3.10
 
 ### Shared schemas in unions
 
 - Fix `matches()` accepting a value that a schema shared by several union members rejects.
 
-## @fumadocs/json-schema@0.3.9
+## @kumodocs/json-schema@0.3.9
 
 ### Print `const` values in type names
 
 - Schemas with `const`, like `oneOf: [{ const: 'asc' }, { const: 'desc' }]`, print `"asc" | "desc"` instead of an empty type.
 
-## @fumadocs/json-schema@0.3.8
+## @kumodocs/json-schema@0.3.8
 
 ### Sample a primitive `$ref` in `allOf`
 
@@ -47,7 +47,7 @@
 
 - Sampled numbers stay inside narrow exclusive ranges, like `exclusiveMinimum: 0.1` with `exclusiveMaximum: 0.9`.
 
-## @fumadocs/json-schema@0.3.7
+## @kumodocs/json-schema@0.3.7
 
 ### Type labels by type
 
@@ -58,21 +58,21 @@
 
 A `oneOf`/`anyOf` variant in the Schema UI takes the properties of its parent schema, and now its `required` list as well, so a required parent property is no longer shown as optional in each variant.
 
-## @fumadocs/json-schema@0.3.6
+## @kumodocs/json-schema@0.3.6
 
 ### Fix playground crash on free-form JSON request bodies
 
 - The playground no longer crashes with free-form JSON request bodies.
 
-## @fumadocs/json-schema@0.3.5
+## @kumodocs/json-schema@0.3.5
 
 ### Schema UI links through unions
 
 Copied property links restore the selected `oneOf`/`anyOf` members and the schemas opened from them again, instead of staying at the root.
 
-Fix [#3732](https://github.com/fuma-nama/fumadocs/issues/3732)
+Fix [#3732](https://github.com/fuma-cli/issues/3732)
 
-## @fumadocs/json-schema@0.3.4
+## @kumodocs/json-schema@0.3.4
 
 ### Recursive schemas in `mergeAllOf()`
 
@@ -80,22 +80,22 @@ Fix [#3732](https://github.com/fuma-nama/fumadocs/issues/3732)
 - Nested schemas defined by multiple members, like a property, are combined with `allOf` and merged when read.
 - Keywords of a composed schema win over its members, including `readOnly` and `writeOnly`.
 
-Fix [#3724](https://github.com/fuma-nama/fumadocs/issues/3724)
+Fix [#3724](https://github.com/fuma-cli/issues/3724)
 
-## @fumadocs/json-schema@0.3.3
+## @kumodocs/json-schema@0.3.3
 
 ### Info tags that open schemas
 
 - An `InfoTag` with `open: { name, $ref }` opens the schema `$ref` in Schema UI, like the type of a property.
 
-## @fumadocs/json-schema@0.3.2
+## @kumodocs/json-schema@0.3.2
 
 ### Support `__proto__` as a property name
 
 - Fields named `__proto__` are stored as own properties, instead of changing the prototype of their parent object.
 - Samples and merged schemas keep properties named `__proto__`, `constructor` and `prototype`.
 
-## @fumadocs/json-schema@0.3.1
+## @kumodocs/json-schema@0.3.1
 
 ### Faster API pages and search indexes
 
@@ -104,32 +104,32 @@ Fix [#3724](https://github.com/fuma-nama/fumadocs/issues/3724)
 - TypeScript definitions of bodies are generated when copied.
 - Search indexes take breadcrumbs from one walk of the page tree, instead of a search for each page.
 
-## @fumadocs/json-schema@0.3.0
+## @kumodocs/json-schema@0.3.0
 
 ### Headless Schema UI
 
-`<SchemaUIProvider />` from `@fumadocs/json-schema/react/client` holds the state of a Schema UI: the schemas opened from properties, the selected members of unions, and links to a property. `useSchemaUI()` reads and navigates it.
+`<SchemaUIProvider />` from `@kumodocs/json-schema/react/client` holds the state of a Schema UI: the schemas opened from properties, the selected members of unions, and links to a property. `useSchemaUI()` reads and navigates it.
 
-The Schema UI installed with Fumadocs CLI (`api-docs/schema`) is built on it, so the installed code is only UI.
+The Schema UI installed with Kumodocs CLI (`api-docs/schema`) is built on it, so the installed code is only UI.
 
-## @fumadocs/json-schema@0.2.0
+## @kumodocs/json-schema@0.2.0
 
 ### JSON Schema toolkit
 
-#### `@fumadocs/json-schema`
+#### `@kumodocs/json-schema`
 
-The JSON Schema utilities of API pages are now their own package, with no Fumadocs dependencies:
+The JSON Schema utilities of API pages are now their own package, with no Kumodocs dependencies:
 
 ```ts
-import { dereference, matches, mergeAllOf, sample, stringify } from '@fumadocs/json-schema';
-import { bundle } from '@fumadocs/json-schema/bundle';
+import { dereference, matches, mergeAllOf, sample, stringify } from '@kumodocs/json-schema';
+import { bundle } from '@kumodocs/json-schema/bundle';
 ```
 
 `bundle()` is a separate entry because it reads files and URLs, everything else runs in the browser.
 
-`@fumadocs/json-schema/react` renders a schema into the data an API page draws: `generateSchemaUI()` with the `SchemaData` and `InfoTag` types. It was in the Schema UI before, where every install copied it. A labelled tag can be `prose`, for values like a Markdown deprecation reason.
+`@kumodocs/json-schema/react` renders a schema into the data an API page draws: `generateSchemaUI()` with the `SchemaData` and `InfoTag` types. It was in the Schema UI before, where every install copied it. A labelled tag can be `prose`, for values like a Markdown deprecation reason.
 
-They were `@fumadocs/api-docs/schema/*` before, and the API was cleaned up while moving:
+They were `@kumodocs/api-docs/schema/*` before, and the API was cleaned up while moving:
 
 | Before                                         | Now                                    |
 | ---------------------------------------------- | -------------------------------------- |
@@ -142,11 +142,11 @@ They were `@fumadocs/api-docs/schema/*` before, and the API was cleaned up while
 
 #### Trim code usages and TypeScript definitions
 
-`createOpenAPIBaseRenderer()` from `fumadocs-openapi` registers no code usage generators and no TypeScript definitions, so a page built on it bundles only what you pass:
+`createOpenAPIBaseRenderer()` from `kumodocs-openapi` registers no code usage generators and no TypeScript definitions, so a page built on it bundles only what you pass:
 
 ```tsx
-import { createCodeUsageGeneratorRegistry } from 'fumadocs-openapi/requests/generators';
-import { curl } from 'fumadocs-openapi/requests/generators/curl';
+import { createCodeUsageGeneratorRegistry } from 'kumodocs-openapi/requests/generators';
+import { curl } from 'kumodocs-openapi/requests/generators/curl';
 
 createOpenAPIBaseRenderer({
   shiki,
@@ -155,7 +155,7 @@ createOpenAPIBaseRenderer({
 });
 ```
 
-`createOpenAPIRenderer()` and `fumadocs-openapi/ui` register every language and TypeScript definitions for you.
+`createOpenAPIRenderer()` and `kumodocs-openapi/ui` register every language and TypeScript definitions for you.
 
 #### Remove `useStorageKey()`
 
@@ -168,16 +168,16 @@ localStorage.getItem(`${storageKeyPrefix}my-key`);
 
 `useAsyncAPI()` works the same way.
 
-#### `@fumadocs/api-docs` is no longer published
+#### `@kumodocs/api-docs` is no longer published
 
-It held the UI the integrations share, and that UI is now either bundled into them or installed with Fumadocs CLI, so nothing imports it by name any more. If you imported it directly:
+It held the UI the integrations share, and that UI is now either bundled into them or installed with Kumodocs CLI, so nothing imports it by name any more. If you imported it directly:
 
 | Before                                     | Now                                                  |
 | ------------------------------------------ | ---------------------------------------------------- |
-| `@fumadocs/api-docs/schema/*`              | `@fumadocs/json-schema`                              |
-| `@fumadocs/api-docs/components/schema*`    | `npx @fumadocs/cli add fumadocs/api-docs/schema`     |
-| `@fumadocs/api-docs/components/*` (the UI) | installed with the component that uses it            |
-| `@fumadocs/api-docs/i18n`                  | the integration's own `Translations` covers its keys |
-| `@fumadocs/api-docs/css/preset.css`        | already included by the integration's preset         |
+| `@kumodocs/api-docs/schema/*`              | `@kumodocs/json-schema`                              |
+| `@kumodocs/api-docs/components/schema*`    | `npx @kumodocs/cli add kumodocs/api-docs/schema`     |
+| `@kumodocs/api-docs/components/*` (the UI) | installed with the component that uses it            |
+| `@kumodocs/api-docs/i18n`                  | the integration's own `Translations` covers its keys |
+| `@kumodocs/api-docs/css/preset.css`        | already included by the integration's preset         |
 
-The CLI namespace is unchanged, `fumadocs/api-docs/schema` still installs the Schema UI.
+The CLI namespace is unchanged, `kumodocs/api-docs/schema` still installs the Schema UI.

@@ -5,8 +5,8 @@ import { expect, test } from 'vitest';
 import { createElement, isValidElement, type FC } from 'react';
 import { z } from 'zod';
 import type { VFile } from 'vfile';
-import { loader } from 'fumadocs-core/source';
-import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import { loader } from 'kumodocs-core/source';
+import { metaSchema, pageSchema } from 'kumodocs-core/source/schema';
 import { applyMdxPreset } from '@/config';
 import { createCore, type Core, type Evaluator } from '@/core';
 import { createRolldownEvaluator } from '@/rolldown/evaluate';
@@ -175,7 +175,7 @@ export const frontmatter = {
       meta: { entries: metas, schema: metaSchema },
     });
   const source = loader(
-    (await collection({ '[framework]/deploy.mdx': { frontmatter: deploy } })).toFumadocsSource(),
+    (await collection({ '[framework]/deploy.mdx': { frontmatter: deploy } })).toKumodocsSource(),
     {
       baseUrl: '/',
     },
@@ -329,7 +329,7 @@ test('a page of the build cache reports the files it read', async () => {
 });
 
 test('page props render the content and outputs of a page', async () => {
-  const { asMarkdown, jsxComponents } = await import('fumadocs-core/server');
+  const { asMarkdown, jsxComponents } = await import('kumodocs-core/server');
   type Props = { framework: string; name?: string; components?: Record<string, FC> };
   const frontmatter = { title: 'Home', staticParams: [{ framework: 'next' }] };
   const file = '[framework]/index.mdx';
@@ -362,9 +362,9 @@ test('page props render the content and outputs of a page', async () => {
   });
   function ProductName() {
     asMarkdown();
-    return 'Fumadocs';
+    return 'Kumodocs';
   }
-  const source = loader(docs.toFumadocsSource(), { baseUrl: '/' });
+  const source = loader(docs.toKumodocsSource(), { baseUrl: '/' });
 
   // the outputs are values for the path params
   const next = source.getPage(['next'])!;
@@ -378,15 +378,15 @@ test('page props render the content and outputs of a page', async () => {
     headings: [{ id: 'a', content: 'next Fuma' }],
     contents: [{ heading: 'a', content: '<ProductName />' }],
   });
-  await expect(page.data.getText('processed')).resolves.toBe('next Fuma Fumadocs');
+  await expect(page.data.getText('processed')).resolves.toBe('next Fuma Kumodocs');
 
   // loaded asynchronously, components render, the unbound page isn't rendered for it
-  const lazyPage = loader(lazy.toFumadocsSource(), { baseUrl: '/' }).getPage(['next'], {
+  const lazyPage = loader(lazy.toKumodocsSource(), { baseUrl: '/' }).getPage(['next'], {
     props,
   })!;
   await expect(lazyPage.data.structuredData()).resolves.toEqual({
     headings: [{ id: 'a', content: 'next Fuma' }],
-    contents: [{ heading: 'a', content: 'Fumadocs' }],
+    contents: [{ heading: 'a', content: 'Kumodocs' }],
   });
   // loading a page renders none of its outputs, its structured data is read like in an eager entry
   const lazyData = await lazyPage.data.load();
@@ -483,7 +483,7 @@ export default ({ framework }: { framework: string }) => ({ title: framework, ic
         schema: metaSchema,
       },
     });
-    const source = loader(collection.toFumadocsSource(), { baseUrl: '/' });
+    const source = loader(collection.toKumodocsSource(), { baseUrl: '/' });
     const nodes = source.getPageTree().children as { name: string; icon: unknown }[];
     expect(nodes.map((node) => node.name)).toEqual(['Folder', 'next', 'waku']);
     expect(name(nodes[0].icon)).toBe('folder');

@@ -1,26 +1,26 @@
-## create-fumadocs-app@16.3.24
+## create-kumodocs-app@16.3.24
 
-### Fumadocs 17 support
+### Kumodocs 17 support
 
-- Install `fumadocs-ui` on Base UI.
-- Detect the Radix UI version from its `npm:@fumadocs/radix-ui` alias.
+- Install `kumodocs-ui` on Base UI.
+- Detect the Radix UI version from its `npm:@kumodocs/radix-ui` alias.
 
-## create-fumadocs-app@16.3.19
+## create-kumodocs-app@16.3.19
 
 ### `docsClient` in templates
 
 - React Router and TanStack Start templates export `docsClient` from `lib/source.ts` for client code, and keep the collection private.
 
-## create-fumadocs-app@16.3.18
+## create-kumodocs-app@16.3.18
 
 ### Smaller installs
 
 - Templates no longer install `lucide-react`. Install it to use its icons or `lucideIconsPlugin()`.
 - React Router and TanStack Start templates no longer install unused devtools.
-- Fumadocs UI no longer installs `@ramka/react`.
-- `fumadocs-preview` is 1.2 MB smaller.
+- Kumodocs UI no longer installs `@ramka/react`.
+- `kumodocs-preview` is 1.2 MB smaller.
 
-## create-fumadocs-app@16.3.17
+## create-kumodocs-app@16.3.17
 
 ### `client()` of Macro API collections
 
@@ -30,24 +30,24 @@
 - Fixed the `node:fs/promises` warning of Vite when client code imports a collection.
 - React Router and TanStack Start templates use `docs.client()`.
 
-## create-fumadocs-app@16.3.15
+## create-kumodocs-app@16.3.15
 
 ### Icons and other values in frontmatter code
 
-- `fumadocs-mdx`: frontmatter in code and meta files in code are part of the compiled page, so they can hold any value, like `icon: <RocketIcon />`.
-- `fumadocs-mdx`: meta files in code can be `meta.tsx` or `meta.jsx`.
-- `fumadocs-core`: refactored `icon` of `pageSchema`, `metaSchema`, `PageData` and `MetaData` to accept a React element as well as an icon name.
-- `@fumadocs/satteri`: `collectExports()` of plugins can replace the `frontmatter` export.
-- `@fumadocs/astro`: frontmatter in code imports the components that it uses as JSX tags.
+- `kumodocs-mdx`: frontmatter in code and meta files in code are part of the compiled page, so they can hold any value, like `icon: <RocketIcon />`.
+- `kumodocs-mdx`: meta files in code can be `meta.tsx` or `meta.jsx`.
+- `kumodocs-core`: refactored `icon` of `pageSchema`, `metaSchema`, `PageData` and `MetaData` to accept a React element as well as an icon name.
+- `@kumodocs/satteri`: `collectExports()` of plugins can replace the `frontmatter` export.
+- `@kumodocs/astro`: frontmatter in code imports the components that it uses as JSX tags.
 - Templates set page icons in frontmatter code, without `lucideIconsPlugin()`.
 
 ### Removed dynamic mode
 
-- `fumadocs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `fumadocs-mdx/runtime/dynamic`. Use [local-md](https://fumadocs.dev/docs/integrations/content/local-md) for content compiled at runtime.
-- `fumadocs-mdx`: removed `fumadocs-mdx/node/loader`.
-- `fumadocs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `fumadocs-mdx/config`: import `pageSchema` and `metaSchema` from `fumadocs-core/source/schema`.
-- `fumadocs-mdx`: removed the deprecated `components` option of `getText('processed')`: pass components as page props with the `props` option of `getPage()`.
-- `fumadocs-mdx`: `mdxOptions` and `satteriOptions` functions no longer receive the build environment.
+- `kumodocs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `kumodocs-mdx/runtime/dynamic`. Use [local-md](https://dev.kumose.cc/docs/integrations/content/local-md) for content compiled at runtime.
+- `kumodocs-mdx`: removed `kumodocs-mdx/node/loader`.
+- `kumodocs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `kumodocs-mdx/config`: import `pageSchema` and `metaSchema` from `kumodocs-core/source/schema`.
+- `kumodocs-mdx`: removed the deprecated `components` option of `getText('processed')`: pass components as page props with the `props` option of `getPage()`.
+- `kumodocs-mdx`: `mdxOptions` and `satteriOptions` functions no longer receive the build environment.
 
 ### Lighter React Router and TanStack Start templates
 
@@ -56,28 +56,28 @@
 
 ### Async collections and processed Markdown by default
 
-- `fumadocs-mdx`: doc collections are async by default. Their content loads when a page renders: read `body` and `toc` from `await page.data.load()`. Set `async: false` to load every page upfront.
-- `fumadocs-mdx`: `page.data.lastModified` is available before the content loads, and `load()` no longer returns it.
-- `fumadocs-mdx`: `includeProcessedMarkdown` is on by default, so `getText('processed')` works without config.
-- `fumadocs-mdx`: removed `includeMDAST` and `getMDAST()`.
-- `@fumadocs/astro`: refactored `includeProcessedMarkdown` to default to `true`.
-- `fumadocs-core`: deprecated `mdxAsPlaceholder` of `remarkLLMs` and `renderPlaceholder()`: use `output: 'function'` with `asMarkdown()`.
-- `@fumadocs/cli`: generated code matches the `async` option of your collection.
-- `@fumadocs/cli`: no longer edits collection configs to enable processed Markdown. AI chat, `llms.txt`, MCP, WebMCP and EPUB refuse to install on a collection with `includeProcessedMarkdown: false`.
+- `kumodocs-mdx`: doc collections are async by default. Their content loads when a page renders: read `body` and `toc` from `await page.data.load()`. Set `async: false` to load every page upfront.
+- `kumodocs-mdx`: `page.data.lastModified` is available before the content loads, and `load()` no longer returns it.
+- `kumodocs-mdx`: `includeProcessedMarkdown` is on by default, so `getText('processed')` works without config.
+- `kumodocs-mdx`: removed `includeMDAST` and `getMDAST()`.
+- `@kumodocs/astro`: refactored `includeProcessedMarkdown` to default to `true`.
+- `kumodocs-core`: deprecated `mdxAsPlaceholder` of `remarkLLMs` and `renderPlaceholder()`: use `output: 'function'` with `asMarkdown()`.
+- `@kumodocs/cli`: generated code matches the `async` option of your collection.
+- `@kumodocs/cli`: no longer edits collection configs to enable processed Markdown. AI chat, `llms.txt`, MCP, WebMCP and EPUB refuse to install on a collection with `includeProcessedMarkdown: false`.
 - Templates read page content with `load()`.
 
 ### Smaller installs
 
-- `fumadocs-preview` no longer bundles three copies of Shiki's languages and themes, about 30 MB less.
-- `fumadocs-preview` no longer depends on `dotenv`.
-- `@fumadocs/language` and the content source packages no longer ship source maps.
-- `create-fumadocs-app` is 28 KB smaller.
+- `kumodocs-preview` no longer bundles three copies of Shiki's languages and themes, about 30 MB less.
+- `kumodocs-preview` no longer depends on `dotenv`.
+- `@kumodocs/language` and the content source packages no longer ship source maps.
+- `create-kumodocs-app` is 28 KB smaller.
 
 ### Faster preview
 
-- `fumadocs-preview` highlights code blocks 5 to 8 times faster with `@pierre/highlights`.
+- `kumodocs-preview` highlights code blocks 5 to 8 times faster with `@pierre/highlights`.
 
-## create-fumadocs-app@16.3.4
+## create-kumodocs-app@16.3.4
 
 ### Sections of `llms()` from the page tree
 
@@ -87,30 +87,30 @@
 - The CLI serves the `llms.txt` of collapsed sections on every framework.
 - The `AGENTS.md` of new projects links the Customize UI guide and the theme docs.
 
-## create-fumadocs-app@16.3.3
+## create-kumodocs-app@16.3.3
 
 ### Setup for AI agents
 
 - CLI prompts don't wait without a terminal: a missing choice fails with the flag and its values, confirmations take their default, and existing files are kept unless `--yes` is passed.
 - The CLI fails with a clear message where it finds no supported framework, instead of setting up Next.js.
-- The CLI detects Radix UI from a plain `fumadocs-ui` dependency.
+- The CLI detects Radix UI from a plain `kumodocs-ui` dependency.
 - `init --i18n` on a static Next.js site keeps the locale in URLs and writes no proxy.
 - The duplicated slugs error names both files.
-- The macro error of Fumadocs MDX explains how to load content outside the bundler.
-- New projects include an `AGENTS.md` that links the Fumadocs docs for AI agents.
-- The CLI and `create-fumadocs-app` print plain lines instead of spinner frames without a terminal.
-- `create-fumadocs-app` names the file to set the site name and GitHub repository, and names the package after the current folder when created in `.`.
+- The macro error of Kumodocs MDX explains how to load content outside the bundler.
+- New projects include an `AGENTS.md` that links the Kumodocs docs for AI agents.
+- The CLI and `create-kumodocs-app` print plain lines instead of spinner frames without a terminal.
+- `create-kumodocs-app` names the file to set the site name and GitHub repository, and names the package after the current folder when created in `.`.
 - The `path` that a collection schema function receives is documented as absolute.
 
 ### Files for agents in every framework
 
-- `fumadocs feature llms` serves the files of `docsLlms.serve()` on every framework: `llms.txt`, `llms-full.txt`, the `llms-full.txt` of each section and `<page>.md`.
+- `kumodocs feature llms` serves the files of `docsLlms.serve()` on every framework: `llms.txt`, `llms-full.txt`, the `llms-full.txt` of each section and `<page>.md`.
 - Page Markdown moves from `/llms.mdx/docs/<page>/content.md` to `<page>.md`, and to `/llms.mdx/<page>.md` on React Router, Waku and Next.js static export.
 - React Router and Waku serve the Markdown of a docs page to requests that prefer `text/markdown`.
 - The CLI no longer generates `getPageMarkdownUrl()`: the Markdown URL of a page is `${page.url}.md`, with the `/llms.mdx` prefix on those setups.
 - The Astro template serves the files from one endpoint.
 
-## create-fumadocs-app@16.3.1
+## create-kumodocs-app@16.3.1
 
 ### Path params at runtime
 
@@ -120,78 +120,78 @@
 - Headings with expressions get their IDs from the rendered text, and duplicate IDs only count the headings that show.
 - Added the `props` option of `getPage()`: the content and outputs of the page follow these props, with its path params.
 - Processed Markdown and search records resolve JSX elements like the page, with the components that it imports or declares and the MDX components of its props.
-- Search records of Fumadocs MDX keep the elements of every component by default, set `filterElement` of `remarkStructure` to choose them.
+- Search records of Kumodocs MDX keep the elements of every component by default, set `filterElement` of `remarkStructure` to choose them.
 - Deprecated the `components` option of `getText()`, pass MDX components as page props.
 - Added `unstable_runtimeOutputs` in file data for custom content sources: the plugins export the outputs of a page as functions of its props. Without it, a document with `<show>` fails to compile.
-- Added `rehypeHeading`, which gives headings their IDs from code. Fumadocs MDX, `@fumadocs/astro` and local Markdown enable it.
+- Added `rehypeHeading`, which gives headings their IDs from code. Kumodocs MDX, `@kumodocs/astro` and local Markdown enable it.
 - Added `slugImportSource` of `remarkHeading`: a module that slugs heading IDs from the rendered text, for a custom `slug`.
-- The client loader of Fumadocs MDX takes the params of a page: `preload(path, params)`, `getComponent(path, params)` and `useContent(path, props, params)`.
+- The client loader of Kumodocs MDX takes the params of a page: `preload(path, params)`, `getComponent(path, params)` and `useContent(path, props, params)`.
 - Table of contents titles resolve MDX components from the page props.
-- Loading a page of an async collection or of `@fumadocs/astro` no longer renders its structured data: `structuredData` of the loaded page is read without rendering, `structuredData()` renders it.
+- Loading a page of an async collection or of `@kumodocs/astro` no longer renders its structured data: `structuredData` of the loaded page is read without rendering, `structuredData()` renders it.
 - Added the `search` target of `renderToMarkdown()`, which renders search records: `asMarkdown()` returns the target, so a component can give agents more than search indexes.
 - Added the `markdown` namespace of `replaceSource()`, for edits of processed Markdown only.
 - Search records no longer include the imports of included files.
-- The frontmatter in code of Fumadocs MDX can use imports declared after it, and keeps the other variables declared in its statement.
-- `@fumadocs/astro` supports frontmatter in code and meta files in code, like `meta.ts`.
-- Async pages of Fumadocs MDX load their content once, and render without suspending again once loaded.
+- The frontmatter in code of Kumodocs MDX can use imports declared after it, and keeps the other variables declared in its statement.
+- `@kumodocs/astro` supports frontmatter in code and meta files in code, like `meta.ts`.
+- Async pages of Kumodocs MDX load their content once, and render without suspending again once loaded.
 
 ### Clean template source imports
 
 - Starter templates no longer trigger unused-import lint warnings.
 
-## create-fumadocs-app@16.3.0
+## create-kumodocs-app@16.3.0
 
 ### Parse with Babel
 
-- The CLI parses code with Babel instead of Yuku, so it installs no native binding. `@fumadocs/cli` installs at 1.4 MB, and `create-fumadocs-app` at 2.3 MB.
+- The CLI parses code with Babel instead of Yuku, so it installs no native binding. `@kumodocs/cli` installs at 1.4 MB, and `create-kumodocs-app` at 2.3 MB.
 - Requires Node.js 22.18 or later.
 
-## create-fumadocs-app@16.2.33
+## create-kumodocs-app@16.2.33
 
 ### Smaller installs
 
-- Reduced the install size of `@fumadocs/cli` from 17 MB to 2.2 MB, and of `create-fumadocs-app` from 18 MB to 3.2 MB.
+- Reduced the install size of `@kumodocs/cli` from 17 MB to 2.2 MB, and of `create-kumodocs-app` from 18 MB to 3.2 MB.
 
-## create-fumadocs-app@16.2.32
+## create-kumodocs-app@16.2.32
 
 ### ESLint on TypeScript 7
 
 - The ESLint linter installs TypeScript 6 next to TypeScript 7, so `eslint` runs on TypeScript 7 projects.
 
-## create-fumadocs-app@16.2.29
+## create-kumodocs-app@16.2.29
 
 ### Astro with your own routes
 
 - Refactored: set up Astro with your own routes, layout and provider again, the managed setup moved to `@fumapress/astro`.
-- On Astro, `og`, `llms`, `search`, `feedback` and `customise` write to your routes and components instead of `src/fumadocs.config.ts`.
+- On Astro, `og`, `llms`, `search`, `feedback` and `customise` write to your routes and components instead of `src/kumodocs.config.ts`.
 - On Astro, `llms` serves the Markdown of pages at `<page>.md`, `/docs/index.md` for the root page.
 - On Astro, routes that need a server (`mcp`, `epub`, server search) render on request with `output: 'static'` too.
 - On Astro, generated and template routes build pages whose file names need URI encoding, like spaces.
-- Removed the managed setup helpers: `ensureAstroOption` of `@fumadocs/cli/codemod`, `requiresManaged`, `requiresManagedMarkdown`, `addAstroPlugin`, `astroModule`, `astroModuleFile` and `addDocsLlms` of the features.
+- Removed the managed setup helpers: `ensureAstroOption` of `@kumodocs/cli/codemod`, `requiresManaged`, `requiresManagedMarkdown`, `addAstroPlugin`, `astroModule`, `astroModuleFile` and `addDocsLlms` of the features.
 
-## create-fumadocs-app@16.2.28
+## create-kumodocs-app@16.2.28
 
 ### Managed setup of Astro
 
-- Set up Astro with the managed setup of `@fumadocs/astro`, without routes, layouts or providers in your app.
-- On Astro, `og`, `llms`, `search`, `feedback` and `customise` extend `src/fumadocs.config.ts` and the `layout` and `page` modules.
+- Set up Astro with the managed setup of `@kumodocs/astro`, without routes, layouts or providers in your app.
+- On Astro, `og`, `llms`, `search`, `feedback` and `customise` extend `src/kumodocs.config.ts` and the `layout` and `page` modules.
 
-## create-fumadocs-app@16.2.27
+## create-kumodocs-app@16.2.27
 
 ### Official Astro support
 
-- New `@fumadocs/astro` integration, running the Markdown features of Fumadocs on the Sätteri processor of Astro. It adds the React and MDX integrations unless they are configured.
-- MDX content renders as one React island with the `components` of its collection, Fumadocs UI components work in full. Without them, it renders as Astro MDX.
+- New `@kumodocs/astro` integration, running the Markdown features of Kumodocs on the Sätteri processor of Astro. It adds the React and MDX integrations unless they are configured.
+- MDX content renders as one React island with the `components` of its collection, Kumodocs UI components work in full. Without them, it renders as Astro MDX.
 - The `wrapper` component receives the props of `<Content />`, for providers like i18n.
 - Islands with `transition:persist` keep their state on navigation, the content of the new page moves into them.
-- The `collections` option defines the content directories of Fumadocs, each can override the options of the integration. `pageLoader()` and `metaLoader()` load them by name into Astro content collections with the schemas of Fumadocs, and `toFumadocsSource()` creates the source of Fumadocs. Its pages load their content with `page.data.load()`, like other content sources.
-- The Astro template uses `@fumadocs/astro`.
+- The `collections` option defines the content directories of Kumodocs, each can override the options of the integration. `pageLoader()` and `metaLoader()` load them by name into Astro content collections with the schemas of Kumodocs, and `toKumodocsSource()` creates the source of Kumodocs. Its pages load their content with `page.data.load()`, like other content sources.
+- The Astro template uses `@kumodocs/astro`.
 
 ### Hide server-only search on static templates
 
 - The search prompt hides Mixedbread on static, SPA and Astro templates.
 
-## create-fumadocs-app@16.2.18
+## create-kumodocs-app@16.2.18
 
 ### OG images in every template
 
@@ -199,11 +199,11 @@
 - `--og-image next-og` warns on templates other than Next.js, instead of being ignored silently.
 - The `og` feature tells you how to prerender the images in SPA mode.
 
-## create-fumadocs-app@16.2.17
+## create-kumodocs-app@16.2.17
 
 ### Search hooks for each provider
 
-`fumadocs-core/search/client` exports a hook for each search client, like `useFetchSearch()`. They return the props of `<SearchDialog />`:
+`kumodocs-core/search/client` exports a hook for each search client, like `useFetchSearch()`. They return the props of `<SearchDialog />`:
 
 ```tsx
 const search = useFetchSearch({ locale });
@@ -222,16 +222,16 @@ const search = useFetchSearch({ locale });
 - `useSearchList()` is removed, `useSearch()` returns `getActive()`, `setActive()` and `subscribeActive()` for the active item.
 - `<SearchDialogListItem />` renders a `div` instead of a `button`, table rows render their cells only.
 - `renderMarkdown` of `<SearchDialogListItem />` renders `content` instead of `hastContent`. Without it, the string content of custom items is shown as text.
-- The templates of Fumadocs CLI and Create Fumadocs App use the new hooks.
+- The templates of Kumodocs CLI and Create Kumodocs App use the new hooks.
 
-## create-fumadocs-app@16.2.13
+## create-kumodocs-app@16.2.13
 
 ### Meilisearch integration
 
 Search your docs with [Meilisearch](https://www.meilisearch.com), self-hosted or on Meilisearch Cloud.
 
-- `toDocuments()` and `sync()` from `fumadocs-core/search/meilisearch` export your pages and replace the documents of an index, old documents stay searchable until the new ones are indexed.
-- `meilisearchClient()` from `fumadocs-core/search/client/meilisearch` searches from the browser with `useDocsSearch()`, filtered by tag and locale.
+- `toDocuments()` and `sync()` from `kumodocs-core/search/meilisearch` export your pages and replace the documents of an index, old documents stay searchable until the new ones are indexed.
+- `meilisearchClient()` from `kumodocs-core/search/client/meilisearch` searches from the browser with `useDocsSearch()`, filtered by tag and locale.
 
 ```tsx
 const client = new Meilisearch({ host, apiKey: searchKey });
@@ -241,9 +241,9 @@ useDocsSearch({
 });
 ```
 
-Set it up with `npx @fumadocs/cli feature search --provider meilisearch`, or choose it in `create-fumadocs-app`.
+Set it up with `npx @kumodocs/cli feature search --provider meilisearch`, or choose it in `create-kumodocs-app`.
 
-Fix [#3627](https://github.com/fuma-nama/fumadocs/issues/3627)
+Fix [#3627](https://github.com/fuma-cli/issues/3627)
 
 ### Simpler search sync setup
 
@@ -251,7 +251,7 @@ Fix [#3627](https://github.com/fuma-nama/fumadocs/issues/3627)
 - On TanStack Start, the path follows the Nitro output: `.output/public`, `.vercel/output/static` with the `vercel` preset, or `dist/client` without Nitro.
 - Typesense documents are built in the `static.json` route, without a separate `lib/export-search-indexes.ts`.
 
-## create-fumadocs-app@16.2.7
+## create-kumodocs-app@16.2.7
 
 ### Move `proxy.ts` into `src` when the `/src` directory is enabled
 
@@ -260,14 +260,14 @@ With the `/src` option, the CLI moved `app`, `lib` and `components` into `src` b
 
 The CLI now moves `proxy.ts` (and the other root convention files Next.js reads next to `app`) into `src`, so the Markdown rewrite runs in generated projects.
 
-## create-fumadocs-app@16.2.5
+## create-kumodocs-app@16.2.5
 
 ### New registry format
 
 The CLI is upgraded to Fuma CLI 0.3, the registry is now a manifest with the raw files instead of one JSON per component.
 
 - Installing fetches every needed file in parallel, and no longer parses the installed files to link their imports.
-- Layouts are imported from `fumadocs-ui` unless you have installed them, without a Fumadocs-specific plugin.
+- Layouts are imported from `kumodocs-ui` unless you have installed them, without a Kumodocs-specific plugin.
 
 Older versions of the CLI cannot read the new registry, upgrade to install components.
 
@@ -284,58 +284,58 @@ Some components are installed to a location that follows their source, update yo
 
 ### Names of layout slots
 
-Slots are named after their path, like `layouts/docs/slots/sidebar` instead of `slots/docs/sidebar`. `fumadocs customise` is unchanged.
+Slots are named after their path, like `layouts/docs/slots/sidebar` instead of `slots/docs/sidebar`. `kumodocs customise` is unchanged.
 
-## create-fumadocs-app@16.2.2
+## create-kumodocs-app@16.2.2
 
 ### Mark packages side-effect free
 
 All packages now declare `sideEffects` in `package.json`, so bundlers can tree-shake unused modules. Packages shipping stylesheets list them as side effects to keep CSS imports.
 
-## create-fumadocs-app@16.2.0
+## create-kumodocs-app@16.2.0
 
 ### Search providers and shared CLI features
 
 `--search` accepts `algolia`, `typesense` and `mixedbread` in addition to `orama` and `orama-cloud`.
 
-Search, linter, OG image and Ask AI options are now applied by the features of `@fumadocs/cli`, the same code that configures them on an existing app, instead of template plugins. `create-fumadocs-versions` pins the versions of the new search dependencies.
+Search, linter, OG image and Ask AI options are now applied by the features of `@kumodocs/cli`, the same code that configures them on an existing app, instead of template plugins. `create-kumodocs-versions` pins the versions of the new search dependencies.
 
 ### CLIs on `cac`
 
 The CLIs are now built on [cac](https://github.com/cacjs/cac).
 
-## create-fumadocs-app@16.1.26
+## create-kumodocs-app@16.1.26
 
 ### Add `--yes` flag for non-interactive usage
 
-`create-fumadocs-app -y` (`--yes`) skips every prompt and uses the default for options you didn't pass, so scripts and AI coding agents can scaffold a project without a TTY:
+`create-kumodocs-app -y` (`--yes`) skips every prompt and uses the default for options you didn't pass, so scripts and AI coding agents can scaffold a project without a TTY:
 
 ```bash
-npx create-fumadocs-app@latest my-docs --template +next+fuma-docs-mdx --install --yes
+npx create-kumodocs-app@latest my-docs --template +next+kumo-docs-mdx --install --yes
 ```
 
 Previously this required setting `CI=1`. In `--yes` mode, a non-empty target directory fails instead of prompting for deletion.
 
-## create-fumadocs-app@16.1.25
+## create-kumodocs-app@16.1.25
 
 ### Replace ts-morph with oxc-parser
 
 Template transforms (routes, prerender config, `RootProvider` search dialog, AI chat layout) now parse files with `oxc-parser` and edit the source text in place, instead of `ts-morph` and the TypeScript 6 compiler it bundles. Edits preserve the original formatting, including trailing commas.
 
-## create-fumadocs-app@16.1.24
+## create-kumodocs-app@16.1.24
 
 ### Replace `cnfast` with `cn`
 
 Internal refactor only.
 
-## create-fumadocs-app@16.1.10
+## create-kumodocs-app@16.1.10
 
 ### Replace Orama with ZBSearch, zero-config i18n search
 
 The built-in search engine moved from `@orama/orama` to [ZBSearch](https://www.zbsearch.dev), a near drop-in successor. All module paths and APIs are unchanged, and search now works with **every language out of the box**: the new default `multilingual` mode uses Unicode word segmentation, so i18n search needs zero config.
 
 ```ts
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 
 // no `localeMap`, no `@orama/tokenizers`, CJK included
 export const { GET } = createFromSource(source);
@@ -344,7 +344,7 @@ export const { GET } = createFromSource(source);
 All locales now share a single search database — results are filtered by the locale of your pages at query time. Same for static mode:
 
 ```ts
-import { staticClient } from 'fumadocs-core/search/client/orama-static';
+import { staticClient } from 'kumodocs-core/search/client/orama-static';
 
 const client = staticClient({ locale });
 ```
@@ -361,26 +361,26 @@ const client = staticClient({ locale });
 ### Notes for advanced usage
 
 - `language`, `components`, `plugins` and `search` options are now typed against ZBSearch instead of `@orama/orama` — custom tokenizers or plugins written for Orama must be swapped to their ZBSearch equivalents.
-- The exported static search data is now a ZBSearch database (i18n exports became a single unified database), so server and client should be on the same fumadocs-core version.
-- `@orama/orama` and `@orama/tokenizers` can be removed from your dependencies unless you use them directly. Orama **Cloud** integrations (`fumadocs-core/search/orama-cloud`) are unaffected.
+- The exported static search data is now a ZBSearch database (i18n exports became a single unified database), so server and client should be on the same kumodocs-core version.
+- `@orama/orama` and `@orama/tokenizers` can be removed from your dependencies unless you use them directly. Orama **Cloud** integrations (`kumodocs-core/search/orama-cloud`) are unaffected.
 
-## create-fumadocs-app@16.1.8
+## create-kumodocs-app@16.1.8
 
 ### Fix React Router template
 
-## create-fumadocs-app@16.1.7
+## create-kumodocs-app@16.1.7
 
 ### Improve hints for create app CLI
 
 Show details for pros & cons of each framework.
 
-## create-fumadocs-app@16.1.2
+## create-kumodocs-app@16.1.2
 
 ### Add Astro framework support
 
 Add Astro as a supported framework with React islands, including framework providers, an example app, create-app template support, search integration, OG image generation, and documentation.
 
-## create-fumadocs-app@16.1.0
+## create-kumodocs-app@16.1.0
 
 ### Default to Base UI
 
@@ -437,14 +437,14 @@ Internal packages & templates now use Base UI rather than Radix UI.
 ### Patch Changes
 
 - Updated dependencies [2d22086]
-  - @fumadocs/cli@1.3.10
+  - @kumodocs/cli@1.3.10
 
 ## 16.0.101
 
 ### Patch Changes
 
 - Updated dependencies [af7ee2d]
-  - @fumadocs/cli@1.3.9
+  - @kumodocs/cli@1.3.9
 
 ## 16.0.100
 
@@ -462,7 +462,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - f51b849: update Waku template
 - Updated dependencies [71c15fd]
-  - @fumadocs/cli@1.3.8
+  - @kumodocs/cli@1.3.8
 
 ## 16.0.94
 
@@ -474,7 +474,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 2d8f596: fix `npm pack` skipping nested `node_modules`
 - Updated dependencies [2d8f596]
-  - @fumadocs/cli@1.3.7
+  - @kumodocs/cli@1.3.7
 
 ## 16.0.91
 
@@ -482,7 +482,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 690ddb9: bundle more deps
 - Updated dependencies [690ddb9]
-  - @fumadocs/cli@1.3.6
+  - @kumodocs/cli@1.3.6
 
 ## 16.0.90
 
@@ -492,7 +492,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 7c59264: Adopt Fuma CLI
 - Updated dependencies [7c59264]
-  - @fumadocs/cli@1.3.5
+  - @kumodocs/cli@1.3.5
 
 ## 16.0.88
 
@@ -504,7 +504,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 1a84b96: hotfix cwd for default config
 - Updated dependencies [1a84b96]
-  - @fumadocs/cli@1.3.4
+  - @kumodocs/cli@1.3.4
 
 ## 16.0.85
 
@@ -512,7 +512,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - a77a4ad: Support other React.js frameworks for AI chat
 - Updated dependencies [3ff78c9]
-  - @fumadocs/cli@1.3.3
+  - @kumodocs/cli@1.3.3
 
 ## 16.0.84
 
@@ -541,7 +541,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 ### Patch Changes
 
 - Updated dependencies [823d880]
-  - @fumadocs/cli@1.3.2
+  - @kumodocs/cli@1.3.2
 
 ## 16.0.78
 
@@ -554,14 +554,14 @@ Internal packages & templates now use Base UI rather than Radix UI.
 ### Patch Changes
 
 - Updated dependencies [e201942]
-  - @fumadocs/cli@1.3.1
+  - @kumodocs/cli@1.3.1
 
 ## 16.0.74
 
 ### Patch Changes
 
 - Updated dependencies [0ddaa8a]
-  - @fumadocs/cli@1.3.0
+  - @kumodocs/cli@1.3.0
 
 ## 16.0.73
 
@@ -578,7 +578,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - e7ab329: Add AI chat option for Next.js
 - Updated dependencies [42e17a4]
 - Updated dependencies [b2191f5]
-  - @fumadocs/cli@1.2.6
+  - @kumodocs/cli@1.2.6
 
 ## 16.0.70
 
@@ -782,7 +782,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 ### Patch Changes
 
 - 4c535f3: fix outdated Tanstack Start template
-- 5210f18: Support Fumadocs 16 in `peerDependencies`.
+- 5210f18: Support Kumodocs 16 in `peerDependencies`.
 
 ## 15.8.4
 
@@ -859,7 +859,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 ### Patch Changes
 
-- 526fd82: Update Tanstack Start & React Router templates to use Fumadocs MDX
+- 526fd82: Update Tanstack Start & React Router templates to use Kumodocs MDX
 
 ## 15.6.5
 
@@ -1029,7 +1029,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 ### Patch Changes
 
-- a89d6e0: Support Fumadocs v15
+- a89d6e0: Support Kumodocs v15
 
 ## 14.7.7
 
@@ -1367,23 +1367,23 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 ### Patch Changes
 
-- 6c5a39a: Rename Git repository to `fumadocs`
+- 6c5a39a: Rename Git repository to `kumodocs`
 
 ## 8.0.0
 
 ### Major Changes
 
-- 2b11c20: **Rename to Fumadocs**
+- 2b11c20: **Rename to Kumodocs**
 
-  `next-docs-zeta` -> `fumadocs-core`
+  `next-docs-zeta` -> `kumodocs-core`
 
-  `next-docs-ui` -> `fumadocs-ui`
+  `next-docs-ui` -> `kumodocs-ui`
 
-  `next-docs-mdx` -> `fumadocs-mdx`
+  `next-docs-mdx` -> `kumodocs-mdx`
 
-  `@fuma-docs/openapi` -> `fumadocs-openapi`
+  `@kumo-docs/openapi` -> `kumodocs-openapi`
 
-  `create-next-docs-app` -> `create-fumadocs-app`
+  `create-next-docs-app` -> `create-kumodocs-app`
 
 ## 7.1.2
 

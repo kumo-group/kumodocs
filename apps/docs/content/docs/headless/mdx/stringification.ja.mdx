@@ -1,6 +1,6 @@
 ---
 title: 文字列化
-description: Fumadocs がドキュメントを Markdown に変換する仕組みについて説明します。
+description: Kumodocs がドキュメントを Markdown に変換する仕組みについて説明します。
 ---
 
 [Remark LLMs](/docs/headless/mdx/remark-llms) と [Remark Structure](/docs/headless/mdx/structure) は、LLM や検索向けに Markdown を出力します。これらは構文木を文字列化するのではなく、記述されたソースをそのまま切り出します。
@@ -26,7 +26,7 @@ description: Fumadocs がドキュメントを Markdown に変換する仕組み
 import type { Root } from 'mdast';
 import type { VFile } from 'vfile';
 import { visit } from 'unist-util-visit';
-import { replaceSource } from 'fumadocs-core/mdx-plugins/stringifier';
+import { replaceSource } from 'kumodocs-core/mdx-plugins/stringifier';
 
 export function remarkNote() {
   return (tree: Root, file: VFile) => {
@@ -42,7 +42,7 @@ export function remarkNote() {
 
 ```ts tab="Sätteri" title="remark-note.ts"
 import { defineMdastPlugin } from 'satteri';
-import { replaceSource } from '@fumadocs/satteri/stringifier';
+import { replaceSource } from '@kumodocs/satteri/stringifier';
 
 export function remarkNote() {
   return defineMdastPlugin({
@@ -61,7 +61,7 @@ export function remarkNote() {
 * 関数はすべてのプラグインの実行後に実行されます。`s.stringify(node)` と `s.inner(node)`(その子要素)は、内部の編集内容を反映した Markdown を返します。
 * 同じノードを複数回編集した場合は、最後の編集が優先されます。
 
-Sätteri では、このページのヘルパーは `@fumadocs/satteri/stringifier` から提供され、`file` の代わりにビジターコンテキスト `ctx` を受け取ります。
+Sätteri では、このページのヘルパーは `@kumodocs/satteri/stringifier` から提供され、`file` の代わりにビジターコンテキスト `ctx` を受け取ります。
 
 特定の出力だけを編集するには、最後の引数にその名前空間を渡します。Remark Structure のレコードには `search`、Remark LLMs には `markdown` を指定します。
 
@@ -90,7 +90,7 @@ replaceSource(file, node, (s) => `![alt](${s.expression(url, './image.png')})`);
 Sätteri では、記述されたノードを生成したノードで置き換えるプラグインは、`ctx.replaceNode()` ではなく `replaceNode()` を使用します。生成されたノードは記述されたノードの位置を引き継ぐため、それらの親の `s.inner()` には生成されたノードが含まれます。
 
 ```ts
-import { replaceNode } from '@fumadocs/satteri/stringifier';
+import { replaceNode } from '@kumodocs/satteri/stringifier';
 
 // `code` ビジター内で、Mermaid のコードブロックを `<Mermaid>` 要素に置き換えます
 replaceNode(ctx, node, {
@@ -108,7 +108,7 @@ replaceNode(ctx, node, {
 [インクルードされたファイル](/docs/mdx/include)など、別のソースからパースされたノードは、そのソース内での位置情報を持っています。`embedSource()` で埋め込むと、自分のコンテンツと同じように文字列化できます。
 
 ```ts
-import { embedSource } from 'fumadocs-core/mdx-plugins/stringifier';
+import { embedSource } from 'kumodocs-core/mdx-plugins/stringifier';
 
 // `node` を `otherSource` からパースされたノードで置き換えます
 embedSource(file, node, otherSource, otherTree.children);

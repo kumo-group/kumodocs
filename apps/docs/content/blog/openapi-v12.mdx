@@ -1,12 +1,12 @@
 ---
-title: Fumadocs OpenAPI v12
+title: Kumodocs OpenAPI v12
 description: Headless API pages, and a UI you own.
-authors: [fuma]
-tags: [Release, Fumadocs OpenAPI]
+authors: [kumo]
+tags: [Release, Kumodocs OpenAPI]
 date: 2026-09-20
 ---
 
-We are pleased to announce the release of Fumadocs OpenAPI v12.
+We are pleased to announce the release of Kumodocs OpenAPI v12.
 
 An API page used to be one component with a long list of render options. v12 splits it in two:
 
@@ -17,27 +17,27 @@ Options remain for the small tweaks, the rest is yours to replace.
 
 <Callout type="warn" title="Upgrading from v10?">
 
-Read the [Fumadocs OpenAPI v11](/blog/openapi-v11) announcement first.
+Read the [Kumodocs OpenAPI v11](/blog/openapi-v11) announcement first.
 
 </Callout>
 
 ## Headless API Pages
 
-Everything outside `fumadocs-openapi/ui` renders nothing on its own.
+Everything outside `kumodocs-openapi/ui` renders nothing on its own.
 
 | Path                                   | Module                                                      |
 | -------------------------------------- | ----------------------------------------------------------- |
-| `fumadocs-openapi`                     | the page: the document, its servers and your components     |
-| `fumadocs-openapi/operation`           | an operation: its details, example requests and code usages |
-| `fumadocs-openapi/playground`          | the auth state and the fetcher of the playground            |
-| `fumadocs-openapi/requests`            | encoding the data of an example into a real request         |
-| `fumadocs-openapi/requests/generators` | turning that request into code usages                       |
+| `kumodocs-openapi`                     | the page: the document, its servers and your components     |
+| `kumodocs-openapi/operation`           | an operation: its details, example requests and code usages |
+| `kumodocs-openapi/playground`          | the auth state and the fetcher of the playground            |
+| `kumodocs-openapi/requests`            | encoding the data of an example into a real request         |
+| `kumodocs-openapi/requests/generators` | turning that request into code usages                       |
 
 `createOpenAPIRenderer()` takes your components and returns an `<OpenAPIPage />` that accepts the props of generated pages:
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIRenderer } from 'fumadocs-openapi';
+import { createOpenAPIRenderer } from 'kumodocs-openapi';
 import { Operation } from '@/components/my-operation';
 import { SchemaUI } from '@/components/my-schema';
 
@@ -64,10 +64,10 @@ See [Headless](/docs/integrations/openapi/headless) for the full surface.
 
 ## Install the UI
 
-The entire UI of API pages, built on that layer, installed with [Fumadocs CLI](/docs/cli):
+The entire UI of API pages, built on that layer, installed with [Kumodocs CLI](/docs/cli):
 
 ```npm
-npx @fumadocs/cli add openapi/page
+npx @kumodocs/cli add openapi/page
 ```
 
 Your `components/api-page.tsx` is no longer needed:
@@ -81,7 +81,7 @@ Or take one part of it, and pass the rest through `components`:
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 import { Operation } from '@/components/openapi/operation';
 import { Schema } from '@/components/api/schema';
 
@@ -102,18 +102,18 @@ What you install is UI, not a fork:
 - the request pipeline of the playground stays in the package, an edited playground still drives the real one.
 - `Select` and `Input` follow the Shadcn UI API, a project that already has them keeps its own.
 
-## `@fumadocs/json-schema`
+## `@kumodocs/json-schema`
 
-The JSON Schema utilities of API pages are their own package, with no Fumadocs dependencies:
+The JSON Schema utilities of API pages are their own package, with no Kumodocs dependencies:
 
 ```ts
-import { dereference, matches, mergeAllOf, sample, stringify } from '@fumadocs/json-schema';
-import { bundle } from '@fumadocs/json-schema/bundle';
+import { dereference, matches, mergeAllOf, sample, stringify } from '@kumodocs/json-schema';
+import { bundle } from '@kumodocs/json-schema/bundle';
 ```
 
 - `bundle()` is a separate entry because it reads files and URLs, everything else runs in the browser.
-- `@fumadocs/json-schema/react` turns a schema into the data an API page draws. `generateSchemaUI()` flattens it, so your UI walks a map from `$root` instead of recursing.
-- `@fumadocs/api-docs` is no longer published, its UI is now bundled into the integrations or installed with the CLI.
+- `@kumodocs/json-schema/react` turns a schema into the data an API page draws. `generateSchemaUI()` flattens it, so your UI walks a map from `$root` instead of recursing.
+- `@kumodocs/api-docs` is no longer published, its UI is now bundled into the integrations or installed with the CLI.
 
 <Accordions>
 
@@ -130,15 +130,15 @@ import { bundle } from '@fumadocs/json-schema/bundle';
 
 </Accordion>
 
-<Accordion title="Imported `@fumadocs/api-docs` directly?">
+<Accordion title="Imported `@kumodocs/api-docs` directly?">
 
 | Before                                     | Now                                                  |
 | ------------------------------------------ | ---------------------------------------------------- |
-| `@fumadocs/api-docs/schema/*`              | `@fumadocs/json-schema`                              |
-| `@fumadocs/api-docs/components/schema*`    | `npx @fumadocs/cli add api-docs/schema`              |
-| `@fumadocs/api-docs/components/*` (the UI) | installed with the component that uses it            |
-| `@fumadocs/api-docs/i18n`                  | the integration's own `Translations` covers its keys |
-| `@fumadocs/api-docs/css/preset.css`        | already included by the integration's preset         |
+| `@kumodocs/api-docs/schema/*`              | `@kumodocs/json-schema`                              |
+| `@kumodocs/api-docs/components/schema*`    | `npx @kumodocs/cli add api-docs/schema`              |
+| `@kumodocs/api-docs/components/*` (the UI) | installed with the component that uses it            |
+| `@kumodocs/api-docs/i18n`                  | the integration's own `Translations` covers its keys |
+| `@kumodocs/api-docs/css/preset.css`        | already included by the integration's preset         |
 
 The CLI still installs the Schema UI, now under `api-docs/schema`.
 
@@ -158,7 +158,7 @@ createOpenAPIBaseRenderer({
 });
 ```
 
-`createOpenAPIRenderer()` and `fumadocs-openapi/ui` register the full Shiki bundle, every code usage generator and TypeScript definitions for you.
+`createOpenAPIRenderer()` and `kumodocs-openapi/ui` register the full Shiki bundle, every code usage generator and TypeScript definitions for you.
 
 The package entry is client-safe too. `generateFiles()` reads and writes files, so it ships stubbed under the `browser` condition, and a client component importing the renderer no longer pulls `node:fs` into the bundle.
 
@@ -172,7 +172,7 @@ npm run types:check
 
 <Callout type="warn">
 
-Components installed from v11 with Fumadocs CLI, like the API playground, use the old hooks. Reinstall them.
+Components installed from v11 with Kumodocs CLI, like the API playground, use the old hooks. Reinstall them.
 
 </Callout>
 
@@ -205,7 +205,7 @@ Render options that returned a component are components now:
 
 ### Hooks
 
-The hooks of `fumadocs-openapi/ui` are replaced by the headless ones:
+The hooks of `kumodocs-openapi/ui` are replaced by the headless ones:
 
 | v11                     | v12                                                                                    |
 | ----------------------- | -------------------------------------------------------------------------------------- |
@@ -236,9 +236,9 @@ localStorage.getItem(`${storageKeyPrefix}my-key`);
 
 | Removed                                                    | Use                                                 |
 | ---------------------------------------------------------- | --------------------------------------------------- |
-| `fumadocs-openapi/ui/create-client`                        | `createOpenAPIPage()` from `fumadocs-openapi/ui`    |
+| `kumodocs-openapi/ui/create-client`                        | `createOpenAPIPage()` from `kumodocs-openapi/ui`    |
 | `ApiPageProps`                                             | `OpenAPIPageProps`                                  |
-| `OperationItem` and `WebhookItem` of `fumadocs-openapi/ui` | import them from `fumadocs-openapi`                 |
+| `OperationItem` and `WebhookItem` of `kumodocs-openapi/ui` | import them from `kumodocs-openapi`                 |
 | `getAPIPageProps()` and `getClientAPIPageProps()`          | `getOpenAPIPageProps()`                             |
 | `defineI18nOpenAPI()`                                      | `i18n.translations().extend(openapiTranslations())` |
 | `APIPage` of MDX components                                | `OpenAPIPage`, generated files only render it       |
@@ -249,8 +249,8 @@ localStorage.getItem(`${storageKeyPrefix}my-key`);
 
 | Was                                  | Now                                     |
 | ------------------------------------ | --------------------------------------- |
-| `fumadocs-openapi/playground/client` | `fumadocs-openapi/ui/playground/client` |
-| `fumadocs-openapi/scalar`            | `fumadocs-openapi/ui/scalar`            |
+| `kumodocs-openapi/playground/client` | `kumodocs-openapi/ui/playground/client` |
+| `kumodocs-openapi/scalar`            | `kumodocs-openapi/ui/scalar`            |
 
 `GenerateTypeScriptDefinitionsContext` comes from the package entry, next to the runtime option it types.
 
@@ -263,4 +263,4 @@ localStorage.getItem(`${storageKeyPrefix}my-key`);
 - Code samples from `x-codeSamples` and `generateCodeSamples` are rendered when their id isn't a built-in generator.
 - `SchemaData.infoTags` entries are data the UI renders: `{ label, value, block? }` or `{ label, list }`. Custom nodes (`{ node }`) still work, code reading `tag.node` must handle all shapes.
 
-Thanks for supporting Fumadocs, share your upgrade experience on [GitHub](https://github.com/fuma-nama/fumadocs) :)
+Thanks for supporting Kumodocs, share your upgrade experience on [GitHub](https://github.com/fuma-cli) :)

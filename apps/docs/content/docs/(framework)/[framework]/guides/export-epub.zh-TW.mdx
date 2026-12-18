@@ -5,16 +5,16 @@ description: 將您的文件匯出為 EPUB 格式，供電子閱讀器閱讀
 
 ## 簡介 [#introduction]
 
-EPUB 整合可讓您將 Fumadocs 文件匯出為 EPUB 檔案，讓讀者能輕鬆下載您的文件，並在電子閱讀器、平板電腦或任何支援 EPUB 的應用程式上閱讀。
+EPUB 整合可讓您將 Kumodocs 文件匯出為 EPUB 檔案，讓讀者能輕鬆下載您的文件，並在電子閱讀器、平板電腦或任何支援 EPUB 的應用程式上閱讀。
 
 它會將您的 MDX 內容轉換為 HTML、解析圖片，並產生符合標準且附有目錄的 EPUB 檔案。
 
 ## 設定 [#setup]
 
-Fumadocs CLI 可以幫您完成設定。它會建立匯出路由，並以 `EXPORT_SECRET` 保護：
+Kumodocs CLI 可以幫您完成設定。它會建立匯出路由，並以 `EXPORT_SECRET` 保護：
 
 ```package-install
-npx @fumadocs/cli feature epub
+npx @kumodocs/cli feature epub
 ```
 
 或手動設定：
@@ -22,7 +22,7 @@ npx @fumadocs/cli feature epub
 ### 安裝 [#installation]
 
 ```npm
-npm install fumadocs-epub
+npm install kumodocs-epub
 ```
 
 ### 建立匯出路由 [#create-export-route]
@@ -32,7 +32,7 @@ npm install fumadocs-epub
 <show when={props.framework === 'next'}>
   ```ts title="app/export/epub/route.ts"
   import { source } from '@/lib/source';
-  import { createEpubExportAPI } from 'fumadocs-epub';
+  import { createEpubExportAPI } from 'kumodocs-epub';
 
   export const revalidate = false;
 
@@ -51,7 +51,7 @@ npm install fumadocs-epub
   ```ts tab="app/routes/export.epub.ts"
   import type { Route } from './+types/export.epub';
   import { source } from '@/lib/source';
-  import { createEpubExportAPI } from 'fumadocs-epub';
+  import { createEpubExportAPI } from 'kumodocs-epub';
 
   const api = createEpubExportAPI({
     source,
@@ -78,7 +78,7 @@ npm install fumadocs-epub
   ```ts title="src/routes/export/epub.ts"
   import { createFileRoute } from '@tanstack/react-router';
   import { source } from '@/lib/source';
-  import { createEpubExportAPI } from 'fumadocs-epub';
+  import { createEpubExportAPI } from 'kumodocs-epub';
 
   const api = createEpubExportAPI({
     source,
@@ -99,7 +99,7 @@ npm install fumadocs-epub
 <show when={props.framework === 'waku'}>
   ```ts title="src/pages/_api/export/epub.ts"
   import { source } from '@/lib/source';
-  import { createEpubExportAPI } from 'fumadocs-epub';
+  import { createEpubExportAPI } from 'kumodocs-epub';
 
   export const { GET } = createEpubExportAPI({
     source,
@@ -113,7 +113,7 @@ npm install fumadocs-epub
   ```ts title="src/pages/export/epub.ts"
   import type { APIRoute } from 'astro';
   import { source } from '@/lib/source';
-  import { createEpubExportAPI } from 'fumadocs-epub';
+  import { createEpubExportAPI } from 'kumodocs-epub';
   import { getSecret } from 'astro:env/server';
 
   // 每次請求時算繪，需要轉接器
@@ -133,11 +133,11 @@ npm install fumadocs-epub
 
 ### 使用 CLI [#using-the-cli]
 
-您也可以透過 Fumadocs CLI 匯出 EPUB：
+您也可以透過 Kumodocs CLI 匯出 EPUB：
 
 <show when={props.framework === 'next'}>
   ```bash
-  fumadocs export epub --framework next
+  kumodocs export epub --framework next
   ```
 
   此指令會從執行於連接埠 `3000` (或 `PORT`) 的伺服器取得檔案，並以 `EXPORT_SECRET` 環境變數作為密鑰。
@@ -145,7 +145,7 @@ npm install fumadocs-epub
 
 <show when={props.framework === 'astro'}>
   ```bash
-  fumadocs export epub --framework astro
+  kumodocs export epub --framework astro
   ```
 
   此指令會從執行於連接埠 `4321` (或 `PORT`) 的伺服器取得檔案，並以 `EXPORT_SECRET` 環境變數作為密鑰。
@@ -153,19 +153,19 @@ npm install fumadocs-epub
 
 <show when={props.framework === 'react-router'}>
   ```bash
-  fumadocs export epub --framework react-router
+  kumodocs export epub --framework react-router
   ```
 </show>
 
 <show when={props.framework === 'tanstack-start'}>
   ```bash
-  fumadocs export epub --framework tanstack-start
+  kumodocs export epub --framework tanstack-start
   ```
 </show>
 
 <show when={props.framework === 'waku'}>
   ```bash
-  fumadocs export epub --framework waku
+  kumodocs export epub --framework waku
   ```
 </show>
 
@@ -200,7 +200,7 @@ npm install fumadocs-epub
 您可以覆寫預設的 EPUB 樣式：
 
 ```ts
-import { exportEpub, defaultEpubStyles } from 'fumadocs-epub';
+import { exportEpub, defaultEpubStyles } from 'kumodocs-epub';
 
 const buffer = await exportEpub({
   source,

@@ -6,7 +6,7 @@ description: Export the Markdown of your documents for LLMs.
 The `remarkLLMs` plugin exports the Markdown of a document as `_markdown`, for LLMs. It keeps the Markdown you wrote. See [Stringification](/docs/headless/mdx/stringification) for how it's generated.
 
 ```mdx tab="Input"
-import { Callout } from 'fumadocs-ui/components/callout';
+import { Callout } from 'kumodocs-ui/components/callout';
 
 ## Getting Started
 
@@ -19,14 +19,14 @@ import { Callout } from 'fumadocs-ui/components/callout';
 <Callout>Hello **world**.</Callout>
 ```
 
-ESM is removed, headings get their IDs (see `headingIds`), and included content is expanded with Fumadocs MDX.
+ESM is removed, headings get their IDs (see `headingIds`), and included content is expanded with Kumodocs MDX.
 
 ## Usage
 
-`remarkLLMs` is a remark plugin. Fumadocs MDX enables it by default, on both unified and Sätteri. Pass its options to `includeProcessedMarkdown`:
+`remarkLLMs` is a remark plugin. Kumodocs MDX enables it by default, on both unified and Sätteri. Pass its options to `includeProcessedMarkdown`:
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',
@@ -68,7 +68,7 @@ The `output` option sets the form of `_markdown`:
 - `function`: `_markdown` is a component, which you render with [`renderToMarkdown()`](/docs/headless/utils/markdown). The Markdown is generated with the page props: content inside a [`<show>`](/docs/markdown#show) that isn't rendered is left out, expressions are replaced by their values, and JSX elements by their [Markdown form](#jsx-elements).
 - `string`: `_markdown` is a string. Expressions and JSX elements are kept as source text, and a document with `<show>` fails to compile.
 
-The default is `function` in Fumadocs MDX and `@fumadocs/astro`, and `string` elsewhere. A custom content source gets `function` with [runtime outputs](/docs/headless/source-api/source#runtime-outputs).
+The default is `function` in Kumodocs MDX and `@kumodocs/astro`, and `string` elsewhere. A custom content source gets `function` with [runtime outputs](/docs/headless/source-api/source#runtime-outputs).
 
 ## JSX Elements
 
@@ -82,4 +82,4 @@ A component defines its Markdown form with [`asMarkdown()`](/docs/headless/utils
 
 ## Options
 
-<auto-type-table type="import('fumadocs-core/mdx-plugins/remark-llms').LLMsOptions" />
+<auto-type-table type="import('kumodocs-core/mdx-plugins/remark-llms').LLMsOptions" />

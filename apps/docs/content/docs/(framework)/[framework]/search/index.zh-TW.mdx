@@ -18,7 +18,7 @@ description: 為您的文件網站實作文件搜尋功能
 搜尋用戶端提供了 React hook，例如 `useFetchSearch()` 和 `useAlgoliaSearch()`，可回傳 `<SearchDialog />` 所需的 props：
 
 ```tsx
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 
 const search = useFetchSearch();
 
@@ -38,8 +38,8 @@ const search = useFetchSearch();
 ```tsx
 'use client';
 import { useCallback } from 'react';
-import { experimental_useSearch } from 'fumadocs-core/search/client';
-import type { SortedResult } from 'fumadocs-core/search';
+import { experimental_useSearch } from 'kumodocs-core/search/client';
+import type { SortedResult } from 'kumodocs-core/search';
 
 export function useMySearch(locale: string) {
   const search = useCallback(

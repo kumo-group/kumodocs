@@ -1,6 +1,6 @@
 ---
 title: 独自に構築する
-description: Fumadocs 用の独自のコンテンツソースを構築します。
+description: Kumodocs 用の独自のコンテンツソースを構築します。
 ---
 
 ## はじめに [#introduction]
@@ -25,7 +25,7 @@ description: Fumadocs 用の独自のコンテンツソースを構築します�
 Docs レイアウトで、ページツリーを `DocsLayout` に渡します。
 
 ```tsx title="layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -59,7 +59,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 使用しているフレームワークのドキュメント用ルートでレンダリングします。
 
 ```tsx title="components/docs-page.tsx"
-import { DocsPage, DocsBody } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPage, DocsBody } from 'kumodocs-ui/layouts/docs/page';
 import { getPage } from './my-content-source';
 
 export function Page({ slugs }: { slugs: string[] }) {
@@ -123,4 +123,4 @@ Markdown と MDX であれば、組み込みの [Search API](/docs/headless/sear
 それ以外の場合は、独自に実装する必要があります。
 
 Orama や Algolia Search などのサードパーティ製ソリューションをおすすめします。これらは組み込みの Search API よりも柔軟性が高く、リモートのソースとも簡単に統合できます。
-Fumadocs では、さまざまな[検索インテグレーション](/docs/headless/search)を提供しています。
+Kumodocs では、さまざまな[検索インテグレーション](/docs/headless/search)を提供しています。

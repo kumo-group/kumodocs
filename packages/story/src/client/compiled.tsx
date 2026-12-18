@@ -30,7 +30,7 @@ export interface StoryOptions<C extends ComponentType<any>> {
   frame?: StoryFrameOptions;
 
   /**
-   * Controls & data generated at build time by `@fumadocs/story/vite` or `@fumadocs/story/next`.
+   * Controls & data generated at build time by `@kumodocs/story/vite` or `@kumodocs/story/next`.
    *
    * @internal
    */
@@ -88,7 +88,7 @@ export interface StoryFactory {
 
 export interface StoryFactoryOptions {
   /**
-   * Replace the UI of stories, e.g. the one installed with Fumadocs CLI.
+   * Replace the UI of stories, e.g. the one installed with Kumodocs CLI.
    */
   WithControl?: FC<WithControlProps>;
 }
@@ -122,7 +122,7 @@ export function defineStoryFactory({
                 : (generatedControls ??= deserialize(_generated.controls) as TypeNode);
             } else {
               throw new Error(
-                `[@fumadocs/story] No generated data for story, make sure the Vite plugin or Turbopack loader is configured correctly`,
+                `[@kumodocs/story] No generated data for story, make sure the Vite plugin or Turbopack loader is configured correctly`,
               );
             }
 

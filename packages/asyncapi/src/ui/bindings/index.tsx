@@ -1,6 +1,6 @@
 'use client';
 import { useTranslations } from '@fuma-translate/react';
-import { dereference } from '@fumadocs/json-schema';
+import { dereference } from '@kumodocs/json-schema';
 import { isPlainObject } from 'shared-api/utils/is-plain-object';
 import { useOperation } from '@/operation';
 import { useServer } from '@/utils/use-server';

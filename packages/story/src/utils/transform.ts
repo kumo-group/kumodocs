@@ -134,7 +134,7 @@ async function transformStoryFiles(
         const [optionsArg] = call.arguments;
         if (!isObjectLiteralExpression(optionsArg)) {
           throw new Error(
-            'defineStory() options must be an object literal to inject controls from @fumadocs/story.',
+            'defineStory() options must be an object literal to inject controls from @kumodocs/story.',
           );
         }
 

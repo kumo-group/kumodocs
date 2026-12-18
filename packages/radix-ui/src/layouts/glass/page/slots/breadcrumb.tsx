@@ -2,9 +2,9 @@
 
 import { useTreeContext, useTreePath } from '@/contexts/tree';
 import { cn } from '@/utils/cn';
-import { type BreadcrumbOptions, getBreadcrumbItemsFromPath } from 'fumadocs-core/breadcrumb';
+import { type BreadcrumbOptions, getBreadcrumbItemsFromPath } from 'kumodocs-core/breadcrumb';
 import { ChevronRight } from 'lucide-react';
-import Link from 'fumadocs-core/link';
+import Link from 'kumodocs-core/link';
 import { type ComponentProps, useMemo, Fragment } from 'react';
 
 export type BreadcrumbProps = BreadcrumbOptions & ComponentProps<'div'>;

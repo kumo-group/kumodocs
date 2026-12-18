@@ -6,7 +6,7 @@ import { parseArgs } from 'node:util';
 import { version } from '../package.json' with { type: 'json' };
 import type { Config } from './index';
 
-const configFiles = ['ts', 'mts', 'js', 'mjs'].map((ext) => `fumadocs-openapi.config.${ext}`);
+const configFiles = ['ts', 'mts', 'js', 'mjs'].map((ext) => `kumodocs-openapi.config.${ext}`);
 
 const help = `Usage: openapi-standalone <command> [...input] [options]
 

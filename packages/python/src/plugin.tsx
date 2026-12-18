@@ -1,12 +1,12 @@
 import { cn } from 'cn';
-import type { LoaderPlugin } from 'fumadocs-core/source';
+import type { LoaderPlugin } from 'kumodocs-core/source';
 import { badgeVariants } from './badge';
 import type { PythonPage } from './source';
 
 /** Adds a `module`/`class` badge to generated pages in the page tree. */
 export function pythonPlugin(): LoaderPlugin {
   return {
-    name: 'fumadocs:python',
+    name: 'kumodocs:python',
     transformPageTree: {
       file(node, filePath) {
         // folders take their name from their index page, keep them plain

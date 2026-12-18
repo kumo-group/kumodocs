@@ -1,6 +1,6 @@
 'use client';
 import { Check, Copy } from 'lucide-react';
-import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button';
+import { useCopyButton } from 'kumodocs-ui/utils/use-copy-button';
 import { cn } from '@/lib/cn';
 import { plate, Plate, type PlateProps, plateRoot } from './story';
 

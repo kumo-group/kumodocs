@@ -3,8 +3,8 @@ import { type ReactNode, Suspense, useEffect, useRef, useState } from 'react';
 import { Check, Copy, ExternalLink, ShieldCheck } from 'lucide-react';
 import { StfProvider, useDataEngine, useStf } from '@fumari/stf';
 import { useTranslations } from '@fuma-translate/react';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
-import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
+import { useCopyButton } from 'kumodocs-ui/utils/use-copy-button';
 import { Spinner } from 'shared-api/components/spinner';
 import { useQuery } from 'shared-api/utils/use-query';
 import {

@@ -13,9 +13,9 @@ import { frameworkName } from '@/lib/framework';
   たとえば、次のソースはフロントマターに `permission: public` を持つページだけを残します。
 
   ```ts title="lib/source.ts"
-  import { defineDocs } from 'fumadocs-mdx/macro';
-  import { loader, update } from 'fumadocs-core/source';
-  import { pageSchema } from 'fumadocs-core/source/schema';
+  import { defineDocs } from 'kumodocs-mdx/macro';
+  import { loader, update } from 'kumodocs-core/source';
+  import { pageSchema } from 'kumodocs-core/source/schema';
   import { z } from 'zod';
 
   const docs = defineDocs({
@@ -27,7 +27,7 @@ import { frameworkName } from '@/lib/framework';
     },
   });
 
-  const filteredSource = update(docs.toFumadocsSource())
+  const filteredSource = update(docs.toKumodocsSource())
     .files((files) =>
       files.filter((file) => {
         // メタファイル(例: `meta.json`)は残す
@@ -49,7 +49,7 @@ import { frameworkName } from '@/lib/framework';
   ```ts title="lib/source.ts"
   // キャッシュなし。実際のアプリでは権限ごとにローダーをキャッシュしてください
   export function createSource(permission: 'public' | 'admin') {
-    const filteredSource = update(docs.toFumadocsSource())
+    const filteredSource = update(docs.toKumodocsSource())
       .files((files) =>
         files.filter((file) => {
           if (file.type === 'meta') return true;
@@ -71,11 +71,11 @@ import { frameworkName } from '@/lib/framework';
 
   ```ts title="src/lib/source.ts"
   import { getCollection } from 'astro:content';
-  import { loader, update } from 'fumadocs-core/source';
-  import { toFumadocsSource } from '@fumadocs/astro/source';
+  import { loader, update } from 'kumodocs-core/source';
+  import { toKumodocsSource } from '@kumodocs/astro/source';
 
   const filteredSource = update(
-    toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
+    toKumodocsSource(await getCollection('docs'), await getCollection('meta')),
   )
     .files((files) =>
       files.filter((file) => {
@@ -96,15 +96,15 @@ import { frameworkName } from '@/lib/framework';
 
   ```ts title="src/lib/source.ts"
   import { getCollection } from 'astro:content';
-  import { loader, update } from 'fumadocs-core/source';
-  import { toFumadocsSource } from '@fumadocs/astro/source';
+  import { loader, update } from 'kumodocs-core/source';
+  import { toKumodocsSource } from '@kumodocs/astro/source';
 
   const pages = await getCollection('docs');
   const metas = await getCollection('meta');
 
   // キャッシュなし。実際のアプリでは権限ごとにローダーをキャッシュしてください
   export function createSource(permission: 'public' | 'admin') {
-    const filteredSource = update(toFumadocsSource(pages, metas))
+    const filteredSource = update(toKumodocsSource(pages, metas))
       .files((files) =>
         files.filter((file) => {
           if (file.type === 'meta') return true;

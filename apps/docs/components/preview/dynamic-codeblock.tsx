@@ -1,5 +1,5 @@
 'use client';
-import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
+import { DynamicCodeBlock } from 'kumodocs-ui/components/dynamic-codeblock';
 import { useState } from 'react';
 import catppuccinLatte from '@pierre/highlights/themes/catppuccin-latte';
 import catppuccinMocha from '@pierre/highlights/themes/catppuccin-mocha';

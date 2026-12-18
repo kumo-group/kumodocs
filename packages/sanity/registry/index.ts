@@ -17,8 +17,8 @@ export const registry: Registry = {
     '*.ts': { type: 'lib', target: '<dir>/sanity/*' },
   },
   dependencies: {
-    'fumadocs-core': null,
-    'fumadocs-ui': null,
+    'kumodocs-core': null,
+    'kumodocs-ui': null,
     react: null,
     sanity: null,
   },

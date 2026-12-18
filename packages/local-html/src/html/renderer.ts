@@ -1,7 +1,7 @@
-import type { TOCItemType } from 'fumadocs-core/toc';
-import type { RehypeTOCItemType, StructuredData } from 'fumadocs-core/mdx-plugins';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import type { RehypeTOCItemType, StructuredData } from 'kumodocs-core/mdx-plugins';
 import type { ReactNode } from 'react';
-import { type Components, toJsx } from 'fumadocs-core/utils/hast-to-jsx';
+import { type Components, toJsx } from 'kumodocs-core/utils/hast-to-jsx';
 import type { Root } from 'hast';
 
 export interface HtmlRenderer {

@@ -1,18 +1,18 @@
 ---
 title: Vite
-description: Use Fumadocs MDX with Vite
+description: Use Kumodocs MDX with Vite
 ---
 
 ## Setup
 
-The plugin works with React Router, TanStack Start, Waku and other Vite apps. Next.js has [its own setup](/docs/mdx/next). Astro uses its own content collections with [`@fumadocs/astro`](/docs/astro/manual-installation) instead of Fumadocs MDX.
+The plugin works with React Router, TanStack Start, Waku and other Vite apps. Next.js has [its own setup](/docs/mdx/next). Astro uses its own content collections with [`@kumodocs/astro`](/docs/astro/manual-installation) instead of Kumodocs MDX.
 
 <div className="fd-steps [&_h3]:fd-step">
 
 ### Installation
 
 ```npm
-npm i fumadocs-mdx fumadocs-core @types/mdx
+npm i kumodocs-mdx kumodocs-core @types/mdx
 ```
 
 Add the Vite plugin:
@@ -20,11 +20,11 @@ Add the Vite plugin:
 ```ts tab="React Router" title="vite.config.ts"
 import { defineConfig } from 'vite';
 import { reactRouter } from '@react-router/dev/vite';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
 
 export default defineConfig({
   plugins: [
-    fumadocsMdx(), // [!code ++]
+    kumodocsMdx(), // [!code ++]
     reactRouter(),
   ],
 });
@@ -34,11 +34,11 @@ export default defineConfig({
 import { defineConfig } from 'vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import react from '@vitejs/plugin-react';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
 
 export default defineConfig({
   plugins: [
-    fumadocsMdx(), // [!code ++]
+    kumodocsMdx(), // [!code ++]
     tanstackStart(),
     react(),
   ],
@@ -47,14 +47,14 @@ export default defineConfig({
 
 ```ts tab="Waku" title="waku.config.ts"
 import { type Config, defineConfig } from 'waku/config';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
 import type { UserConfig } from 'vite';
 
 export default defineConfig({
   vite: {
     plugins: [
       // [!code ++]
-      fumadocsMdx(),
+      kumodocsMdx(),
     ],
     resolve: {
       tsconfigPaths: true,
@@ -63,19 +63,19 @@ export default defineConfig({
 });
 ```
 
-### Integrate with Fumadocs
+### Integrate with Kumodocs
 
 Create a `lib/source.ts` file:
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
-import { loader } from 'fumadocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
 
 export const docs = defineDocs({
   dir: 'content/docs',
 });
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
 });
 ```
@@ -90,7 +90,7 @@ You can now write content in `content/docs` folder.
 
 <Cards>
   <Card title="Macro API" href="/docs/mdx/macro">
-    Define collections in your app modules with `fumadocs-mdx/macro`.
+    Define collections in your app modules with `kumodocs-mdx/macro`.
   </Card>
   <Card title="Collections" href="/docs/mdx/collections">
     Customize collections, like the schema of frontmatter.

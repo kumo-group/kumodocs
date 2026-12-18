@@ -1,5 +1,5 @@
 import translationKeys from '@/.translations/keys.json';
-import type { TranslationExtension } from 'fumadocs-core/i18n';
+import type { TranslationExtension } from 'kumodocs-core/i18n';
 import type { Translations } from '@/.translations';
 
 export type { Translations };

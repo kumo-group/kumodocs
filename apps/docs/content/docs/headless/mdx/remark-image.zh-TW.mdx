@@ -7,7 +7,7 @@ description: 為圖片加上尺寸屬性。
 
 ## 使用方式 [#usage]
 
-Fumadocs MDX 預設會啟用此功能。您可以透過 `remarkImageOptions` 傳入選項，unified 與 Sätteri 的選項皆相同。
+Kumodocs MDX 預設會啟用此功能。您可以透過 `remarkImageOptions` 傳入選項，unified 與 Sätteri 的選項皆相同。
 
 支援：
 
@@ -17,7 +17,7 @@ Fumadocs MDX 預設會啟用此功能。您可以透過 `remarkImageOptions` 傳
 
 ### 運作方式 [#how-it-works]
 
-使用 `useImport` 時，本機圖片會轉為**靜態匯入**，交由您的打包工具處理。Fumadocs MDX 預設會啟用此功能。
+使用 `useImport` 時，本機圖片會轉為**靜態匯入**，交由您的打包工具處理。Kumodocs MDX 預設會啟用此功能。
 在 Next.js 上，這些圖片會由內建的圖片載入器處理，並支援 Next.js Image 的 `placeholder` 選項。
 
 在其他環境中，則會透過檔案系統或 HTTP 請求下載圖片，以取得圖片尺寸。
@@ -53,7 +53,7 @@ import HelloImage from './public/hello.png';
 在 Next.js 中，您可以停用本機圖片的靜態匯入。
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -65,7 +65,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -105,7 +105,7 @@ public 目錄中的圖片則可直接參照，無需使用相對路徑。
 自訂 public 目錄的路徑。
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 import path from 'node:path';
 
 export default defineConfig({
@@ -118,7 +118,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 import path from 'node:path';
 
 export default defineConfig({

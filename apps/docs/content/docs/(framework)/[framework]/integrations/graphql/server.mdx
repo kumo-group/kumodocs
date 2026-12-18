@@ -5,7 +5,7 @@ description: The GraphQL server instance.
 
 ## GraphQL Server
 
-The main config for Fumadocs GraphQL.
+The main config for Kumodocs GraphQL.
 
 > It should not be referenced in browser environments.
 
@@ -21,7 +21,7 @@ Record inputs accept SDL file paths/URLs, SDL text, introspection results, `Grap
 Only schemas listed here can be loaded, other IDs passed to `getSchema()` throw an error.
 
 ```ts tab="Basic"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: ['./schema.graphql'],
@@ -29,7 +29,7 @@ export const graphql = createGraphQL({
 ```
 
 ```ts tab="Record"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: {
@@ -48,7 +48,7 @@ export const graphql = createGraphQL({
 You can pass an array of SDL files to merge them into a single schema, type extensions (e.g. `extend type Query`) are supported.
 
 ```ts
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: {
@@ -62,7 +62,7 @@ export const graphql = createGraphQL({
 Example operations from GraphQL documents: file paths, URLs or GraphQL text.
 
 ```ts tab="Basic"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: ['./schema.graphql'],
@@ -71,7 +71,7 @@ export const graphql = createGraphQL({
 ```
 
 ```ts tab="Record"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: {
@@ -113,7 +113,7 @@ Arguments of root fields must be variables of the same names, like `customer(id:
 Disable caching of loaded schemas and examples. Useful during development when they change frequently.
 
 ```ts
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: ['./schema.graphql'],
@@ -126,7 +126,7 @@ export const graphql = createGraphQL({
 Pages receive the whole schema in their props, so every page load, navigation and prefetch sends it again. For large schemas, leave it out:
 
 ```ts title="lib/graphql.ts"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   // IDs end up in URLs, keep them URL-safe
@@ -146,7 +146,7 @@ Pass `loadSchema` to load the SDL of each schema once per browser session. It al
 ```tsx title="components/api-page.tsx"
 'use client';
 import { preload } from 'react-dom';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   async loadSchema(id) {
@@ -168,7 +168,7 @@ export const GraphQLPage = createGraphQLPage({
 ```tsx title="components/api-page.tsx"
 'use client';
 import { preload } from 'react-dom';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   async loadSchema(id) {
@@ -291,7 +291,7 @@ export const Route = createFileRoute('/docs/$')({
 });
 
 function Page() {
-  const page = useFumadocsLoader(Route.useLoaderData());
+  const page = useKumodocsLoader(Route.useLoaderData());
   // the schema of the first page too
   if (page.type === 'graphql' && typeof window !== 'undefined')
     schemas.set(page.props.schema, page.props.payload.sdl!);
@@ -303,7 +303,7 @@ function Page() {
 
 <show when={props.framework !== 'tanstack-start'}>
 
-- For the [UI installed by Fumadocs CLI](/docs/integrations/graphql/api-page#full-ui), pass `loadSchema` to `createGraphQLRenderer()`.
+- For the [UI installed by Kumodocs CLI](/docs/integrations/graphql/api-page#full-ui), pass `loadSchema` to `createGraphQLRenderer()`.
 - Browsers keep each schema until a reload. With [`disableCache`](#disablecache), leave `includeSchema` on.
 
 </show>
@@ -321,7 +321,7 @@ function Page() {
 ```ts title="lib/source.ts"
 export const source = loader(
   {
-    docs: docs.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
     graphql: await graphql.staticSource({
       baseDir: 'graphql',
     }),
@@ -436,7 +436,7 @@ await graphql.staticSource({
 `page.data.getText()` returns the items of a page in Markdown: operations with their signature, arguments, examples and the SDL of types they use, named types with their SDL and usages. For example, in [`docsLlms`](/docs/integrations/llms#markdown-for-llms):
 
 ```ts
-import { llms } from 'fumadocs-core/source';
+import { llms } from 'kumodocs-core/source';
 import { source } from '@/lib/source';
 
 export const docsLlms = llms(source, {

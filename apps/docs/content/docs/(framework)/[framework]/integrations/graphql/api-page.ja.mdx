@@ -5,11 +5,11 @@ description: GraphQL ドキュメントのコンテンツをレンダリング�
 
 ## 概要 [#overview]
 
-Fumadocs GraphQLは、ページコンテンツのレンダリングに`<GraphQLPage />`コンポーネントを使用します。このコンポーネントはクライアントコンポーネントにする必要があります。
+Kumodocs GraphQLは、ページコンテンツのレンダリングに`<GraphQLPage />`コンポーネントを使用します。このコンポーネントはクライアントコンポーネントにする必要があります。
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   // 設定
@@ -22,7 +22,7 @@ export const GraphQLPage = createGraphQLPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   playground: {
@@ -45,7 +45,7 @@ export const GraphQLPage = createGraphQLPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   playground: {
@@ -75,7 +75,7 @@ export const GraphQLPage = createGraphQLPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   playground: {
@@ -97,7 +97,7 @@ export const GraphQLPage = createGraphQLPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   playground: {
@@ -125,7 +125,7 @@ import {
   createCodeUsageGeneratorRegistry,
   createGraphQLPage,
   registerDefaultCodeUsages,
-} from '@fumadocs/graphql/ui';
+} from '@kumodocs/graphql/ui';
 
 // ゼロから始める場合は、デフォルトの登録を省きます
 const codeUsages = registerDefaultCodeUsages(createCodeUsageGeneratorRegistry());
@@ -155,7 +155,7 @@ export const GraphQLPage = createGraphQLPage({ codeUsages });
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   typeLinks(name) {
@@ -177,7 +177,7 @@ export const GraphQLPage = createGraphQLPage({
   <Tab>
     ```tsx title="components/api-page.tsx"
     'use client';
-    import { createGraphQLPage } from '@fumadocs/graphql/ui';
+    import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
     export const GraphQLPage = createGraphQLPage({
       content: {
@@ -212,7 +212,7 @@ export const GraphQLPage = createGraphQLPage({
   <Tab>
     ```tsx title="components/api-page.tsx"
     'use client';
-    import { createGraphQLPage } from '@fumadocs/graphql/ui';
+    import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
     export const GraphQLPage = createGraphQLPage({
       content: {
@@ -251,7 +251,7 @@ export const GraphQLPage = createGraphQLPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   schemaUI: {
@@ -268,9 +268,9 @@ export const GraphQLPage = createGraphQLPage({
 UI レベルで[国際化](/docs/internationalization)を設定済みであることを前提とします:
 
 ```tsx title="layout.shared.tsx"
-import { defineI18n } from 'fumadocs-core/i18n';
-import { uiTranslations } from 'fumadocs-ui/i18n';
-import { graphqlTranslations } from '@fumadocs/graphql/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
+import { uiTranslations } from 'kumodocs-ui/i18n';
+import { graphqlTranslations } from '@kumodocs/graphql/i18n';
 
 const i18n = defineI18n({
   languages: ['en', 'cn'],
@@ -299,7 +299,7 @@ GraphQLページでは、Highlightsを使用してコードブロックをハイ
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 import { highlighter } from '@/lib/highlighter';
 
 export const GraphQLPage = createGraphQLPage({ highlighter });
@@ -311,7 +311,7 @@ export const GraphQLPage = createGraphQLPage({ highlighter });
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   components: {
@@ -328,14 +328,14 @@ export const GraphQLPage = createGraphQLPage({
 
 ## UI のカスタマイズ [#customise-ui]
 
-既存のオプションでは対応できないカスタマイズが必要な場合は、[Fumadocs CLI](/docs/cli) を使って UI をコードベースにインストールできます。
+既存のオプションでは対応できないカスタマイズが必要な場合は、[Kumodocs CLI](/docs/cli) を使って UI をコードベースにインストールできます。
 
 ### フル UI [#full-ui]
 
 [ヘッドレスレイヤー](/docs/integrations/graphql/headless)をベースに構築された、GraphQL ページの UI 全体です。
 
 ```npm
-npx @fumadocs/cli add graphql/page
+npx @kumodocs/cli add graphql/page
 ```
 
 `<GraphQLPage />` 自体がインストールされるため、`components/api-page.tsx` は不要になります。`<GraphQLPage />` のインポートを次のように更新してください。
@@ -358,7 +358,7 @@ import { GraphQLPage } from '@/components/graphql/page'; // [!code ++]
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 import { Operation } from '@/components/graphql/operation';
 import { TypeDocs } from '@/components/graphql/type-docs';
 

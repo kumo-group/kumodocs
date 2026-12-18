@@ -179,7 +179,7 @@ export function createCore(options: CoreOptions) {
      */
     cache: new Map<string, unknown>(),
     /**
-     * Collects the collections declared with `fumadocs-mdx/macro`.
+     * Collects the collections declared with `kumodocs-mdx/macro`.
      *
      * Assigned by the bundler adapter when the macro API is enabled, so that every loader of a
      * build shares one collector (and hence one evaluation of each macro module).

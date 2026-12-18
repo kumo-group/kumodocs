@@ -10,8 +10,8 @@ description: アプリのコンテンツファイルとそのスキーマを定�
 `defineDocs()` は、コンテンツディレクトリ内のページファイルとメタファイルを定義します。定義したファイルは、`loader()` によってドキュメントに変換されます。
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
-import { loader } from 'fumadocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
 
 const docs = defineDocs({
   dir: 'content/docs',
@@ -23,7 +23,7 @@ const docs = defineDocs({
   },
 });
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
 });
 ```
@@ -37,8 +37,8 @@ export const source = loader(docs.toFumadocsSource(), {
 `defineCollections()` は、ブログの投稿のように 1 種類のコンテンツからなるコレクションを定義します。デフォルトのスキーマはないため、フロントマターに型を付けるにはスキーマを渡してください。Zod など、[Standard Schema](https://standardschema.dev) に対応したライブラリであればどれでも使用できます。
 
 ```ts title="lib/blog.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
-import { loader } from 'fumadocs-core/source';
+import { defineCollections } from 'kumodocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
 import { z } from 'zod';
 
 const blog = defineCollections({
@@ -50,7 +50,7 @@ const blog = defineCollections({
   }),
 });
 
-export const blogSource = loader(blog.toFumadocsSource(), {
+export const blogSource = loader(blog.toKumodocsSource(), {
   baseUrl: '/blog',
 });
 ```
@@ -74,8 +74,8 @@ export const blogSource = loader(blog.toFumadocsSource(), {
 スキーマは、ページのフロントマターとメタファイルのデータを検証します。`defineDocs()` はデフォルトで `pageSchema` と `metaSchema` を使用します。プロパティを追加するには、これらを拡張します。
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
-import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import { defineDocs } from 'kumodocs-mdx/macro';
+import { metaSchema, pageSchema } from 'kumodocs-core/source/schema';
 import { z } from 'zod';
 
 export const docs = defineDocs({
@@ -105,8 +105,8 @@ export const docs = defineDocs({
 スキーマでは、Zod の非同期リファインメントのように、非同期で検証を行うこともできます：
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
-import { pageSchema } from 'fumadocs-core/source/schema';
+import { defineDocs } from 'kumodocs-mdx/macro';
+import { pageSchema } from 'kumodocs-core/source/schema';
 import { z } from 'zod';
 import { getAuthors } from './authors';
 
@@ -125,7 +125,7 @@ export const docs = defineDocs({
 関数を渡すと、ファイルごとにスキーマを選択できます。`path` は、プロジェクトルートからのファイルのパスです。
 
 ```ts title="lib/blog.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
+import { defineCollections } from 'kumodocs-mdx/macro';
 import { z } from 'zod';
 
 export const blog = defineCollections({
@@ -149,8 +149,8 @@ doc コレクションは、独自のオプションを設定していない限�
 コレクション単位で指定した `mdxOptions` は、グローバルオプションとデフォルトのプリセットを上書きします。プリセットを維持するには、[`applyMdxPreset`](/docs/mdx/mdx) でラップしてください。
 
 ```ts title="lib/blog.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
-import { applyMdxPreset } from 'fumadocs-mdx/config';
+import { defineCollections } from 'kumodocs-mdx/macro';
+import { applyMdxPreset } from 'kumodocs-mdx/config';
 
 export const blog = defineCollections({
   type: 'doc',
@@ -166,7 +166,7 @@ export const blog = defineCollections({
 unified の代わりに [Sätteri](/docs/mdx/mdx#satteri) でコンパイルするには、`compiler: 'satteri'` を設定し、`mdxOptions` の代わりに `satteriOptions` を渡します。
 
 ```ts title="lib/blog.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
+import { defineCollections } from 'kumodocs-mdx/macro';
 
 export const blog = defineCollections({
   type: 'doc',
@@ -203,7 +203,7 @@ console.log(await page?.data.getText('processed'));
 remark プラグインは出力を `vfile.data` に保存する場合がありますが、そこにはコードからアクセスできません。各ページからエクスポートするには、対象のプロパティ名を列挙してください。
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',

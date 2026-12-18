@@ -1,6 +1,6 @@
 ---
 title: Content Collections
-description: Fumadocs で Content Collections を使用する
+description: Kumodocs で Content Collections を使用する
 ---
 
 [Content Collections](https://www.content-collections.dev) は、コンテンツを型安全なデータコレクションに変換するライブラリです。
@@ -15,7 +15,7 @@ MDX が設定されていることを確認してください。
 npm i @content-collections/mdx
 ```
 
-Fumadocs と統合するには、`content-collections.ts` に以下を追加します。
+Kumodocs と統合するには、`content-collections.ts` に以下を追加します。
 
 <include cwd meta="title=&#x22;content-collections.ts&#x22;">
   ../../examples/content-collections/content-collections.ts
@@ -50,7 +50,7 @@ MDX のオプションは `transformMDX` 関数でカスタマイズできます
 
 ```ts
 import { defineCollection } from '@content-collections/core';
-import { transformMDX } from '@fumadocs/content-collections/configuration';
+import { transformMDX } from '@kumodocs/content-collections/configuration';
 
 const docs = defineCollection({
   transform: (document, context) =>
@@ -62,7 +62,7 @@ const docs = defineCollection({
 
 ### コンポーネントのインポート [#import-components]
 
-Fumadocs UI など、他のパッケージのコンポーネントを使用するには、`<MDXContent />` コンポーネントに渡してください。
+Kumodocs UI など、他のパッケージのコンポーネントを使用するには、`<MDXContent />` コンポーネントに渡してください。
 
 ```tsx
 import { MDXContent } from '@content-collections/mdx/react';
@@ -76,7 +76,7 @@ MDXファイル内でインポートすることもできますが、推奨さ�
 <Callout title="詳細解説: なぜ推奨されないのか？">
   Content Collectionsは、MDXファイルのバンドルに`mdx-bundler`を使用しています。
 
-  node modulesからパッケージをインポートできるように、FumadocsはMDX Bundlerの`cwd`オプションにデフォルト値を設定しています。
+  node modulesからパッケージをインポートできるように、KumodocsはMDX Bundlerの`cwd`オプションにデフォルト値を設定しています。
   これで問題なく動作しますが、それでもMDXファイル内でコンポーネントをインポートすることは**推奨しません**。
 
   理由:

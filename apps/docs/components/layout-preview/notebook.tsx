@@ -1,6 +1,6 @@
 'use client';
-import { DocsLayout, type DocsLayoutProps } from 'fumadocs-ui/layouts/notebook';
-import * as Page from 'fumadocs-ui/layouts/notebook/page';
+import { DocsLayout, type DocsLayoutProps } from 'kumodocs-ui/layouts/notebook';
+import * as Page from 'kumodocs-ui/layouts/notebook/page';
 import { createTree, getLayoutOptions, type PreviewProps } from './demo';
 import { DemoPage } from './page';
 

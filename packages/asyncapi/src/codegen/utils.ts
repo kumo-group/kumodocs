@@ -1,4 +1,4 @@
-import { dereference, type JsonSchema } from '@fumadocs/json-schema';
+import { dereference, type JsonSchema } from '@kumodocs/json-schema';
 import { isPlainObject } from 'shared-api/utils/is-plain-object';
 import type {
   AmqpChannelBinding,

@@ -14,7 +14,7 @@ export function iconPlugin(resolveIcon: IconResolver): LoaderPlugin {
   }
 
   return {
-    name: 'fumadocs:icon',
+    name: 'kumodocs:icon',
     transformPageTree: {
       file: replaceIcon,
       folder: replaceIcon,

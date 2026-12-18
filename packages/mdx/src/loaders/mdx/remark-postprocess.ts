@@ -1,13 +1,13 @@
 import type { Transformer } from 'unified';
 import type { Nodes, Root, RootContent } from 'mdast';
 import { valueToEstree } from 'estree-util-value-to-estree';
-import type { LLMsOptions } from 'fumadocs-core/mdx-plugins';
+import type { LLMsOptions } from 'kumodocs-core/mdx-plugins';
 import { parse } from '@fumari/oxc-wasm';
 import type { MdxjsEsm } from 'mdast-util-mdx';
 import { frontmatterValue } from './code';
 import { listCode } from '../../../../shared/code-output';
 import { walkBranches } from '../../../../shared/show';
-import { remarkLLMs } from 'fumadocs-core/mdx-plugins/remark-llms';
+import { remarkLLMs } from 'kumodocs-core/mdx-plugins/remark-llms';
 
 export interface ExtractedReference {
   href: string;

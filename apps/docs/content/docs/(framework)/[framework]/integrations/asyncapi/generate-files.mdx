@@ -152,7 +152,7 @@ await asyncapi.staticSource({
 To write pages as MDX files, create a script:
 
 ```ts title="scripts/generate-docs.ts"
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 import { asyncapi } from '@/lib/asyncapi';
 
 void generateFiles({
@@ -218,7 +218,7 @@ function Content({ path, components }: { path: string; components?: MDXComponent
 }
 
 export default function Page({ loaderData }: Route.ComponentProps) {
-  const { path, pageTree, preloaded } = useFumadocsLoader(loaderData); // [!code highlight]
+  const { path, pageTree, preloaded } = useKumodocsLoader(loaderData); // [!code highlight]
 
   return (
     <DocsLayout {...baseOptions()} tree={pageTree}>
@@ -243,7 +243,7 @@ export default function Page({ loaderData }: Route.ComponentProps) {
 import type { MDXComponents } from 'mdx/types';
 import { asyncapi } from '@/lib/asyncapi';
 import { AsyncAPIPage } from '@/components/api-page';
-import type { AsyncAPI } from '@fumadocs/asyncapi';
+import type { AsyncAPI } from '@kumodocs/asyncapi';
 
 // [!code ++:7]
 // the type-level check of server function results can't verify AsyncAPI documents,
@@ -333,9 +333,9 @@ Add the plugin to your `loader()`:
 
 ```ts title="lib/source.ts"
 import { asyncapi } from '@/lib/asyncapi';
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   // [!code ++:2] optional: adds the direction of messages to each page item in page tree
   plugins: [asyncapi.loaderPlugin()],
 });
@@ -348,7 +348,7 @@ export const source = loader(docs.toFumadocsSource(), {
 Generate index files with cards linking to generated pages.
 
 ```ts
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 
 void generateFiles({
   index: {
@@ -376,7 +376,7 @@ void generateFiles({
 Add custom imports to generated MDX files. This is useful for including components, utilities, or other dependencies in your generated documentation.
 
 ```ts
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 
 void generateFiles({
   imports: [
@@ -404,11 +404,11 @@ By default, it includes:
 | ------------- | ---------------------------------- |
 | `title`       | Page title                         |
 | `description` | Page description                   |
-| `full`        | Always true, added for Fumadocs UI |
+| `full`        | Always true, added for Kumodocs UI |
 | `_asyncapi`   | Internal Properties                |
 
 ```ts
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 
 void generateFiles({
   frontmatter: (title, description) => ({
@@ -422,7 +422,7 @@ void generateFiles({
 Add a comment to the top of generated files indicating they are auto-generated.
 
 ```ts
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 
 void generateFiles({
   // Add default comment

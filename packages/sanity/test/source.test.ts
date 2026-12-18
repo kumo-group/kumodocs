@@ -1,4 +1,4 @@
-import { dynamicLoader } from 'fumadocs-core/source';
+import { dynamicLoader } from 'kumodocs-core/source';
 import type { DefinedFetchType } from 'next-sanity/live';
 import { describe, expect, it, vi } from 'vitest';
 import { createSanitySource } from '../src';

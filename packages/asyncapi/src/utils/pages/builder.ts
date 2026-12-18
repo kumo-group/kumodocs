@@ -1,6 +1,6 @@
 import type { AsyncAPIObject, TagObject } from '@/types';
-import { dereference } from '@fumadocs/json-schema';
-import type { DereferencedShallow } from '@fumadocs/json-schema';
+import { dereference } from '@kumodocs/json-schema';
+import type { DereferencedShallow } from '@kumodocs/json-schema';
 import { dereferenceBundledDocument } from '../document/dereference';
 
 interface BaseEntry {

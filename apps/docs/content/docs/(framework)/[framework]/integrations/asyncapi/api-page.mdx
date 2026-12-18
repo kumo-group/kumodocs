@@ -5,11 +5,11 @@ description: The component for rendering AsyncAPI docs content
 
 ## Overview
 
-Fumadocs AsyncAPI uses a `<AsyncAPIPage />` component to render page contents, it should be a client component.
+Kumodocs AsyncAPI uses a `<AsyncAPIPage />` component to render page contents, it should be a client component.
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   // config
@@ -22,7 +22,7 @@ You can customize how the sections of operations are laid out.
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   content: {
@@ -65,8 +65,8 @@ A transport connects to the servers of each protocol, WebSocket (`ws` and `wss`)
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
-import { sseTransport } from '@fumadocs/asyncapi/playground';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
+import { sseTransport } from '@kumodocs/asyncapi/playground';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   playground: {
@@ -98,7 +98,7 @@ A transport connects to a server and reports what happens through `events`. For 
 
 ```ts title="lib/mqtt-transport.ts"
 import mqtt from 'mqtt';
-import type { PlaygroundTransport } from '@fumadocs/asyncapi/playground';
+import type { PlaygroundTransport } from '@kumodocs/asyncapi/playground';
 
 export const mqttTransport: PlaygroundTransport = {
   // the security schemes it applies, they become inputs of the playground
@@ -129,7 +129,7 @@ export const mqttTransport: PlaygroundTransport = {
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 import { mqttTransport } from '@/lib/mqtt-transport';
 
 export const AsyncAPIPage = createAsyncAPIPage({
@@ -161,7 +161,7 @@ import {
   createAsyncAPIPage,
   createCodeUsageGeneratorRegistry,
   registerDefaultCodeUsages,
-} from '@fumadocs/asyncapi/ui';
+} from '@kumodocs/asyncapi/ui';
 
 // leave out the defaults to start from scratch
 const codeUsages = registerDefaultCodeUsages(createCodeUsageGeneratorRegistry());
@@ -203,7 +203,7 @@ Customize how JSON schemas are rendered, or disable schema examples.
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   schemaUI: {
@@ -224,7 +224,7 @@ Like the schemas on pages, they leave out `readOnly` properties of messages read
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   // or `(schema, ctx) => string | undefined` to generate your own
@@ -237,9 +237,9 @@ export const AsyncAPIPage = createAsyncAPIPage({
 Assuming you have configured [Internationalization](/docs/internationalization) at UI level:
 
 ```tsx title="layout.shared.tsx"
-import { defineI18n } from 'fumadocs-core/i18n';
-import { uiTranslations } from 'fumadocs-ui/i18n';
-import { asyncapiTranslations } from '@fumadocs/asyncapi/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
+import { uiTranslations } from 'kumodocs-ui/i18n';
+import { asyncapiTranslations } from '@kumodocs/asyncapi/i18n';
 
 const i18n = defineI18n({
   languages: ['en', 'cn'],
@@ -268,7 +268,7 @@ AsyncAPI pages highlight code blocks with Highlights. Pass a [highlighter](/docs
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 import { highlighter } from '@/lib/highlighter';
 
 export const AsyncAPIPage = createAsyncAPIPage({ highlighter });
@@ -280,7 +280,7 @@ Override the default heading and code block components.
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   components: {
@@ -297,14 +297,14 @@ export const AsyncAPIPage = createAsyncAPIPage({
 
 ## Customise UI
 
-For customisations beyond the available options, you can install the UI into your codebase with [Fumadocs CLI](/docs/cli).
+For customisations beyond the available options, you can install the UI into your codebase with [Kumodocs CLI](/docs/cli).
 
 ### Full UI
 
 The entire UI of API pages, built on [the headless layer](/docs/integrations/asyncapi/headless).
 
 ```npm
-npx @fumadocs/cli add asyncapi/page
+npx @kumodocs/cli add asyncapi/page
 ```
 
 It installs `<AsyncAPIPage />` itself, so `components/api-page.tsx` is no longer needed. Update the imports of `<AsyncAPIPage />`:
@@ -319,7 +319,7 @@ import { AsyncAPIPage } from '@/components/asyncapi/page'; // [!code ++]
 The UI of a single operation, including its channel, messages and bindings.
 
 ```npm
-npx @fumadocs/cli add asyncapi/operation
+npx @kumodocs/cli add asyncapi/operation
 ```
 
 ### Playground
@@ -327,12 +327,12 @@ npx @fumadocs/cli add asyncapi/operation
 The playground, built on [`usePlayground()`](/docs/integrations/asyncapi/headless#playground).
 
 ```npm
-npx @fumadocs/cli add asyncapi/playground
+npx @kumodocs/cli add asyncapi/playground
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 import { Operation } from '@/components/asyncapi/operation';
 
 export const AsyncAPIPage = createAsyncAPIPage({
@@ -347,12 +347,12 @@ export const AsyncAPIPage = createAsyncAPIPage({
 The UI of JSON schemas, shared with the other API integrations. Its state comes from [`<SchemaUIProvider />`](/docs/integrations/openapi/headless#schema-ui).
 
 ```npm
-npx @fumadocs/cli add api-docs/schema
+npx @kumodocs/cli add api-docs/schema
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 import { Schema } from '@/components/api/schema';
 
 export const AsyncAPIPage = createAsyncAPIPage({

@@ -1,9 +1,9 @@
 import { useId } from 'react';
-import { asMarkdown } from 'fumadocs-core/server';
+import { asMarkdown } from 'kumodocs-core/server';
 import { AppWindow, FileText, Languages } from 'lucide-react';
-import { ja } from '@fumadocs/language/ja';
-import { zhCN } from '@fumadocs/language/zh-cn';
-import { zhTW } from '@fumadocs/language/zh-tw';
+import { ja } from '@kumodocs/language/ja';
+import { zhCN } from '@kumodocs/language/zh-cn';
+import { zhTW } from '@kumodocs/language/zh-tw';
 import { type Framework, frameworks, isFramework } from '@/lib/framework';
 import { i18n } from '@/lib/i18n';
 import { source } from '@/lib/source';
@@ -16,7 +16,7 @@ import { Board, type Combination, type Row } from './board';
 
 const { title, body } = copy.stack;
 
-const init = 'npx @fumadocs/cli init';
+const init = 'npx @kumodocs/cli init';
 
 interface Source {
   name: string;
@@ -44,7 +44,7 @@ export function Emblem() {
 }
 
 export function Stack() {
-  // Fumadocs MDX and Content Collections have docs of their own, and Astro uses its own content
+  // Kumodocs MDX and Content Collections have docs of their own, and Astro uses its own content
   // collections instead of either. `skip` leaves out the guide to build your own, the Sätteri
   // compiler of Local Markdown and the Python docgen, which generates API references rather than
   // holding content.
@@ -52,7 +52,7 @@ export function Stack() {
   const collections = docsPage('/docs/headless/content-collections').url;
   const sources: Source[] = [
     {
-      name: 'Fumadocs MDX',
+      name: 'Kumodocs MDX',
       guides: {
         next: docsPage('/docs/mdx/next').url,
         'react-router': vite,
@@ -158,7 +158,7 @@ export function Stack() {
         },
       ]}
       emblem={<Emblem />}
-      marks={{ under: '@fumadocs/cli', sides: ['next', 'astro'] }}
+      marks={{ under: '@kumodocs/cli', sides: ['next', 'astro'] }}
       closure={<Command command={init} />}
     >
       <Stage set="stack">

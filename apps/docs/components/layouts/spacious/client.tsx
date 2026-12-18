@@ -1,13 +1,13 @@
 'use client';
 import type { ComponentProps } from 'react';
 import { Menu } from '@base-ui/react/menu';
-import Link from 'fumadocs-core/link';
+import Link from 'kumodocs-core/link';
 import { CheckIcon, ChevronsUpDownIcon, SidebarIcon } from 'lucide-react';
 import { AIChatPanel, useAIChat } from '@/components/inkeep/search';
-import { SidebarTrigger } from 'fumadocs-ui/components/sidebar/base';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
-import { useTabsGroups } from 'fumadocs-ui/contexts/tree';
-import { DocsLayout, type DocsLayoutProps, useSpaciousLayout } from 'fumadocs-ui/layouts/spacious';
+import { SidebarTrigger } from 'kumodocs-ui/components/sidebar/base';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
+import { useTabsGroups } from 'kumodocs-ui/contexts/tree';
+import { DocsLayout, type DocsLayoutProps, useSpaciousLayout } from 'kumodocs-ui/layouts/spacious';
 
 export function ClientSpaciousLayout(props: DocsLayoutProps) {
   const { open, setOpen } = useAIChat();

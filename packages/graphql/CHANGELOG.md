@@ -1,4 +1,4 @@
-## @fumadocs/graphql@0.6.0
+## @kumodocs/graphql@0.6.0
 
 ### Removed deprecated APIs
 
@@ -11,23 +11,23 @@
 - Code is highlighted with [Highlights](https://diffs.com/highlights) instead of Shiki, which is no longer installed.
 - `rehypeCode` keeps its options, including `theme`, `themes`, `defaultColor`, `fallbackLanguage`, `langAlias`, and Shiki `transformers`.
 - Removed `lazy` and `engine` from `rehypeCode`, along with Shiki TextMate themes and grammars (`langs` now takes custom Highlights `Language` objects): use Shiki through `createShikiHighlighter()` to keep TextMate themes or grammars.
-- `createShikiHighlighter()` from `fumadocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
+- `createShikiHighlighter()` from `kumodocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
 - Removed `getHighlighter()`, `createShikiFactory()`, `highlight/shiki/full`, `highlight/shiki/react` and `highlight/client`: use `createHighlights()`, or Shiki's `createHighlighter()` with `createShikiHighlighter()`.
 - `createHighlights()` loads only the languages in use, also in the browser: call `loadLanguage()` before `codeToHast()`.
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
 - `highlight()`, `highlightHast()` and `ServerCodeBlock` accept `HighlightsOptions` directly or a `highlighter` instance, removing Shiki-only options like `engine`.
 - Refactored `DynamicCodeBlock` of `dynamic-codeblock.core` to take a `highlighter` and `components`.
-- `fumadocs-python` highlights with Highlights by default and requires `fumadocs-core` 17.
-- `@fumadocs/local-html` and `fumadocs-twoslash` no longer need `shiki`.
+- `kumodocs-python` highlights with Highlights by default and requires `kumodocs-core` 17.
+- `@kumodocs/local-html` and `kumodocs-twoslash` no longer need `shiki`.
 
-## @fumadocs/graphql@0.5.8
+## @kumodocs/graphql@0.5.8
 
 ### Description under the title on API pages
 
 - The description of an operation follows its title, before the endpoint bar. It applies to pages that group several operations too.
 - Fixed the missing space between an operation title and the endpoint bar on grouped OpenAPI pages.
 
-## @fumadocs/graphql@0.5.7
+## @kumodocs/graphql@0.5.7
 
 ### Keep Markdown indentation in GraphQL example descriptions
 
@@ -49,7 +49,7 @@
 
 - Generated API page and navigation metadata paths use forward slashes on every platform.
 
-## @fumadocs/graphql@0.5.6
+## @kumodocs/graphql@0.5.6
 
 ### Smaller API pages
 
@@ -58,22 +58,22 @@
 ### Bundled icons
 
 - The UI packages and integrations ship the Lucide icons they use, so `lucide-react` is no longer a dependency. Add it to your app if you import it.
-- A `<LucideProvider>` in the app no longer changes the icons of Fumadocs.
+- A `<LucideProvider>` in the app no longer changes the icons of Kumodocs.
 
-## @fumadocs/graphql@0.5.5
+## @kumodocs/graphql@0.5.5
 
 ### Merge `meta.json` of multiple schemas
 
 - Schemas that share a folder now list all their pages in one `meta.json`, instead of only one schema's pages.
 
-## @fumadocs/graphql@0.5.4
+## @kumodocs/graphql@0.5.4
 
 ### Type labels by type
 
 - `SchemaData` of primitives keeps their JSON Schema type in `primitive`.
 - Type labels of the Schema UI have a `data-type` attribute, like `string` or `object`, for styling them by type.
 
-## @fumadocs/graphql@0.5.3
+## @kumodocs/graphql@0.5.3
 
 ### API docs fixes
 
@@ -92,14 +92,14 @@
 - Opening a sidebar tab menu in the Spacious layout no longer shifts its trigger content.
 - The "Show Property" row of playground and story fields no longer draws an extra bottom border.
 
-## @fumadocs/graphql@0.5.2
+## @kumodocs/graphql@0.5.2
 
 ### Long paths and strings in API pages
 
 - A long field path in the playground truncates its middle crumbs and keeps Unset and Remove in reach, instead of widening the form under the request panel.
 - Long unbroken strings in descriptions wrap inside property cards, security scheme cards, playground panels and field info popovers.
 
-## @fumadocs/graphql@0.5.1
+## @kumodocs/graphql@0.5.1
 
 ### Credentials in the playground
 
@@ -113,11 +113,11 @@
 - Boolean fields use a select, like enums.
 - The connection URL is one line as tall as a field row, and the message composer shows only while connected.
 
-## @fumadocs/graphql@0.5.0
+## @kumodocs/graphql@0.5.0
 
 ### Framework plugins
 
-- Added `fumadocs-core/framework/plugin`: the plugin API for integrations to add routes and page content to frameworks.
+- Added `kumodocs-core/framework/plugin`: the plugin API for integrations to add routes and page content to frameworks.
 - Integrations export their plugin as the default export of `/press`: `openapiPlugin()`, `asyncapiPlugin()`, `graphqlPlugin()`, `notionPlugin()`, `obsidianPlugin()` and `sanityPlugin()`.
 - The pages of `staticSource()` and `dynamicSource()` of OpenAPI, AsyncAPI and GraphQL have `full: true` in their page data, like generated files.
 
@@ -125,30 +125,30 @@
 
 - Deprecated `openapiPlugin()`, `asyncapiPlugin()` and `graphqlPlugin()` of `/server`: use `loaderPlugin()` of `createOpenAPI()`, `createAsyncAPI()` and `createGraphQL()` instead.
 
-## @fumadocs/graphql@0.4.2
+## @kumodocs/graphql@0.4.2
 
 ### Bring your own highlighter
 
 Shiki stays the default, and isn't loaded when you highlight code with another highlighter.
 
-- `fumadocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `fumadocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `fumadocs-core/highlight/shiki`, `override()` creates one with other options.
-- `rehypeCodeFromHighlighter` from `fumadocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Fumadocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@fumadocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
-- `createServerCodeBlock()` and `createDynamicCodeBlock()` in Fumadocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
-- `toJsx()` from `fumadocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Fumadocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
+- `kumodocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `kumodocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `kumodocs-core/highlight/shiki`, `override()` creates one with other options.
+- `rehypeCodeFromHighlighter` from `kumodocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Kumodocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@kumodocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
+- `createServerCodeBlock()` and `createDynamicCodeBlock()` in Kumodocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
+- `toJsx()` from `kumodocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Kumodocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
 - Twoslash loads the languages of code blocks in popups before highlighting, an unknown language there no longer fails the code block.
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
 - Deprecated `shiki` and `shikiOptions` of the API pages and `shiki` of type tables, pass a `highlighter` instead.
-- Integrations require `fumadocs-core` 16.17.8, the API pages and shadcn also require `fumadocs-ui` 16.17.8.
+- Integrations require `kumodocs-core` 16.17.8, the API pages and shadcn also require `kumodocs-ui` 16.17.8.
 
-## @fumadocs/graphql@0.4.1
+## @kumodocs/graphql@0.4.1
 
 ### Load documents once
 
 - `includeDocument: false` of `createOpenAPI()` and `createAsyncAPI()` leaves documents out of page props, pages load each one once per browser session with `loadDocument` of `createOpenAPIPage()` and `createAsyncAPIPage()`.
 - Same for GraphQL schemas: `includeSchema: false` of `createGraphQL()` with `loadSchema` of `createGraphQLPage()`.
 
-## @fumadocs/graphql@0.4.0
+## @kumodocs/graphql@0.4.0
 
 ### Redesigned GraphQL pages
 
@@ -160,7 +160,7 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 - The playground runs subscriptions over graphql-ws or GraphQL over SSE (`subscriptionUrl`), and logs their events.
 - Directives applied in the schema show their definitions, `@oneOf` input objects are supported.
 - `getText()` returns pages in Markdown for LLMs, operations with the SDL of types they use.
-- Chinese translations of GraphQL pages in `@fumadocs/language`.
+- Chinese translations of GraphQL pages in `@kumodocs/language`.
 
 ### API changes
 
@@ -169,14 +169,14 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 | pages of named types by default                                         | `includeTypes: true`, also for `per: 'file'`               |
 | `useOperation().example`                                                | `examples`, with `selected` and `select()`                 |
 | `slots.relations` and `slots.scalar` of `renderTypeLayout`              | `slots.definition`, `usages` and `sdl`                     |
-| `@fumadocs/graphql/utils/snippets`                                      | the `codeUsages` option                                    |
+| `@kumodocs/graphql/utils/snippets`                                      | the `codeUsages` option                                    |
 | `inputTypeToJsonSchema(type, depth)`                                    | `inputTypeToJsonSchema(type)`, recursive inputs are shared |
 | `slots.directives` of `renderOperationLayout` and `renderTypeLayout`    | in `slots.playground` and `slots.definition`               |
 | `renderArguments` of `generateGraphQLSchemaUI()`, `SchemaViewRoot.args` | arguments open in their own panel                          |
 
-- Added `createCodeUsageGeneratorRegistry()` and `registerDefaultCodeUsages()` to `@fumadocs/graphql/ui`.
-- Added `usePlayground()`, `useRequestValues()` and `subscribeGraphQL()` to `@fumadocs/graphql/playground`, the installed playground runs on them.
-- Removed `HeaderItem`, `filterHeaderItems()`, `readStored()`, `writeStored()`, `getEndpointOrigin()` and `syncOperationVariables()` from `@fumadocs/graphql/playground`, `usePlayground()` keeps headers by endpoint origin.
+- Added `createCodeUsageGeneratorRegistry()` and `registerDefaultCodeUsages()` to `@kumodocs/graphql/ui`.
+- Added `usePlayground()`, `useRequestValues()` and `subscribeGraphQL()` to `@kumodocs/graphql/playground`, the installed playground runs on them.
+- Removed `HeaderItem`, `filterHeaderItems()`, `readStored()`, `writeStored()`, `getEndpointOrigin()` and `syncOperationVariables()` from `@kumodocs/graphql/playground`, `usePlayground()` keeps headers by endpoint origin.
 - Added `relations.unions` to `useNamedType()`.
 - The Schema UI root also takes a schema coordinate, like `Query.orders()` for the arguments of `Query.orders`.
 
@@ -185,25 +185,25 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 - Virtual files accept a `locale`, `$` for every language, instead of parsing it from their path.
 - Pages from `staticSource()` and `dynamicSource()` of OpenAPI, AsyncAPI and GraphQL are shared with every language of `loader()`.
 
-Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
+Fix [#3720](https://github.com/fuma-cli/issues/3720)
 
-## @fumadocs/graphql@0.3.5
+## @kumodocs/graphql@0.3.5
 
 ### Refuse schemas not listed in `input`
 
 - `getSchema()` and page preloads throw for schema IDs not listed in `input`, instead of loading them as file paths or URLs.
 
-## @fumadocs/graphql@0.3.4
+## @kumodocs/graphql@0.3.4
 
-### Share `@fumari/stf` and `@fumadocs/json-schema` with installed UI
+### Share `@fumari/stf` and `@kumodocs/json-schema` with installed UI
 
-They are depended on with a caret range instead of an exact version, so UI installed with Fumadocs CLI can share one copy with the package.
+They are depended on with a caret range instead of an exact version, so UI installed with Kumodocs CLI can share one copy with the package.
 
 ### Use `prose-sm` and `prose-xs` for small prose
 
 Small prose in TOC items, type tables, API descriptions and AI chat scales its code and headings with the text.
 
-## @fumadocs/graphql@0.3.3
+## @kumodocs/graphql@0.3.3
 
 ### Fix images in descriptions, show the OAuth redirect URI
 
@@ -211,9 +211,9 @@ Small prose in TOC items, type tables, API descriptions and AI chat scales its c
 - The OAuth panel of the playground shows the `redirect_uri` of the authorization code and implicit flows, with a button to copy it: the `oauthRedirectUrl` route when set, otherwise the current page.
 - The Authorize row of OAuth schemes in the playground is one button, filling the row.
 
-Fix [#3661](https://github.com/fuma-nama/fumadocs/issues/3661), [#3663](https://github.com/fuma-nama/fumadocs/issues/3663)
+Fix [#3661](https://github.com/fuma-cli/issues/3661), [#3663](https://github.com/fuma-cli/issues/3663)
 
-## @fumadocs/graphql@0.3.2
+## @kumodocs/graphql@0.3.2
 
 ### Schema UI in cards
 
@@ -235,14 +235,14 @@ On API pages:
 - Runtime expressions in routes, like `{$request.body#/url}`, are highlighted as a whole.
 - TypeScript definitions are copied from a button in the top of the body and response cards.
 
-## @fumadocs/graphql@0.3.1
+## @kumodocs/graphql@0.3.1
 
 ### Name schema property link buttons for screen readers
 
 Give the icon-only property link button a translated label and announce when its link has been copied.
 Include Simplified and Traditional Chinese translations for both labels.
 
-## @fumadocs/graphql@0.3.0
+## @kumodocs/graphql@0.3.0
 
 ### Headless GraphQL pages
 
@@ -252,7 +252,7 @@ GraphQL pages are now built on a headless layer, use it to build your own UI:
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLRenderer } from '@fumadocs/graphql';
+import { createGraphQLRenderer } from '@kumodocs/graphql';
 
 export const GraphQLPage = createGraphQLRenderer({
   components: { Operation, TypeDocs, Markdown, CodeBlock, Heading, SchemaUI },
@@ -263,17 +263,17 @@ export const GraphQLPage = createGraphQLRenderer({
 - `<OperationProvider />` and `useOperation()` derive an operation: its `field`, `title`, `directives` and generated `example`.
 - `<TypeProvider />` and `useNamedType()` derive a named type: its `kind`, `directives`, `relations` and usages.
 - `useGraphQL()`, `useComponents()`, `useRenderContext()`, `useTypeLink()` and `useOperationLink()` expose the page state.
-- `generateRequestSnippets()` from `@fumadocs/graphql/utils/snippets` builds the cURL and `fetch` snippets of an example.
+- `generateRequestSnippets()` from `@kumodocs/graphql/utils/snippets` builds the cURL and `fetch` snippets of an example.
 - `generateGraphQLSchemaUI()` turns a type, field or argument into the data the Schema UI draws, the installed Schema UI only renders it.
 
-`@fumadocs/graphql/ui` is built on it, its rendering is unchanged. `typeLinks` and `operationLinks` receive the name (and kind) only, the `ctx` argument is gone.
+`@kumodocs/graphql/ui` is built on it, its rendering is unchanged. `typeLinks` and `operationLinks` receive the name (and kind) only, the `ctx` argument is gone.
 
 #### Install the UI
 
-The UI of GraphQL pages can be installed with Fumadocs CLI and edited:
+The UI of GraphQL pages can be installed with Kumodocs CLI and edited:
 
 ```npm
-npx @fumadocs/cli add fumadocs/graphql/page
+npx @kumodocs/cli add kumodocs/graphql/page
 ```
 
 It installs `<GraphQLPage />` itself, import it from `@/components/graphql/page` in place of your `components/api-page.tsx`.
@@ -286,17 +286,17 @@ export const GraphQLPage = createGraphQLPage({
 });
 ```
 
-See [Headless](https://fumadocs.dev/docs/integrations/graphql/headless).
+See [Headless](https://dev.kumose.cc/docs/integrations/graphql/headless).
 
-#### `@fumadocs/graphql/ui/playground`
+#### `@kumodocs/graphql/ui/playground`
 
 The playground is its own entry, so installing the operation or page UI no longer copies it:
 
 ```npm
-npx @fumadocs/cli add fumadocs/graphql/playground
+npx @kumodocs/cli add kumodocs/graphql/playground
 ```
 
-What it runs on comes from `@fumadocs/graphql/playground`: `executeGraphQL()` (moved from the package entry), `inputTypeToJsonSchema()` for the form model of arguments, and the stored endpoint and headers.
+What it runs on comes from `@kumodocs/graphql/playground`: `executeGraphQL()` (moved from the package entry), `inputTypeToJsonSchema()` for the form model of arguments, and the stored endpoint and headers.
 
 #### Highlighting out of the box
 
@@ -326,30 +326,30 @@ The UI an API page renders through is now part of the installation, instead of b
 | `Accordion`, `Collapsible`, `Dialog`, `Popover`, `Spinner`, `SelectTabs`, playground inputs | `components/api/ui`                        |
 | anchor IDs of deep-linkable sections                                                        | `components/api/ui/auto-anchor`            |
 
-`Select` and `Input` follow the Shadcn UI API, so a project that already has them keeps its own. `@fumadocs/story` no longer ships a second copy of either.
+`Select` and `Input` follow the Shadcn UI API, so a project that already has them keeps its own. `@kumodocs/story` no longer ships a second copy of either.
 
 `labelVariants` moved to the installed `label` component, leaving the input a plain Shadcn-compatible primitive.
 
 The integrations share one implementation of these internally, instead of each keeping a copy: the selected server and its variables, the state of an async request, the coloured label of methods and kinds, and the plain-object check of both schema layers.
 
-The request pipeline of the playground stays in the package too, so an installed playground drives it instead of copying it: `encodeRequestData()`, `resolveMediaAdapter()`, `isMediaTypeSupported()` and the request data types come from `fumadocs-openapi/requests`, and `createBrowserFetcher()` with `usePlaygroundAuth()` from `fumadocs-openapi/playground`.
+The request pipeline of the playground stays in the package too, so an installed playground drives it instead of copying it: `encodeRequestData()`, `resolveMediaAdapter()`, `isMediaTypeSupported()` and the request data types come from `kumodocs-openapi/requests`, and `createBrowserFetcher()` with `usePlaygroundAuth()` from `kumodocs-openapi/playground`.
 
 ### JSON Schema toolkit
 
-#### `@fumadocs/json-schema`
+#### `@kumodocs/json-schema`
 
-The JSON Schema utilities of API pages are now their own package, with no Fumadocs dependencies:
+The JSON Schema utilities of API pages are now their own package, with no Kumodocs dependencies:
 
 ```ts
-import { dereference, matches, mergeAllOf, sample, stringify } from '@fumadocs/json-schema';
-import { bundle } from '@fumadocs/json-schema/bundle';
+import { dereference, matches, mergeAllOf, sample, stringify } from '@kumodocs/json-schema';
+import { bundle } from '@kumodocs/json-schema/bundle';
 ```
 
 `bundle()` is a separate entry because it reads files and URLs, everything else runs in the browser.
 
-`@fumadocs/json-schema/react` renders a schema into the data an API page draws: `generateSchemaUI()` with the `SchemaData` and `InfoTag` types. It was in the Schema UI before, where every install copied it. A labelled tag can be `prose`, for values like a Markdown deprecation reason.
+`@kumodocs/json-schema/react` renders a schema into the data an API page draws: `generateSchemaUI()` with the `SchemaData` and `InfoTag` types. It was in the Schema UI before, where every install copied it. A labelled tag can be `prose`, for values like a Markdown deprecation reason.
 
-They were `@fumadocs/api-docs/schema/*` before, and the API was cleaned up while moving:
+They were `@kumodocs/api-docs/schema/*` before, and the API was cleaned up while moving:
 
 | Before                                         | Now                                    |
 | ---------------------------------------------- | -------------------------------------- |
@@ -362,11 +362,11 @@ They were `@fumadocs/api-docs/schema/*` before, and the API was cleaned up while
 
 #### Trim code usages and TypeScript definitions
 
-`createOpenAPIBaseRenderer()` from `fumadocs-openapi` registers no code usage generators and no TypeScript definitions, so a page built on it bundles only what you pass:
+`createOpenAPIBaseRenderer()` from `kumodocs-openapi` registers no code usage generators and no TypeScript definitions, so a page built on it bundles only what you pass:
 
 ```tsx
-import { createCodeUsageGeneratorRegistry } from 'fumadocs-openapi/requests/generators';
-import { curl } from 'fumadocs-openapi/requests/generators/curl';
+import { createCodeUsageGeneratorRegistry } from 'kumodocs-openapi/requests/generators';
+import { curl } from 'kumodocs-openapi/requests/generators/curl';
 
 createOpenAPIBaseRenderer({
   shiki,
@@ -375,7 +375,7 @@ createOpenAPIBaseRenderer({
 });
 ```
 
-`createOpenAPIRenderer()` and `fumadocs-openapi/ui` register every language and TypeScript definitions for you.
+`createOpenAPIRenderer()` and `kumodocs-openapi/ui` register every language and TypeScript definitions for you.
 
 #### Remove `useStorageKey()`
 
@@ -388,39 +388,39 @@ localStorage.getItem(`${storageKeyPrefix}my-key`);
 
 `useAsyncAPI()` works the same way.
 
-#### `@fumadocs/api-docs` is no longer published
+#### `@kumodocs/api-docs` is no longer published
 
-It held the UI the integrations share, and that UI is now either bundled into them or installed with Fumadocs CLI, so nothing imports it by name any more. If you imported it directly:
+It held the UI the integrations share, and that UI is now either bundled into them or installed with Kumodocs CLI, so nothing imports it by name any more. If you imported it directly:
 
 | Before                                     | Now                                                  |
 | ------------------------------------------ | ---------------------------------------------------- |
-| `@fumadocs/api-docs/schema/*`              | `@fumadocs/json-schema`                              |
-| `@fumadocs/api-docs/components/schema*`    | `npx @fumadocs/cli add fumadocs/api-docs/schema`     |
-| `@fumadocs/api-docs/components/*` (the UI) | installed with the component that uses it            |
-| `@fumadocs/api-docs/i18n`                  | the integration's own `Translations` covers its keys |
-| `@fumadocs/api-docs/css/preset.css`        | already included by the integration's preset         |
+| `@kumodocs/api-docs/schema/*`              | `@kumodocs/json-schema`                              |
+| `@kumodocs/api-docs/components/schema*`    | `npx @kumodocs/cli add kumodocs/api-docs/schema`     |
+| `@kumodocs/api-docs/components/*` (the UI) | installed with the component that uses it            |
+| `@kumodocs/api-docs/i18n`                  | the integration's own `Translations` covers its keys |
+| `@kumodocs/api-docs/css/preset.css`        | already included by the integration's preset         |
 
-The CLI namespace is unchanged, `fumadocs/api-docs/schema` still installs the Schema UI.
+The CLI namespace is unchanged, `kumodocs/api-docs/schema` still installs the Schema UI.
 
-## @fumadocs/graphql@0.2.7
+## @kumodocs/graphql@0.2.7
 
 ### Mark packages side-effect free
 
 All packages now declare `sideEffects` in `package.json`, so bundlers can tree-shake unused modules. Packages shipping stylesheets list them as side effects to keep CSS imports.
 
-## @fumadocs/graphql@0.2.6
+## @kumodocs/graphql@0.2.6
 
 ### Replace `cnfast` with `cn`
 
 Internal refactor only.
 
-## @fumadocs/graphql@0.2.4
+## @kumodocs/graphql@0.2.4
 
 ### Require `graphql` v17
 
 The peer range now correctly requires `^17.0.0`.
 
-## @fumadocs/graphql@0.2.0
+## @kumodocs/graphql@0.2.0
 
 ### Redesign source API
 
@@ -455,7 +455,7 @@ GraphQL cross-links are generated from the attached loader instead of a `baseUrl
 
 Sanity now uses `cache: 'custom'` when given a `sanityFetch` from `next-sanity/live`, calling `invalidate()` in draft mode is no longer needed.
 
-## @fumadocs/graphql@0.1.2
+## @kumodocs/graphql@0.1.2
 
 ### Fix dropped optional arguments in playground
 
@@ -465,20 +465,20 @@ The query's variable declarations now follow the panel: setting an argument decl
 
 Also fixes the playground's form editing the example rendered on the page, which made **Reset** restore edited values instead of the original ones.
 
-## @fumadocs/graphql@0.1.1
+## @kumodocs/graphql@0.1.1
 
 ### Bump `graphql`
 
 Use GraphQL.js v18.
 
-## @fumadocs/graphql@0.1.0
+## @kumodocs/graphql@0.1.0
 
-### Introduce `@fumadocs/graphql`
+### Introduce `@kumodocs/graphql`
 
 Generate API reference docs from your GraphQL schemas, similar to the OpenAPI/AsyncAPI integration.
 
 ```ts
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 export const graphql = createGraphQL({
   input: ['./schema.graphql'],
@@ -488,11 +488,11 @@ export const graphql = createGraphQL({
 Add the generated pages to your source:
 
 ```ts
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
 export const source = loader(
   {
-    docs: docs.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
     graphql: await graphql.staticSource({
       baseDir: 'graphql',
       meta: true,
@@ -505,7 +505,7 @@ export const source = loader(
 );
 ```
 
-And render them with `createGraphQLPage` from `@fumadocs/graphql/ui`, with an optional interactive playground:
+And render them with `createGraphQLPage` from `@kumodocs/graphql/ui`, with an optional interactive playground:
 
 ```tsx
 export const GraphQLPage = createGraphQLPage({

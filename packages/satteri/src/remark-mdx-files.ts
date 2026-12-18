@@ -7,10 +7,10 @@ import type {
   FolderNode,
   RemarkMdxFilesOptions,
   ToMdxOptions,
-} from 'fumadocs-core/mdx-plugins/remark-mdx-files';
+} from 'kumodocs-core/mdx-plugins/remark-mdx-files';
 import { replaceNode } from './stringifier';
 
-export type { RemarkMdxFilesOptions } from 'fumadocs-core/mdx-plugins/remark-mdx-files';
+export type { RemarkMdxFilesOptions } from 'kumodocs-core/mdx-plugins/remark-mdx-files';
 
 type Node = FileNode | FolderNode;
 

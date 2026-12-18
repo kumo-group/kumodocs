@@ -5,14 +5,14 @@ import {
   NavigationPanel,
   NavigationPanelOverlay,
   NavigationPanelProps,
-} from 'fumadocs-ui/layouts/flux';
+} from 'kumodocs-ui/layouts/flux';
 import { AIChat, useAIChat } from '@/components/inkeep/search';
-import { AIChatHeader, AIChatInput, AIChatMessages } from '@fumadocs/ai-chat';
+import { AIChatHeader, AIChatInput, AIChatMessages } from '@kumodocs/ai-chat';
 import { MessageCircleIcon } from 'lucide-react';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
 import { cn } from '@/lib/cn';
 import { AnimatePresence, motion } from 'motion/react';
-import { useSidebar } from 'fumadocs-ui/components/sidebar/base';
+import { useSidebar } from 'kumodocs-ui/components/sidebar/base';
 import { useEffect, useState } from 'react';
 
 const MotionNavigationPanel = motion.create(NavigationPanel);

@@ -1,16 +1,16 @@
 {
-  "name": "@fumadocs/ai-chat",
+  "name": "@kumodocs/ai-chat",
   "version": "0.2.0",
-  "description": "AI chat UI for Fumadocs, built on AI SDK",
+  "description": "AI chat UI for Kumodocs, built on AI SDK",
   "keywords": [
     "AI",
     "Docs",
-    "Fumadocs"
+    "Kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "css",
     "dist"
@@ -53,8 +53,8 @@
     "@types/react": "^19.3.3",
     "ai": "^7.1.0",
     "fuma-cli": "^0.3.4",
-    "fumadocs-core": "workspace:*",
-    "fumadocs-ui": "workspace:*",
+    "kumodocs-core": "workspace:*",
+    "kumodocs-ui": "workspace:*",
     "lucide-react": "^1.87.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -65,8 +65,8 @@
     "@ai-sdk/react": "^4.0.0",
     "@types/react": "*",
     "ai": "^7.0.0",
-    "fumadocs-core": "^17.0.0",
-    "fumadocs-ui": "^17.0.0",
+    "kumodocs-core": "^17.0.0",
+    "kumodocs-ui": "^17.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

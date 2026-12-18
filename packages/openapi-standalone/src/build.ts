@@ -7,19 +7,19 @@ import {
   PathUtils,
   type StaticSource,
   type VirtualFile,
-} from 'fumadocs-core/source';
-import { createFromSource } from 'fumadocs-core/search/server';
-import type * as PageTree from 'fumadocs-core/page-tree';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import { createOpenAPI, type OpenAPIPageData } from 'fumadocs-openapi/server';
-import type { Document, GeneratedPageProps, ServerObject } from 'fumadocs-openapi';
+} from 'kumodocs-core/source';
+import { createFromSource } from 'kumodocs-core/search/server';
+import type * as PageTree from 'kumodocs-core/page-tree';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import { createOpenAPI, type OpenAPIPageData } from 'kumodocs-openapi/server';
+import type { Document, GeneratedPageProps, ServerObject } from 'kumodocs-openapi';
 import type { OverviewPageData, PageData, SiteData } from './app/types';
 import type { RenderInput } from './render';
 import type { Options } from './index';
 
 /** the client bundle built by Vite */
 export const clientDir = new URL('./client/', import.meta.url);
-export const assetsPath = '_fumadocs';
+export const assetsPath = '_kumodocs';
 
 export interface SiteBuild {
   /** generated files by their path from the base URL: the site data, documents and search index */

@@ -8,10 +8,10 @@ preview: inlineTOC
 
 ## Usage
 
-You can use it in your MDX content. In an MDX file of Fumadocs MDX, the `toc` export is a function of the props of the page:
+You can use it in your MDX content. In an MDX file of Kumodocs MDX, the `toc` export is a function of the props of the page:
 
 ```mdx title="content.mdx"
-import { InlineTOC } from 'fumadocs-ui/components/inline-toc';
+import { InlineTOC } from 'kumodocs-ui/components/inline-toc';
 
 <InlineTOC items={toc(props)}>Table of Contents</InlineTOC>
 ```
@@ -19,8 +19,8 @@ import { InlineTOC } from 'fumadocs-ui/components/inline-toc';
 Or add it to every page, with the `toc` that you pass to `<DocsPage />`:
 
 ```tsx title="page.tsx"
-import { DocsPage } from 'fumadocs-ui/layouts/docs/page';
-import { InlineTOC } from 'fumadocs-ui/components/inline-toc';
+import { DocsPage } from 'kumodocs-ui/layouts/docs/page';
+import { InlineTOC } from 'kumodocs-ui/components/inline-toc';
 
 export default function Page() {
   // ...

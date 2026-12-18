@@ -10,7 +10,7 @@ GraphQL スキーマから API リファレンスページを生成し、クエ�
 必要なパッケージをインストールします。
 
 ```npm
-npm i @fumadocs/graphql graphql
+npm i @kumodocs/graphql graphql
 ```
 
 ### スタイルの生成 [#generate-styles]
@@ -19,10 +19,10 @@ npm i @fumadocs/graphql graphql
 
 ```css title="Tailwind CSS"
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 /* [!code ++] */
-@import '@fumadocs/graphql/css/preset.css';
+@import '@kumodocs/graphql/css/preset.css';
 ```
 
 ### プラグインの設定 [#configure-plugin]
@@ -30,7 +30,7 @@ npm i @fumadocs/graphql graphql
 GraphQL サーバーインスタンスと `<GraphQLPage />` コンポーネントを作成します。
 
 ```ts tab="lib/graphql.ts"
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from '@kumodocs/graphql/server';
 
 // 注: これはサーバーサイドの API です
 export const graphql = createGraphQL({
@@ -43,7 +43,7 @@ export const graphql = createGraphQL({
 
 ```tsx tab="components/api-page.tsx"
 'use client';
-import { createGraphQLPage } from '@fumadocs/graphql/ui';
+import { createGraphQLPage } from '@kumodocs/graphql/ui';
 
 export const GraphQLPage = createGraphQLPage({
   playground: {
@@ -65,8 +65,8 @@ export const GraphQLPage = createGraphQLPage({
 
 <show when={props.framework === 'next'}>
   ```ts title="lib/source.ts"
-  import { loader } from 'fumadocs-core/source';
-  import { defineDocs } from 'fumadocs-mdx/macro';
+  import { loader } from 'kumodocs-core/source';
+  import { defineDocs } from 'kumodocs-mdx/macro';
   import { graphql } from '@/lib/graphql'; // [!code ++]
 
   const docs = defineDocs({
@@ -76,7 +76,7 @@ export const GraphQLPage = createGraphQLPage({
   export const source = loader(
     // [!code ++:6]
     {
-      docs: docs.toFumadocsSource(),
+      docs: docs.toKumodocsSource(),
       graphql: await graphql.staticSource({
         baseDir: 'graphql',
       }),
@@ -92,8 +92,8 @@ export const GraphQLPage = createGraphQLPage({
 
 <show when={props.framework === 'react-router'}>
   ```ts tab="app/lib/source.ts"
-  import { loader } from 'fumadocs-core/source';
-  import { defineDocs } from 'fumadocs-mdx/macro'; // [!code --]
+  import { loader } from 'kumodocs-core/source';
+  import { defineDocs } from 'kumodocs-mdx/macro'; // [!code --]
   // [!code ++:2]
   import { docs } from '@/lib/collections';
   import { graphql } from '@/lib/graphql';
@@ -109,7 +109,7 @@ export const GraphQLPage = createGraphQLPage({
   export const source = loader(
     // [!code ++:6]
     {
-      docs: docs.toFumadocsSource(),
+      docs: docs.toKumodocsSource(),
       graphql: await graphql.staticSource({
         baseDir: 'graphql',
       }),
@@ -123,7 +123,7 @@ export const GraphQLPage = createGraphQLPage({
   ```
 
   ```ts tab="app/lib/collections.ts"
-  import { defineDocs } from 'fumadocs-mdx/macro';
+  import { defineDocs } from 'kumodocs-mdx/macro';
 
   export const docs = defineDocs({
     dir: 'content/docs',
@@ -135,8 +135,8 @@ export const GraphQLPage = createGraphQLPage({
 
 <show when={props.framework === 'tanstack-start'}>
   ```ts tab="src/lib/source.ts"
-  import { loader } from 'fumadocs-core/source';
-  import { defineDocs } from 'fumadocs-mdx/macro'; // [!code --]
+  import { loader } from 'kumodocs-core/source';
+  import { defineDocs } from 'kumodocs-mdx/macro'; // [!code --]
   // [!code ++:2]
   import { docs } from '@/lib/collections';
   import { graphql } from '@/lib/graphql';
@@ -152,7 +152,7 @@ export const GraphQLPage = createGraphQLPage({
   export const source = loader(
     // [!code ++:6]
     {
-      docs: docs.toFumadocsSource(),
+      docs: docs.toKumodocsSource(),
       graphql: await graphql.staticSource({
         baseDir: 'graphql',
       }),
@@ -166,7 +166,7 @@ export const GraphQLPage = createGraphQLPage({
   ```
 
   ```ts tab="src/lib/collections.ts"
-  import { defineDocs } from 'fumadocs-mdx/macro';
+  import { defineDocs } from 'kumodocs-mdx/macro';
 
   export const docs = defineDocs({
     dir: 'content/docs',
@@ -178,8 +178,8 @@ export const GraphQLPage = createGraphQLPage({
 
 <show when={props.framework === 'waku'}>
   ```ts title="src/lib/source.ts"
-  import { loader } from 'fumadocs-core/source';
-  import { defineDocs } from 'fumadocs-mdx/macro';
+  import { loader } from 'kumodocs-core/source';
+  import { defineDocs } from 'kumodocs-mdx/macro';
   import { graphql } from '@/lib/graphql'; // [!code ++]
 
   const docs = defineDocs({
@@ -189,7 +189,7 @@ export const GraphQLPage = createGraphQLPage({
   export const source = loader(
     // [!code ++:6]
     {
-      docs: docs.toFumadocsSource(),
+      docs: docs.toKumodocsSource(),
       graphql: await graphql.staticSource({
         baseDir: 'graphql',
       }),
@@ -206,14 +206,14 @@ export const GraphQLPage = createGraphQLPage({
 <show when={props.framework === 'astro'}>
   ```ts title="src/lib/source.ts"
   import { getCollection } from 'astro:content';
-  import { loader } from 'fumadocs-core/source';
-  import { toFumadocsSource } from '@fumadocs/astro/source';
+  import { loader } from 'kumodocs-core/source';
+  import { toKumodocsSource } from '@kumodocs/astro/source';
   import { graphql } from '@/lib/graphql'; // [!code ++]
 
   export const source = loader(
     // [!code ++:6]
     {
-      docs: toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
+      docs: toKumodocsSource(await getCollection('docs'), await getCollection('meta')),
       graphql: await graphql.staticSource({
         baseDir: 'graphql',
       }),
@@ -293,7 +293,7 @@ export const GraphQLPage = createGraphQLPage({
   }
 
   export default function Page({ loaderData }: Route.ComponentProps) {
-    const data = useFumadocsLoader(loaderData);
+    const data = useKumodocsLoader(loaderData);
 
     return (
       <DocsLayout {...baseOptions()} tree={data.pageTree}>
@@ -321,7 +321,7 @@ export const GraphQLPage = createGraphQLPage({
   import { docsClient } from '@/lib/collections';
   import { source } from '@/lib/source';
   import { GraphQLPage } from '@/components/api-page';
-  import type { OperationExample } from '@fumadocs/graphql';
+  import type { OperationExample } from '@kumodocs/graphql';
 
   // [!code ++:7]
   // サーバー関数の戻り値に対する型レベルのチェックではオペレーションの例を検証できないため、
@@ -451,13 +451,13 @@ export const GraphQLPage = createGraphQLPage({
   ```
 
   ```tsx tab="src/components/graphql-docs.tsx"
-  import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
-  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { type SerializedPageTree, useKumodocsLoader } from 'kumodocs-core/source/client';
+  import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+  import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
   import { GraphQLPage } from '@/components/api-page';
   import { Provider, type ProviderProps } from '@/components/provider';
   import { baseOptions } from '@/lib/layout.shared';
-  import type { GraphQLPageProps } from '@fumadocs/graphql/ui';
+  import type { GraphQLPageProps } from '@kumodocs/graphql/ui';
 
   export function GraphQLDocs({
     tree,
@@ -465,7 +465,7 @@ export const GraphQLPage = createGraphQLPage({
     props,
     ...rest
   }: ProviderProps & { tree: SerializedPageTree; title?: string; props: GraphQLPageProps }) {
-    const data = useFumadocsLoader({ tree });
+    const data = useKumodocsLoader({ tree });
 
     return (
       <Provider {...rest}>

@@ -1,7 +1,7 @@
 import { remark } from 'remark';
 import remarkRehype, { type Options as RemarkRehypeOptions } from 'remark-rehype';
 import { type Compatible, VFile } from 'vfile';
-import { type Components, toJsx } from 'fumadocs-core/utils/hast-to-jsx';
+import { type Components, toJsx } from 'kumodocs-core/utils/hast-to-jsx';
 import type { Root } from 'hast';
 import type { Pluggable, PluggableList, Plugin } from 'unified';
 import type { ReactNode } from 'react';

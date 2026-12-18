@@ -4,7 +4,7 @@ import { useTranslations } from '@fuma-translate/react';
 import { getNamedType, isLeafType, isNonNullType, isRequiredArgument } from 'graphql';
 import { AnchorSection } from 'shared-api/auto-anchor';
 import { Badge } from 'shared-api/components/badge';
-import { Callout } from 'fumadocs-ui/components/callout';
+import { Callout } from 'kumodocs-ui/components/callout';
 import { type SchemaViewRoot, useGraphQL, useRenderContext } from '@/utils/create-page';
 import { OperationProvider, type PageOperationProps, useOperation } from '@/operation';
 import { SchemaUI } from '@/ui/components/schema';

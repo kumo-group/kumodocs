@@ -1,10 +1,10 @@
 import { listCode, type CodeNode, type CodeOutput } from './code-output';
 import type { HeadingIds } from './heading-id';
-import type { tableRowToStructuredData } from 'fumadocs-core/search';
+import type { tableRowToStructuredData } from 'kumodocs-core/search';
 import type {
   StructuredData,
   StructuredDataContent,
-} from 'fumadocs-core/mdx-plugins/remark-structure';
+} from 'kumodocs-core/mdx-plugins/remark-structure';
 
 /** a heading of structured data, `code` is its ID as code */
 type StructuredHeading = StructuredData['headings'][number] & { code?: string };
@@ -15,7 +15,7 @@ interface StructuredRecordsOptions<N> {
   /** whether a JSX element with content on several lines is a record as a whole */
   mdxTypes: (node: N) => boolean;
   tableRow: typeof tableRowToStructuredData;
-  /** the data of the file: the IDs of headings from code, and the records of Fumadocs OpenAPI in its frontmatter */
+  /** the data of the file: the IDs of headings from code, and the records of Kumodocs OpenAPI in its frontmatter */
   data: { frontmatter?: unknown; _headingIds?: HeadingIds };
 }
 

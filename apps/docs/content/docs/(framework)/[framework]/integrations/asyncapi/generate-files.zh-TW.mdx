@@ -152,7 +152,7 @@ await asyncapi.staticSource({
 若要將頁面寫成 MDX 檔案，請建立一個指令碼：
 
 ```ts title="scripts/generate-docs.ts"
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 import { asyncapi } from '@/lib/asyncapi';
 
 void generateFiles({
@@ -215,7 +215,7 @@ bun ./scripts/generate-docs.ts
   }
 
   export default function Page({ loaderData }: Route.ComponentProps) {
-    const { path, pageTree, preloaded } = useFumadocsLoader(loaderData); // [!code highlight]
+    const { path, pageTree, preloaded } = useKumodocsLoader(loaderData); // [!code highlight]
 
     return (
       <DocsLayout {...baseOptions()} tree={pageTree}>
@@ -238,7 +238,7 @@ bun ./scripts/generate-docs.ts
   import type { MDXComponents } from 'mdx/types';
   import { asyncapi } from '@/lib/asyncapi';
   import { AsyncAPIPage } from '@/components/api-page';
-  import type { AsyncAPI } from '@fumadocs/asyncapi';
+  import type { AsyncAPI } from '@kumodocs/asyncapi';
 
   // [!code ++:7]
   // server function 結果的型別層級檢查無法驗證 AsyncAPI 文件，
@@ -323,9 +323,9 @@ bun ./scripts/generate-docs.ts
 
 ```ts title="lib/source.ts"
 import { asyncapi } from '@/lib/asyncapi';
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   // [!code ++:2] 選用：為頁面樹中的每個頁面項目加入訊息方向
   plugins: [asyncapi.loaderPlugin()],
 });
@@ -338,7 +338,7 @@ export const source = loader(docs.toFumadocsSource(), {
 產生索引檔案，其中包含連結至已產生頁面的卡片。
 
 ```ts
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 
 void generateFiles({
   index: {
@@ -366,7 +366,7 @@ void generateFiles({
 新增自訂匯入至產生的 MDX 檔案。這有助於在產生的文件中包含元件、工具程式或其他相依套件。
 
 ```ts
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 
 void generateFiles({
   imports: [
@@ -394,11 +394,11 @@ import { API_BASE_URL } from '@/constants';
 | ------------- | ------------------------- |
 | `title`       | 頁面標題                      |
 | `description` | 頁面說明                      |
-| `full`        | 永遠為 true，為 Fumadocs UI 加入 |
+| `full`        | 永遠為 true，為 Kumodocs UI 加入 |
 | `_asyncapi`   | 內部屬性                      |
 
 ```ts
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 
 void generateFiles({
   frontmatter: (title, description) => ({
@@ -412,7 +412,7 @@ void generateFiles({
 在產生的檔案頂部新增註解，標示其為自動產生。
 
 ```ts
-import { generateFiles } from '@fumadocs/asyncapi';
+import { generateFiles } from '@kumodocs/asyncapi';
 
 void generateFiles({
   // 加入預設註解

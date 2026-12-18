@@ -4,9 +4,9 @@ import { useTranslations } from '@fuma-translate/react';
 import { cn } from '@/utils/cn';
 import { isActive } from '@/utils/urls';
 import { useFooterItems } from '@/utils/use-footer-items';
-import { usePathname } from 'fumadocs-core/framework';
-import Link from 'fumadocs-core/link';
-import type * as PageTree from 'fumadocs-core/page-tree';
+import { usePathname } from 'kumodocs-core/framework';
+import Link from 'kumodocs-core/link';
+import type * as PageTree from 'kumodocs-core/page-tree';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { type ComponentProps, useMemo } from 'react';
 

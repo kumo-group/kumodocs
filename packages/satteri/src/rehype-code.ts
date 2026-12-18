@@ -1,24 +1,24 @@
 import type { ShikiTransformer } from '@shikijs/types';
-import type { Highlighter } from 'fumadocs-core/highlight';
+import type { Highlighter } from 'kumodocs-core/highlight';
 import {
   rehypeCode as createRehypeCodeTransformer,
   type RehypeCodeOptions,
-} from 'fumadocs-core/mdx-plugins/rehype-code';
+} from 'kumodocs-core/mdx-plugins/rehype-code';
 import {
   rehypeCodeFromHighlighter as createHighlighterTransformer,
   type RehypeCodeFromHighlighterOptions,
-} from 'fumadocs-core/mdx-plugins/rehype-code.core';
+} from 'kumodocs-core/mdx-plugins/rehype-code.core';
 import { highlightPlugin } from './utils';
 
-export type { RehypeCodeOptions } from 'fumadocs-core/mdx-plugins/rehype-code';
-export type { RehypeCodeFromHighlighterOptions } from 'fumadocs-core/mdx-plugins/rehype-code.core';
+export type { RehypeCodeOptions } from 'kumodocs-core/mdx-plugins/rehype-code';
+export type { RehypeCodeFromHighlighterOptions } from 'kumodocs-core/mdx-plugins/rehype-code.core';
 
 export function rehypeCode(options: Partial<RehypeCodeOptions> = {}) {
   return highlightPlugin('rehype-code', createRehypeCodeTransformer(options), options);
 }
 
 /**
- * Highlight code blocks, a function is created with the transformers of Fumadocs.
+ * Highlight code blocks, a function is created with the transformers of Kumodocs.
  */
 export function rehypeCodeFromHighlighter(
   highlighter: Highlighter | ((options: { transformers: ShikiTransformer[] }) => Highlighter),

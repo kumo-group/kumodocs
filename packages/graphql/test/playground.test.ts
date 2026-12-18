@@ -11,7 +11,7 @@ import {
 } from 'graphql';
 import { createElement as h } from 'react';
 import { renderToString } from 'react-dom/server';
-import { type JsonSchema, sample, stringify } from '@fumadocs/json-schema';
+import { type JsonSchema, sample, stringify } from '@kumodocs/json-schema';
 import { StfProvider, useStf } from '@fumari/stf';
 import { FieldRows } from 'shared-api/components/playground/fields';
 import { SchemaProvider } from 'shared-api/components/playground/schema';

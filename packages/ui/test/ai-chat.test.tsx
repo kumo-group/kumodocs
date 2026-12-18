@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'vitest';
 import type { ComponentType, ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { FrameworkProvider } from 'fumadocs-core/framework';
-import type * as PageTree from 'fumadocs-core/page-tree';
+import { FrameworkProvider } from 'kumodocs-core/framework';
+import type * as PageTree from 'kumodocs-core/page-tree';
 import { DocsLayout as Docs } from '../src/layouts/docs';
 import { DocsLayout as Notebook } from '../src/layouts/notebook';
 import { DocsLayout as Glass } from '../src/layouts/glass';

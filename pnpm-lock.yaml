@@ -220,28 +220,28 @@ importers:
       '@floating-ui/react-dom':
         specifier: ^2.1.9
         version: 2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@fumadocs/ai-chat':
+      '@kumodocs/ai-chat':
         specifier: workspace:*
         version: link:../../packages/ai-chat
-      '@fumadocs/asyncapi':
+      '@kumodocs/asyncapi':
         specifier: workspace:*
         version: link:../../packages/asyncapi
-      '@fumadocs/changelog':
+      '@kumodocs/changelog':
         specifier: workspace:*
         version: link:../../packages/changelog
-      '@fumadocs/graphql':
+      '@kumodocs/graphql':
         specifier: workspace:*
         version: link:../../packages/graphql
-      '@fumadocs/json-schema':
+      '@kumodocs/json-schema':
         specifier: workspace:*
         version: link:../../packages/json-schema
-      '@fumadocs/language':
+      '@kumodocs/language':
         specifier: workspace:*
         version: link:../../packages/language
-      '@fumadocs/satteri':
+      '@kumodocs/satteri':
         specifier: workspace:*
         version: link:../../packages/satteri
-      '@fumadocs/story':
+      '@kumodocs/story':
         specifier: workspace:*
         version: link:../../packages/story
       '@fumari/sponsors':
@@ -289,25 +289,25 @@ importers:
       fuma-cli:
         specifier: ^0.3.4
         version: 0.3.4
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-epub:
+      kumodocs-epub:
         specifier: workspace:*
         version: link:../../packages/epub
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-openapi:
+      kumodocs-openapi:
         specifier: workspace:^
         version: link:../../packages/openapi
-      fumadocs-twoslash:
+      kumodocs-twoslash:
         specifier: workspace:^
         version: link:../../packages/twoslash
-      fumadocs-typescript:
+      kumodocs-typescript:
         specifier: workspace:^
         version: link:../../packages/typescript
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       graphql:
@@ -353,7 +353,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@fumadocs/cli':
+      '@kumodocs/cli':
         specifier: workspace:*
         version: link:../../packages/cli
       '@modelcontextprotocol/server':
@@ -425,16 +425,16 @@ importers:
       '@astrojs/react':
         specifier: ^7.1.9
         version: 7.1.9(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.7(supports-color@8.1.1))(@babel/runtime@7.29.7)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
-      '@fumadocs/astro':
+      '@kumodocs/astro':
         specifier: workspace:*
         version: link:../../packages/astro
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@astrojs/markdown-remark@7.3.4(supports-color@8.1.1))(@types/node@26.6.11)(db0@0.4.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -474,19 +474,19 @@ importers:
       '@astrojs/react':
         specifier: ^7.1.9
         version: 7.1.9(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.7(supports-color@8.1.1))(@babel/runtime@7.29.7)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
-      '@fumadocs/astro':
+      '@kumodocs/astro':
         specifier: workspace:*
         version: link:../../packages/astro
-      '@fumadocs/language':
+      '@kumodocs/language':
         specifier: workspace:*
         version: link:../../packages/language
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@astrojs/markdown-remark@7.3.4(supports-color@8.1.1))(@types/node@26.6.11)(db0@0.4.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -523,16 +523,16 @@ importers:
       '@astrojs/react':
         specifier: ^7.1.9
         version: 7.1.9(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.7(supports-color@8.1.1))(@babel/runtime@7.29.7)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
-      '@fumadocs/astro':
+      '@kumodocs/astro':
         specifier: workspace:*
         version: link:../../packages/astro
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@astrojs/markdown-remark@7.3.4(supports-color@8.1.1))(@types/node@26.6.11)(db0@0.4.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -563,16 +563,16 @@ importers:
 
   examples/asyncapi:
     dependencies:
-      '@fumadocs/asyncapi':
+      '@kumodocs/asyncapi':
         specifier: workspace:*
         version: link:../../packages/asyncapi
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       next:
@@ -612,13 +612,13 @@ importers:
 
   examples/content-collections:
     dependencies:
-      '@fumadocs/content-collections':
+      '@kumodocs/content-collections':
         specifier: workspace:*
         version: link:../../packages/content-collections
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       next:
@@ -655,16 +655,16 @@ importers:
 
   examples/graphql:
     dependencies:
-      '@fumadocs/graphql':
+      '@kumodocs/graphql':
         specifier: workspace:*
         version: link:../../packages/graphql
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       graphql:
@@ -707,16 +707,16 @@ importers:
 
   examples/i18n:
     dependencies:
-      '@fumadocs/language':
+      '@kumodocs/language':
         specifier: workspace:*
         version: link:../../packages/language
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       next:
@@ -747,10 +747,10 @@ importers:
       '@usemarble/sdk':
         specifier: ^1.4.0
         version: 1.4.0
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       github-slugger:
@@ -796,13 +796,13 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       next:
@@ -842,13 +842,13 @@ importers:
 
   examples/next-local-html:
     dependencies:
-      '@fumadocs/local-html':
+      '@kumodocs/local-html':
         specifier: workspace:*
         version: link:../../packages/local-html
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       lucide-react:
@@ -891,16 +891,16 @@ importers:
 
   examples/next-local-md:
     dependencies:
-      '@fumadocs/local-md':
+      '@kumodocs/local-md':
         specifier: workspace:*
         version: link:../../packages/local-md
       cn:
         specifier: ^0.5.2
         version: 0.5.2
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       lucide-react:
@@ -943,13 +943,13 @@ importers:
 
   examples/next-min:
     dependencies:
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       next:
@@ -989,13 +989,13 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       next:
@@ -1038,13 +1038,13 @@ importers:
 
   examples/obsidian:
     dependencies:
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-obsidian:
+      kumodocs-obsidian:
         specifier: workspace:*
         version: link:../../packages/obsidian
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       next:
@@ -1081,16 +1081,16 @@ importers:
 
   examples/openapi:
     dependencies:
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-openapi:
+      kumodocs-openapi:
         specifier: workspace:*
         version: link:../../packages/openapi
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       next:
@@ -1130,13 +1130,13 @@ importers:
 
   examples/python:
     dependencies:
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-python:
+      kumodocs-python:
         specifier: workspace:*
         version: link:../../packages/python
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       next:
@@ -1179,14 +1179,14 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
-        specifier: workspace:@fumadocs/radix-ui@*
+      kumodocs-ui:
+        specifier: workspace:@kumodocs/radix-ui@*
         version: link:../../packages/radix-ui
       next:
         specifier: 16.5.0
@@ -1234,13 +1234,13 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       isbot:
@@ -1289,7 +1289,7 @@ importers:
 
   examples/react-router-i18n:
     dependencies:
-      '@fumadocs/language':
+      '@kumodocs/language':
         specifier: workspace:*
         version: link:../../packages/language
       '@react-router/node':
@@ -1298,13 +1298,13 @@ importers:
       '@react-router/serve':
         specifier: ^8.5.3
         version: 8.5.3(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@8.1.1)(typescript@7.0.2)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       isbot:
@@ -1356,13 +1356,13 @@ importers:
       '@react-router/serve':
         specifier: ^8.5.3
         version: 8.5.3(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@8.1.1)(typescript@7.0.2)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       isbot:
@@ -1414,13 +1414,13 @@ importers:
       '@react-router/serve':
         specifier: ^8.5.3
         version: 8.5.3(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@8.1.1)(typescript@7.0.2)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       isbot:
@@ -1475,13 +1475,13 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       isbot:
@@ -1542,13 +1542,13 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -1594,7 +1594,7 @@ importers:
 
   examples/tanstack-start-i18n:
     dependencies:
-      '@fumadocs/language':
+      '@kumodocs/language':
         specifier: workspace:*
         version: link:../../packages/language
       '@tanstack/react-router':
@@ -1603,13 +1603,13 @@ importers:
       '@tanstack/react-start':
         specifier: 1.170.0
         version: 1.170.0(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)))(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(supports-color@8.1.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(webpack@5.113.0(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0))
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -1649,7 +1649,7 @@ importers:
 
   examples/tanstack-start-local-md:
     dependencies:
-      '@fumadocs/local-md':
+      '@kumodocs/local-md':
         specifier: workspace:*
         version: link:../../packages/local-md
       '@tanstack/react-router':
@@ -1661,10 +1661,10 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       lucide-react:
@@ -1719,13 +1719,13 @@ importers:
       '@tanstack/react-start':
         specifier: 1.170.0
         version: 1.170.0(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)))(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(supports-color@8.1.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(webpack@5.113.0(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0))
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -1780,16 +1780,16 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-openapi:
+      kumodocs-openapi:
         specifier: workspace:*
         version: link:../../packages/openapi
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -1844,13 +1844,13 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -1902,7 +1902,7 @@ importers:
 
   examples/tanstack-start-story:
     dependencies:
-      '@fumadocs/story':
+      '@kumodocs/story':
         specifier: workspace:*
         version: link:../../packages/story
       '@tanstack/react-router':
@@ -1911,13 +1911,13 @@ importers:
       '@tanstack/react-start':
         specifier: 1.170.0
         version: 1.170.0(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)))(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(supports-color@8.1.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(webpack@5.113.0(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0))
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -1960,13 +1960,13 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -2015,16 +2015,16 @@ importers:
 
   examples/waku-i18n:
     dependencies:
-      '@fumadocs/language':
+      '@kumodocs/language':
         specifier: workspace:*
         version: link:../../packages/language
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../../packages/core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../../packages/mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -2113,10 +2113,10 @@ importers:
       fuma-cli:
         specifier: ^0.3.4
         version: 0.3.4
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       lucide-react:
@@ -2140,7 +2140,7 @@ importers:
       '@astrojs/mdx':
         specifier: ^8.1.6
         version: 8.1.6(@astrojs/markdown-remark@7.3.4(supports-color@8.1.1))(@astrojs/markdown-satteri@0.4.10)(astro@7.4.14(@astrojs/markdown-remark@7.3.4(supports-color@8.1.1))(@types/node@26.6.11)(db0@0.4.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
-      '@fumadocs/satteri':
+      '@kumodocs/satteri':
         specifier: workspace:^
         version: link:../satteri
       '@fumari/oxc-wasm':
@@ -2183,10 +2183,10 @@ importers:
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@astrojs/markdown-remark@7.3.4(supports-color@8.1.1))(@types/node@26.6.11)(db0@0.4.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       react:
@@ -2219,7 +2219,7 @@ importers:
       '@fuma-translate/react':
         specifier: ^1.0.2
         version: 1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@fumadocs/json-schema':
+      '@kumodocs/json-schema':
         specifier: workspace:^
         version: link:../json-schema
       '@fumari/json-schema-ts':
@@ -2283,10 +2283,10 @@ importers:
       fuma-cli:
         specifier: ^0.3.4
         version: 0.3.4
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       json-schema-typed:
@@ -2310,8 +2310,8 @@ importers:
 
   packages/base-ui:
     dependencies:
-      '@fumadocs/ui':
-        specifier: workspace:fumadocs-ui@*
+      '@kumodocs/ui':
+        specifier: workspace:kumodocs-ui@*
         version: link:../ui
 
   packages/changelog:
@@ -2378,7 +2378,7 @@ importers:
       fuma-content:
         specifier: ^1.4.0
         version: 1.4.0(@types/mdast@4.0.4)(@types/mdx@2.0.14)(beautiful-mermaid@1.1.3)(katex@0.16.47)(next@16.5.0(patch_hash=ae1b576049d0a2533fcb8d0f02da41aac0c8259a9fa8d5583e00312cce88f0b5)(@babel/core@7.29.7(supports-color@8.1.1))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(shiki@4.6.0)(supports-color@8.1.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(vue@3.5.47(typescript@7.0.2))
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
       react-dom:
@@ -2409,7 +2409,7 @@ importers:
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
       tsconfig:
@@ -2599,7 +2599,7 @@ importers:
       '@clack/prompts':
         specifier: ^1.9.0
         version: 1.9.0
-      '@fumadocs/cli':
+      '@kumodocs/cli':
         specifier: workspace:*
         version: link:../cli
       cac:
@@ -2645,13 +2645,13 @@ importers:
       algoliasearch:
         specifier: ^5.65.1
         version: 5.65.1
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-mdx:
+      kumodocs-mdx:
         specifier: workspace:*
         version: link:../mdx
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       meilisearch:
@@ -2671,7 +2671,7 @@ importers:
         version: 3.3.0(@babel/runtime@7.29.7)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       typesense-fumadocs-adapter:
         specifier: ^0.5.0
-        version: 0.5.0(fumadocs-core@packages+core)(fumadocs-ui@packages+ui)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)(typesense@3.3.0(@babel/runtime@7.29.7)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
+        version: 0.5.0(kumodocs-core@packages+core)(kumodocs-ui@packages+ui)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)(typesense@3.3.0(@babel/runtime@7.29.7)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
 
   packages/epub:
     dependencies:
@@ -2697,7 +2697,7 @@ importers:
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
       jszip:
@@ -2730,7 +2730,7 @@ importers:
       '@fuma-translate/react':
         specifier: ^1.0.2
         version: 1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@fumadocs/json-schema':
+      '@kumodocs/json-schema':
         specifier: workspace:^
         version: link:../json-schema
       '@fumari/stf':
@@ -2779,10 +2779,10 @@ importers:
       fuma-cli:
         specifier: ^0.3.4
         version: 0.3.4
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       graphql:
@@ -2855,28 +2855,28 @@ importers:
 
   packages/language:
     devDependencies:
-      '@fumadocs/ai-chat':
+      '@kumodocs/ai-chat':
         specifier: workspace:*
         version: link:../ai-chat
-      '@fumadocs/asyncapi':
+      '@kumodocs/asyncapi':
         specifier: workspace:*
         version: link:../asyncapi
-      '@fumadocs/graphql':
+      '@kumodocs/graphql':
         specifier: workspace:*
         version: link:../graphql
-      '@fumadocs/story':
+      '@kumodocs/story':
         specifier: workspace:*
         version: link:../story
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-openapi:
+      kumodocs-openapi:
         specifier: workspace:*
         version: link:../openapi
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       gt:
@@ -2925,10 +2925,10 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       react:
@@ -2980,7 +2980,7 @@ importers:
       '@types/ws':
         specifier: ^8.18.2
         version: 8.18.2
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
       react:
@@ -3001,7 +3001,7 @@ importers:
 
   packages/local-html:
     dependencies:
-      '@fumadocs/local-content':
+      '@kumodocs/local-content':
         specifier: workspace:*
         version: link:../local-content
       '@shikijs/types':
@@ -3032,7 +3032,7 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
       react:
@@ -3053,7 +3053,7 @@ importers:
 
   packages/local-md:
     dependencies:
-      '@fumadocs/local-content':
+      '@kumodocs/local-content':
         specifier: workspace:*
         version: link:../local-content
       '@mdx-js/mdx':
@@ -3102,7 +3102,7 @@ importers:
       '@types/unist':
         specifier: ^3.0.3
         version: 3.0.3
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
       react:
@@ -3169,10 +3169,10 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@fumadocs/satteri':
+      '@kumodocs/satteri':
         specifier: workspace:*
         version: link:../satteri
-      '@fumadocs/vite':
+      '@kumodocs/vite':
         specifier: workspace:*
         version: link:../vite
       '@oxc-project/types':
@@ -3202,7 +3202,7 @@ importers:
       '@vitejs/plugin-rsc':
         specifier: ^0.5.41
         version: 0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
       mdast-util-directive:
@@ -3272,7 +3272,7 @@ importers:
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
       react:
@@ -3312,10 +3312,10 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       lucide-react:
@@ -3342,7 +3342,7 @@ importers:
 
   packages/obsidian:
     dependencies:
-      '@fumadocs/local-content':
+      '@kumodocs/local-content':
         specifier: workspace:*
         version: link:../local-content
       '@standard-schema/spec':
@@ -3394,7 +3394,7 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
       mdast-util-mdx:
@@ -3427,7 +3427,7 @@ importers:
       '@fuma-translate/react':
         specifier: ^1.0.2
         version: 1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@fumadocs/json-schema':
+      '@kumodocs/json-schema':
         specifier: workspace:^
         version: link:../json-schema
       '@fumari/json-schema-ts':
@@ -3497,10 +3497,10 @@ importers:
       fuma-cli:
         specifier: ^0.3.4
         version: 0.3.4
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       json-schema-typed:
@@ -3528,7 +3528,7 @@ importers:
         specifier: ^4.13.23
         version: 4.13.23
     devDependencies:
-      '@fumadocs/tailwind':
+      '@kumodocs/tailwind':
         specifier: workspace:*
         version: link:../tailwind
       '@hono/node-server':
@@ -3549,13 +3549,13 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-openapi:
+      kumodocs-openapi:
         specifier: workspace:*
         version: link:../openapi
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       react:
@@ -3616,10 +3616,10 @@ importers:
       '@ai-sdk/react':
         specifier: ^4.0.195
         version: 4.0.195(react@19.3.1)(zod@4.6.7)
-      '@fumadocs/ai-chat':
+      '@kumodocs/ai-chat':
         specifier: workspace:*
         version: link:../ai-chat
-      '@fumadocs/vite':
+      '@kumodocs/vite':
         specifier: workspace:*
         version: link:../vite
       '@hono/node-server':
@@ -3679,10 +3679,10 @@ importers:
       flexsearch:
         specifier: ^0.8.212
         version: 0.8.212
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       hono:
@@ -3803,10 +3803,10 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       lucide-react:
@@ -3836,7 +3836,7 @@ importers:
       '@fuma-translate/react':
         specifier: ^1.0.2
         version: 1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@fumadocs/tailwind':
+      '@kumodocs/tailwind':
         specifier: workspace:*
         version: link:../tailwind
       '@radix-ui/react-accordion':
@@ -3894,7 +3894,7 @@ importers:
         specifier: '*'
         version: 2.22.1(csstype@3.2.3)(preact@10.29.8)(react@19.3.1)
     devDependencies:
-      '@fumadocs/cli':
+      '@kumodocs/cli':
         specifier: workspace:*
         version: link:../cli
       '@ramka/react':
@@ -3924,7 +3924,7 @@ importers:
       fuma-cli:
         specifier: ^0.3.4
         version: 0.3.4
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
       lucide-react:
@@ -3964,10 +3964,10 @@ importers:
       fuma-cli:
         specifier: ^0.3.4
         version: 0.3.4
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       next-sanity:
@@ -3994,7 +3994,7 @@ importers:
 
   packages/satteri:
     dependencies:
-      '@fumadocs/local-content':
+      '@kumodocs/local-content':
         specifier: workspace:*
         version: link:../local-content
       '@fumari/image-size':
@@ -4055,10 +4055,10 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-typescript:
+      kumodocs-typescript:
         specifier: workspace:*
         version: link:../typescript
       katex:
@@ -4089,10 +4089,10 @@ importers:
         specifier: ^0.3.4
         version: 0.3.4
     devDependencies:
-      '@fumadocs/cli':
+      '@kumodocs/cli':
         specifier: workspace:*
         version: link:../cli
-      '@fumadocs/local-content':
+      '@kumodocs/local-content':
         specifier: workspace:*
         version: link:../local-content
       '@oxc-project/types':
@@ -4110,7 +4110,7 @@ importers:
       fuma-translate:
         specifier: ^1.0.2
         version: 1.0.2
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
       tsconfig:
@@ -4131,7 +4131,7 @@ importers:
       '@fuma-translate/react':
         specifier: ^1.0.2
         version: 1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@fumadocs/json-schema':
+      '@kumodocs/json-schema':
         specifier: workspace:*
         version: link:../json-schema
       '@fumari/stf':
@@ -4180,10 +4180,10 @@ importers:
       fuma-cli:
         specifier: ^0.3.4
         version: 0.3.4
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       json-schema-typed:
@@ -4251,10 +4251,10 @@ importers:
       fuma-cli:
         specifier: ^0.3.4
         version: 0.3.4
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       lucide-react:
@@ -4350,10 +4350,10 @@ importers:
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       hast-util-to-html:
@@ -4414,10 +4414,10 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
-      fumadocs-ui:
+      kumodocs-ui:
         specifier: workspace:*
         version: link:../ui
       mdast-util-mdx:
@@ -4441,7 +4441,7 @@ importers:
       '@fuma-translate/react':
         specifier: ^1.0.2
         version: 1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@fumadocs/tailwind':
+      '@kumodocs/tailwind':
         specifier: workspace:*
         version: link:../tailwind
       class-variance-authority:
@@ -4472,7 +4472,7 @@ importers:
         specifier: '*'
         version: 2.22.1(csstype@3.2.4)(preact@10.29.8)(react@19.3.1)
     devDependencies:
-      '@fumadocs/cli':
+      '@kumodocs/cli':
         specifier: workspace:*
         version: link:../cli
       '@ramka/react':
@@ -4502,7 +4502,7 @@ importers:
       fuma-cli:
         specifier: ^0.3.4
         version: 0.3.4
-      fumadocs-core:
+      kumodocs-core:
         specifier: workspace:*
         version: link:../core
       jsdom:
@@ -14599,8 +14599,8 @@ packages:
   typesense-fumadocs-adapter@0.5.0:
     resolution: {integrity: sha512-5hm9t6fKdW6CCVncfChyO1KZcHWif6hSWM5l4sL6B6vkf6WcZdsT1eQfXGFGmdBq4FFANJBn/QS8crtRxlcfVQ==}
     peerDependencies:
-      fumadocs-core: ^16.0.0
-      fumadocs-ui: ^16.0.0
+      kumodocs-core: ^16.0.0
+      kumodocs-ui: ^16.0.0
       react: '>=19.0.0'
       react-dom: '>=19.0.0'
       typescript: '>=5'
@@ -26818,10 +26818,10 @@ snapshots:
       '@typescript/typescript-win32-arm64': 7.1.0-beta
       '@typescript/typescript-win32-x64': 7.1.0-beta
 
-  typesense-fumadocs-adapter@0.5.0(fumadocs-core@packages+core)(fumadocs-ui@packages+ui)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)(typesense@3.3.0(@babel/runtime@7.29.7)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)):
+  typesense-fumadocs-adapter@0.5.0(kumodocs-core@packages+core)(kumodocs-ui@packages+ui)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)(typesense@3.3.0(@babel/runtime@7.29.7)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)):
     dependencies:
-      fumadocs-core: link:packages/core
-      fumadocs-ui: link:packages/ui
+      kumodocs-core: link:packages/core
+      kumodocs-ui: link:packages/ui
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       typescript: 7.0.2

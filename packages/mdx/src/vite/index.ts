@@ -29,7 +29,7 @@ function createViteEvaluator(root: string, resolve: UserConfig['resolve']): Eval
       resolve: { tsconfigPaths: true, ...resolve },
       plugins: transform && [
         {
-          name: 'fumadocs-mdx:evaluate',
+          name: 'kumodocs-mdx:evaluate',
           transform: {
             order: 'pre',
             handler: (code, id) => transform(code, id.split('?', 2)[0]) ?? undefined,
@@ -46,12 +46,12 @@ function createViteEvaluator(root: string, resolve: UserConfig['resolve']): Eval
 
 export interface PluginOptions extends Pick<CoreOptions, 'configPath' | 'outDir' | 'plugins'> {
   /**
-   * Configure the macro API (`fumadocs-mdx/macro`), or `false` to disable it.
+   * Configure the macro API (`kumodocs-mdx/macro`), or `false` to disable it.
    */
   macro?: MacroPluginOption;
 
   /**
-   * Update Vite config to fix module resolution of Fumadocs
+   * Update Vite config to fix module resolution of Kumodocs
    *
    * @defaultValue true
    */
@@ -61,12 +61,12 @@ export interface PluginOptions extends Pick<CoreOptions, 'configPath' | 'outDir'
   globalOptions?: GlobalConfig;
 }
 
-export interface FumadocsMdxOptions extends PluginOptions {
+export interface KumodocsMdxOptions extends PluginOptions {
   /** force a config module object instead of importing from config path. */
   forcedConfig?: Record<string, unknown> | Promise<Record<string, unknown>>;
 }
 
-export function fumadocsMdx(options?: FumadocsMdxOptions) {
+export function kumodocsMdx(options?: KumodocsMdxOptions) {
   return mdx(options?.forcedConfig, options);
 }
 
@@ -88,18 +88,18 @@ export default function mdx(
   }
   let rsc: PluginApi | undefined;
   const metaPlugin: Plugin = {
-    name: 'fumadocs-mdx:meta',
+    name: 'kumodocs-mdx:meta',
   };
   const mdxPlugin: Plugin = {
-    name: 'fumadocs-mdx:mdx',
+    name: 'kumodocs-mdx:mdx',
   };
   const macroPlugin: Plugin = {
-    name: 'fumadocs-mdx:macro',
+    name: 'kumodocs-mdx:macro',
   };
 
   return [
     {
-      name: 'fumadocs-mdx',
+      name: 'kumodocs-mdx',
       async config(config, env) {
         const root = path.resolve(config.root ?? process.cwd());
         core = createCore({
@@ -183,13 +183,13 @@ export default function mdx(
           };
         }
 
-        if ('_fumadocs_skipViteConfig' in config && config._fumadocs_skipViteConfig) return;
+        if ('_kumodocs_skipViteConfig' in config && config._kumodocs_skipViteConfig) return;
         if (!updateViteConfig) return;
 
-        const { getConfig } = await import('@fumadocs/vite');
+        const { getConfig } = await import('@kumodocs/vite');
         return mergeConfig(await getConfig({ root, isBuild: env.command === 'build' }), {
           // the imports of compiled pages resolve from the app, for collections outside of it
-          resolve: { dedupe: ['react', 'fumadocs-core'] },
+          resolve: { dedupe: ['react', 'kumodocs-core'] },
         });
       },
       async configResolved(config) {

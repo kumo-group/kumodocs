@@ -14,7 +14,7 @@ import { createMacroMatcher, MacroModuleId, resolveMacroOptions } from '@/macro/
 import { macroFilter } from '@/bun';
 import { docs as macroDocs, docsAsync as macroDocsAsync } from '@/runtime/macro';
 import * as browserRuntime from '@/runtime/macro.browser';
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 import { createMdxLoader } from '@/loaders/mdx';
 import { createCore } from '@/core';
 import type * as fixture from './fixtures/macro/source';
@@ -83,7 +83,7 @@ describe('transform', () => {
     await fs.mkdir(path.join(dir, 'content'), { recursive: true });
     await fs.writeFile(path.join(dir, 'content/meta.ts'), 'export default {};');
     const result = await transformMacroModule({
-      code: `import { defineDocs } from 'fumadocs-mdx/macro';
+      code: `import { defineDocs } from 'kumodocs-mdx/macro';
 export const docs = defineDocs({ dir: 'content' });`,
       file: path.join(dir, 'source.ts'),
       root: dir,
@@ -94,7 +94,7 @@ export const docs = defineDocs({ dir: 'content' });`,
   });
 
   test('`!` patterns of files exclude content', async () => {
-    const code = `import { defineCollections } from 'fumadocs-mdx/macro';
+    const code = `import { defineCollections } from 'kumodocs-mdx/macro';
 const blog = defineCollections({ type: 'doc', dir: 'content/blog', files: ['**/*.mdx', '!drafts/**'] });`;
     const file = path.join(root, 'lib/source.ts');
 
@@ -104,7 +104,7 @@ const blog = defineCollections({ type: 'doc', dir: 'content/blog', files: ['**/*
 
   test('static macro options accept TypeScript assertions on literals', async () => {
     const result = await transformMacroModule({
-      code: `import { defineDocs } from 'fumadocs-mdx/macro';
+      code: `import { defineDocs } from 'kumodocs-mdx/macro';
 export const docs = defineDocs({
   dir: 'content/docs' as const,
   docs: { async: true satisfies boolean, files: ['**/*.mdx'] as string[] },
@@ -119,7 +119,7 @@ export const docs = defineDocs({
 
     await expect(
       transformMacroModule({
-        code: `import { defineDocs } from 'fumadocs-mdx/macro';
+        code: `import { defineDocs } from 'kumodocs-mdx/macro';
 const directory = 'content/docs';
 export const docs = defineDocs({ dir: directory as string });`,
         file: sourceFile,
@@ -134,7 +134,7 @@ export const docs = defineDocs({ dir: directory as string });`,
       code: '{ "name": "demo" }',
       file: path.join(root, 'data.json'),
       cfg: 'data.json',
-      registerKey: 'fumadocs-mdx:test',
+      registerKey: 'kumodocs-mdx:test',
     });
 
     expect(result).toBeNull();
@@ -145,18 +145,18 @@ export const docs = defineDocs({ dir: directory as string });`,
       code: await fs.readFile(consumerFile, 'utf-8'),
       file: consumerFile,
       cfg: path.relative(root, consumerFile),
-      registerKey: 'fumadocs-mdx:test',
+      registerKey: 'kumodocs-mdx:test',
     });
 
     expect(result).toContain('function createOptions(');
-    expect(result).not.toContain('docs.toFumadocsSource()');
+    expect(result).not.toContain('docs.toKumodocsSource()');
     expect(result).not.toContain('must not run during config evaluation');
-    expect(result).not.toContain('fumadocs-mdx/macro');
+    expect(result).not.toContain('kumodocs-mdx/macro');
   });
 
   test('config target follows resolved symbols through shadowing', async () => {
     const result = await transformMacroConfigModule({
-      code: `import { defineDocs } from 'fumadocs-mdx/macro';
+      code: `import { defineDocs } from 'kumodocs-mdx/macro';
 function createOptions(defineDocs: () => unknown) {
   defineDocs();
   return {};
@@ -166,7 +166,7 @@ export const docs = defineDocs({
 });`,
       file: sourceFile,
       cfg: path.relative(root, sourceFile),
-      registerKey: 'fumadocs-mdx:test',
+      registerKey: 'kumodocs-mdx:test',
     });
 
     expect(result).toContain('function createOptions(');
@@ -174,7 +174,7 @@ export const docs = defineDocs({
 
   test('config target retains enums and namespaces, not imports used as types', async () => {
     const result = await transformMacroConfigModule({
-      code: `import { defineDocs } from 'fumadocs-mdx/macro';
+      code: `import { defineDocs } from 'kumodocs-mdx/macro';
 import { Options } from 'types';
 enum Format { Mdx = 'mdx' }
 namespace Shared { export const schema = {} }
@@ -183,7 +183,7 @@ export const docs = defineDocs({ docs: options });
 export type DefineDocs = typeof defineDocs;`,
       file: sourceFile,
       cfg: path.relative(root, sourceFile),
-      registerKey: 'fumadocs-mdx:test',
+      registerKey: 'kumodocs-mdx:test',
     });
 
     expect(result).toContain('enum Format');
@@ -205,7 +205,7 @@ export type DefineDocs = typeof defineDocs;`,
 
   test('options that do not shape the emitted imports may be dynamic', async () => {
     const result = await transformMacroModule({
-      code: `import { defineDocs } from 'fumadocs-mdx/macro';
+      code: `import { defineDocs } from 'kumodocs-mdx/macro';
 const enabled = process.env.CI === '1';
 export const docs = defineDocs({
   dir: 'test/fixtures/generate-index-docs',
@@ -222,7 +222,7 @@ export const docs = defineDocs({
 
   test('schemas are forwarded as written, methods and getters too', async () => {
     const result = await transformMacroModule({
-      code: `import { defineDocs } from 'fumadocs-mdx/macro';
+      code: `import { defineDocs } from 'kumodocs-mdx/macro';
 const schema = z.object({});
 export const docs = defineDocs({
   dir: 'test/fixtures/generate-index-docs',
@@ -236,7 +236,7 @@ export const docs = defineDocs({
 
     expect(result!.code).toContain('schema({ path }) { return schema; }');
     expect(result!.code).toContain('get schema() { return schema; }');
-    expect(result!.code).not.toContain('fumadocs-core/source/schema');
+    expect(result!.code).not.toContain('kumodocs-core/source/schema');
   });
 
   test('reject non-static options', async () => {
@@ -248,7 +248,7 @@ export const docs = defineDocs({
     ]) {
       await expect(() =>
         transformMacroModule({
-          code: `import { defineDocs } from 'fumadocs-mdx/macro';\n${code}`,
+          code: `import { defineDocs } from 'kumodocs-mdx/macro';\n${code}`,
           file: sourceFile,
           root,
           target: 'vite',
@@ -260,7 +260,7 @@ export const docs = defineDocs({
   test('reject non-top-level calls', async () => {
     await expect(() =>
       transformMacroModule({
-        code: `import { defineDocs } from 'fumadocs-mdx/macro';
+        code: `import { defineDocs } from 'kumodocs-mdx/macro';
 export function create() {
   return defineDocs({ dir: 'content/docs' });
 }`,
@@ -278,7 +278,7 @@ export function create() {
     ]) {
       await expect(() =>
         transformMacroModule({
-          code: `import { defineDocs } from 'fumadocs-mdx/macro';\n${code}`,
+          code: `import { defineDocs } from 'kumodocs-mdx/macro';\n${code}`,
           file: sourceFile,
           root,
           target: 'vite',
@@ -290,7 +290,7 @@ export function create() {
   test('reject non-const declarations', async () => {
     await expect(() =>
       transformMacroModule({
-        code: `import { defineDocs } from 'fumadocs-mdx/macro';
+        code: `import { defineDocs } from 'kumodocs-mdx/macro';
 export let docs = defineDocs({ dir: 'content/docs' });`,
         file: sourceFile,
         root,
@@ -302,7 +302,7 @@ export let docs = defineDocs({ dir: 'content/docs' });`,
   test('reject destructured collections', async () => {
     await expect(() =>
       transformMacroModule({
-        code: `import { defineDocs } from 'fumadocs-mdx/macro';
+        code: `import { defineDocs } from 'kumodocs-mdx/macro';
 export const { docs } = defineDocs({ dir: 'content/docs' });`,
         file: sourceFile,
         root,
@@ -440,7 +440,7 @@ describe('config evaluation', () => {
 
     const counts = await Promise.all(
       Array.from({ length: 8 }, async () => {
-        const registerKey = `fumadocs-mdx:test:${randomUUID()}`;
+        const registerKey = `kumodocs-mdx:test:${randomUUID()}`;
         const key = Symbol.for(registerKey);
         let count = 0;
 
@@ -485,7 +485,7 @@ describe('config evaluation', () => {
     const write = async (dir: string, ago: number) => {
       await fs.writeFile(
         file,
-        `import { defineDocs } from 'fumadocs-mdx/macro';
+        `import { defineDocs } from 'kumodocs-mdx/macro';
 export const docs = defineDocs({ dir: '${dir}' });
 export const other = defineDocs({ dir: '${dir}' });`,
       );
@@ -546,7 +546,7 @@ export const other = defineDocs({ dir: '${dir}' });`,
     await fs.writeFile(path.join(dep, 'node.mjs'), `export default 'node';`);
     await fs.writeFile(
       path.join(pkg, 'index.ts'),
-      `import { defineDocs } from 'fumadocs-mdx/macro';
+      `import { defineDocs } from 'kumodocs-mdx/macro';
 import format from 'dep';
 
 export const docs = defineDocs({ dir: 'content/docs', docs: { mdxOptions: { format } } });`,
@@ -741,7 +741,7 @@ describe('runtime', () => {
     // a file at a static path has no page at params
     expect(collection.getPage('index.mdx', {})).toBeUndefined();
 
-    const source = collection.toFumadocsSource();
+    const source = collection.toKumodocsSource();
     expect(source.files).toHaveLength(2);
   });
 
@@ -757,7 +757,7 @@ describe('runtime', () => {
       docs: { entries: { './en/index.mdx': entry('Home'), './cn/index.mdx': entry('Home CN') } },
       meta: { entries: {} },
     });
-    const source = loader(collection.toFumadocsSource({ baseDir: 'docs' }), {
+    const source = loader(collection.toKumodocsSource({ baseDir: 'docs' }), {
       baseUrl: '/',
       i18n: { languages: ['en', 'cn'], defaultLanguage: 'en', parser: 'dir' },
     });
@@ -810,7 +810,7 @@ describe('runtime', () => {
     // the page of some params is created once, so it renders with what was preloaded
     const v1 = collection.getPage('[version].mdx', { version: 'v1' })!;
     expect(collection.getPage('[version].mdx', { version: 'v1' })).toBe(v1);
-    const source = loader(collection.toFumadocsSource(), { baseUrl: '/' });
+    const source = loader(collection.toKumodocsSource(), { baseUrl: '/' });
     expect(source.getPage(['v1'])!.data).toBe(v1);
     await v1.preload();
     expect(v1.body({})).toBeTruthy();
@@ -914,7 +914,7 @@ describe('runtime', () => {
     const collection = browserRuntime.docs({ entries: { './index.mdx': async () => compiled } });
 
     // a module that calls `loader()` evaluates, without entries
-    const source = loader(collection.toFumadocsSource(), { baseUrl: '/docs' });
+    const source = loader(collection.toKumodocsSource(), { baseUrl: '/docs' });
     expect(source.getPages()).toEqual([]);
     expect(collection.docs).toEqual([]);
     expect(browserRuntime.meta().entries).toEqual([]);

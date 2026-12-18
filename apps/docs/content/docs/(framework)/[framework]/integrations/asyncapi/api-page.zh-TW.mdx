@@ -5,11 +5,11 @@ description: 用於算繪 AsyncAPI 文件內容的元件
 
 ## 總覽 [#overview]
 
-Fumadocs AsyncAPI 使用 `<AsyncAPIPage />` 元件來算繪頁面內容，該元件應為用戶端元件。
+Kumodocs AsyncAPI 使用 `<AsyncAPIPage />` 元件來算繪頁面內容，該元件應為用戶端元件。
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   // 設定
@@ -22,7 +22,7 @@ export const AsyncAPIPage = createAsyncAPIPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   content: {
@@ -65,8 +65,8 @@ AsyncAPI 描述了具備 `send` 與 `receive` 動作的應用程式。頁面會�
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
-import { sseTransport } from '@fumadocs/asyncapi/playground';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
+import { sseTransport } from '@kumodocs/asyncapi/playground';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   playground: {
@@ -97,7 +97,7 @@ export const AsyncAPIPage = createAsyncAPIPage({
 
 ```ts title="lib/mqtt-transport.ts"
 import mqtt from 'mqtt';
-import type { PlaygroundTransport } from '@fumadocs/asyncapi/playground';
+import type { PlaygroundTransport } from '@kumodocs/asyncapi/playground';
 
 export const mqttTransport: PlaygroundTransport = {
   // 其套用的安全性方案，將成為互動測試區的輸入項目
@@ -128,7 +128,7 @@ export const mqttTransport: PlaygroundTransport = {
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 import { mqttTransport } from '@/lib/mqtt-transport';
 
 export const AsyncAPIPage = createAsyncAPIPage({
@@ -160,7 +160,7 @@ import {
   createAsyncAPIPage,
   createCodeUsageGeneratorRegistry,
   registerDefaultCodeUsages,
-} from '@fumadocs/asyncapi/ui';
+} from '@kumodocs/asyncapi/ui';
 
 // 省略預設值以從頭開始
 const codeUsages = registerDefaultCodeUsages(createCodeUsageGeneratorRegistry());
@@ -202,7 +202,7 @@ operations:
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   schemaUI: {
@@ -223,7 +223,7 @@ export const AsyncAPIPage = createAsyncAPIPage({
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   // 或使用 `(schema, ctx) => string | undefined` 來產生您自己的定義
@@ -236,9 +236,9 @@ export const AsyncAPIPage = createAsyncAPIPage({
 假設您已經在 UI 層級設定了[國際化](/docs/internationalization)：
 
 ```tsx title="layout.shared.tsx"
-import { defineI18n } from 'fumadocs-core/i18n';
-import { uiTranslations } from 'fumadocs-ui/i18n';
-import { asyncapiTranslations } from '@fumadocs/asyncapi/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
+import { uiTranslations } from 'kumodocs-ui/i18n';
+import { asyncapiTranslations } from '@kumodocs/asyncapi/i18n';
 
 const i18n = defineI18n({
   languages: ['en', 'cn'],
@@ -267,7 +267,7 @@ AsyncAPI 頁面使用 Highlights 為程式碼區塊進行語法突顯。您可�
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 import { highlighter } from '@/lib/highlighter';
 
 export const AsyncAPIPage = createAsyncAPIPage({ highlighter });
@@ -279,7 +279,7 @@ export const AsyncAPIPage = createAsyncAPIPage({ highlighter });
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   components: {
@@ -296,14 +296,14 @@ export const AsyncAPIPage = createAsyncAPIPage({
 
 ## 自訂 UI [#customise-ui]
 
-若需要進行可用選項以外的自訂，您可以透過 [Fumadocs CLI](/docs/cli) 將 UI 安裝到您的程式碼庫中。
+若需要進行可用選項以外的自訂，您可以透過 [Kumodocs CLI](/docs/cli) 將 UI 安裝到您的程式碼庫中。
 
 ### 完整 UI [#full-ui]
 
 API 頁面的完整 UI，建構於[無頭式層](/docs/integrations/asyncapi/headless)之上。
 
 ```npm
-npx @fumadocs/cli add asyncapi/page
+npx @kumodocs/cli add asyncapi/page
 ```
 
 它會自行安裝 `<AsyncAPIPage />`，因此不再需要 `components/api-page.tsx`。請更新 `<AsyncAPIPage />` 的匯入：
@@ -318,7 +318,7 @@ import { AsyncAPIPage } from '@/components/asyncapi/page'; // [!code ++]
 單一 operation 的 UI，包含其頻道、訊息與綁定。
 
 ```npm
-npx @fumadocs/cli add asyncapi/operation
+npx @kumodocs/cli add asyncapi/operation
 ```
 
 ### 互動測試區 [#playground-1]
@@ -326,12 +326,12 @@ npx @fumadocs/cli add asyncapi/operation
 互動測試區建構於 [`usePlayground()`](/docs/integrations/asyncapi/headless#playground) 之上。
 
 ```npm
-npx @fumadocs/cli add asyncapi/playground
+npx @kumodocs/cli add asyncapi/playground
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 import { Operation } from '@/components/asyncapi/operation';
 
 export const AsyncAPIPage = createAsyncAPIPage({
@@ -346,12 +346,12 @@ export const AsyncAPIPage = createAsyncAPIPage({
 JSON schema 的 UI，與其他 API 整合共用。其狀態來自 [`<SchemaUIProvider />`](/docs/integrations/openapi/headless#schema-ui)。
 
 ```npm
-npx @fumadocs/cli add api-docs/schema
+npx @kumodocs/cli add api-docs/schema
 ```
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 import { Schema } from '@/components/api/schema';
 
 export const AsyncAPIPage = createAsyncAPIPage({

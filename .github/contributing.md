@@ -6,7 +6,7 @@ Before submitting a pull request, there are some guidelines you should notice.
 ### Guidelines
 
 This project is a monorepo using Turborepo, pnpm and
-[Tegami](https://tegami.fuma-nama.dev).
+[Tegami](https://tegami.kumo-group.dev).
 
 #### Before Submitting
 
@@ -42,8 +42,8 @@ Follow the steps below to set up the project locally for development.
 #### Setup
 
 ```bash
-git clone https://github.com/<your-username>/fumadocs.git
-cd fumadocs
+git clone https://github.com/<your-username>/kumodocs.git
+cd kumodocs
 ```
 
 #### Install Dependencies

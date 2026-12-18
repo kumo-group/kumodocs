@@ -1,6 +1,6 @@
 import path from 'node:path';
-import type { Plugin, PluginContext } from 'fumadocs-core/framework/plugin';
-import type { LoaderConfig, Page } from 'fumadocs-core/source';
+import type { Plugin, PluginContext } from 'kumodocs-core/framework/plugin';
+import type { LoaderConfig, Page } from 'kumodocs-core/source';
 import type { MDXComponents } from 'mdx/types';
 import { createElement, type ComponentProps } from 'react';
 import type { ObsidianRendererResult } from './renderer';
@@ -12,7 +12,7 @@ export interface ObsidianPluginOptions<P extends Page = Page> {
   vault: ObsidianSource;
 
   /**
-   * components to render pages with, like the MDX components of Fumadocs UI, or a function returning those of a page; with
+   * components to render pages with, like the MDX components of Kumodocs UI, or a function returning those of a page; with
    * the Obsidian components by default
    */
   components?: MDXComponents | ((page: P) => MDXComponents);

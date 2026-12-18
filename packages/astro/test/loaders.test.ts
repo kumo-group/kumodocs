@@ -7,7 +7,7 @@ import { expect, it, vi } from 'vitest';
 
 const files = ['plain.mdx', 'say-"hi".mdx', 'back\\slash.mdx'];
 const config = vi.hoisted(() => ({ loaders: {} as Record<string, object>, root: '/' }));
-vi.mock('virtual:fumadocs/config', () => config);
+vi.mock('virtual:kumodocs/config', () => config);
 // the files of the collection, as `glob()` loads them
 vi.mock('astro/loaders', () => ({
   glob: () => ({
@@ -21,7 +21,7 @@ vi.mock('astro/loaders', () => ({
 it.skipIf(process.platform === 'win32')(
   'dates the pages of every file name, also ones git quotes',
   async () => {
-    const dir = mkdtempSync(path.join(tmpdir(), 'fumadocs-astro-'));
+    const dir = mkdtempSync(path.join(tmpdir(), 'kumodocs-astro-'));
     for (const file of files) writeFileSync(path.join(dir, file), '# Page');
     const git = (...args: string[]) => execFileSync('git', args, { cwd: dir });
     git('init', '-q');

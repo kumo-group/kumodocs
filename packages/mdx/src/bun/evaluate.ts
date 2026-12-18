@@ -19,7 +19,7 @@ export function createBunEvaluator(outDir: string, tsconfig?: string): Evaluator
       tsconfig,
       plugins: [
         {
-          name: 'fumadocs-mdx:evaluate',
+          name: 'kumodocs-mdx:evaluate',
           setup(build) {
             build.onResolve({ filter: /^[^./]/ }, ({ path: request, resolveDir }) => {
               if (path.isAbsolute(request)) return;

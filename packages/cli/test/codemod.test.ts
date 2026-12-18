@@ -83,7 +83,7 @@ test('transform react router config: remove exclude', async () => {
 test('transform jsx', () => {
   const sourceFile = parseSourceFile(
     'layout.tsx',
-    `import { RootProvider } from 'fumadocs-ui/provider';
+    `import { RootProvider } from 'kumodocs-ui/provider';
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
@@ -120,7 +120,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
   addImport(sourceFile, { from: '@/components/search', default: 'SearchDialog' });
   addImport(sourceFile, { from: '@/components/ai', named: ['AISearch', 'AISearchTrigger'] });
   expect(sourceFile.s.toString()).toMatchInlineSnapshot(`
-    "import { RootProvider } from 'fumadocs-ui/provider';
+    "import { RootProvider } from 'kumodocs-ui/provider';
     import SearchDialog from '@/components/search';
     import { AISearch, AISearchTrigger } from '@/components/ai';
 
@@ -169,13 +169,13 @@ export default defineConfig({
 });
 `,
   );
-  expect(addVitePlugin(file, { name: 'fumadocsMdx', from: 'fumadocs-mdx/vite' })).toBe(true);
+  expect(addVitePlugin(file, { name: 'kumodocsMdx', from: 'kumodocs-mdx/vite' })).toBe(true);
   expect(file.s.toString()).toMatchInlineSnapshot(`
     "import { defineConfig } from 'vite';
-    import { fumadocsMdx } from 'fumadocs-mdx/vite';
+    import { kumodocsMdx } from 'kumodocs-mdx/vite';
 
     export default defineConfig({
-      plugins: [react(), fumadocsMdx()],
+      plugins: [react(), kumodocsMdx()],
     });
     "
   `);
@@ -185,12 +185,12 @@ test('add vite plugin: nested path & skip existing', () => {
   const file = parseSourceFile(
     'waku.config.ts',
     `export default defineConfig({
-  vite: { plugins: [fumadocsMdx()] },
+  vite: { plugins: [kumodocsMdx()] },
 });
 `,
   );
   expect(
-    addVitePlugin(file, { name: 'fumadocsMdx', from: 'fumadocs-mdx/vite' }, ['vite', 'plugins']),
+    addVitePlugin(file, { name: 'kumodocsMdx', from: 'kumodocs-mdx/vite' }, ['vite', 'plugins']),
   ).toBe(true);
   expect(file.s.hasChanged()).toBe(false);
 });
@@ -213,9 +213,9 @@ export default defineConfig({
   for (const plugin of [
     { name: 'react', from: '@astrojs/react' },
     {
-      name: 'fumadocs',
-      from: '@fumadocs/astro',
-      call: "fumadocs({ components: './src/components/mdx.tsx' })",
+      name: 'kumodocs',
+      from: '@kumodocs/astro',
+      call: "kumodocs({ components: './src/components/mdx.tsx' })",
     },
   ])
     expect(addVitePlugin(file, { ...plugin, default: true }, ['integrations'])).toBe(true);
@@ -229,10 +229,10 @@ export default defineConfig({
     "import { defineConfig } from 'astro/config';
     import react from '@astrojs/react';
     import tailwindcss from '@tailwindcss/vite';
-    import fumadocs from '@fumadocs/astro';
+    import kumodocs from '@kumodocs/astro';
 
     export default defineConfig({
-      integrations: [react(), fumadocs({ components: './src/components/mdx.tsx' })],
+      integrations: [react(), kumodocs({ components: './src/components/mdx.tsx' })],
       vite: {
         plugins: [tailwindcss()],
       },
@@ -302,7 +302,7 @@ export default config;
   );
   expect(wrapNextConfig(file)).toBe(true);
   expect(file.s.toString()).toMatchInlineSnapshot(`
-    "import { createMDX } from 'fumadocs-mdx/next';
+    "import { createMDX } from 'kumodocs-mdx/next';
 
     const config = {
       reactStrictMode: true,

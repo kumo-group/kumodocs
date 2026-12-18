@@ -1,36 +1,36 @@
 ---
-title: Fumadocs MDX 16
+title: Kumodocs MDX 16
 description: Collections in your app, runtime validation, lazy content by default, and no esbuild.
-authors: [fuma]
-tags: [Release, Fumadocs MDX]
+authors: [kumo]
+tags: [Release, Kumodocs MDX]
 date: 2026-12-06
 ogImage: /blog/mdx-v16.png
 ---
 
-We are pleased to announce the release of Fumadocs MDX 16. This release moves collections from the build config into the code of your app, and builds on top of it:
+We are pleased to announce the release of Kumodocs MDX 16. This release moves collections from the build config into the code of your app, and builds on top of it:
 
 - **Collections in your app:** define them with the Macro API, without generated entry files or a `postinstall` script.
 - **Runtime validation:** schemas run where the collection is imported, and can validate asynchronously.
 - **Lazy content by default:** a page loads only the content it renders.
 - **No esbuild:** config and macro modules compile with your app's toolchain, saving about 10 MB of install size.
 
-Upgrading from Fumadocs MDX 15? Go to the [Migration Guide](#migration-guide).
+Upgrading from Kumodocs MDX 15? Go to the [Migration Guide](#migration-guide).
 
 ## Collections in Your App
 
 ### Macro API
 
-Collections are defined with `fumadocs-mdx/macro`, in a module of your app like `lib/source.ts`:
+Collections are defined with `kumodocs-mdx/macro`, in a module of your app like `lib/source.ts`:
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
-import { loader } from 'fumadocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
 
 export const docs = defineDocs({
   dir: 'content/docs',
 });
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
 });
 ```
@@ -48,8 +48,8 @@ The [schema](/docs/mdx/collections#schema) of a collection runs where the collec
 Schemas can validate asynchronously, like Zod's async refinements:
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
-import { pageSchema } from 'fumadocs-core/source/schema';
+import { defineDocs } from 'kumodocs-mdx/macro';
+import { pageSchema } from 'kumodocs-core/source/schema';
 import { z } from 'zod';
 import { getAuthors } from './authors';
 
@@ -112,7 +112,7 @@ Listing pages, like for a sitemap, loads no content. On bundlers with lazy compi
 
 `source.config.ts` and macro modules compile with the toolchain of your app, like Vite or the SWC compiler of Next.js. They support TypeScript, JSX and your tsconfig paths.
 
-Fumadocs MDX no longer depends on `esbuild`, which saves about 10 MB of install size. A Vite build also compiles each content file once for all of its environments, like the client and the server of React Router.
+Kumodocs MDX no longer depends on `esbuild`, which saves about 10 MB of install size. A Vite build also compiles each content file once for all of its environments, like the client and the server of React Router.
 
 ## Other Changes
 
@@ -125,13 +125,13 @@ The first three sections apply to most projects. The others apply only to projec
 
 ### Requirements
 
-Fumadocs MDX 16 requires Node.js 22.15+ or 23.5+. Upgrade the packages:
+Kumodocs MDX 16 requires Node.js 22.15+ or 23.5+. Upgrade the packages:
 
 ```npm
-npm i fumadocs-mdx@latest fumadocs-core@latest
+npm i kumodocs-mdx@latest kumodocs-core@latest
 ```
 
-The [Node.js loader](/docs/mdx/loader/node) compiles with Rolldown, so install it if you use `register()` from `fumadocs-mdx/node`:
+The [Node.js loader](/docs/mdx/loader/node) compiles with Rolldown, so install it if you use `register()` from `kumodocs-mdx/node`:
 
 ```npm
 npm i rolldown
@@ -141,11 +141,11 @@ You can remove `esbuild` from your project if nothing else uses it.
 
 ### Collections
 
-Move your collections from `source.config.ts` to `lib/source.ts`, and import `defineDocs` and `defineCollections` from `fumadocs-mdx/macro`:
+Move your collections from `source.config.ts` to `lib/source.ts`, and import `defineDocs` and `defineCollections` from `kumodocs-mdx/macro`:
 
 ```ts tab="source.config.ts"
-import { defineConfig, defineDocs } from 'fumadocs-mdx/config'; // [!code --]
-import { defineConfig } from 'fumadocs-mdx/config'; // [!code ++]
+import { defineConfig, defineDocs } from 'kumodocs-mdx/config'; // [!code --]
+import { defineConfig } from 'kumodocs-mdx/config'; // [!code ++]
 
 // [!code --:3]
 export const docs = defineDocs({
@@ -159,22 +159,22 @@ export default defineConfig({
 
 ```ts tab="lib/source.ts"
 import { docs } from 'collections/server'; // [!code --]
-import { defineDocs } from 'fumadocs-mdx/macro'; // [!code ++]
-import { loader } from 'fumadocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro'; // [!code ++]
+import { loader } from 'kumodocs-core/source';
 
 // [!code ++:3]
 const docs = defineDocs({
   dir: 'content/docs',
 });
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
 });
 ```
 
 The options of collections stay the same. Write them inline in the call, with `dir`, `files` and `async` as literals.
 
-Then remove the path alias of the generated entries, and the `postinstall` script that runs the `fumadocs-mdx` command:
+Then remove the path alias of the generated entries, and the `postinstall` script that runs the `kumodocs-mdx` command:
 
 ```json tab="tsconfig.json"
 {
@@ -190,7 +190,7 @@ Then remove the path alias of the generated entries, and the `postinstall` scrip
 ```json tab="package.json"
 {
   "scripts": {
-    "postinstall": "fumadocs-mdx" // [!code --]
+    "postinstall": "kumodocs-mdx" // [!code --]
   }
 }
 ```
@@ -218,7 +218,7 @@ In the browser, get pages from the `client()` of the collection in place of `col
 Set `async: false` to keep loading every page upfront:
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',
@@ -240,8 +240,8 @@ Schemas run in your app where the collection is imported:
 Enable `lastModified` on doc collections in place of the plugin. It reads the last Git commit date of each file, and custom `versionControl` functions are removed:
 
 ```ts tab="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
-import lastModified from 'fumadocs-mdx/plugins/last-modified'; // [!code --]
+import { defineConfig } from 'kumodocs-mdx/config';
+import lastModified from 'kumodocs-mdx/plugins/last-modified'; // [!code --]
 
 export default defineConfig({
   plugins: [lastModified()], // [!code --]
@@ -249,7 +249,7 @@ export default defineConfig({
 ```
 
 ```ts tab="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',
@@ -264,7 +264,7 @@ export const docs = defineDocs({
 `includeProcessedMarkdown` is on by default. Keep the option only to pass options to it, or to set it to `false`:
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   docs: {
@@ -278,7 +278,7 @@ export const docs = defineDocs({
 `mdxOptions` and `satteriOptions` functions no longer receive the build environment:
 
 ```ts title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 import remarkMath from 'remark-math';
 
 export const docs = defineDocs({
@@ -316,30 +316,30 @@ Before, `deploy.mdx` was generated only for `waku`, the value both lists share. 
 
 Entries:
 
-- `collections/server`, `collections/browser`, and the `index` option of `createMDX()` and `fumadocs-mdx/vite`: use the collections of the Macro API.
-- `fumadocs-mdx/runtime/server`, `fumadocs-mdx/runtime/browser` and `fumadocs-mdx/runtime/types`: call `.toFumadocsSource()` on the collection.
-- `fumadocs-mdx/node/loader`: use `register()` from `fumadocs-mdx/node`.
-- Dynamic mode, with the `dynamic` option, `.source/dynamic.ts` and `fumadocs-mdx/runtime/dynamic`: use [Local Markdown](/docs/integrations/content/local-md) for content compiled at runtime.
+- `collections/server`, `collections/browser`, and the `index` option of `createMDX()` and `kumodocs-mdx/vite`: use the collections of the Macro API.
+- `kumodocs-mdx/runtime/server`, `kumodocs-mdx/runtime/browser` and `kumodocs-mdx/runtime/types`: call `.toKumodocsSource()` on the collection.
+- `kumodocs-mdx/node/loader`: use `register()` from `kumodocs-mdx/node`.
+- Dynamic mode, with the `dynamic` option, `.source/dynamic.ts` and `kumodocs-mdx/runtime/dynamic`: use [Local Markdown](/docs/integrations/content/local-md) for content compiled at runtime.
 
 Options and functions:
 
 - The `workspaces` option: define a collection for each content directory, and pass them to `loader()` as [multiple sources](/docs/headless/source-api/source#multiple-sources).
-- `postInstall()` of `fumadocs-mdx/next` and `fumadocs-mdx/vite`: remove its calls.
-- `frontmatterSchema` and `metaSchema` of `fumadocs-mdx/config`: import `pageSchema` and `metaSchema` from `fumadocs-core/source/schema`.
+- `postInstall()` of `kumodocs-mdx/next` and `kumodocs-mdx/vite`: remove its calls.
+- `frontmatterSchema` and `metaSchema` of `kumodocs-mdx/config`: import `pageSchema` and `metaSchema` from `kumodocs-core/source/schema`.
 - `includeMDAST` and `getMDAST()`: use `getText('processed')` for the Markdown of a page.
 - The `components` option of `getText('processed')`: pass components as page props with the `props` option of `source.getPage()`.
 
 Plugins:
 
-- `fumadocs-mdx/plugins/json-schema`: remove `$schema` from your meta files.
-- `fumadocs-mdx/plugins/index-file`: use the Macro API.
+- `kumodocs-mdx/plugins/json-schema`: remove `$schema` from your meta files.
+- `kumodocs-mdx/plugins/index-file`: use the Macro API.
 
 ### Plugin API
 
-For authors of Fumadocs MDX plugins:
+For authors of Kumodocs MDX plugins:
 
 - The `doc.frontmatter` and `meta.transform` hooks are removed: transform the data in the collection schema.
-- The `emit` and `configureServer` hooks are removed, as Fumadocs MDX generates no files for them to extend.
+- The `emit` and `configureServer` hooks are removed, as Kumodocs MDX generates no files for them to extend.
 - `this.core` no longer has a `getCompiledConfigPath()` method.
 
-If something doesn't work after upgrading, open a bug report on [GitHub](https://github.com/fuma-nama/fumadocs).
+If something doesn't work after upgrading, open a bug report on [GitHub](https://github.com/fuma-cli).

@@ -5,16 +5,16 @@ description: その他の検索ソリューションを利用する場合の設�
 
 ## 概要 [#overview]
 
-Fumadocs には、任意の検索エンジンを統合できます。
+Kumodocs には、任意の検索エンジンを統合できます。
 
 ### 検索インデックス [#search-indexes]
 
 <show when={props.framework !== 'astro'}>
-  Fumadocs MDX は、ページの検索インデックスをランタイムに公開します。
+  Kumodocs MDX は、ページの検索インデックスをランタイムに公開します。
 </show>
 
 <show when={props.framework === 'astro'}>
-  `@fumadocs/astro` は、ページの検索インデックスをランタイムに公開します。
+  `@kumodocs/astro` は、ページの検索インデックスをランタイムに公開します。
 </show>
 
 これらを静的にエクスポートするには、事前レンダリングされる `static.json` ルートを追加し、ビルドのたびにスクリプトでそのレコードを処理してください。

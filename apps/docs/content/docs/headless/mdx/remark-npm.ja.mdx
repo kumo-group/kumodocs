@@ -5,7 +5,7 @@ description: パッケージマネージャーごとのコードブロックを�
 
 ## 使い方 [#usage]
 
-Remark NPM は remark プラグインです。Fumadocs MDX ではデフォルトで有効になっています。オプションは `remarkNpmOptions` で渡します。
+Remark NPM は remark プラグインです。Kumodocs MDX ではデフォルトで有効になっています。オプションは `remarkNpmOptions` で渡します。
 
 必要なコンポーネントを定義します。
 
@@ -24,8 +24,8 @@ export function getMDXComponents(components?: MDXComponents) {
 }
 ```
 
-```tsx tab="Fumadocs UI" title="components/mdx.tsx"
-import defaultComponents from 'fumadocs-ui/mdx';
+```tsx tab="Kumodocs UI" title="components/mdx.tsx"
+import defaultComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -79,10 +79,10 @@ npm i my-package
 
 ### 永続化 [#persistent]
 
-Fumadocs UI と組み合わせて使用する場合は、`persist` オプションで選択した値を永続化できます。
+Kumodocs UI と組み合わせて使用する場合は、`persist` オプションで選択した値を永続化できます。
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -96,7 +96,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {

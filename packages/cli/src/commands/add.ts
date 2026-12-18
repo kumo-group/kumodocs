@@ -6,14 +6,14 @@ import type { RegistryConnector } from 'fuma-cli/registry/connector';
 import type { InstallTarget } from 'fuma-cli/registry/installer';
 import type { ManifestComponent } from 'fuma-cli/registry/schema';
 import { isFumapress, LoadedConfig } from '@/config';
-import { FumadocsComponentInstaller } from '@/registry/installer';
+import { KumodocsComponentInstaller } from '@/registry/installer';
 
 interface Component extends InstallTarget {
   info: ManifestComponent;
 }
 
 export async function add(input: string[], connector: RegistryConnector, config: LoadedConfig) {
-  const installer = new FumadocsComponentInstaller(connector, config);
+  const installer = new KumodocsComponentInstaller(connector, config);
   const spin = spinner();
   spin.start('fetching registry');
   const [components, fumapress] = await Promise.all([
@@ -42,7 +42,7 @@ export async function add(input: string[], connector: RegistryConnector, config:
   } else {
     if (!canPrompt)
       throw new Error(
-        `Pass the components to install, like \`fumadocs add <name>\`: ${available()}`,
+        `Pass the components to install, like \`kumodocs add <name>\`: ${available()}`,
       );
     const value = await autocompleteMultiselect({
       message: 'Select components to install',
@@ -63,10 +63,10 @@ export async function add(input: string[], connector: RegistryConnector, config:
 }
 
 /**
- * Components by their names in `fumadocs add`: the root and UI registries by their own names, other registries prefixed like `openapi/page`.
+ * Components by their names in `kumodocs add`: the root and UI registries by their own names, other registries prefixed like `openapi/page`.
  */
 async function getComponents(
-  installer: FumadocsComponentInstaller,
+  installer: KumodocsComponentInstaller,
   config: LoadedConfig,
 ): Promise<Map<string, Component>> {
   const ui = UIRegistries[config.uiLibrary];

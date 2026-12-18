@@ -1,7 +1,7 @@
 import { type CSSProperties, Fragment, type ReactNode } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { asMarkdown } from 'fumadocs-core/server';
+import { asMarkdown } from 'kumodocs-core/server';
 import { cn } from '@/lib/cn';
 import { createMetadata } from '@/lib/metadata';
 import { arrange, blogs, type ShowcaseObject, showcases, vercel } from '@/lib/showcases';
@@ -27,13 +27,13 @@ import { pose } from './pose';
 import { Viewer } from './viewer';
 
 const { title } = copy.showcase;
-const suggest = 'https://github.com/fuma-nama/fumadocs/discussions/30';
+const suggest = 'https://github.com/fuma-cli/discussions/30';
 
 export const metadata: Metadata = createMetadata({
   title: 'Showcase',
-  description: 'Docs sites and blogs built with Fumadocs.',
+  description: 'Docs sites and blogs built with Kumodocs.',
   openGraph: {
-    url: 'https://fumadocs.dev/showcase',
+    url: 'https://dev.kumose.cc/showcase',
   },
   alternates: {
     types: { 'text/markdown': '/showcase.md' },

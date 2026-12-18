@@ -1,5 +1,5 @@
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import type { RehypeTocItemType } from './rehype-toc';
 import type { Features, MdastNode } from 'satteri';
 import type { HeadingHook } from '../../shared/heading-id';

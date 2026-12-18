@@ -20,7 +20,7 @@ import {
 } from 'graphql';
 import { ArrowUpRightIcon } from 'lucide-react';
 import { fromTranslations } from '@fuma-translate/react';
-import type { InfoTag, SchemaData, SchemaUIGeneratedData } from '@fumadocs/json-schema/react';
+import type { InfoTag, SchemaData, SchemaUIGeneratedData } from '@kumodocs/json-schema/react';
 import { getCustomDirectives } from '@/utils/schema';
 import { printDefaultValue } from '@/utils/sdl';
 import type { SchemaViewRoot } from '@/utils/create-page';

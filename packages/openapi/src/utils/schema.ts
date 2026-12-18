@@ -7,7 +7,7 @@ import type {
   TagObject,
 } from '@/types';
 import { idToTitle } from 'shared-api/utils/id-to-title';
-import { dereference } from '@fumadocs/json-schema';
+import { dereference } from '@kumodocs/json-schema';
 import { getRaw } from '@scalar/json-magic/magic-proxy';
 
 /** the operation fields of a Path Item, in the order of pages */

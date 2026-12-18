@@ -1,7 +1,7 @@
 import type { StandardJSONSchemaV1, StandardSchemaV1 } from '@standard-schema/spec';
 import type { ProcessorOptions } from '@mdx-js/mdx';
-import type { MetaData, PageData } from 'fumadocs-core/source';
-import type { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import type { MetaData, PageData } from 'kumodocs-core/source';
+import type { metaSchema, pageSchema } from 'kumodocs-core/source/schema';
 import type { ExtractedReference, PostprocessOptions } from '@/loaders/mdx/remark-postprocess';
 
 // referenced by the types of collections, re-exported so declaration emit in consumer projects can name them
@@ -148,7 +148,7 @@ export interface DefineMetaCollectionsOptions<
 
 function macroError(): Error {
   return new Error(
-    '[MDX] this macro was not compiled by the bundler plugin of `fumadocs-mdx`. Outside the bundler, like in a script or a test, run it with the Bun or Node loader of `fumadocs-mdx`: https://fumadocs.dev/docs/mdx/loader. In the bundler, set the `include` option on your bundler plugin, and make sure this module matches its patterns.',
+    '[MDX] this macro was not compiled by the bundler plugin of `kumodocs-mdx`. Outside the bundler, like in a script or a test, run it with the Bun or Node loader of `kumodocs-mdx`: https://dev.kumose.cc/docs/mdx/loader. In the bundler, set the `include` option on your bundler plugin, and make sure this module matches its patterns.',
   );
 }
 

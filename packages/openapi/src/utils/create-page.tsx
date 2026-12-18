@@ -15,11 +15,11 @@ import {
 import { registerDefault } from '@/requests/generators/all';
 import { generate } from '@fumari/json-schema-ts';
 import { getRaw } from '@scalar/json-magic/magic-proxy';
-import type { JsonSchema } from '@fumadocs/json-schema';
+import type { JsonSchema } from '@kumodocs/json-schema';
 import type { SchemaUIOptions } from 'shared-api/components/schema';
 import { createDocumentCache } from 'shared-api/utils/document-cache';
 import type { PlaygroundClientOptions } from '@/ui/playground/client';
-import type { Highlighter } from 'fumadocs-core/highlight';
+import type { Highlighter } from 'kumodocs-core/highlight';
 import { createPageComponents, type PageComponents } from 'shared-api/components/defaults';
 import { ServerProvider } from './use-server';
 
@@ -45,7 +45,7 @@ export interface OpenAPIRuntimeOptions {
    *
    * Useful when using multiple OpenAPI instances to prevent state conflicts.
    *
-   * @defaultValue `fumadocs-openapi-`
+   * @defaultValue `kumodocs-openapi-`
    */
   storageKeyPrefix?: string;
   /** URL of the `createOAuthHandler()` route, the redirect URI of OAuth flows instead of the page */
@@ -100,7 +100,7 @@ export interface OperationPlaygroundOptions extends PlaygroundClientOptions {
   enabled?: boolean;
 
   /**
-   * Replace the renderer, e.g. the playground installed with Fumadocs CLI.
+   * Replace the renderer, e.g. the playground installed with Kumodocs CLI.
    */
   render?: (props: APIPlaygroundProps) => ReactNode;
 }
@@ -305,7 +305,7 @@ function OpenAPIProvider({
   generateCodeSamples,
   generateTypeScriptDefinitions,
   proxyUrl,
-  storageKeyPrefix = 'fumadocs-openapi-',
+  storageKeyPrefix = 'kumodocs-openapi-',
   oauthRedirectUrl,
   highlighter,
   showResponseSchema,
@@ -404,7 +404,7 @@ export function createOpenAPIBaseRenderer({
   ...rest
 }: CreateOpenAPIRendererOptions): FC<OpenAPIPageProps> {
   const { highlighter } = rest;
-  if (!highlighter) throw new Error('[Fumadocs] pass a `highlighter` for code blocks');
+  if (!highlighter) throw new Error('[Kumodocs] pass a `highlighter` for code blocks');
   const options = { ...rest, highlighter };
   const { Operation, Layout = DefaultLayout } = components;
   const load = createDocumentCache<Document>();
@@ -421,11 +421,11 @@ export function createOpenAPIBaseRenderer({
       operations: operations?.map((item) => {
         const pathItem = resolve(dereferenced.paths?.[item.path]);
         if (!pathItem)
-          throw new Error(`[Fumadocs OpenAPI] Path not found in OpenAPI schema: ${item.path}`);
+          throw new Error(`[Kumodocs OpenAPI] Path not found in OpenAPI schema: ${item.path}`);
         const operation = pathItem[item.method];
         if (!operation)
           throw new Error(
-            `[Fumadocs OpenAPI] Method ${item.method} not found in operation: ${item.path}`,
+            `[Kumodocs OpenAPI] Method ${item.method} not found in operation: ${item.path}`,
           );
 
         return {
@@ -447,11 +447,11 @@ export function createOpenAPIBaseRenderer({
       webhooks: webhooks?.map((item) => {
         const pathItem = resolve(dereferenced.webhooks?.[item.name]);
         if (!pathItem)
-          throw new Error(`[Fumadocs OpenAPI] Webhook not found in OpenAPI schema: ${item.name}`);
+          throw new Error(`[Kumodocs OpenAPI] Webhook not found in OpenAPI schema: ${item.name}`);
         const operation = pathItem[item.method];
         if (!operation)
           throw new Error(
-            `[Fumadocs OpenAPI] Method ${item.method} not found in webhook: ${item.name}`,
+            `[Kumodocs OpenAPI] Method ${item.method} not found in webhook: ${item.name}`,
           );
 
         return {
@@ -489,7 +489,7 @@ export function createOpenAPIBaseRenderer({
     if (!document) {
       if (!props.document || !loadDocument)
         throw new Error(
-          `[Fumadocs OpenAPI] the document "${props.document}" is not in the page props, pass \`loadDocument\` to \`createOpenAPIPage()\``,
+          `[Kumodocs OpenAPI] the document "${props.document}" is not in the page props, pass \`loadDocument\` to \`createOpenAPIPage()\``,
         );
       // loaded outside of the provider, which suspends on it
       document = load(props.document, loadDocument);

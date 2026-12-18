@@ -1,4 +1,4 @@
-import { asMarkdown } from 'fumadocs-core/server';
+import { asMarkdown } from 'kumodocs-core/server';
 import { source } from '@/lib/source';
 import { i18n } from '@/lib/i18n';
 import { row } from '../../markdown';

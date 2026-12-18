@@ -31,12 +31,12 @@ description: 整合 Orama Cloud
 
 若要在用戶端搜尋文件，可以考慮以下方式：
 
-* 使用 [Fumadocs UI 搜尋對話方塊](/docs/search/orama-cloud)。
+* 使用 [Kumodocs UI 搜尋對話方塊](/docs/search/orama-cloud)。
 
-* 使用 Fumadocs 內建的 hook 自訂搜尋 UI：
+* 使用 Kumodocs 內建的 hook 自訂搜尋 UI：
 
   ```ts
-  import { useOramaCloudSearch } from 'fumadocs-core/search/client';
+  import { useOramaCloudSearch } from 'kumodocs-core/search/client';
   import { OramaCloud } from '@orama/core';
 
   const orama = new OramaCloud({
@@ -66,7 +66,7 @@ description: 整合 Orama Cloud
 設定方式與 REST API 整合相同，但請務必將 `index` 設為 `crawler`。
 
 ```ts
-import { useOramaCloudSearch } from 'fumadocs-core/search/client';
+import { useOramaCloudSearch } from 'kumodocs-core/search/client';
 import { OramaCloud } from '@orama/core';
 
 const orama = new OramaCloud({
@@ -85,4 +85,4 @@ const { search, onSearchChange, isLoading, data } = useOramaCloudSearch({
 });
 ```
 
-Fumadocs UI 也是如此。
+Kumodocs UI 也是如此。

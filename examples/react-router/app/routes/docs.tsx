@@ -1,5 +1,5 @@
 import type { Route } from './+types/docs';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import {
   DocsBody,
   DocsDescription,
@@ -7,10 +7,10 @@ import {
   DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/docs/page';
+} from 'kumodocs-ui/layouts/docs/page';
 import { docsClient, source } from '@/lib/source';
 import { baseOptions } from '@/lib/layout.shared';
-import { useFumadocsLoader } from 'fumadocs-core/source/client';
+import { useKumodocsLoader } from 'kumodocs-core/source/client';
 import { useMDXComponents } from '@/components/mdx';
 import { use } from 'react';
 import { getPageImageUrl, gitConfig } from '@/lib/shared';
@@ -72,7 +72,7 @@ function Content({
 }
 
 export default function Page({ loaderData }: Route.ComponentProps) {
-  const { pageTree, ...page } = useFumadocsLoader(loaderData);
+  const { pageTree, ...page } = useKumodocsLoader(loaderData);
 
   return (
     <DocsLayout {...baseOptions()} tree={pageTree}>

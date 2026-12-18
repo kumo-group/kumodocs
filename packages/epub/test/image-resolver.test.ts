@@ -7,7 +7,7 @@ import { resolveImageSrc } from '../src/image-resolver';
 import { markdownToHtml } from '../src/markdown-to-html';
 
 test('resolves percent-encoded image paths', async () => {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'fumadocs-epub-'));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'kumodocs-epub-'));
   const file = path.join(dir, 'my image.png');
   await fs.writeFile(file, '');
 
@@ -22,7 +22,7 @@ test('resolves percent-encoded image paths', async () => {
 });
 
 test('resolves inline and reference-style images in chapters', async () => {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'fumadocs-epub-'));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'kumodocs-epub-'));
   const file = path.join(dir, 'my image.png');
   await fs.writeFile(file, '');
 

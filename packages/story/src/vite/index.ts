@@ -23,11 +23,11 @@ export default function story(pluginOptions: StoryPluginOptions = {}): Plugin {
   let transform: StoryTransformer;
 
   return {
-    name: 'fumadocs:story',
+    name: 'kumodocs:story',
     enforce: 'pre',
     configResolved(resolved) {
       transform = createStoryTransformer(
-        '@fumadocs/story/vite/client',
+        '@kumodocs/story/vite/client',
         pluginOptions.tsconfigPath ?? path.join(resolved.root, 'tsconfig.json'),
       );
     },

@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
-import { toJsx } from 'fumadocs-core/utils/hast-to-jsx';
+import { toJsx } from 'kumodocs-core/utils/hast-to-jsx';
 import { CodeBlock, type CodeBlockProps, Pre } from './codeblock';
-import { highlight, type Highlighter, type HighlightOptions } from 'fumadocs-core/highlight';
+import { highlight, type Highlighter, type HighlightOptions } from 'kumodocs-core/highlight';
 import { cn } from '@/utils/cn';
 
 export type ServerCodeBlockProps = HighlightOptions & {

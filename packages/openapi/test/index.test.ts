@@ -3,7 +3,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { generateFiles, generateFilesOnly, type OutputFile } from '@/generate-file';
 import { createOpenAPI } from '@/server';
 import path from 'node:path';
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
 const cwd = fileURLToPath(new URL('./', import.meta.url));
 
@@ -579,7 +579,7 @@ test('OAuth handler sends users back to the page that started the flow', async (
   // the answer is handed over in `sessionStorage`, not the address of the page
   expect(run('/docs/a')).toEqual({
     replaced: [['https://docs.example.com/docs/a']],
-    stored: { 'fumadocs-openapi-oauth-returned': 'https://docs.example.com/api/oauth?code=abc#x' },
+    stored: { 'kumodocs-openapi-oauth-returned': 'https://docs.example.com/api/oauth?code=abc#x' },
   });
   // stays on the site, even for a path that looks like a protocol-relative URL
   expect(run('//evil.example').replaced).toEqual([['https://docs.example.com//evil.example']]);

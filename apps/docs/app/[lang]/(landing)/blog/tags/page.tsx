@@ -8,7 +8,7 @@ import { engrave, Entry, span, tagSign } from '../parts';
 import { type Channel, Channels } from '../timeline';
 
 const title = 'All Tags';
-const description = 'The posts of the Fumadocs Blog, grouped by topic.';
+const description = 'The posts of the Kumodocs Blog, grouped by topic.';
 
 export const metadata = createMetadata({ title, description });
 

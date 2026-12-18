@@ -170,7 +170,7 @@ export function createScreen(pages: string[]) {
     going = path;
     set({ busy: true });
     if (listening && storyOf(path) && storyOf(here)) {
-      post({ type: 'fumadocs-story:navigate', href: path });
+      post({ type: 'kumodocs-story:navigate', href: path });
     } else if (frame.src) {
       listening = false;
       // in place of the frame's entry, so the back button leaves the page, not the screen
@@ -181,8 +181,8 @@ export function createScreen(pages: string[]) {
   function onMessage(e: MessageEvent) {
     if (!frame || e.source !== frame.contentWindow || e.origin !== location.origin) return;
     const { type, path } = e.data ?? {};
-    if (type === 'fumadocs-story:ready') listening = true;
-    else if (type === 'fumadocs-story:rendered' && typeof path === 'string') rendered(path);
+    if (type === 'kumodocs-story:ready') listening = true;
+    else if (type === 'kumodocs-story:rendered' && typeof path === 'string') rendered(path);
   }
 
   /** a demo renders on the server: it has rendered once it loads */

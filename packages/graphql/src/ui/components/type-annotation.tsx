@@ -9,7 +9,7 @@ import {
   isObjectType,
   isUnionType,
 } from 'graphql';
-import Link from 'fumadocs-core/link';
+import Link from 'kumodocs-core/link';
 import { Badge } from 'shared-api/components/badge';
 import { useTypeLink } from '@/utils/create-page';
 import { getNamedTypeKind } from '@/utils/schema';

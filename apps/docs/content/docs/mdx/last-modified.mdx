@@ -13,7 +13,7 @@ Enable `lastModified` on a doc collection. It reads the date of the last Git com
 </Callout>
 
 ```ts tab="Docs" title="lib/source.ts"
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 export const docs = defineDocs({
   dir: 'content/docs',
@@ -25,7 +25,7 @@ export const docs = defineDocs({
 ```
 
 ```ts tab="Doc" title="lib/source.ts"
-import { defineCollections } from 'fumadocs-mdx/macro';
+import { defineCollections } from 'kumodocs-mdx/macro';
 
 export const blog = defineCollections({
   type: 'doc',

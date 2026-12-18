@@ -1,4 +1,4 @@
-import { md } from 'fumadocs-core/server';
+import { md } from 'kumodocs-core/server';
 import { i18n } from '@/lib/i18n';
 import { baseUrl } from '@/lib/metadata';
 import { source } from '@/lib/source';

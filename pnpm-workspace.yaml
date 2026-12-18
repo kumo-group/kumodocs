@@ -41,7 +41,7 @@ allowBuilds:
 catalog:
   rolldown: ~1.4.0
 
-# the docs lint passes the Rolldown plugin of fumadocs-mdx to unrun, both need the same Rolldown
+# the docs lint passes the Rolldown plugin of kumodocs-mdx to unrun, both need the same Rolldown
 overrides:
   unrun>rolldown: 'catalog:'
 patchedDependencies:

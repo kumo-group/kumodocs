@@ -9,7 +9,7 @@ function subscribe(onChange: () => void) {
     if (
       e.source !== window.parent ||
       e.origin !== location.origin ||
-      e.data?.type !== 'fumadocs-story:args'
+      e.data?.type !== 'kumodocs-story:args'
     )
       return;
 
@@ -18,7 +18,7 @@ function subscribe(onChange: () => void) {
   };
 
   window.addEventListener('message', onMessage);
-  window.parent.postMessage({ type: 'fumadocs-story:ready' }, location.origin);
+  window.parent.postMessage({ type: 'kumodocs-story:ready' }, location.origin);
   return () => window.removeEventListener('message', onMessage);
 }
 

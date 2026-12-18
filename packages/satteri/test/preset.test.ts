@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { compileMdx } from '@/compile';
 import { applySatteriPreset } from '@/preset';
-import { createHighlights } from 'fumadocs-core/highlight/highlights';
+import { createHighlights } from 'kumodocs-core/highlight/highlights';
 import { rehypeCodeFromHighlighter } from '@/rehype-code';
 
-describe('@fumadocs/satteri', () => {
+describe('@kumodocs/satteri', () => {
   it('does not leak mutable compile data between files', async () => {
     const options = await applySatteriPreset({
       data: {},

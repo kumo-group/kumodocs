@@ -14,7 +14,7 @@ description: ドキュメントを充実させるための追加コンポーネ�
 デフォルトの MDX コンポーネントには、Cards、Callouts、Code Blocks、Headings などがあります。
 
 ```ts
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 ```
 
 ### 相対リンク [#relative-link]
@@ -24,7 +24,7 @@ import defaultMdxComponents from 'fumadocs-ui/mdx';
 `href` に相対ファイルパスを指定したリンクをサポートするには、デフォルトの `a` コンポーネントを次のようにオーバーライドします。
 
 ```tsx title="app/docs/[[...slug]]/page.tsx"
-import { createRelativeLink } from 'fumadocs-ui/mdx';
+import { createRelativeLink } from 'kumodocs-ui/mdx';
 import { source } from '@/lib/source';
 import { getMDXComponents } from '@/components/mdx';
 

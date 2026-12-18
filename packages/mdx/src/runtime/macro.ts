@@ -8,10 +8,10 @@ import {
   type Params,
   type StaticSource,
   type VirtualFile,
-} from 'fumadocs-core/source';
+} from 'kumodocs-core/source';
 import type { StandardSchemaV1 } from '@standard-schema/spec';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import type { MDXContent } from 'mdx/types';
 import { createElement } from 'react';
 import type { CompiledMDXProperties } from '@/loaders/mdx/build';
@@ -155,7 +155,7 @@ export interface MacroDocCollection<Frontmatter = unknown, Extra = unknown> exte
    * get an entry by its file path (relative to collection directory)
    */
   get: (path: string) => MacroDocEntry<Frontmatter, Extra> | undefined;
-  toFumadocsSource: (options?: ToFumadocsSourceOptions) => StaticSource<{
+  toKumodocsSource: (options?: ToKumodocsSourceOptions) => StaticSource<{
     pageData: MacroDocEntry<Frontmatter, Extra>;
     metaData: MetaData;
   }>;
@@ -171,7 +171,7 @@ export interface MacroAsyncDocCollection<
    * get an entry by its file path (relative to collection directory)
    */
   get: (path: string) => MacroAsyncDocEntry<Frontmatter, Extra> | undefined;
-  toFumadocsSource: (options?: ToFumadocsSourceOptions) => StaticSource<{
+  toKumodocsSource: (options?: ToKumodocsSourceOptions) => StaticSource<{
     pageData: MacroAsyncDocEntry<Frontmatter, Extra>;
     metaData: MetaData;
   }>;
@@ -186,7 +186,7 @@ export interface MacroMetaCollection<Data = unknown> {
   get: (path: string) => MacroMetaEntry<Data> | undefined;
 }
 
-interface ToFumadocsSourceOptions {
+interface ToKumodocsSourceOptions {
   /** base directory for virtual file paths */
   baseDir?: string;
 }
@@ -203,7 +203,7 @@ export interface MacroDocsCollection<
   getPage: (path: string, params?: Params) => MacroDocEntry<Frontmatter, Extra> | undefined;
   getMeta: (path: string) => MacroMetaEntry<Meta> | undefined;
 
-  toFumadocsSource: (options?: ToFumadocsSourceOptions) => StaticSource<{
+  toKumodocsSource: (options?: ToKumodocsSourceOptions) => StaticSource<{
     pageData: MacroDocEntry<Frontmatter, Extra>;
     metaData: MacroMetaEntry<Meta>;
   }>;
@@ -221,7 +221,7 @@ export interface MacroAsyncDocsCollection<
   getPage: (path: string, params?: Params) => MacroAsyncDocEntry<Frontmatter, Extra> | undefined;
   getMeta: (path: string) => MacroMetaEntry<Meta> | undefined;
 
-  toFumadocsSource: (options?: ToFumadocsSourceOptions) => StaticSource<{
+  toKumodocsSource: (options?: ToKumodocsSourceOptions) => StaticSource<{
     pageData: MacroAsyncDocEntry<Frontmatter, Extra>;
     metaData: MacroMetaEntry<Meta>;
   }>;
@@ -427,7 +427,7 @@ function createDocMethods(
       const { _markdown: markdown } = await load();
       if (typeof markdown === 'string') return markdown;
       if (markdown) {
-        const { renderToMarkdown } = await import('fumadocs-core/server');
+        const { renderToMarkdown } = await import('kumodocs-core/server');
         // the components of the page props
         return renderToMarkdown(createElement(markdown, props));
       }
@@ -520,10 +520,10 @@ function metaParams(metas: MacroMetaEntry[]): ReadStaticParams {
   return (meta) => lists.get(meta);
 }
 
-function toFumadocsSource<Page extends DocMethods & PageData, Meta extends MetaMethods & MetaData>(
+function toKumodocsSource<Page extends DocMethods & PageData, Meta extends MetaMethods & MetaData>(
   pages: Page[],
   metas: Meta[],
-  options?: ToFumadocsSourceOptions,
+  options?: ToKumodocsSourceOptions,
 ): StaticSource<{
   pageData: Page;
   metaData: Meta;
@@ -588,8 +588,8 @@ function docsCollection<Doc extends DocMethods & PageData>(
       return entry && params ? instanceAt(entry, params) : entry;
     },
     getMeta: getMeta.get,
-    toFumadocsSource(options?: ToFumadocsSourceOptions) {
-      return toFumadocsSource(docs, meta as (MacroMetaEntry & MetaData)[], options);
+    toKumodocsSource(options?: ToKumodocsSourceOptions) {
+      return toKumodocsSource(docs, meta as (MacroMetaEntry & MetaData)[], options);
     },
   };
 }
@@ -600,8 +600,8 @@ export async function doc({ base, ...args }: BaseArgs & DocArgs): Promise<MacroD
   return {
     ...accessor(entries),
     client: browser.doc(args).client,
-    toFumadocsSource(options) {
-      return toFumadocsSource(entries as (MacroDocEntry & PageData)[], [], options);
+    toKumodocsSource(options) {
+      return toKumodocsSource(entries as (MacroDocEntry & PageData)[], [], options);
     },
   };
 }
@@ -615,8 +615,8 @@ export async function docAsync({
   return {
     ...accessor(entries),
     client: browser.doc({ entries: args.body }).client,
-    toFumadocsSource(options) {
-      return toFumadocsSource(entries as (MacroAsyncDocEntry & PageData)[], [], options);
+    toKumodocsSource(options) {
+      return toKumodocsSource(entries as (MacroAsyncDocEntry & PageData)[], [], options);
     },
   };
 }

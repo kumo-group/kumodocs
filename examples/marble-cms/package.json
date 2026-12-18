@@ -9,8 +9,8 @@
   },
   "dependencies": {
     "@usemarble/sdk": "^1.4.0",
-    "fumadocs-core": "workspace:*",
-    "fumadocs-ui": "workspace:*",
+    "kumodocs-core": "workspace:*",
+    "kumodocs-ui": "workspace:*",
     "github-slugger": "^2.0.0",
     "html-react-parser": "^6.1.10",
     "next": "16.5.0",

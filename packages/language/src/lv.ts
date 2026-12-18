@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Latviešu',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'Jautāt MI',
   'Back to Home(404 not found page)': 'Atgriezties sākumlapā',
   'Choose a language(language switcher)': 'Izvēlieties valodu',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Mainīgie',
   '{count} items(playground)': '{count} elementi',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'Pievienojiet šo savas OAuth lietotnes atļautajiem pārvirzīšanas URI.',
   'Authenticate using username and password.(OAuth dialog)':
@@ -261,7 +261,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Jūs saņemsiet kodu, kas jāievada verifikācijas lapā.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API atslēga',
   'Address Parameters(operation page)': 'Adreses parametri',
   'Asymmetric encryption(security scheme)': 'Asimetriskā šifrēšana',
@@ -342,7 +342,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} sūta jums šos ziņojumus',
   '{length} bytes(playground)': '{length} baiti',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': 'Vēl +{count}',
   'Argument of(type page)': 'Izmantots kā arguments',
   'Arguments(graphql schema ui)': 'Argumenti',
@@ -402,7 +402,7 @@ const translations = {
   'Variables(operation page)': 'Mainīgie',
   'Waiting for events.(graphql playground)': 'Gaida notikumus.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 elements',
   'Add Item(story arguments form)': 'Pievienot elementu',
   'Back(story controls)': 'Atpakaļ',
@@ -425,7 +425,7 @@ const translations = {
   'Variant(story controls)': 'Variants',
   '{count} items(story arguments form)': '{count} vienumi',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 rezultāts',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Atbildes ir balstītas uz dokumentāciju, AI var kļūdīties.',

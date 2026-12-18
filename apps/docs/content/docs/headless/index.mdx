@@ -9,7 +9,7 @@ export const frontmatter = { icon: SquareBookmark };
 
 ## What is this?
 
-Fumadocs Core offers server-side functions and headless components to build docs on React.js frameworks like Next.js, React Router, TanStack Start, Waku and Astro.
+Kumodocs Core offers server-side functions and headless components to build docs on React.js frameworks like Next.js, React Router, TanStack Start, Waku and Astro.
 
 - [Search](/docs/headless/search)
 - Breadcrumb, Sidebar, TOC Components
@@ -19,9 +19,9 @@ Fumadocs Core offers server-side functions and headless components to build docs
 
 <Callout title="Tip">
 
-    It can be used without Fumadocs UI, in other words, it's headless.
+    It can be used without Kumodocs UI, in other words, it's headless.
 
-    For beginners and normal usages, use [Fumadocs UI](/docs/ui).
+    For beginners and normal usages, use [Kumodocs UI](/docs/ui).
 
 </Callout>
 
@@ -30,24 +30,24 @@ Fumadocs Core offers server-side functions and headless components to build docs
 Install the core package. Individual integrations may require additional dependencies, listed in their guides.
 
 ```package-install
-fumadocs-core
+kumodocs-core
 ```
 
 For some components, a framework provider is needed:
 
 ```tsx tab="Next.js"
 import type { ReactNode } from 'react';
-import { NextProvider } from 'fumadocs-core/framework/next';
+import { NextProvider } from 'kumodocs-core/framework/next';
 
 export function RootLayout({ children }: { children: ReactNode }) {
-  // or if you're using Fumadocs UI, use `<RootProvider />`
+  // or if you're using Kumodocs UI, use `<RootProvider />`
   return <NextProvider>{children}</NextProvider>;
 }
 ```
 
 ```tsx tab="React Router"
 import type { ReactNode } from 'react';
-import { ReactRouterProvider } from 'fumadocs-core/framework/react-router';
+import { ReactRouterProvider } from 'kumodocs-core/framework/react-router';
 
 export function Root({ children }: { children: ReactNode }) {
   return <ReactRouterProvider>{children}</ReactRouterProvider>;
@@ -56,7 +56,7 @@ export function Root({ children }: { children: ReactNode }) {
 
 ```tsx tab="TanStack Start"
 import type { ReactNode } from 'react';
-import { TanstackProvider } from 'fumadocs-core/framework/tanstack';
+import { TanstackProvider } from 'kumodocs-core/framework/tanstack';
 
 export function Root({ children }: { children: ReactNode }) {
   return <TanstackProvider>{children}</TanstackProvider>;
@@ -65,7 +65,7 @@ export function Root({ children }: { children: ReactNode }) {
 
 ```tsx tab="Waku"
 import type { ReactNode } from 'react';
-import { WakuProvider } from 'fumadocs-core/framework/waku';
+import { WakuProvider } from 'kumodocs-core/framework/waku';
 
 export function Root({ children }: { children: ReactNode }) {
   return <WakuProvider>{children}</WakuProvider>;
@@ -75,7 +75,7 @@ export function Root({ children }: { children: ReactNode }) {
 ```tsx tab="Astro"
 import { navigate } from 'astro:transitions/client';
 import type { ReactNode } from 'react';
-import { AstroProvider } from 'fumadocs-core/framework/astro';
+import { AstroProvider } from 'kumodocs-core/framework/astro';
 
 // Rendered inside a React island, pass pathname and params from the Astro page.
 export function Root({

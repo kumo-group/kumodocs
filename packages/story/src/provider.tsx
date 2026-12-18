@@ -148,9 +148,9 @@ export function useStoryFrame(): RefCallback<HTMLIFrameElement> {
   return useCallback(
     (iframe: HTMLIFrameElement) => {
       const send = () =>
-        iframe.contentWindow?.postMessage({ type: 'fumadocs-story:args', args }, location.origin);
+        iframe.contentWindow?.postMessage({ type: 'kumodocs-story:args', args }, location.origin);
       const onMessage = (e: MessageEvent) => {
-        if (e.source === iframe.contentWindow && e.data?.type === 'fumadocs-story:ready') send();
+        if (e.source === iframe.contentWindow && e.data?.type === 'kumodocs-story:ready') send();
       };
 
       window.addEventListener('message', onMessage);

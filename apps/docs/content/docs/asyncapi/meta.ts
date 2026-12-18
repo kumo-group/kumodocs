@@ -2,7 +2,7 @@ import { Shapes } from 'lucide-static';
 
 export default {
   title: 'AsyncAPI Example',
-  description: 'A demo for Fumadocs AsyncAPI',
+  description: 'A demo for Kumodocs AsyncAPI',
   root: true,
   icon: Shapes,
   pages: ['index', '...(generated)'],

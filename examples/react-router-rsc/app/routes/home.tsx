@@ -1,5 +1,5 @@
 import type { Route } from './+types/home';
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { HomeLayout } from 'kumodocs-ui/layouts/home';
 import { Link } from 'react-router';
 import { baseOptions } from '@/lib/layout.shared';
 
@@ -14,7 +14,7 @@ export function ServerComponent() {
   return (
     <HomeLayout {...baseOptions()}>
       <div className="p-4 flex flex-col items-center justify-center text-center flex-1">
-        <h1 className="text-xl font-bold mb-2">Fumadocs on React Router.</h1>
+        <h1 className="text-xl font-bold mb-2">Kumodocs on React Router.</h1>
         <p className="text-fd-muted-foreground mb-4">
           The truly flexible docs framework on React.js.
         </p>

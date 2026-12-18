@@ -31,7 +31,7 @@ import { MessageName } from '@/ui/components/message-name';
 
 let defaultCodeUsages: CodeUsageGeneratorRegistry | undefined;
 
-const storageKey = 'fumadocs-asyncapi-code-usage';
+const storageKey = 'kumodocs-asyncapi-code-usage';
 
 /** code samples of the operation for the selected server, with a select of their languages */
 export function CodeUsages() {

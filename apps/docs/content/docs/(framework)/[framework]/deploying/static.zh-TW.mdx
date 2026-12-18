@@ -1,6 +1,6 @@
 ---
 title: 靜態建置
-description: 使用 Fumadocs 輸出靜態網站。
+description: 使用 Kumodocs 輸出靜態網站。
 ---
 
 import { frameworkName } from '@/lib/framework';
@@ -8,7 +8,7 @@ import { frameworkName } from '@/lib/framework';
 ## 設定 [#setup]
 
 <show when={props.framework !== 'astro'}>
-  Fumadocs 預設採用伺服器優先的做法，因此需要有執行中的伺服器。
+  Kumodocs 預設採用伺服器優先的做法，因此需要有執行中的伺服器。
   您可以透過設定 {frameworkName(props.framework)} 來輸出靜態建置。
 </show>
 
@@ -78,7 +78,7 @@ import { frameworkName } from '@/lib/framework';
   ```ts title="react-router.config.ts"
   import type { Config } from '@react-router/dev/config';
   import { glob } from 'node:fs/promises';
-  import { createGetUrl, getSlugs } from 'fumadocs-core/source';
+  import { createGetUrl, getSlugs } from 'kumodocs-core/source';
 
   const getUrl = createGetUrl('/docs');
 

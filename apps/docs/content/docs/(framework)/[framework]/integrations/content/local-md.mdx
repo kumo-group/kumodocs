@@ -3,11 +3,11 @@ title: Local Markdown
 description: Load Markdown and MDX files from a folder at runtime.
 ---
 
-`@fumadocs/local-md` reads Markdown and MDX files from a folder and compiles them at runtime, with frontmatter, meta files and search data like other content sources.
+`@kumodocs/local-md` reads Markdown and MDX files from a folder and compiles them at runtime, with frontmatter, meta files and search data like other content sources.
 
 <show when={props.framework !== 'astro'}>
 
-Unlike [Fumadocs MDX](/docs/mdx), it doesn't go through the bundler, so:
+Unlike [Kumodocs MDX](/docs/mdx), it doesn't go through the bundler, so:
 
 </show>
 
@@ -23,14 +23,14 @@ Unlike Astro content collections, it doesn't go through the bundler, so:
 ## Setup
 
 ```package-install
-@fumadocs/local-md
+@kumodocs/local-md
 ```
 
 Create the source, and get its [loader](/docs/headless/source-api) from `getSource()`:
 
 ```ts title="lib/source.ts"
-import { dynamicLoader } from 'fumadocs-core/source';
-import { localMd } from '@fumadocs/local-md';
+import { dynamicLoader } from 'kumodocs-core/source';
+import { localMd } from '@kumodocs/local-md';
 
 const docs = localMd({
   dir: 'content/docs',
@@ -71,7 +71,7 @@ Serialize it in the page, and render it in a React island:
 
 ```tsx tab="app/docs/layout.tsx"
 import { getSource } from '@/lib/source';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 
 export default async function Layout({ children }: LayoutProps<'/docs'>) {
   const source = await getSource();
@@ -82,7 +82,7 @@ export default async function Layout({ children }: LayoutProps<'/docs'>) {
 
 ```tsx tab="app/docs/[[...slug]]/page.tsx"
 import { notFound } from 'next/navigation';
-import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 import { getSource } from '@/lib/source';
 import { getMDXComponents } from '@/components/mdx';
 
@@ -111,10 +111,10 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 ```tsx title="app/routes/docs.tsx"
 import type { Route } from './+types/docs';
 import { useMemo } from 'react';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
-import { useFumadocsLoader } from 'fumadocs-core/source/client';
-import { rendererFromSerialized } from '@fumadocs/local-md/client';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
+import { useKumodocsLoader } from 'kumodocs-core/source/client';
+import { rendererFromSerialized } from '@kumodocs/local-md/client';
 import { getSource } from '@/lib/source';
 import { useMDXComponents } from '@/components/mdx';
 
@@ -133,7 +133,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 }
 
 export default function Page({ loaderData }: Route.ComponentProps) {
-  const { title, render, pageTree } = useFumadocsLoader(loaderData);
+  const { title, render, pageTree } = useKumodocsLoader(loaderData);
   const renderer = useMemo(() => rendererFromSerialized(render), [render]);
   const { body, toc } = renderer.renderSync(useMDXComponents());
 
@@ -155,8 +155,8 @@ export default function Page({ loaderData }: Route.ComponentProps) {
 ```tsx tab="src/routes/docs/route.tsx"
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { useFumadocsLoader } from 'fumadocs-core/source/client';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+import { useKumodocsLoader } from 'kumodocs-core/source/client';
 import { getSource } from '@/lib/source';
 
 export const Route = createFileRoute('/docs')({
@@ -174,7 +174,7 @@ const serverLoader = createServerFn({
 });
 
 function Layout() {
-  const { pageTree } = useFumadocsLoader(Route.useLoaderData());
+  const { pageTree } = useKumodocsLoader(Route.useLoaderData());
 
   return (
     <DocsLayout tree={pageTree}>
@@ -188,9 +188,9 @@ function Layout() {
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 import { useMemo } from 'react';
-import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
-import { rendererFromSerialized } from '@fumadocs/local-md/client';
-import type { MarkdownRendererSerializedOptions } from '@fumadocs/local-md';
+import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
+import { rendererFromSerialized } from '@kumodocs/local-md/client';
+import type { MarkdownRendererSerializedOptions } from '@kumodocs/local-md';
 import { getSource } from '@/lib/source';
 import { useMDXComponents } from '@/components/mdx';
 
@@ -198,7 +198,7 @@ import { useMDXComponents } from '@/components/mdx';
 // register it as serializable (install `@tanstack/router-core` if it isn't resolvable)
 declare module '@tanstack/router-core' {
   interface SerializableExtensions {
-    fumadocsMarkdownRenderer: MarkdownRendererSerializedOptions;
+    kumodocsMarkdownRenderer: MarkdownRendererSerializedOptions;
   }
 }
 
@@ -244,7 +244,7 @@ function Page() {
 
 ```tsx tab="src/pages/docs/_layout.tsx"
 import type { ReactNode } from 'react';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
 import { getSource } from '@/lib/source';
 
 export default async function Layout({ children }: { children: ReactNode }) {
@@ -257,7 +257,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
 ```tsx tab="src/pages/docs/[...slugs].tsx"
 import type { PageProps } from 'waku/router';
 import { unstable_notFound } from 'waku/router/server';
-import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
 import { getSource } from '@/lib/source';
 import { getMDXComponents } from '@/components/mdx';
 
@@ -329,11 +329,11 @@ const { serialize } = await page.data.load();
 
 ```tsx tab="src/components/docs.tsx"
 import { useMemo } from 'react';
-import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
-import { rendererFromSerialized } from '@fumadocs/local-md/client';
-import type { MarkdownRendererSerializedOptions } from '@fumadocs/local-md';
+import { type SerializedPageTree, useKumodocsLoader } from 'kumodocs-core/source/client';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+import { DocsBody, DocsPage, DocsTitle } from 'kumodocs-ui/layouts/docs/page';
+import { rendererFromSerialized } from '@kumodocs/local-md/client';
+import type { MarkdownRendererSerializedOptions } from '@kumodocs/local-md';
 import { Provider, type ProviderProps } from '@/components/provider';
 import { getMDXComponents } from '@/components/mdx';
 
@@ -345,7 +345,7 @@ export interface DocsProps extends ProviderProps {
 }
 
 export function Docs({ tree, title, render, ...props }: DocsProps) {
-  const data = useFumadocsLoader({ tree });
+  const data = useKumodocsLoader({ tree });
   const renderer = useMemo(() => rendererFromSerialized(render), [render]);
   const { body, toc } = renderer.renderSync(getMDXComponents());
 
@@ -381,7 +381,7 @@ Run the `local-md` dev server alongside Next.js, and connect your source to it:
 ```
 
 ```ts title="lib/source.ts"
-import { watchWithDevServer } from '@fumadocs/local-md/dev/ws';
+import { watchWithDevServer } from '@kumodocs/local-md/dev/ws';
 
 if (process.env.NODE_ENV === 'development') {
   void watchWithDevServer(docs);
@@ -391,8 +391,8 @@ if (process.env.NODE_ENV === 'development') {
 Render `<DevClient />` in your root layout, so the browser refreshes the page too:
 
 ```tsx title="app/layout.tsx"
-import { RootProvider } from 'fumadocs-ui/provider/next';
-import { DevClient } from '@fumadocs/local-md/dev/react-client';
+import { RootProvider } from 'kumodocs-ui/provider/next';
+import { DevClient } from '@kumodocs/local-md/dev/react-client';
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
@@ -419,7 +419,7 @@ Add the Vite plugin, and connect your source to it:
 
 ```ts tab="vite.config.ts"
 import { defineConfig } from 'vite';
-import { localContentPlugin } from '@fumadocs/local-md/dev/vite';
+import { localContentPlugin } from '@kumodocs/local-md/dev/vite';
 
 export default defineConfig({
   // reloads the browser after content changes, `{ reload: false }` to opt out
@@ -433,7 +433,7 @@ export default defineConfig({
 
 ```ts tab="waku.config.ts"
 import { defineConfig } from 'waku/config';
-import { localContentPlugin } from '@fumadocs/local-md/dev/vite';
+import { localContentPlugin } from '@kumodocs/local-md/dev/vite';
 
 export default defineConfig({
   vite: {
@@ -449,7 +449,7 @@ export default defineConfig({
 
 ```js tab="astro.config.mjs"
 import { defineConfig } from 'astro/config';
-import { localContentPlugin } from '@fumadocs/local-md/dev/vite';
+import { localContentPlugin } from '@kumodocs/local-md/dev/vite';
 
 export default defineConfig({
   vite: {
@@ -462,7 +462,7 @@ export default defineConfig({
 </show>
 
 ```ts tab="lib/source.ts"
-import { watchWithVite } from '@fumadocs/local-md/dev/vite';
+import { watchWithVite } from '@kumodocs/local-md/dev/vite';
 
 if (import.meta.env.DEV) {
   watchWithVite(docs);
@@ -499,8 +499,8 @@ export default defineConfig({
 Markdown and MDX files compile with separate plugins, so each format has its own options:
 
 ```ts title="lib/source.ts"
-import { localMd } from '@fumadocs/local-md';
-import { pageSchema, metaSchema } from 'fumadocs-core/source/schema';
+import { localMd } from '@kumodocs/local-md';
+import { pageSchema, metaSchema } from 'kumodocs-core/source/schema';
 import remarkDirective from 'remark-directive';
 
 const docs = localMd({
@@ -547,7 +547,7 @@ Markdown files render from the syntax tree, and a virtual JavaScript engine eval
 `staticSource()` reads the files once, without hot reload, so a plain `loader()` works:
 
 ```ts title="lib/source.ts"
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
 export const source = loader(await docs.staticSource(), {
   baseUrl: '/docs',
@@ -556,7 +556,7 @@ export const source = loader(await docs.staticSource(), {
 
 <show when={props.framework !== 'astro'}>
 
-## Migrating from Fumadocs MDX
+## Migrating from Kumodocs MDX
 
 Replace your `lib/source.ts` with the one from [Setup](#setup), then:
 
@@ -568,7 +568,7 @@ Replace your `lib/source.ts` with the one from [Setup](#setup), then:
 
 <show when={props.framework !== 'next'}>
 
-- Remove `fumadocsMdx()` from your Vite config.
+- Remove `kumodocsMdx()` from your Vite config.
 
 </show>
 

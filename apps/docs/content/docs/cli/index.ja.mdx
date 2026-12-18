@@ -8,23 +8,23 @@ description: セットアップの自動化やコンポーネントのインス�
 CLI の設定ファイルを初期化します。
 
 ```package-install
-npx @fumadocs/cli
+npx @kumodocs/cli
 ```
 
 コンポーネントの出力パスは、設定ファイルで変更できます。
 
 ### 初期化 [#init]
 
-既存のアプリに Fumadocs をセットアップします。Next.js、React Router、TanStack Start、Waku、Astro に対応しています。
+既存のアプリに Kumodocs をセットアップします。Next.js、React Router、TanStack Start、Waku、Astro に対応しています。
 
 ```package-install
-npx @fumadocs/cli init
+npx @kumodocs/cli init
 ```
 
-アプリとの競合を避けるため、ドキュメントページは専用のルートグループ(例: Next.js では `app/(docs)`)に独自のプロバイダーおよびレイアウトとともに追加され、検索 API などのルートハンドラーは [examples](https://github.com/fuma-nama/fumadocs/tree/dev/examples) に準拠します。既存のファイルへの変更はわずかです:
+アプリとの競合を避けるため、ドキュメントページは専用のルートグループ(例: Next.js では `app/(docs)`)に独自のプロバイダーおよびレイアウトとともに追加され、検索 API などのルートハンドラーは [examples](https://github.com/fuma-cli/tree/dev/examples) に準拠します。既存のファイルへの変更はわずかです:
 
-* フレームワーク設定への Fumadocs MDX プラグインの追加
-* グローバル CSS への Fumadocs UI スタイルの追加
+* フレームワーク設定への Kumodocs MDX プラグインの追加
+* グローバル CSS への Kumodocs UI スタイルの追加
 * テーマ切り替え用に、ルートレイアウトの `<html>` 要素への `suppressHydrationWarning` の追加
 * `.gitignore` への `.source` の追加
 
@@ -37,12 +37,12 @@ npx @fumadocs/cli init
 プロジェクトに機能を設定すると、必要なコンポーネントとルートがインストールされ、アプリに組み込まれます。
 
 ```package-install
-npx @fumadocs/cli feature ai --provider openrouter
+npx @kumodocs/cli feature ai --provider openrouter
 ```
 
 | 機能           | 説明                                                                                |
 | ------------ | --------------------------------------------------------------------------------- |
-| `docs`       | Fumadocs をセットアップします。`init` と同じです。                                                 |
+| `docs`       | Kumodocs をセットアップします。`init` と同じです。                                                 |
 | `home`       | 書体を統一してデザインされたホームページです。`--template`。                                              |
 | `type-table` | MDX 内で TypeScript の型から生成する[自動型テーブル](/docs/markdown/typescript)です。                 |
 | `twoslash`   | TypeScript のコードブロックで [Twoslash](/docs/markdown/twoslash) による型情報をホバー表示します。         |
@@ -58,17 +58,17 @@ npx @fumadocs/cli feature ai --provider openrouter
 
 各機能は、お使いの環境に応じて以下に対応します:
 
-* [Macro API](/docs/mdx/macro) を使った Fumadocs MDX のコレクション:その他のコンテンツソースでは `llms`、`mcp`、`epub` を使用できません。
+* [Macro API](/docs/mdx/macro) を使った Kumodocs MDX のコレクション:その他のコンテンツソースでは `llms`、`mcp`、`epub` を使用できません。
 * ドキュメントの `baseUrl`、`src/` ディレクトリ、`next.config.ts`、i18n、静的エクスポート、SPA モード。
 * ファイルベースのルーティングを使う React Router:登録が必要なルートが代わりに出力されます。
-* `@fumadocs/astro` コレクションを使う Astro:`ai` は利用できず、`mcp` と `epub` にはアダプターが必要です。
+* `@kumodocs/astro` コレクションを使う Astro:`ai` は利用できず、`mcp` と `epub` にはアダプターが必要です。
 
 ルートのパスは `lib/shared.ts` の定数として定義されます。
 
 利用可能なオプションはヘルプで確認できます:
 
 ```package-install
-npx @fumadocs/cli feature -h
+npx @kumodocs/cli feature -h
 ```
 
 ### エージェント [#agent]
@@ -76,7 +76,7 @@ npx @fumadocs/cli feature -h
 AIエージェントがドキュメントサイトを構築するためのガイドを出力します。ページの構成と執筆、デザイン、機能についてのガイドが含まれます。
 
 ```package-install
-npx @fumadocs/cli agent
+npx @kumodocs/cli agent
 ```
 
 また、プロジェクトの内容を読み取り、サイドバーに表示されないページなど、よくある間違いについてのヒントを出力します。
@@ -84,7 +84,7 @@ npx @fumadocs/cli agent
 スキルをインストールすると、エージェントがこのコマンドを自律的に実行できるようになります。
 
 ```package-install
-npx skills add fuma-nama/fumadocs
+npx skills add kumo-group/kumodocs
 ```
 
 ### コンポーネント [#components]
@@ -92,18 +92,18 @@ npx skills add fuma-nama/fumadocs
 コンポーネントを選択してインストールします。
 
 ```package-install
-npx @fumadocs/cli add
+npx @kumodocs/cli add
 ```
 
 コンポーネント名を直接渡すこともできます。
 
 ```package-install
-npx @fumadocs/cli add banner files
+npx @kumodocs/cli add banner files
 ```
 
 #### 仕組み [#how-the-magic-works]
 
-CLI は Fumadocs レジストリ (`https://fumadocs.dev/registry`) からコンポーネントの最新バージョンを取得します。
+CLI は Kumodocs レジストリ (`https://dev.kumose.cc/registry`) からコンポーネントの最新バージョンを取得します。
 そのため、インストールしたコンポーネントは常に最新の状態であることが保証されます。
 
 さらに、import パスの変換も行います。
@@ -113,10 +113,10 @@ CLI は Fumadocs レジストリ (`https://fumadocs.dev/registry`) からコン�
 
 ### カスタマイズ [#customize]
 
-Fumadocs のレイアウトを手軽にカスタマイズする方法です。
+Kumodocs のレイアウトを手軽にカスタマイズする方法です。
 
 ```package-install
-npx @fumadocs/cli customize
+npx @kumodocs/cli customize
 ```
 
 レイアウトを `layouts` にインストールし、ルートファイルのインポート先をそのレイアウトに変更します。
@@ -125,36 +125,36 @@ npx @fumadocs/cli customize
 
 `components.json` があるプロジェクトでは、CLI は Shadcn UI のエイリアスに従って次の処理を行います。
 
-* `shadcn` プリセットをインストールし、Fumadocs UI にプロジェクトのテーマカラーを適用します。
+* `shadcn` プリセットをインストールし、Kumodocs UI にプロジェクトのテーマカラーを適用します。
 * `ui` ディレクトリ内の `button`、`popover`、`collapsible` を再利用します。これらは Shadcn UI と共通の API を備えています。
 * `utils` エイリアスから `cn` をインポートします。
 
-Fumadocs 版のコンポーネントは、プロジェクトにまだ存在しない場合にのみインストールされます。
+Kumodocs 版のコンポーネントは、プロジェクトにまだ存在しない場合にのみインストールされます。
 
 ### Tree [#tree]
 
-ターミナルの `tree` コマンドを使って、Fumadocs UI の `Files` コンポーネント用のファイルツリーを生成します。
+ターミナルの `tree` コマンドを使って、Kumodocs UI の `Files` コンポーネント用のファイルツリーを生成します。
 
 ```package-install
-npx @fumadocs/cli tree ./my-dir ./output.tsx
+npx @kumodocs/cli tree ./my-dir ./output.tsx
 ```
 
 MDX ファイルとして出力することもできます。
 
 ```package-install
-npx @fumadocs/cli tree ./my-dir ./output.mdx
+npx @kumodocs/cli tree ./my-dir ./output.mdx
 ```
 
 詳しくは、ヘルプを参照してください：
 
 ```package-install
-npx @fumadocs/cli tree -h
+npx @kumodocs/cli tree -h
 ```
 
 #### 出力例 [#example-output]
 
 ```tsx title="output.tsx"
-import { File, Folder, Files } from 'fumadocs-ui/components/files';
+import { File, Folder, Files } from 'kumodocs-ui/components/files';
 
 export default (
   <Files>

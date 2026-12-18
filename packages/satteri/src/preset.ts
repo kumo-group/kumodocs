@@ -33,7 +33,7 @@ export type DefaultSatteriOptions = Omit<MdxCompileOptions, 'mdastPlugins' | 'ha
 };
 
 export type SatteriPresetOptions =
-  | ({ preset?: 'fumadocs' } & DefaultSatteriOptions)
+  | ({ preset?: 'kumodocs' } & DefaultSatteriOptions)
   | ({
       preset: 'minimal';
     } & MdxOnlyOptions &
@@ -48,7 +48,7 @@ function pluginOption<T>(
   return list;
 }
 
-const RESOLVED_PRESET = Symbol.for('fumadocs.satteri.resolved-preset');
+const RESOLVED_PRESET = Symbol.for('kumodocs.satteri.resolved-preset');
 
 export function applySatteriPreset(
   options: SatteriPresetOptions = {},

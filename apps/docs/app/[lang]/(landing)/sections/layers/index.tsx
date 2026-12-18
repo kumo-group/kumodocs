@@ -1,6 +1,6 @@
 import { useId } from 'react';
-import { asMarkdown } from 'fumadocs-core/server';
-import ui from 'fumadocs-ui/package.json';
+import { asMarkdown } from 'kumodocs-core/server';
+import ui from 'kumodocs-ui/package.json';
 import { row, shell } from '../../markdown';
 import { cn } from '@/lib/cn';
 import { fine, heavy, Section, text } from '../../ui/story';
@@ -18,13 +18,13 @@ for (const entry of Object.keys(ui.exports)) {
   else if (/^\.\/layouts\/(?!shared$)[^/]+$/.test(entry)) layouts++;
 }
 
-const customize = 'npx @fumadocs/cli customize';
+const customize = 'npx @kumodocs/cli customize';
 
-// The cards' marks: Sanity's and Notion's from Simple Icons (CC0), and Fumadocs' own disc with the
+// The cards' marks: Sanity's and Notion's from Simple Icons (CC0), and Kumodocs' own disc with the
 // half its gradient fills, as a ring and a segment so it prints in one ink.
 const sources: Part[] = [
   {
-    name: 'Fumadocs MDX',
+    name: 'Kumodocs MDX',
     mark: 'M12 1a11 11 0 1 1 0 22a11 11 0 1 1 0-22ZM12 2.6a9.4 9.4 0 1 0 0 18.8a9.4 9.4 0 1 0 0-18.8ZM18.32 7.1A8 8 0 0 1 7.1 18.32Z',
   },
   {

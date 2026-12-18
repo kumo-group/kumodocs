@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { useTranslations } from '@fuma-translate/react';
-import { dereference } from '@fumadocs/json-schema';
+import { dereference } from '@kumodocs/json-schema';
 import type { ExternalDocumentationObject, ReferenceObject } from '@/types';
 import { Heading } from '@/ui/components/heading';
 

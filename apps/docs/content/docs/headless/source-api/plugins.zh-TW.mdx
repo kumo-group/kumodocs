@@ -12,10 +12,10 @@ description: 擴充載入器 API 的功能
 * **Lucide Icons**：使用 [Lucide React](https://lucide.dev) 提供的圖示 (需先安裝 `lucide-react`) 。
 
   ```ts
-  import { loader } from 'fumadocs-core/source';
-  import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
+  import { loader } from 'kumodocs-core/source';
+  import { lucideIconsPlugin } from 'kumodocs-core/source/lucide-icons';
 
-  export const source = loader(docs.toFumadocsSource(), {
+  export const source = loader(docs.toKumodocsSource(), {
     // ...
     plugins: [lucideIconsPlugin()],
   });
@@ -26,9 +26,9 @@ description: 擴充載入器 API 的功能
 每個外掛都是一個物件：
 
 ```ts tab="Strictly Typed"
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   plugins: ({ typedPlugin }) => [
     typedPlugin({
@@ -39,9 +39,9 @@ export const source = loader(docs.toFumadocsSource(), {
 ```
 
 ```ts tab="Simple"
-import { loader, type LoaderPlugin } from 'fumadocs-core/source';
+import { loader, type LoaderPlugin } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   plugins: [myPlugin()],
 });
@@ -66,9 +66,9 @@ function myPlugin(): LoaderPlugin {
 若要在處理前執行虛擬檔案系統操作，您可以使用 `transformStorage` hook。
 
 ```ts
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   plugins: ({ typedPlugin }) => [
     typedPlugin({
@@ -87,9 +87,9 @@ export const source = loader(docs.toFumadocsSource(), {
 您可以透過 `transformPageTree` 自訂頁面樹，例如為節點附加自訂屬性，或自訂頁面的顯示名稱。
 
 ```tsx
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   plugins: ({ typedPlugin }) => [
     typedPlugin({

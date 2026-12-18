@@ -1,16 +1,16 @@
 ---
 title: Typesense
-description: Fumadocs UI で Typesense を使用する方法です。
+description: Kumodocs UI で Typesense を使用する方法です。
 ---
 
 > これはコミュニティによってメンテナンスされているインテグレーションです。
 
 ## セットアップ [#setup]
 
-Fumadocs CLI を使うと、セットアップを自動で行えます。検索ダイアログ、`static.json` ルート、およびビルドのたびに検索インデックスを同期するスクリプトが作成されます。
+Kumodocs CLI を使うと、セットアップを自動で行えます。検索ダイアログ、`static.json` ルート、およびビルドのたびに検索インデックスを同期するスクリプトが作成されます。
 
 ```package-install
-npx @fumadocs/cli feature search --provider typesense
+npx @kumodocs/cli feature search --provider typesense
 ```
 
 または、手動で設定することもできます。
@@ -31,9 +31,9 @@ npx @fumadocs/cli feature search --provider typesense
      SearchDialogInput,
      SearchDialogList,
      SearchDialogOverlay,
-   } from 'fumadocs-ui/components/dialog/search';
-   import type { SharedProps } from 'fumadocs-ui/contexts/search';
-   import { useI18n } from 'fumadocs-ui/contexts/i18n';
+   } from 'kumodocs-ui/components/dialog/search';
+   import type { SharedProps } from 'kumodocs-ui/contexts/search';
+   import { useI18n } from 'kumodocs-ui/contexts/i18n';
    import { Client } from 'typesense';
    import { useTypesenseSearch } from 'typesense-fumadocs-adapter/client';
 
@@ -47,7 +47,7 @@ npx @fumadocs/cli feature search --provider typesense
      const { search, setSearch, query } = useTypesenseSearch({
        typesenseCollectionName: 'docs',
        locale,
-       legacy: false, // 任意。fumadocs-ui のバージョンが 16.6.0 未満の場合は true に設定します
+       legacy: false, // 任意。kumodocs-ui のバージョンが 16.6.0 未満の場合は true に設定します
        client,
      });
 
@@ -95,8 +95,8 @@ import {
   SearchDialogOverlay,
   TagsList,
   TagsListItem,
-} from 'fumadocs-ui/components/dialog/search';
-import type { SharedProps } from 'fumadocs-ui/contexts/search';
+} from 'kumodocs-ui/components/dialog/search';
+import type { SharedProps } from 'kumodocs-ui/contexts/search';
 import { useState } from 'react';
 import { useTypesenseSearch } from 'typesense-fumadocs-adapter/client';
 

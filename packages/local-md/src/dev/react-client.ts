@@ -1,1 +1,1 @@
-export * from '@fumadocs/local-content/dev/ws/react';
+export * from '@kumodocs/local-content/dev/ws/react';

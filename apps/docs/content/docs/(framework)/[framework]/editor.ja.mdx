@@ -5,22 +5,22 @@ description: ファイルを信頼できる唯一の情報源（Source of Truth�
 
 ## はじめに [#introduction]
 
-[Fumadocs Editor](https://editor.fumadocs.dev) は、Fumadocs MDX 向けのビジュアルエディターです。
+[Kumodocs Editor](https://editor.kumodocs.dev) は、Kumodocs MDX 向けのビジュアルエディターです。
 
 ### Studio から始める [#start-with-studio]
 
 Studio を使えば、アプリにエディターを組み込まずに、ローカルのドキュメントをブラウザーで開けます。
-Fumadocs プロジェクトのディレクトリで、次のコマンドを実行してください。
+Kumodocs プロジェクトのディレクトリで、次のコマンドを実行してください。
 
 ```bash
-npx @fumadocs-editor/studio
+npx @kumodocs-editor/studio
 ```
 
 Studioを使用するには**Node.js 24以降**が必要です。Studioは`content/docs`を探し、見つからない場合は親ディレクトリを探索します。
 別のコンテンツフォルダーを指定するには、次のようにします。
 
 ```bash
-npx @fumadocs-editor/studio --root ./docs
+npx @kumodocs-editor/studio --root ./docs
 ```
 
 編集内容はディスクに自動保存され、コードエディターで加えた変更は開いているドキュメントにマージされます。
@@ -32,29 +32,29 @@ npx @fumadocs-editor/studio --root ./docs
 
 ### ライブラリとして使用する [#use-as-a-library]
 
-`@fumadocs-editor/ui` を使用すると、独自のアプリ内に編集インターフェースを構築できます。詳しくはドキュメントを参照してください。
+`@kumodocs-editor/ui` を使用すると、独自のアプリ内に編集インターフェースを構築できます。詳しくはドキュメントを参照してください。
 
 <Cards>
-  <Card title="React クイックスタート" href="https://editor.fumadocs.dev">
+  <Card title="React クイックスタート" href="https://editor.kumodocs.dev">
     エディターをインストールしてスタイルをインポートし、最初の編集可能なドキュメントをレンダリングします。
   </Card>
 
-  <Card title="Studio の設定" href="https://editor.fumadocs.dev/studio">
+  <Card title="Studio の設定" href="https://editor.kumodocs.dev/studio">
     コンテンツフォルダー、カスタムコンポーネント、スタイルを設定します。
   </Card>
 
-  <Card title="ファイル同期" href="https://editor.fumadocs.dev/sync">
+  <Card title="ファイル同期" href="https://editor.kumodocs.dev/sync">
     開発サーバーを介して、埋め込みエディターをファイルと接続します。
   </Card>
 </Cards>
 
 ### コンポーネントで執筆する [#write-with-components]
 
-Callout、Cards、Steps、Accordions、Files などの Fumadocs コンポーネントは、標準で編集に対応しています。
+Callout、Cards、Steps、Accordions、Files などの Kumodocs コンポーネントは、標準で編集に対応しています。
 
-カスタムコンポーネントでは、[コンポーネント仕様](https://editor.fumadocs.dev/components)を使って独自の編集可能領域を定義できます。
+カスタムコンポーネントでは、[コンポーネント仕様](https://editor.kumodocs.dev/components)を使って独自の編集可能領域を定義できます。
 
 <Callout title="既存のコンテンツ構成はそのまま使えます">
-  エディターは Markdown および MDX ファイルを直接編集します。ファイルの読み込みには引き続き [Fumadocs MDX](/docs/mdx) を、
+  エディターは Markdown および MDX ファイルを直接編集します。ファイルの読み込みには引き続き [Kumodocs MDX](/docs/mdx) を、
   公開サイトのレンダリングにはお使いの React フレームワークを使用してください。
 </Callout>

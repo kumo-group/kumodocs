@@ -1,11 +1,11 @@
-import Link from 'fumadocs-core/link';
-import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
+import Link from 'kumodocs-core/link';
+import { DynamicCodeBlock } from 'kumodocs-ui/components/dynamic-codeblock';
 import {
   CodeBlockTab,
   CodeBlockTabs,
   CodeBlockTabsList,
   CodeBlockTabsTrigger,
-} from 'fumadocs-ui/components/codeblock';
+} from 'kumodocs-ui/components/codeblock';
 import type { ComponentProps, CSSProperties } from 'react';
 
 // The text of the home page. Change it for your product, the design works as it is.

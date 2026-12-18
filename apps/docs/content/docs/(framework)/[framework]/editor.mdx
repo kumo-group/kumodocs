@@ -5,22 +5,22 @@ description: Write Markdown and MDX visually, with your files as the source of t
 
 ## Introduction
 
-[Fumadocs Editor](https://editor.fumadocs.dev) is a visual editor for Fumadocs MDX.
+[Kumodocs Editor](https://editor.kumodocs.dev) is a visual editor for Kumodocs MDX.
 
 ### Start with Studio
 
 Studio opens your local docs in a browser without adding an editor to your app.
-From your Fumadocs project, run:
+From your Kumodocs project, run:
 
 ```bash
-npx @fumadocs-editor/studio
+npx @kumodocs-editor/studio
 ```
 
 Studio requires **Node.js 24 or later**. It looks for `content/docs`, or the parent directories when missing.
 To select a different content folder:
 
 ```bash
-npx @fumadocs-editor/studio --root ./docs
+npx @kumodocs-editor/studio --root ./docs
 ```
 
 Edits autosave to disk, and changes from your code editor merge into the open document.
@@ -32,27 +32,27 @@ Review the changes in Git and publish them through your site's usual deployment 
 
 ### Use as a Library
 
-Use `@fumadocs-editor/ui` to build an editing interface inside your own app. See the docs for details:
+Use `@kumodocs-editor/ui` to build an editing interface inside your own app. See the docs for details:
 
 <Cards>
-  <Card title="React Quick Start" href="https://editor.fumadocs.dev">
+  <Card title="React Quick Start" href="https://editor.kumodocs.dev">
     Install the editor, import its styles, and render your first editable document.
   </Card>
-  <Card title="Studio Configuration" href="https://editor.fumadocs.dev/studio">
+  <Card title="Studio Configuration" href="https://editor.kumodocs.dev/studio">
     Configure the content folder, custom components, and styles.
   </Card>
-  <Card title="File Sync" href="https://editor.fumadocs.dev/sync">
+  <Card title="File Sync" href="https://editor.kumodocs.dev/sync">
     Connect an embedded editor to files through your development server.
   </Card>
 </Cards>
 
 ### Write with Components
 
-Built-in editing support includes Fumadocs components such as Callout, Cards, Steps, Accordions, and Files.
+Built-in editing support includes Kumodocs components such as Callout, Cards, Steps, Accordions, and Files.
 
-Custom components can define their own editable regions with [component specs](https://editor.fumadocs.dev/components).
+Custom components can define their own editable regions with [component specs](https://editor.kumodocs.dev/components).
 
 <Callout title="Keep your existing content setup">
-  The editor works on your Markdown and MDX files. Continue using [Fumadocs MDX](/docs/mdx) to load
+  The editor works on your Markdown and MDX files. Continue using [Kumodocs MDX](/docs/mdx) to load
   them and your React framework to render the published site.
 </Callout>

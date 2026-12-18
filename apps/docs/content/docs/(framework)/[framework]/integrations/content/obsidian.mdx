@@ -1,9 +1,9 @@
 ---
 title: Obsidian
-description: Render an Obsidian vault directly with Fumadocs.
+description: Render an Obsidian vault directly with Kumodocs.
 ---
 
-`fumadocs-obsidian` exposes a runtime content source. It reads and compiles the vault directly, so it does not generate intermediate MDX files or need a Fumadocs MDX remark plugin.
+`kumodocs-obsidian` exposes a runtime content source. It reads and compiles the vault directly, so it does not generate intermediate MDX files or need a Kumodocs MDX remark plugin.
 
 Supported Obsidian syntax includes:
 
@@ -19,19 +19,19 @@ Ambiguous wikilink names resolve like Obsidian: notes take precedence over attac
 Install the package:
 
 ```package-install
-fumadocs-obsidian
+kumodocs-obsidian
 ```
 
 ### Generate Styles
 
-The components from `fumadocs-obsidian/ui` are styled with Tailwind CSS. Add the following line so their classes are generated:
+The components from `kumodocs-obsidian/ui` are styled with Tailwind CSS. Add the following line so their classes are generated:
 
 ```css title="Tailwind CSS"
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 /* [!code ++] */
-@import 'fumadocs-obsidian/css/preset.css';
+@import 'kumodocs-obsidian/css/preset.css';
 ```
 
 ### Configure Source
@@ -39,8 +39,8 @@ The components from `fumadocs-obsidian/ui` are styled with Tailwind CSS. Add the
 Create an Obsidian source and pass it to `dynamicLoader()`:
 
 ```ts title="lib/source.ts"
-import { dynamicLoader } from 'fumadocs-core/source';
-import { obsidian } from 'fumadocs-obsidian';
+import { dynamicLoader } from 'kumodocs-core/source';
+import { obsidian } from 'kumodocs-obsidian';
 
 const vault = obsidian({
   dir: 'public/vault',
@@ -78,9 +78,9 @@ Serialize it in the page, and render it in a React island:
 ```tsx title="app/docs/[[...slug]]/page.tsx"
 import { getSource } from '@/lib/source';
 import { notFound } from 'next/navigation';
-import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
-import * as ObsidianComponents from 'fumadocs-obsidian/ui';
-import { DocsBody, DocsPage } from 'fumadocs-ui/layouts/docs/page';
+import defaultMdxComponents, { createRelativeLink } from 'kumodocs-ui/mdx';
+import * as ObsidianComponents from 'kumodocs-obsidian/ui';
+import { DocsBody, DocsPage } from 'kumodocs-ui/layouts/docs/page';
 
 export default async function Page({ params }: PageProps<'/docs/[[...slug]]'>) {
   const source = await getSource();
@@ -110,12 +110,12 @@ export default async function Page({ params }: PageProps<'/docs/[[...slug]]'>) {
 ```tsx title="app/routes/docs.tsx"
 import type { Route } from './+types/docs';
 import { useMemo } from 'react';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsBody, DocsPage } from 'fumadocs-ui/layouts/docs/page';
-import defaultMdxComponents from 'fumadocs-ui/mdx';
-import { useFumadocsLoader } from 'fumadocs-core/source/client';
-import * as ObsidianComponents from 'fumadocs-obsidian/ui';
-import { rendererFromSerialized } from 'fumadocs-obsidian/client';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+import { DocsBody, DocsPage } from 'kumodocs-ui/layouts/docs/page';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
+import { useKumodocsLoader } from 'kumodocs-core/source/client';
+import * as ObsidianComponents from 'kumodocs-obsidian/ui';
+import { rendererFromSerialized } from 'kumodocs-obsidian/client';
 import { getSource } from '@/lib/source';
 
 export async function loader({ params }: Route.LoaderArgs) {
@@ -131,7 +131,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 }
 
 export default function Page({ loaderData }: Route.ComponentProps) {
-  const { render, pageTree } = useFumadocsLoader(loaderData);
+  const { render, pageTree } = useKumodocsLoader(loaderData);
   const renderer = useMemo(() => rendererFromSerialized(render), [render]);
   const { body, toc } = renderer.renderSync({ ...defaultMdxComponents, ...ObsidianComponents });
 
@@ -153,17 +153,17 @@ export default function Page({ loaderData }: Route.ComponentProps) {
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 import { useMemo } from 'react';
-import { DocsBody, DocsPage } from 'fumadocs-ui/layouts/docs/page';
-import defaultMdxComponents from 'fumadocs-ui/mdx';
-import * as ObsidianComponents from 'fumadocs-obsidian/ui';
-import { rendererFromSerialized, type ObsidianRendererOptions } from 'fumadocs-obsidian/client';
+import { DocsBody, DocsPage } from 'kumodocs-ui/layouts/docs/page';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
+import * as ObsidianComponents from 'kumodocs-obsidian/ui';
+import { rendererFromSerialized, type ObsidianRendererOptions } from 'kumodocs-obsidian/client';
 import { getSource } from '@/lib/source';
 
 // the type-level check of server function results can't verify the syntax tree,
 // register it as serializable (install `@tanstack/router-core` if it isn't resolvable)
 declare module '@tanstack/router-core' {
   interface SerializableExtensions {
-    fumadocsObsidianRenderer: ObsidianRendererOptions;
+    kumodocsObsidianRenderer: ObsidianRendererOptions;
   }
 }
 
@@ -209,9 +209,9 @@ The page renders in the `src/routes/docs/route.tsx` layout of [Manual Installati
 ```tsx title="src/pages/docs/[...slugs].tsx"
 import type { PageProps } from 'waku/router';
 import { unstable_notFound } from 'waku/router/server';
-import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
-import * as ObsidianComponents from 'fumadocs-obsidian/ui';
-import { DocsBody, DocsPage } from 'fumadocs-ui/layouts/docs/page';
+import defaultMdxComponents, { createRelativeLink } from 'kumodocs-ui/mdx';
+import * as ObsidianComponents from 'kumodocs-obsidian/ui';
+import { DocsBody, DocsPage } from 'kumodocs-ui/layouts/docs/page';
 import { getSource } from '@/lib/source';
 
 export default async function Page({ slugs }: PageProps<'/docs/[...slugs]'>) {
@@ -279,12 +279,12 @@ const renderer = await page.data.load();
 
 ```tsx tab="src/components/docs.tsx"
 import { useMemo } from 'react';
-import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsBody, DocsPage } from 'fumadocs-ui/layouts/docs/page';
-import defaultMdxComponents from 'fumadocs-ui/mdx';
-import * as ObsidianComponents from 'fumadocs-obsidian/ui';
-import { rendererFromSerialized, type ObsidianRendererOptions } from 'fumadocs-obsidian/client';
+import { type SerializedPageTree, useKumodocsLoader } from 'kumodocs-core/source/client';
+import { DocsLayout } from 'kumodocs-ui/layouts/docs';
+import { DocsBody, DocsPage } from 'kumodocs-ui/layouts/docs/page';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
+import * as ObsidianComponents from 'kumodocs-obsidian/ui';
+import { rendererFromSerialized, type ObsidianRendererOptions } from 'kumodocs-obsidian/client';
 import { Provider, type ProviderProps } from '@/components/provider';
 
 export interface DocsProps extends ProviderProps {
@@ -294,7 +294,7 @@ export interface DocsProps extends ProviderProps {
 }
 
 export function Docs({ tree, render, ...props }: DocsProps) {
-  const data = useFumadocsLoader({ tree });
+  const data = useKumodocsLoader({ tree });
   const renderer = useMemo(() => rendererFromSerialized(render), [render]);
   const { body, toc } = renderer.renderSync({ ...defaultMdxComponents, ...ObsidianComponents });
 
@@ -323,7 +323,7 @@ During development, run the included content watcher alongside your app:
 ```json title="package.json"
 {
   "scripts": {
-    "dev": "fumadocs-obsidian dev -- next dev"
+    "dev": "kumodocs-obsidian dev -- next dev"
   }
 }
 ```
@@ -331,7 +331,7 @@ During development, run the included content watcher alongside your app:
 Connect the vault to it:
 
 ```ts title="lib/source.ts"
-import { watchWithDevServer } from 'fumadocs-obsidian/dev/ws';
+import { watchWithDevServer } from 'kumodocs-obsidian/dev/ws';
 
 if (process.env.NODE_ENV === 'development') {
   void watchWithDevServer(vault);
@@ -348,7 +348,7 @@ During development, the Vite plugin watches the vault through Vite's file watche
 
 ```ts tab="vite.config.ts"
 import { defineConfig } from 'vite';
-import { localContentPlugin } from 'fumadocs-obsidian/dev/vite';
+import { localContentPlugin } from 'kumodocs-obsidian/dev/vite';
 
 export default defineConfig({
   plugins: [localContentPlugin()],
@@ -361,7 +361,7 @@ export default defineConfig({
 
 ```ts tab="waku.config.ts"
 import { defineConfig } from 'waku/config';
-import { localContentPlugin } from 'fumadocs-obsidian/dev/vite';
+import { localContentPlugin } from 'kumodocs-obsidian/dev/vite';
 
 export default defineConfig({
   vite: {
@@ -376,7 +376,7 @@ export default defineConfig({
 
 ```js tab="astro.config.mjs"
 import { defineConfig } from 'astro/config';
-import { localContentPlugin } from 'fumadocs-obsidian/dev/vite';
+import { localContentPlugin } from 'kumodocs-obsidian/dev/vite';
 
 export default defineConfig({
   vite: {
@@ -388,7 +388,7 @@ export default defineConfig({
 </show>
 
 ```ts tab="lib/source.ts"
-import { watchWithVite } from 'fumadocs-obsidian/dev/vite';
+import { watchWithVite } from 'kumodocs-obsidian/dev/vite';
 
 if (import.meta.env.DEV) watchWithVite(vault);
 ```
@@ -402,8 +402,8 @@ Wikilinks and aliases can create dependencies across files, so a change invalida
 Use `staticSource()` when the vault only needs to be read once:
 
 ```ts title="lib/source.ts"
-import { loader } from 'fumadocs-core/source';
-import { obsidian } from 'fumadocs-obsidian';
+import { loader } from 'kumodocs-core/source';
+import { obsidian } from 'kumodocs-obsidian';
 
 const vault = obsidian({
   dir: 'public/vault',
@@ -420,8 +420,8 @@ export const source = loader(await vault.staticSource(), {
 Use Standard Schema-compatible validators to customize page frontmatter and `meta.json` files:
 
 ```ts title="lib/source.ts"
-import { frontmatterSchema, obsidian } from 'fumadocs-obsidian';
-import { metaSchema } from 'fumadocs-core/source/schema';
+import { frontmatterSchema, obsidian } from 'kumodocs-obsidian';
+import { metaSchema } from 'kumodocs-core/source/schema';
 import { z } from 'zod';
 
 const vault = obsidian({
@@ -443,7 +443,7 @@ Pass remark/rehype plugins to enable syntax features separately:
 - [Math](/docs/markdown/math).
 
 ```ts title="lib/source.ts"
-import { obsidian } from 'fumadocs-obsidian';
+import { obsidian } from 'kumodocs-obsidian';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 

@@ -5,7 +5,7 @@ description: Replace the UI of stories, or build your own on the headless layer.
 
 ## Overview
 
-`@fumadocs/story` exports `<StoryProvider />`, `useStory()` and `useStoryArgs()`, which provide the state of a story without UI:
+`@kumodocs/story` exports `<StoryProvider />`, `useStory()` and `useStoryArgs()`, which provide the state of a story without UI:
 
 - the selected variant, and the preset it resolves to
 - the arguments of the rendered component, debounced so typing doesn't re-render it on every keystroke
@@ -19,7 +19,7 @@ The built-in panel is built on them, and you can swap the panel for your own.
 <show when={props.framework === 'next'}>
 
 ```tsx title="lib/story.tsx"
-import { defineStoryFactory } from '@fumadocs/story/next/client';
+import { defineStoryFactory } from '@kumodocs/story/next/client';
 import { StoryPanel } from '@/components/story-panel';
 
 export const { defineStory } = defineStoryFactory({ WithControl: StoryPanel });
@@ -30,7 +30,7 @@ export const { defineStory } = defineStoryFactory({ WithControl: StoryPanel });
 <show when={props.framework !== 'next'}>
 
 ```tsx title="lib/story.tsx"
-import { defineStoryFactory } from '@fumadocs/story/vite/client';
+import { defineStoryFactory } from '@kumodocs/story/vite/client';
 import { StoryPanel } from '@/components/story-panel';
 
 export const { defineStory } = defineStoryFactory({ WithControl: StoryPanel });
@@ -42,7 +42,7 @@ It receives the presets of the story and the component to render.
 
 ```tsx title="components/story-panel.tsx"
 'use client';
-import { StoryProvider, useStory, useStoryArgs, type WithControlProps } from '@fumadocs/story';
+import { StoryProvider, useStory, useStoryArgs, type WithControlProps } from '@kumodocs/story';
 
 export function StoryPanel(props: WithControlProps) {
   return (
@@ -78,7 +78,7 @@ function Content() {
 | `useStoryArgs()`  | The arguments of the rendered component, following the controls.                                |
 | `useStoryFrame()` | A ref for the iframe of [`frame`](/docs/integrations/story#frame), sending the arguments to it. |
 
-Controls are edited through [`@fumari/stf`](https://github.com/fuma-nama/fumadocs/tree/dev/packages/stf), the form engine `<StoryProvider />` sets up. `preset.controls` is the [type tree](/docs/integrations/story#controls) of the component props.
+Controls are edited through [`@fumari/stf`](https://github.com/fuma-cli/tree/dev/packages/stf), the form engine `<StoryProvider />` sets up. `preset.controls` is the [type tree](/docs/integrations/story#controls) of the component props.
 
 <Callout title="Start from the built-in panel">
   Writing a full control panel means handling every node kind of the type tree. Install the built-in
@@ -90,13 +90,13 @@ Controls are edited through [`@fumari/stf`](https://github.com/fuma-nama/fumadoc
 The entire panel, including its argument controls:
 
 ```npm
-npx @fumadocs/cli add story/controls
+npx @kumodocs/cli add story/controls
 ```
 
 <show when={props.framework === 'next'}>
 
 ```tsx title="lib/story.tsx"
-import { defineStoryFactory } from '@fumadocs/story/next/client';
+import { defineStoryFactory } from '@kumodocs/story/next/client';
 import { WithControl } from '@/components/story';
 
 export const { defineStory } = defineStoryFactory({ WithControl });
@@ -107,7 +107,7 @@ export const { defineStory } = defineStoryFactory({ WithControl });
 <show when={props.framework !== 'next'}>
 
 ```tsx title="lib/story.tsx"
-import { defineStoryFactory } from '@fumadocs/story/vite/client';
+import { defineStoryFactory } from '@kumodocs/story/vite/client';
 import { WithControl } from '@/components/story';
 
 export const { defineStory } = defineStoryFactory({ WithControl });

@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'తెలుగు',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'AIని అడగండి',
   'Back to Home(404 not found page)': 'హోమ్‌కు తిరిగి వెళ్లండి',
   'Choose a language(language switcher)': 'భాషను ఎంచుకోండి',
@@ -164,7 +164,7 @@ const translations = {
   'Variables(playground server select)': 'చరరాశులు',
   '{count} items(playground)': '{count} అంశాలు',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'దీన్ని మీ OAuth అప్లికేషన్‌లో అనుమతించిన దారిమళ్లింపు URIలకు జోడించండి.',
   'Authenticate using username and password.(OAuth dialog)':
@@ -257,7 +257,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'ధృవీకరణ పేజీలో నమోదు చేయడానికి మీకు ఒక కోడ్ అందుతుంది.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API కీ',
   'Address Parameters(operation page)': 'చిరునామా పారామీటర్లు',
   'Asymmetric encryption(security scheme)': 'అసమమిత గుప్తీకరణ',
@@ -337,7 +337,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} ఈ సందేశాలను మీకు పంపుతుంది',
   '{length} bytes(playground)': '{length} బైట్లు',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': 'మరో +{count}',
   'Argument of(type page)': 'ఆర్గ్యుమెంట్‌గా ఉపయోగించే చోటు',
   'Arguments(graphql schema ui)': 'ఆర్గ్యుమెంట్లు',
@@ -394,7 +394,7 @@ const translations = {
   'Variables(operation page)': 'చరరాశులు',
   'Waiting for events.(graphql playground)': 'ఈవెంట్‌ల కోసం వేచి ఉంది.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 అంశం',
   'Add Item(story arguments form)': 'అంశాన్ని జోడించండి',
   'Back(story controls)': 'వెనుకకు',
@@ -417,7 +417,7 @@ const translations = {
   'Variant(story controls)': 'వైవిధ్యం',
   '{count} items(story arguments form)': '{count} అంశాలు',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 ఫలితం',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'సమాధానాలు డాక్యుమెంటేషన్ నుంచి వస్తాయి, AI పొరపాట్లు చేయవచ్చు.',

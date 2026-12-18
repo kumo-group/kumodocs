@@ -1,14 +1,14 @@
 ---
-title: Fumadocs MDX v12
+title: Kumodocs MDX v12
 description: Runtime improvements & LLM integrations.
 date: 2025-09-20
-authors: [fuma]
-tags: [Release, Fumadocs MDX]
+authors: [kumo]
+tags: [Release, Kumodocs MDX]
 ---
 
 ## Overview
 
-Fumadocs MDX v12 mainly aims to unify Fumadocs MDX on Vite and Next.js.
+Kumodocs MDX v12 mainly aims to unify Kumodocs MDX on Vite and Next.js.
 
 It contains renames to certain APIs (import paths are unaffected), migrations may be necessary.
 
@@ -84,7 +84,7 @@ console.log(await page.data.getText('processed'));
 To access processed Markdown content, you need to enable `includeProcessedMarkdown` in collection config.
 
 ```ts title="source.config.ts"
-import { defineDocs } from 'fumadocs-mdx/config';
+import { defineDocs } from 'kumodocs-mdx/config';
 
 export default defineDocs({
   docs: {

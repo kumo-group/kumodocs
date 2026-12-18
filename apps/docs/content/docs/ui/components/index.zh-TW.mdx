@@ -14,7 +14,7 @@ description: 讓文件更完善的額外元件
 預設的 MDX 元件包含卡片 (Cards) 、提示框 (Callouts) 、程式碼區塊與標題 (Headings) 。
 
 ```ts
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 ```
 
 ### 相對連結 [#relative-link]
@@ -24,7 +24,7 @@ import defaultMdxComponents from 'fumadocs-ui/mdx';
 若要讓 `href` 中的連結支援相對檔案路徑，請以下列方式覆寫預設的 `a` 元件：
 
 ```tsx title="app/docs/[[...slug]]/page.tsx"
-import { createRelativeLink } from 'fumadocs-ui/mdx';
+import { createRelativeLink } from 'kumodocs-ui/mdx';
 import { source } from '@/lib/source';
 import { getMDXComponents } from '@/components/mdx';
 

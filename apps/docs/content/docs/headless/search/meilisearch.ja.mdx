@@ -1,6 +1,6 @@
 ---
 title: Meilisearch
-description: Meilisearch を Fumadocs に統合する
+description: Meilisearch を Kumodocs に統合する
 ---
 
 [Meilisearch](https://www.meilisearch.com) は、タイプミス許容とフィルタリング機能を備えたオープンソースの検索エンジンです。セルフホストすることも、Meilisearch Cloud を利用することもできます。
@@ -37,13 +37,13 @@ MEILISEARCH_ADMIN_KEY="Default Admin API Key"
 
 UI の実装方法には、いくつかの選択肢があります。
 
-* [Fumadocs UI の検索ダイアログ](/docs/search/meilisearch)を使用する。
+* [Kumodocs UI の検索ダイアログ](/docs/search/meilisearch)を使用する。
 
 * 組み込みの検索クライアントフックを使用して独自に構築する。
 
   ```ts twoslash
   import { Meilisearch } from 'meilisearch';
-  import { useMeilisearch } from 'fumadocs-core/search/client';
+  import { useMeilisearch } from 'kumodocs-core/search/client';
 
   const client = new Meilisearch({
     host: 'host url',
@@ -56,7 +56,7 @@ UI の実装方法には、いくつかの選択肢があります。
   });
   ```
 
-  <auto-type-table type="import(&#x22;fumadocs-core/search/client/meilisearch&#x22;).MeilisearchOptions" />
+  <auto-type-table type="import(&#x22;kumodocs-core/search/client/meilisearch&#x22;).MeilisearchOptions" />
 
 * Meilisearch の公式クライアントを直接使用する。
 
@@ -72,11 +72,11 @@ toDocuments(source, { tag: (page) => page.slugs[0] });
 
 あわせて、検索クライアントも更新してください。
 
-* **Fumadocs UI**: 検索 UI で[タグフィルター](/docs/search/meilisearch#tag-filter)を有効にします。
+* **Kumodocs UI**: 検索 UI で[タグフィルター](/docs/search/meilisearch#tag-filter)を有効にします。
 * **検索クライアント**: `useMeilisearch()` にタグを渡します。
 
   ```ts
-  import { useMeilisearch } from 'fumadocs-core/search/client';
+  import { useMeilisearch } from 'kumodocs-core/search/client';
 
   const { search, onSearchChange, isLoading, data } = useMeilisearch({
     tag: '<your tag value>', // [!code ++]
@@ -89,8 +89,8 @@ toDocuments(source, { tag: (page) => page.slugs[0] });
 ドキュメントには各ページのロケールが含まれているため、`locale` を渡すと特定の言語で検索できます。
 
 ```ts
-import { useI18n } from 'fumadocs-ui/contexts/i18n';
-import { useMeilisearch } from 'fumadocs-core/search/client';
+import { useI18n } from 'kumodocs-ui/contexts/i18n';
+import { useMeilisearch } from 'kumodocs-core/search/client';
 
 const { locale } = useI18n();
 const { search, onSearchChange, isLoading, data } = useMeilisearch({

@@ -1,6 +1,6 @@
 ---
 title: テーマ
-description: Fumadocs UI にテーマを追加する
+description: Kumodocs UI にテーマを追加する
 ---
 
 import { WidthTrigger } from './theme.client';
@@ -10,24 +10,24 @@ export const frontmatter = { icon: Palette };
 
 ## 概要 [#overview]
 
-Fumadocs UI は、Tailwind CSS のプリセットを通じて独自のカラー、アニメーション、ユーティリティを追加します。
+Kumodocs UI は、Tailwind CSS のプリセットを通じて独自のカラー、アニメーション、ユーティリティを追加します。
 
 ### セットアップ [#setup]
 
-サポートしているのは Tailwind CSS v4 のみです。プリセットには Fumadocs UI 自体のソースも含まれます。
+サポートしているのは Tailwind CSS v4 のみです。プリセットには Kumodocs UI 自体のソースも含まれます。
 
 ```css title="Tailwind CSS"
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/neutral.css';
+@import 'kumodocs-ui/css/preset.css';
 ```
 
-**Shadcn UI** を使用している場合は、代わりに `shadcn` プリセットを使用できます。Fumadocs UI には Shadcn UI のテーマの色が適用されます。
+**Shadcn UI** を使用している場合は、代わりに `shadcn` プリセットを使用できます。Kumodocs UI には Shadcn UI のテーマの色が適用されます。
 
 ```css
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/shadcn.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/shadcn.css';
+@import 'kumodocs-ui/css/preset.css';
 ```
 
 詳しくは[カラー](#colors)を参照してください。
@@ -38,7 +38,7 @@ Tailwind CSS プラグインまたはビルド済みのスタイルシートを�
 
 ### ライト/ダークモード [#lightdark-modes]
 
-Fumadocs は [`next-themes`](https://github.com/pacocoursey/next-themes) を使ってライト/ダークモードをサポートしています。`next-themes` は Root Provider に組み込まれています。
+Kumodocs は [`next-themes`](https://github.com/pacocoursey/next-themes) を使ってライト/ダークモードをサポートしています。`next-themes` は Root Provider に組み込まれています。
 
 詳しくは [Root Provider](/docs/ui/layouts/root-provider#theme-provider) を参照してください。
 
@@ -49,7 +49,7 @@ RTL (右から左) レイアウトに対応しています。
 RTL を有効にするには、body とルートプロバイダーの `dir` prop を `rtl` に設定してください。
 
 ```tsx
-import { RootProvider } from 'fumadocs-ui/provider/<framework>';
+import { RootProvider } from 'kumodocs-ui/provider/<framework>';
 import type { ReactNode } from 'react';
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -80,8 +80,8 @@ CSS 変数を使って、Docs レイアウトの最大幅をカスタマイズ�
 多数のプリセットが標準で用意されているので、お好みのものを選択できます。
 
 ```css
-@import 'fumadocs-ui/css/<theme>.css';
-@import 'fumadocs-ui/css/preset.css';
+@import 'kumodocs-ui/css/<theme>.css';
+@import 'kumodocs-ui/css/preset.css';
 ```
 
 <Tabs items={['neutral', 'black', 'vitepress', 'dusk', 'catppuccin', 'ocean', 'purple', 'solar', 'emerald', 'ruby', 'aspen']}>
@@ -190,7 +190,7 @@ CSS 変数を使って、Docs レイアウトの最大幅をカスタマイズ�
 <div className="prose prose-sm">...</div>
 ```
 
-> このプラグインは Fumadocs UI の MDX コンポーネントと組み合わせて使うことを前提としており、`@tailwindcss/typography` と競合する可能性があります。
+> このプラグインは Kumodocs UI の MDX コンポーネントと組み合わせて使うことを前提としており、`@tailwindcss/typography` と競合する可能性があります。
 >
 > デフォルトのプラグインではなく `@tailwindcss/typography` を使いたい場合は、競合を避けるために [`className` オプションを設定](https://github.com/tailwindlabs/tailwindcss-typography/blob/main/README.md#changing-the-default-class-name)してください。
 >

@@ -34,9 +34,9 @@ Run the [command](/docs/cli) below.
 
 ## Usage
 
-Remark Structure is a remark plugin. Fumadocs MDX enables it by default and exports the records as `structuredData`. Pass options with `remarkStructureOptions`.
+Remark Structure is a remark plugin. Kumodocs MDX enables it by default and exports the records as `structuredData`. Pass options with `remarkStructureOptions`.
 
-In Fumadocs MDX, the records are generated with the page props: content inside a [`<show>`](/docs/markdown#show) that isn't rendered is left out, and expressions are replaced by their values. Outside Fumadocs MDX, expressions are kept as source text.
+In Kumodocs MDX, the records are generated with the page props: content inside a [`<show>`](/docs/markdown#show) that isn't rendered is left out, and expressions are replaced by their values. Outside Kumodocs MDX, expressions are kept as source text.
 
 ## Records
 
@@ -48,10 +48,10 @@ Headings, paragraphs, blockquotes, tables and JSX elements are recorded (see `ty
 - A JSX element is a record when it has no children (see `mdxTypes`), or fits on one line.
 - Content inside a record isn't recorded again.
 
-In Fumadocs MDX, the plugin keeps the elements of components by default, like `<Callout>` but not `<div>`. Outside Fumadocs MDX, it keeps `File`, `TypeTable`, `Callout` and `Card`. Change it with `filterElement`:
+In Kumodocs MDX, the plugin keeps the elements of components by default, like `<Callout>` but not `<div>`. Outside Kumodocs MDX, it keeps `File`, `TypeTable`, `Callout` and `Card`. Change it with `filterElement`:
 
 ```ts tab="unified" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -63,7 +63,7 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { defineConfig } from 'fumadocs-mdx/config';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {
@@ -76,7 +76,7 @@ export default defineConfig({
 
 ## Components
 
-In Fumadocs MDX, a kept JSX element is recorded in one of two forms, depending on how you read the records:
+In Kumodocs MDX, a kept JSX element is recorded in one of two forms, depending on how you read the records:
 
 - `await page.data.structuredData()`: components are rendered for the [`search` target](/docs/headless/utils/markdown#targets), and the element is replaced by its Markdown form. Collections with `async: false` don't have this function.
 - `structuredData` of the loaded page, or of `page.data` with `async: false`: components aren't rendered. The element is kept as an HTML tag, which search dialogs render as a component.
@@ -88,11 +88,11 @@ Search reads pages from `getPages()`, which have no custom props. Import or decl
 A component defines its text for search with [`asMarkdown()`](/docs/headless/utils/markdown#asmarkdown):
 
 ```tsx
-import { asMarkdown } from 'fumadocs-core/server';
+import { asMarkdown } from 'kumodocs-core/server';
 
 export function ProductName() {
-  if (asMarkdown()) return 'Fumadocs';
-  return <span className="font-semibold">Fumadocs</span>;
+  if (asMarkdown()) return 'Kumodocs';
+  return <span className="font-semibold">Kumodocs</span>;
 }
 ```
 
@@ -119,7 +119,7 @@ To change the Markdown of authored content in records only, edit the `search` na
 On unified, `structure()` extracts the records from a string:
 
 ```ts
-import { structure } from 'fumadocs-core/mdx-plugins';
+import { structure } from 'kumodocs-core/mdx-plugins';
 import remarkMath from 'remark-math';
 
 // with the remark plugins your content needs

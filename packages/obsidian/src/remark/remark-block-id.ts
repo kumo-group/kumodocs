@@ -3,7 +3,7 @@ import type { Nodes, Root, Text } from 'mdast';
 import { replace } from '@/utils/mdast-replace';
 import { walk } from '@/utils/mdast-walk';
 import type { MdxJsxFlowElement } from 'mdast-util-mdx';
-import { replaceSource } from 'fumadocs-core/mdx-plugins/stringifier';
+import { replaceSource } from 'kumodocs-core/mdx-plugins/stringifier';
 
 const Regex = /(?<=^|\s)\^(?<block_id>[\w-]+)$/m;
 

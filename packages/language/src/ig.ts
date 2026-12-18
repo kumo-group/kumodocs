@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Igbo',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'Jụọ AI',
   'Back to Home(404 not found page)': 'Laghachi na peeji mbụ',
   'Choose a language(language switcher)': 'Họrọ asụsụ',
@@ -164,7 +164,7 @@ const translations = {
   'Variables(playground server select)': 'Agbanwe agbanwe',
   '{count} items(playground)': 'Ihe {count}',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     "Tinye nke a na URI ntugharị ndị anabatara n'ime ngwa OAuth gị.",
   'Authenticate using username and password.(OAuth dialog)':
@@ -256,7 +256,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Unu ga-enweta koodu ị ga-etinye na ibe nkwenye.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'Igodo API',
   'Address Parameters(operation page)': 'Paramita Adreesị',
   'Asymmetric encryption(security scheme)': 'Izo data ezo na igodo abụọ dị iche',
@@ -336,7 +336,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} na-ezigara gị ozi ndị a',
   '{length} bytes(playground)': 'Bait {length}',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '+{count} ọzọ',
   'Argument of(type page)': 'Uru ntinye nke',
   'Arguments(graphql schema ui)': 'Uru ntinye',
@@ -395,7 +395,7 @@ const translations = {
   'Variables(operation page)': 'Ngbanwe',
   'Waiting for events.(graphql playground)': 'A na-eche ihe omume.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': 'Ihe 1',
   'Add Item(story arguments form)': 'Tinye Ihe',
   'Back(story controls)': 'Laghachi',
@@ -418,7 +418,7 @@ const translations = {
   'Variant(story controls)': 'Ụdị dị iche',
   '{count} items(story arguments form)': 'Ihe {count}',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': 'Nsonaazụ 1',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Azịza na-esite na akwụkwọ ntụziaka, AI nwere ike imehie ihe.',

@@ -4,7 +4,7 @@ description: Allow zoom-in images in your documentation
 preview: zoomImage
 ---
 
-import { ImageZoom, Lightbox } from 'fumadocs-ui/components/image-zoom';
+import { ImageZoom, Lightbox } from 'kumodocs-ui/components/image-zoom';
 
 <Installation name="image-zoom" />
 
@@ -13,8 +13,8 @@ import { ImageZoom, Lightbox } from 'fumadocs-ui/components/image-zoom';
 Replace `img` with `ImageZoom` in your MDX components.
 
 ```tsx title="components/mdx.tsx"
-import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
-import defaultComponents from 'fumadocs-ui/mdx';
+import { ImageZoom } from 'kumodocs-ui/components/image-zoom';
+import defaultComponents from 'kumodocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -69,7 +69,7 @@ Zoomable images inside `<Lightbox />` open in one viewer. Browse them with arrow
 Wrap your page content to browse every image of the page:
 
 ```tsx title="app/docs/[[...slug]]/page.tsx"
-import { Lightbox } from 'fumadocs-ui/components/image-zoom';
+import { Lightbox } from 'kumodocs-ui/components/image-zoom';
 
 <DocsBody>
   {/* [!code ++] */}

@@ -1,7 +1,7 @@
 import type { AsyncAPIObject } from '@/types';
 import Slugger, { slug } from 'github-slugger';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins';
 import type { GeneratedPageProps } from './builder';
 import { dereferenceBundledDocument } from '../document/dereference';
 import { resolveOperation, type OperationMessage } from '../schema';

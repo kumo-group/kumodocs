@@ -1,7 +1,7 @@
-import type { Plugin } from 'fumadocs-core/framework/plugin';
-import type { LoaderConfig, Page } from 'fumadocs-core/source';
-import type { Components } from 'fumadocs-core/utils/hast-to-jsx';
-import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
+import type { Plugin } from 'kumodocs-core/framework/plugin';
+import type { LoaderConfig, Page } from 'kumodocs-core/source';
+import type { Components } from 'kumodocs-core/utils/hast-to-jsx';
+import defaultMdxComponents, { createRelativeLink } from 'kumodocs-ui/mdx';
 import { createLinearFileHandler } from './file';
 import { isLinearPageData, loadPage, type LinearIntegration } from './source';
 

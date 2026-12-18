@@ -1,10 +1,10 @@
-import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { TranslationPreset } from 'kumodocs-core/i18n';
+import type { Translations as UITranslations } from 'kumodocs-ui/i18n';
+import type { Translations as OpenAPITranslations } from 'kumodocs-openapi/i18n';
+import type { Translations as AsyncAPITranslations } from '@kumodocs/asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from '@kumodocs/graphql/i18n';
+import type { Translations as StoryTranslations } from '@kumodocs/story/i18n';
+import type { Translations as AIChatTranslations } from '@kumodocs/ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &
@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Magyar',
 
-  // fumadocs-ui
+  // kumodocs-ui
   'Ask AI(AI chat button)': 'Kérdezze az AI-t',
   'Back to Home(404 not found page)': 'Vissza a főoldalra',
   'Choose a language(language switcher)': 'Válasszon nyelvet',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Változók',
   '{count} items(playground)': '{count} elem',
 
-  // fumadocs-openapi
+  // kumodocs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'Adja hozzá ezt az OAuth-alkalmazás engedélyezett átirányítási URI-jaihoz.',
   'Authenticate using username and password.(OAuth dialog)':
@@ -262,7 +262,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Kapni fog egy kódot, amelyet az ellenőrző oldalon kell megadnia.',
 
-  // @fumadocs/asyncapi
+  // @kumodocs/asyncapi
   'API Key(security scheme)': 'API-kulcs',
   'Address Parameters(operation page)': 'Címparaméterek',
   'Asymmetric encryption(security scheme)': 'Aszimmetrikus titkosítás',
@@ -346,7 +346,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} ezeket az üzeneteket küldi Önnek',
   '{length} bytes(playground)': '{length} bájt',
 
-  // @fumadocs/graphql
+  // @kumodocs/graphql
   '+{count} more(graphql playground)': '+{count} további',
   'Argument of(type page)': 'Ezek argumentuma',
   'Arguments(graphql schema ui)': 'Argumentumok',
@@ -408,7 +408,7 @@ const translations = {
   'Variables(operation page)': 'Változók',
   'Waiting for events.(graphql playground)': 'Várakozás eseményekre.',
 
-  // @fumadocs/story
+  // @kumodocs/story
   '1 item(story arguments form)': '1 elem',
   'Add Item(story arguments form)': 'Elem hozzáadása',
   'Back(story controls)': 'Vissza',
@@ -431,7 +431,7 @@ const translations = {
   'Variant(story controls)': 'Változat',
   '{count} items(story arguments form)': '{count} elem',
 
-  // @fumadocs/ai-chat
+  // @kumodocs/ai-chat
   '1 result(AI chat)': '1 találat',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'A válaszok a dokumentációból származnak, az AI tévedhet.',

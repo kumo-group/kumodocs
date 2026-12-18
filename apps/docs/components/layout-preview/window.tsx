@@ -1,5 +1,5 @@
 'use client';
-import { Image } from 'fumadocs-core/framework';
+import { Image } from 'kumodocs-core/framework';
 import type { ReactNode } from 'react';
 import Wallpaper from '@/app/[lang]/(home)/story.png';
 

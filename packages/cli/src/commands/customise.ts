@@ -9,7 +9,7 @@ import type { InstallTarget } from 'fuma-cli/registry/installer';
 import { UIRegistries } from '@/commands/shared';
 import { LoadedConfig } from '@/config';
 import { RegistryConnector } from 'fuma-cli/registry/connector';
-import { FumadocsComponentInstaller } from '@/registry/installer';
+import { KumodocsComponentInstaller } from '@/registry/installer';
 
 interface TargetInfo {
   targets: InstallTarget[];
@@ -28,11 +28,11 @@ interface SlotPrintInfo {
 export async function customise(config: LoadedConfig, connector: RegistryConnector) {
   if (!canPrompt)
     throw new Error(
-      '`customise` is a guided prompt, install layouts with `fumadocs add <name>` instead.',
+      '`customise` is a guided prompt, install layouts with `kumodocs add <name>` instead.',
     );
-  intro(styleText(['bgBlack', 'whiteBright'], 'Customize Fumadocs UI'));
+  intro(styleText(['bgBlack', 'whiteBright'], 'Customize Kumodocs UI'));
 
-  const installer = new FumadocsComponentInstaller(connector, config);
+  const installer = new KumodocsComponentInstaller(connector, config);
   const registry = UIRegistries[config.uiLibrary];
   const manifest = await installer.fetchManifest(registry);
 
@@ -50,8 +50,8 @@ export async function customise(config: LoadedConfig, connector: RegistryConnect
                 print: () =>
                   printLayout(
                     config,
-                    ['fumadocs-ui/layouts/docs', '@/layouts/docs'],
-                    ['fumadocs-ui/layouts/docs/page', '@/layouts/docs/page'],
+                    ['kumodocs-ui/layouts/docs', '@/layouts/docs'],
+                    ['kumodocs-ui/layouts/docs/page', '@/layouts/docs/page'],
                   ),
               },
               hint: 'the default docs layout',
@@ -64,8 +64,8 @@ export async function customise(config: LoadedConfig, connector: RegistryConnect
                 print: () =>
                   printLayout(
                     config,
-                    ['fumadocs-ui/layouts/notebook', '@/layouts/notebook'],
-                    ['fumadocs-ui/layouts/notebook/page', '@/layouts/notebook/page'],
+                    ['kumodocs-ui/layouts/notebook', '@/layouts/notebook'],
+                    ['kumodocs-ui/layouts/notebook/page', '@/layouts/notebook/page'],
                   ),
               },
               hint: 'a more compact version of docs layout',
@@ -78,8 +78,8 @@ export async function customise(config: LoadedConfig, connector: RegistryConnect
                 print: () =>
                   printLayout(
                     config,
-                    ['fumadocs-ui/layouts/flux', '@/layouts/flux'],
-                    ['fumadocs-ui/layouts/flux/page', '@/layouts/flux/page'],
+                    ['kumodocs-ui/layouts/flux', '@/layouts/flux'],
+                    ['kumodocs-ui/layouts/flux/page', '@/layouts/flux/page'],
                   ),
               },
               hint: 'the experimental variant of docs layout',
@@ -92,8 +92,8 @@ export async function customise(config: LoadedConfig, connector: RegistryConnect
                 print: () =>
                   printLayout(
                     config,
-                    ['fumadocs-ui/layouts/glass', '@/layouts/glass'],
-                    ['fumadocs-ui/layouts/glass/page', '@/layouts/glass/page'],
+                    ['kumodocs-ui/layouts/glass', '@/layouts/glass'],
+                    ['kumodocs-ui/layouts/glass/page', '@/layouts/glass/page'],
                   ),
               },
               hint: 'a docs layout with floating, translucent panels',
@@ -108,8 +108,8 @@ export async function customise(config: LoadedConfig, connector: RegistryConnect
                       print: () =>
                         printLayout(
                           config,
-                          ['fumadocs-ui/layouts/spacious', '@/layouts/spacious'],
-                          ['fumadocs-ui/layouts/spacious/page', '@/layouts/spacious/page'],
+                          ['kumodocs-ui/layouts/spacious', '@/layouts/spacious'],
+                          ['kumodocs-ui/layouts/spacious/page', '@/layouts/spacious/page'],
                         ),
                     },
                     hint: 'a docs layout with the page in an inset panel',
@@ -121,7 +121,7 @@ export async function customise(config: LoadedConfig, connector: RegistryConnect
               value: {
                 id: 'home',
                 targets: [{ registry, name: 'layouts/home' }],
-                print: () => printLayout(config, ['fumadocs-ui/layouts/home', '@/layouts/home']),
+                print: () => printLayout(config, ['kumodocs-ui/layouts/home', '@/layouts/home']),
               },
               hint: 'the layout for other non-docs pages',
             },
@@ -175,8 +175,8 @@ export async function customise(config: LoadedConfig, connector: RegistryConnect
                 print: () =>
                   printLayout(
                     config,
-                    ['fumadocs-ui/layouts/docs', '@/layouts/docs'],
-                    ['fumadocs-ui/layouts/docs/page', '@/layouts/docs/page'],
+                    ['kumodocs-ui/layouts/docs', '@/layouts/docs'],
+                    ['kumodocs-ui/layouts/docs/page', '@/layouts/docs/page'],
                   ),
               },
             },
@@ -324,7 +324,7 @@ function getSlot({
   switch (name) {
     case 'sidebar':
       if (layoutId === 'glass') {
-        // the slot file holds the whole sidebar system, and only `fumadocs-ui` exposes a `drawerHandle` for its swipeable drawer
+        // the slot file holds the whole sidebar system, and only `kumodocs-ui` exposes a `drawerHandle` for its swipeable drawer
         const drawerHandle = uiLibrary === 'base-ui';
         return [
           `Sidebar, SidebarDrawer, SidebarProvider, useSidebar${drawerHandle ? ', drawerHandle' : ''}`,

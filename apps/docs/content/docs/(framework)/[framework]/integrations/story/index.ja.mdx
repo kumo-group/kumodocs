@@ -9,7 +9,7 @@ import { story } from './client.story';
 
 ## はじめに [#introduction]
 
-Fumadocs Story は、コンポーネントを表示し、ドキュメント化するためのツールです。
+Kumodocs Story は、コンポーネントを表示し、ドキュメント化するためのツールです。
 [Storybook](https://storybook.js.org) に代わる、ドキュメントに特化したシンプルなツールで、主にコンポーネントライブラリ向けに設計されています。
 
 ストーリーという概念を初めて知る方のために、**Storybook** のドキュメントから簡単な説明を引用します。
@@ -20,20 +20,20 @@ Fumadocs Story は、コンポーネントを表示し、ドキュメント化�
 </blockquote>
 
 <Callout title="Storybook ではなくこちらを使うべきなのはどんなとき？">
-  Fumadocs Story は Storybook を置き換えるものではありません。本格的な UI テストには、引き続き Storybook をおすすめします。
+  Kumodocs Story は Storybook を置き換えるものではありません。本格的な UI テストには、引き続き Storybook をおすすめします。
 </Callout>
 
 ## インストール [#installation]
 
 ```npm
-npm i @fumadocs/story
+npm i @kumodocs/story
 ```
 
 Tailwind CSS のプリセットを追加します。
 
 ```css title="Tailwind CSS"
 /* [!code ++] */
-@import '@fumadocs/story/css/preset.css';
+@import '@kumodocs/story/css/preset.css';
 ```
 
 <show when={props.framework === 'next'}>
@@ -42,7 +42,7 @@ Tailwind CSS のプリセットを追加します。
   ```ts title="next.config.mts"
   import type { NextConfig } from 'next';
   // [!code ++]
-  import { createNextStory } from '@fumadocs/story/next';
+  import { createNextStory } from '@kumodocs/story/next';
 
   const config: NextConfig = {
     // ...
@@ -62,7 +62,7 @@ Tailwind CSS のプリセットを追加します。
 
   ```ts title="vite.config.ts"
   import { defineConfig } from 'vite';
-  import story from '@fumadocs/story/vite';
+  import story from '@kumodocs/story/vite';
 
   export default defineConfig({
     plugins: [story()],
@@ -75,7 +75,7 @@ Tailwind CSS のプリセットを追加します。
 
   ```ts title="waku.config.ts"
   import { defineConfig } from 'waku/config';
-  import story from '@fumadocs/story/vite';
+  import story from '@kumodocs/story/vite';
 
   export default defineConfig({
     vite: {
@@ -90,7 +90,7 @@ Tailwind CSS のプリセットを追加します。
 
   ```js title="astro.config.mjs"
   import { defineConfig } from 'astro/config';
-  import story from '@fumadocs/story/vite';
+  import story from '@kumodocs/story/vite';
 
   export default defineConfig({
     vite: {
@@ -106,7 +106,7 @@ Tailwind CSS のプリセットを追加します。
 
 <show when={props.framework === 'next'}>
   ```ts title="lib/story.ts"
-  import { defineStoryFactory } from '@fumadocs/story/next/client';
+  import { defineStoryFactory } from '@kumodocs/story/next/client';
 
   export const { defineStory } = defineStoryFactory();
   ```
@@ -114,7 +114,7 @@ Tailwind CSS のプリセットを追加します。
 
 <show when={props.framework !== 'next'}>
   ```ts title="lib/story.ts"
-  import { defineStoryFactory } from '@fumadocs/story/vite/client';
+  import { defineStoryFactory } from '@kumodocs/story/vite/client';
 
   export const { defineStory } = defineStoryFactory();
   ```
@@ -390,9 +390,9 @@ export const story = defineStory({
 UI レベルで[国際化](/docs/internationalization)を設定済みの場合:
 
 ```tsx title="layout.shared.tsx"
-import { defineI18n } from 'fumadocs-core/i18n';
-import { uiTranslations } from 'fumadocs-ui/i18n';
-import { storyTranslations } from '@fumadocs/story/i18n';
+import { defineI18n } from 'kumodocs-core/i18n';
+import { uiTranslations } from 'kumodocs-ui/i18n';
+import { storyTranslations } from '@kumodocs/story/i18n';
 
 const i18n = defineI18n({
   languages: ['en', 'cn'],

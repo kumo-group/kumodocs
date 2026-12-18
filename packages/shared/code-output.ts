@@ -1,4 +1,4 @@
-import type { MarkdownTarget } from 'fumadocs-core/server';
+import type { MarkdownTarget } from 'kumodocs-core/server';
 import { showCondition, type JsxAttributes } from './show';
 
 /** a value from code, like an authored expression: `fallback` is its text in outputs that can't run it */
@@ -37,7 +37,7 @@ interface Range {
   end: number;
 }
 
-/** the stringifier of a compiler, see `fumadocs-core/mdx-plugins/stringifier` */
+/** the stringifier of a compiler, see `kumodocs-core/mdx-plugins/stringifier` */
 export interface CodeStringifier<N> {
   source: string;
   range(node: N): Range | undefined;
@@ -50,7 +50,7 @@ export interface CodeStringifier<N> {
 
 export interface CodeOutputOptions<N> {
   /**
-   * What the output is for, like in `renderToMarkdown()` of `fumadocs-core/server`. Search has the text of links and
+   * What the output is for, like in `renderToMarkdown()` of `kumodocs-core/server`. Search has the text of links and
    * no images, and the content of the JSX elements it doesn't keep.
    */
   target: MarkdownTarget;
@@ -227,13 +227,13 @@ export function createCodeOutput<N extends CodeNode>({
     },
     componentsCode: declare,
     /**
-     * The export of processed Markdown: a component, rendered with `renderToMarkdown()` of `fumadocs-core/server`.
+     * The export of processed Markdown: a component, rendered with `renderToMarkdown()` of `kumodocs-core/server`.
      * Its elements resolve like in the content, a missing MDX component is kept as JSX syntax.
      */
     markdownCode(as: string, text: string, scope: () => ReadonlySet<string>): string {
       const declaration = declare(scope, '_jsxComponents(props.components)');
       return [
-        `import { asMarkdown as _asMarkdown${declaration && ', jsxComponents as _jsxComponents'} } from "fumadocs-core/server";`,
+        `import { asMarkdown as _asMarkdown${declaration && ', jsxComponents as _jsxComponents'} } from "kumodocs-core/server";`,
         `export function ${as}(props) {`,
         '  if (!_asMarkdown()) return null;',
         declaration,

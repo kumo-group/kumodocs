@@ -5,7 +5,7 @@ description: Rendering diagrams in your docs
 
 ## Setup
 
-Fumadocs doesn't have a built-in Mermaid wrapper provided, we recommend using `mermaid` directly.
+Kumodocs doesn't have a built-in Mermaid wrapper provided, we recommend using `mermaid` directly.
 
 You can decide the Mermaid renderer to configure:
 
@@ -95,7 +95,7 @@ npm install pele
   ./components/mdx/mermaid.tsx
 </include>
 
-Map its fonts and colors to Fumadocs, so diagrams follow light/dark mode:
+Map its fonts and colors to Kumodocs, so diagrams follow light/dark mode:
 
 <include cwd meta='title="global.css"'>
   ./app/global.css#pele
@@ -110,7 +110,7 @@ npm install beautiful-mermaid
 ```
 
 ```tsx title="components/mdx/mermaid.tsx"
-import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock';
+import { CodeBlock, Pre } from 'kumodocs-ui/components/codeblock';
 import { renderMermaidSVG } from 'beautiful-mermaid';
 
 export function Mermaid({ chart }: { chart: string }) {
@@ -138,7 +138,7 @@ export function Mermaid({ chart }: { chart: string }) {
 Add the component as a MDX component:
 
 ```tsx title="components/mdx.tsx"
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import defaultMdxComponents from 'kumodocs-ui/mdx';
 import { Mermaid } from '@/components/mdx/mermaid'; // [!code ++]
 import type { MDXComponents } from 'mdx/types';
 
@@ -230,8 +230,8 @@ Sit down: 5: Me
 You can convert `mermaid` codeblocks into the MDX usage with `remarkMdxMermaid`, a remark plugin.
 
 ```ts tab="unified" title="source.config.ts"
-import { remarkMdxMermaid } from 'fumadocs-core/mdx-plugins';
-import { defineConfig } from 'fumadocs-mdx/config';
+import { remarkMdxMermaid } from 'kumodocs-core/mdx-plugins';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   mdxOptions: {
@@ -241,8 +241,8 @@ export default defineConfig({
 ```
 
 ```ts tab="Sätteri" title="source.config.ts"
-import { remarkMdxMermaid } from '@fumadocs/satteri/remark-mdx-mermaid';
-import { defineConfig } from 'fumadocs-mdx/config';
+import { remarkMdxMermaid } from '@kumodocs/satteri/remark-mdx-mermaid';
+import { defineConfig } from 'kumodocs-mdx/config';
 
 export default defineConfig({
   satteriOptions: {

@@ -1,7 +1,7 @@
 'use client';
 import { apiHighlighter } from '@/lib/highlighter';
 import { preload } from 'react-dom';
-import { createOpenAPIPage } from 'fumadocs-openapi/ui';
+import { createOpenAPIPage } from 'kumodocs-openapi/ui';
 
 export const OpenAPIPage = createOpenAPIPage({
   highlighter: apiHighlighter,

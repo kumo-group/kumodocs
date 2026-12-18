@@ -1,7 +1,7 @@
 'use client';
 import { CodeBlock, type CodeBlockProps, Pre } from '@/components/codeblock';
-import type { Highlighter } from 'fumadocs-core/highlight';
-import { type Components, toJsx } from 'fumadocs-core/utils/hast-to-jsx';
+import type { Highlighter } from 'kumodocs-core/highlight';
+import { type Components, toJsx } from 'kumodocs-core/utils/hast-to-jsx';
 import { cn } from '@/utils/cn';
 import { type ComponentProps, createContext, type FC, Suspense, use } from 'react';
 

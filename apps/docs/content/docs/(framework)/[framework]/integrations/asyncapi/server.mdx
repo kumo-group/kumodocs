@@ -5,7 +5,7 @@ description: The AsyncAPI server instance.
 
 ## AsyncAPI Server
 
-The main config for Fumadocs AsyncAPI.
+The main config for Kumodocs AsyncAPI.
 
 > It should not be referenced in browser environments.
 
@@ -26,7 +26,7 @@ Do not pass untrusted schemas to `input`, their `$ref`s can read local files and
 </Callout>
 
 ```ts tab="Basic"
-import { createAsyncAPI } from '@fumadocs/asyncapi/server';
+import { createAsyncAPI } from '@kumodocs/asyncapi/server';
 
 export const asyncapi = createAsyncAPI({
   input: ['./streetlights.yaml'],
@@ -34,7 +34,7 @@ export const asyncapi = createAsyncAPI({
 ```
 
 ```ts tab="Functions"
-import { createAsyncAPI } from '@fumadocs/asyncapi/server';
+import { createAsyncAPI } from '@kumodocs/asyncapi/server';
 
 export const asyncapi = createAsyncAPI({
   input: {
@@ -52,7 +52,7 @@ export const asyncapi = createAsyncAPI({
 Disable caching of loaded schemas. Useful during development when schemas change frequently.
 
 ```ts
-import { createAsyncAPI } from '@fumadocs/asyncapi/server';
+import { createAsyncAPI } from '@kumodocs/asyncapi/server';
 
 export const asyncapi = createAsyncAPI({
   input: ['./asyncapi.yaml'],
@@ -65,7 +65,7 @@ export const asyncapi = createAsyncAPI({
 Pages receive the whole document in their props, so every page load, navigation and prefetch sends it again. For large documents, leave it out:
 
 ```ts title="lib/asyncapi.ts"
-import { createAsyncAPI } from '@fumadocs/asyncapi/server';
+import { createAsyncAPI } from '@kumodocs/asyncapi/server';
 
 export const asyncapi = createAsyncAPI({
   // IDs end up in URLs, keep them URL-safe
@@ -85,7 +85,7 @@ Pass `loadDocument` to load each document once per browser session. It also runs
 ```tsx title="components/api-page.tsx"
 'use client';
 import { preload } from 'react-dom';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   async loadDocument(id) {
@@ -107,7 +107,7 @@ export const AsyncAPIPage = createAsyncAPIPage({
 ```tsx title="components/api-page.tsx"
 'use client';
 import { preload } from 'react-dom';
-import { createAsyncAPIPage } from '@fumadocs/asyncapi/ui';
+import { createAsyncAPIPage } from '@kumodocs/asyncapi/ui';
 
 export const AsyncAPIPage = createAsyncAPIPage({
   async loadDocument(id) {
@@ -208,7 +208,7 @@ TanStack Start route loaders run on both the server and the browser, so your doc
 
 ```tsx title="src/routes/docs/$.tsx"
 import { createServerFn } from '@tanstack/react-start';
-import type { AsyncAPI } from '@fumadocs/asyncapi';
+import type { AsyncAPI } from '@kumodocs/asyncapi';
 import { asyncapi } from '@/lib/asyncapi';
 
 // documents the browser has loaded
@@ -231,7 +231,7 @@ export const Route = createFileRoute('/docs/$')({
 });
 
 function Page() {
-  const page = useFumadocsLoader(Route.useLoaderData());
+  const page = useKumodocsLoader(Route.useLoaderData());
   // the document of the first page too
   if (page.type === 'asyncapi' && typeof window !== 'undefined')
     documents.set(page.props.document, page.props.payload.bundled!);
@@ -244,7 +244,7 @@ function Page() {
 <show when={props.framework !== 'tanstack-start'}>
 
 - `loadDocument` works with generated MDX files too.
-- For the [UI installed by Fumadocs CLI](/docs/integrations/asyncapi/api-page#full-ui), pass `loadDocument` to `createAsyncAPIRenderer()`.
+- For the [UI installed by Kumodocs CLI](/docs/integrations/asyncapi/api-page#full-ui), pass `loadDocument` to `createAsyncAPIRenderer()`.
 - Browsers keep each document until a reload. With [`disableCache`](#disablecache), leave `includeDocument` on.
 
 </show>

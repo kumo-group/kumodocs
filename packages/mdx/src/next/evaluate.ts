@@ -33,7 +33,7 @@ interface Evaluation extends EvaluateOptions {
 }
 
 const require = module.createRequire(import.meta.url);
-const QueryKey = 'fumadocs-eval';
+const QueryKey = 'kumodocs-eval';
 const evaluations = new Map<string, Evaluation>();
 /** of the packages that ran, a manifest stands for its package like in the snapshots of webpack: an upgrade changes it */
 const manifests = new Set<string>();

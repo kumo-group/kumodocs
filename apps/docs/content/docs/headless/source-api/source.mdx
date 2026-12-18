@@ -12,16 +12,16 @@ Content loader accepts different content sources based on a `source` interface.
 Pass a record of source objects instead:
 
 ```ts title="lib/source.ts"
-import { loader } from 'fumadocs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 const docs = defineDocs({ dir: 'content/docs' });
 const blog = defineDocs({ dir: 'content/blog' });
 
 export const source = loader(
   {
-    docs: docs.toFumadocsSource(),
-    blog: blog.toFumadocsSource(),
+    docs: docs.toKumodocsSource(),
+    blog: blog.toKumodocsSource(),
   },
   {
     baseUrl: '/docs',
@@ -48,7 +48,7 @@ To plug your own content source, create a `StaticSource` object.
 Since Loader API doesn't rely on file system, file paths only allow virtual paths like `file.mdx` and `content/file.mdx`, `./file.mdx` and `D://content/file.mdx` are not allowed.
 
 ```ts twoslash
-import type { StaticSource } from 'fumadocs-core/source';
+import type { StaticSource } from 'kumodocs-core/source';
 
 export function createMySource(): StaticSource<{
   metaData: { title: string; pages: string[] }; // Your custom type
@@ -85,7 +85,7 @@ With [i18n](/docs/headless/internationalization/config), the language of a file 
 For content sources with revalidation, return a `DynamicSource` instead:
 
 ```ts
-import type { DynamicSource } from 'fumadocs-core/source';
+import type { DynamicSource } from 'kumodocs-core/source';
 
 export function createMySource(): DynamicSource<{
   metaData: { title: string; pages: string[] };
@@ -128,7 +128,7 @@ Dynamic sources can only be consumed by [`dynamicLoader()`](/docs/headless/sourc
 To support [path params](/docs/headless/page-conventions#path-params) in your source, pass a file like `[framework]/deploy.mdx` as one virtual file. The loader generates a page for each value, with the data from `dataAt()`, or `data` without it. Meta files work the same way:
 
 ```ts twoslash
-import type { StaticSource } from 'fumadocs-core/source';
+import type { StaticSource } from 'kumodocs-core/source';
 
 const files: StaticSource['files'] = [
   {
@@ -154,7 +154,7 @@ To resolve the data of each value ahead of the loader, like frontmatter in code,
 - `getFolderParams()` lists the params of each dynamic folder from those of its pages. Run the meta files in code of a folder at each of them.
 
 ```ts twoslash
-import { getFolderParams, getStaticParams, type Params } from 'fumadocs-core/source';
+import { getFolderParams, getStaticParams, type Params } from 'kumodocs-core/source';
 
 // frontmatter by page path, like `[framework]/deploy.mdx`
 declare const pages: Map<string, { staticParams?: Params[] }>;
@@ -183,7 +183,7 @@ const folderParams = getFolderParams(pageParams);
 To support [custom props](/docs/headless/source-api#custom-props), `dataAt()` takes them as a second argument, with the page data after the loader plugins. Return that data rendered for the params and custom props:
 
 ```tsx twoslash
-import type { StaticSource } from 'fumadocs-core/source';
+import type { StaticSource } from 'kumodocs-core/source';
 
 declare function pageAt(props: object): { title: string };
 // ---cut---
@@ -220,10 +220,10 @@ const file = new VFile({
 The plugins then export functions instead of values, like `toc` of [Rehype TOC](/docs/headless/mdx/headings#rehype-toc) and the `_markdown` component of [Remark LLMs](/docs/headless/mdx/remark-llms). Call them with the props of each page:
 
 ```tsx twoslash
-import type { StaticSource } from 'fumadocs-core/source';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import { renderToMarkdown } from 'fumadocs-core/server';
+import type { StaticSource } from 'kumodocs-core/source';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import type { TOCItemType } from 'kumodocs-core/toc';
+import { renderToMarkdown } from 'kumodocs-core/server';
 import type { MDXContent, MDXProps } from 'mdx/types';
 
 declare const compiled: {

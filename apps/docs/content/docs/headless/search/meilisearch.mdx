@@ -1,6 +1,6 @@
 ---
 title: Meilisearch
-description: Integrate Meilisearch with Fumadocs
+description: Integrate Meilisearch with Kumodocs
 ---
 
 [Meilisearch](https://www.meilisearch.com) is an open-source search engine with typo tolerance and filtering, you can self-host it or use Meilisearch Cloud.
@@ -37,12 +37,12 @@ Pre-render a `static.json` route to export the search documents on build, and sy
 
 You can consider different options for implementing the UI:
 
-- Using [Fumadocs UI search dialog](/docs/search/meilisearch).
+- Using [Kumodocs UI search dialog](/docs/search/meilisearch).
 - Build your own using the built-in search client hook:
 
   ```ts twoslash
   import { Meilisearch } from 'meilisearch';
-  import { useMeilisearch } from 'fumadocs-core/search/client';
+  import { useMeilisearch } from 'kumodocs-core/search/client';
 
   const client = new Meilisearch({
     host: 'host url',
@@ -55,7 +55,7 @@ You can consider different options for implementing the UI:
   });
   ```
 
-  <auto-type-table type='import("fumadocs-core/search/client/meilisearch").MeilisearchOptions' />
+  <auto-type-table type='import("kumodocs-core/search/client/meilisearch").MeilisearchOptions' />
 
 - Use their official clients directly.
 
@@ -71,11 +71,11 @@ toDocuments(source, { tag: (page) => page.slugs[0] });
 
 And update your search client:
 
-- **Fumadocs UI**: Enable [Tag Filter](/docs/search/meilisearch#tag-filter) on Search UI.
+- **Kumodocs UI**: Enable [Tag Filter](/docs/search/meilisearch#tag-filter) on Search UI.
 - **Search Client**: pass a tag to `useMeilisearch()`.
 
   ```ts
-  import { useMeilisearch } from 'fumadocs-core/search/client';
+  import { useMeilisearch } from 'kumodocs-core/search/client';
 
   const { search, onSearchChange, isLoading, data } = useMeilisearch({
     tag: '<your tag value>', // [!code ++]
@@ -88,8 +88,8 @@ And update your search client:
 Documents include the locale of their pages, pass `locale` to search in a language:
 
 ```ts
-import { useI18n } from 'fumadocs-ui/contexts/i18n';
-import { useMeilisearch } from 'fumadocs-core/search/client';
+import { useI18n } from 'kumodocs-ui/contexts/i18n';
+import { useMeilisearch } from 'kumodocs-core/search/client';
 
 const { locale } = useI18n();
 const { search, onSearchChange, isLoading, data } = useMeilisearch({

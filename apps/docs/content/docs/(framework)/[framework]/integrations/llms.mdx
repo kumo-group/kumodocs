@@ -8,7 +8,7 @@ description: Make your docs readable for AI agents, and add an AI chat.
 Serve your docs as Markdown for AI agents:
 
 ```package-install
-npx @fumadocs/cli feature llms
+npx @kumodocs/cli feature llms
 ```
 
 Your site then serves:
@@ -20,7 +20,7 @@ Your site then serves:
 The CLI adds `docsLlms` to `lib/source.ts`, which renders these files:
 
 ```ts title="lib/source.ts"
-import { llms } from 'fumadocs-core/source';
+import { llms } from 'kumodocs-core/source';
 
 export const docsLlms = llms(source, {
   // the Markdown of a page
@@ -71,7 +71,7 @@ Page actions let readers copy the Markdown of a page, or open it in AI apps.
 Add them to your docs page:
 
 ```tsx
-import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+import { MarkdownCopyButton, ViewOptionsPopover } from 'kumodocs-ui/layouts/docs/page';
 
 // `/llms.mdx${page.url}.md` with static export
 const markdownUrl = `${page.url}.md`;
@@ -92,7 +92,7 @@ const markdownUrl = `${page.url}.md`;
 Add them to your docs page:
 
 ```tsx
-import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+import { MarkdownCopyButton, ViewOptionsPopover } from 'kumodocs-ui/layouts/docs/page';
 
 // also served by static deployments
 const markdownUrl = `/llms.mdx${page.url}.md`;
@@ -113,7 +113,7 @@ const markdownUrl = `/llms.mdx${page.url}.md`;
 Return the Markdown URL from your loader, and add them to your docs page:
 
 ```tsx
-import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+import { MarkdownCopyButton, ViewOptionsPopover } from 'kumodocs-ui/layouts/docs/page';
 
 // in your loader
 return {
@@ -138,7 +138,7 @@ return {
 Return the Markdown URL from your loader, and add them to your docs page:
 
 ```tsx
-import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+import { MarkdownCopyButton, ViewOptionsPopover } from 'kumodocs-ui/layouts/docs/page';
 
 // in your loader
 return {
@@ -173,7 +173,7 @@ Add them to the React island of your docs page:
 ```
 
 ```tsx tab="src/components/docs.tsx"
-import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+import { MarkdownCopyButton, ViewOptionsPopover } from 'kumodocs-ui/layouts/docs/page';
 
 <div className="flex flex-row gap-2 items-center border-b pt-2 pb-6">
   <MarkdownCopyButton markdownUrl={markdownUrl} />
@@ -197,7 +197,7 @@ Agents can request the Markdown of a page with `Accept: text/markdown`. Respond 
 
 ```ts title="proxy.ts"
 import { NextRequest, NextResponse } from 'next/server';
-import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
+import { isMarkdownPreferred, rewritePath } from 'kumodocs-core/negotiation';
 
 const { rewrite: rewriteDocs } = rewritePath('/docs{/*path}', '/llms.mdx/docs{/*path}.md');
 
@@ -228,7 +228,7 @@ Agents can request the Markdown of a page with `Accept: text/markdown`. Redirect
 ```ts title="src/start.ts"
 import { createMiddleware, createStart } from '@tanstack/react-start';
 import { redirect } from '@tanstack/react-router';
-import { isMarkdownPreferred } from 'fumadocs-core/negotiation';
+import { isMarkdownPreferred } from 'kumodocs-core/negotiation';
 
 const llmMiddleware = createMiddleware().server(({ next, request }) => {
   const url = new URL(request.url);
@@ -283,7 +283,7 @@ In SPA mode, prerender the files:
 
 ```ts title="react-router.config.ts"
 import type { Config } from '@react-router/dev/config';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
 import { runnerImport } from 'vite';
 
 export default {
@@ -293,7 +293,7 @@ export default {
     // the config is loaded without your Vite plugins
     const { docsLlms } = (
       await runnerImport<typeof import('./app/lib/source')>('./app/lib/source.ts', {
-        plugins: [fumadocsMdx()],
+        plugins: [kumodocsMdx()],
         resolve: { tsconfigPaths: true },
       })
     ).module;
@@ -313,13 +313,13 @@ In SPA mode, prerender the files with Nitro:
 
 ```ts title="vite.config.ts"
 import { defineConfig, runnerImport } from 'vite';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
 import { nitro } from 'nitro/vite';
 
 // the config is loaded without your Vite plugins
 const { docsLlms } = (
   await runnerImport<typeof import('./src/lib/source')>('./src/lib/source.ts', {
-    plugins: [fumadocsMdx()],
+    plugins: [kumodocsMdx()],
     resolve: { tsconfigPaths: true },
   })
 ).module;
@@ -341,7 +341,7 @@ export default defineConfig({
 Let AI agents list, search and read your docs through an [MCP](https://modelcontextprotocol.io) server:
 
 ```package-install
-npx @fumadocs/cli feature mcp
+npx @kumodocs/cli feature mcp
 ```
 
 <show when={props.framework === 'astro'}>
@@ -360,7 +360,7 @@ Then connect an agent to it:
 }
 ```
 
-To customize the tools, see [`fumadocs-core/mcp`](/docs/headless/utils/mcp).
+To customize the tools, see [`kumodocs-core/mcp`](/docs/headless/utils/mcp).
 
 ## WebMCP
 
@@ -372,7 +372,7 @@ To customize the tools, see [`fumadocs-core/mcp`](/docs/headless/utils/mcp).
 WebMCP gives the AI agent in the reader's browser tools to search and read your docs:
 
 ```package-install
-npx @fumadocs/cli feature webmcp
+npx @kumodocs/cli feature webmcp
 ```
 
 Render the generated `WebMCP` component inside `<RootProvider />`.
@@ -384,7 +384,7 @@ Render the generated `WebMCP` component inside `<RootProvider />`.
 Add an AI chat to your docs layout:
 
 ```package-install
-npx @fumadocs/cli feature ai
+npx @kumodocs/cli feature ai
 ```
 
 Choose a provider, and set its API key in `.env.local`, like `OPENROUTER_API_KEY` for OpenRouter. To use another model, edit the generated `/api/chat` route.
@@ -393,7 +393,7 @@ The CLI adds the chat to your docs layout. If it can't find your layout, add the
 
 ```tsx tab="components/ai/layout.tsx"
 'use client';
-import { DocsLayout as Layout, type DocsLayoutProps } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout as Layout, type DocsLayoutProps } from 'kumodocs-ui/layouts/docs';
 import { AIChat, AIChatPanel, useAIChat } from './search';
 
 export function DocsLayout(props: DocsLayoutProps) {
@@ -419,7 +419,7 @@ function ChatLayout(props: DocsLayoutProps) {
 <show when={props.framework === 'next'}>
 
 ```tsx tab="app/docs/layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+import { DocsLayout } from 'kumodocs-ui/layouts/docs'; // [!code --]
 import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
 ```
 
@@ -428,7 +428,7 @@ import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
 <show when={props.framework === 'react-router'}>
 
 ```tsx tab="app/routes/docs.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+import { DocsLayout } from 'kumodocs-ui/layouts/docs'; // [!code --]
 import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
 ```
 
@@ -437,7 +437,7 @@ import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
 <show when={props.framework === 'tanstack-start'}>
 
 ```tsx tab="src/routes/docs/$.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+import { DocsLayout } from 'kumodocs-ui/layouts/docs'; // [!code --]
 import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
 ```
 
@@ -446,7 +446,7 @@ import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
 <show when={props.framework === 'waku'}>
 
 ```tsx tab="src/pages/docs/_layout.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+import { DocsLayout } from 'kumodocs-ui/layouts/docs'; // [!code --]
 import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
 ```
 
@@ -455,7 +455,7 @@ import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
 <show when={props.framework === 'astro'}>
 
 ```tsx tab="src/components/docs.tsx"
-import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+import { DocsLayout } from 'kumodocs-ui/layouts/docs'; // [!code --]
 import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
 ```
 

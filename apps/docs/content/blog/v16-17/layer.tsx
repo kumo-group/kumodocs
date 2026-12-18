@@ -68,7 +68,7 @@ export function MarkdownLayer() {
               'Install the core package:',
               '',
               '```npm',
-              'npm i fumadocs-core',
+              'npm i kumodocs-core',
               '```',
             ]}
           />
@@ -105,7 +105,7 @@ export function MarkdownLayer() {
                     <span>yarn</span>
                     <span>bun</span>
                   </p>
-                  <p className="px-2 py-1 font-mono">npm i fumadocs-core</p>
+                  <p className="px-2 py-1 font-mono">npm i kumodocs-core</p>
                 </div>
               </div>
             </Form>,
@@ -123,7 +123,7 @@ export function MarkdownLayer() {
                   'Install the core package:',
                   '',
                   '```npm',
-                  'npm i fumadocs-core',
+                  'npm i kumodocs-core',
                   '```',
                 ]}
               />

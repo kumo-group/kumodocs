@@ -1,5 +1,5 @@
 import { source } from '@/lib/source';
-import { llms } from 'fumadocs-core/source';
+import { llms } from 'kumodocs-core/source';
 import { getSection } from './source/navigation';
 import { defaultFramework, frameworks } from './framework';
 import { getPageComponents } from '@/components/mdx/page';
@@ -25,11 +25,11 @@ export const docsLlms = llms(source, {
     const framework = frameworks.find((item) => item.value === page.params?.framework);
     const category =
       {
-        framework: `Fumadocs (Framework Mode${framework ? `, ${framework.name}` : ''})`,
-        ui: 'Fumadocs UI (the default theme of Fumadocs)',
-        headless: 'Fumadocs Core (the core library of Fumadocs)',
-        mdx: 'Fumadocs MDX (the built-in content source)',
-        cli: 'Fumadocs CLI (the CLI tool for automating Fumadocs apps)',
+        framework: `Kumodocs (Framework Mode${framework ? `, ${framework.name}` : ''})`,
+        ui: 'Kumodocs UI (the default theme of Kumodocs)',
+        headless: 'Kumodocs Core (the core library of Kumodocs)',
+        mdx: 'Kumodocs MDX (the built-in content source)',
+        cli: 'Kumodocs CLI (the CLI tool for automating Kumodocs apps)',
       }[section] ?? section;
 
     let processed: string;
@@ -41,7 +41,7 @@ export const docsLlms = llms(source, {
 
     return `# ${category}: ${page.data.title}
 URL: ${page.url}
-Source: https://raw.githubusercontent.com/fuma-nama/fumadocs/refs/heads/main/apps/docs/content/docs/${page.path}
+Source: https://raw.githubusercontent.com/kumo-group/kumodocs/refs/heads/main/apps/docs/content/docs/${page.path}
 
 ${page.data.description ?? ''}
 

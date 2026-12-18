@@ -1,10 +1,10 @@
 import type { ElementContent, Nodes } from 'hast';
 import { remark } from 'remark';
-import { remarkGfm } from 'fumadocs-core/mdx-plugins/remark-gfm';
-import { rehypeCodeFromHighlighter } from 'fumadocs-core/mdx-plugins/rehype-code.core';
+import { remarkGfm } from 'kumodocs-core/mdx-plugins/remark-gfm';
+import { rehypeCodeFromHighlighter } from 'kumodocs-core/mdx-plugins/rehype-code.core';
 import remarkRehype from 'remark-rehype';
-import type { Highlighter } from 'fumadocs-core/highlight';
-import { createHighlights } from 'fumadocs-core/highlight/highlights';
+import type { Highlighter } from 'kumodocs-core/highlight';
+import { createHighlights } from 'kumodocs-core/highlight/highlights';
 
 export interface MarkdownRenderer {
   renderTypeToHast: (type: string) => Nodes | Promise<Nodes>;

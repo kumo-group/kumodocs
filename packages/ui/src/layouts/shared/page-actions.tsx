@@ -5,13 +5,13 @@ import { cn } from '@/utils/cn';
 import { useCopyButton } from '@/utils/use-copy-button';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { buttonVariants } from '@/components/ui/button';
-import { usePathname } from 'fumadocs-core/framework';
+import { usePathname } from 'kumodocs-core/framework';
 import { useTranslations } from '@fuma-translate/react';
 
 const cache = new Map<string, string>();
 
 /**
- * see https://fumadocs.dev/docs/integrations/llms#page-actions to customize.
+ * see https://dev.kumose.cc/docs/integrations/llms#page-actions to customize.
  */
 export function MarkdownCopyButton({
   markdownUrl: _markdownUrl,
@@ -69,7 +69,7 @@ export function MarkdownCopyButton({
 }
 
 /**
- * see https://fumadocs.dev/docs/integrations/llms#page-actions to customize.
+ * see https://dev.kumose.cc/docs/integrations/llms#page-actions to customize.
  */
 export function ViewOptionsPopover({
   markdownUrl,

@@ -7,9 +7,9 @@ import { SquareBookmark } from 'lucide-static';
 
 export const frontmatter = { icon: SquareBookmark };
 
-## Fumadocs Core とは [#what-is-this]
+## Kumodocs Core とは [#what-is-this]
 
-Fumadocs Core は、Next.js、React Router、TanStack Start、Waku、Astro などの React.js フレームワークでドキュメントを構築するための、サーバーサイド関数とヘッドレスコンポーネントを提供します。
+Kumodocs Core は、Next.js、React Router、TanStack Start、Waku、Astro などの React.js フレームワークでドキュメントを構築するための、サーバーサイド関数とヘッドレスコンポーネントを提供します。
 
 * [検索](/docs/headless/search)
 * パンくずリスト、サイドバー、目次のコンポーネント
@@ -18,9 +18,9 @@ Fumadocs Core は、Next.js、React Router、TanStack Start、Waku、Astro な�
 * [その他のユーティリティ](/docs/headless/utils)
 
 <Callout title="ヒント">
-  Fumadocs UI なしでも使用できます。つまり、ヘッドレスなライブラリです。
+  Kumodocs UI なしでも使用できます。つまり、ヘッドレスなライブラリです。
 
-  初心者の方や一般的な用途には、[Fumadocs UI](/docs/ui) の使用をおすすめします。
+  初心者の方や一般的な用途には、[Kumodocs UI](/docs/ui) の使用をおすすめします。
 </Callout>
 
 ## インストール [#installation]
@@ -28,24 +28,24 @@ Fumadocs Core は、Next.js、React Router、TanStack Start、Waku、Astro な�
 コアパッケージをインストールします。インテグレーションによっては追加の依存関係が必要になる場合があり、それらは各インテグレーションのガイドに記載されています。
 
 ```package-install
-fumadocs-core
+kumodocs-core
 ```
 
 一部のコンポーネントでは、フレームワークプロバイダーが必要です。
 
 ```tsx tab="Next.js"
 import type { ReactNode } from 'react';
-import { NextProvider } from 'fumadocs-core/framework/next';
+import { NextProvider } from 'kumodocs-core/framework/next';
 
 export function RootLayout({ children }: { children: ReactNode }) {
-  // Fumadocs UI を使用している場合は、代わりに `<RootProvider />` を使用してください
+  // Kumodocs UI を使用している場合は、代わりに `<RootProvider />` を使用してください
   return <NextProvider>{children}</NextProvider>;
 }
 ```
 
 ```tsx tab="React Router"
 import type { ReactNode } from 'react';
-import { ReactRouterProvider } from 'fumadocs-core/framework/react-router';
+import { ReactRouterProvider } from 'kumodocs-core/framework/react-router';
 
 export function Root({ children }: { children: ReactNode }) {
   return <ReactRouterProvider>{children}</ReactRouterProvider>;
@@ -54,7 +54,7 @@ export function Root({ children }: { children: ReactNode }) {
 
 ```tsx tab="TanStack Start"
 import type { ReactNode } from 'react';
-import { TanstackProvider } from 'fumadocs-core/framework/tanstack';
+import { TanstackProvider } from 'kumodocs-core/framework/tanstack';
 
 export function Root({ children }: { children: ReactNode }) {
   return <TanstackProvider>{children}</TanstackProvider>;
@@ -63,7 +63,7 @@ export function Root({ children }: { children: ReactNode }) {
 
 ```tsx tab="Waku"
 import type { ReactNode } from 'react';
-import { WakuProvider } from 'fumadocs-core/framework/waku';
+import { WakuProvider } from 'kumodocs-core/framework/waku';
 
 export function Root({ children }: { children: ReactNode }) {
   return <WakuProvider>{children}</WakuProvider>;
@@ -73,7 +73,7 @@ export function Root({ children }: { children: ReactNode }) {
 ```tsx tab="Astro"
 import { navigate } from 'astro:transitions/client';
 import type { ReactNode } from 'react';
-import { AstroProvider } from 'fumadocs-core/framework/astro';
+import { AstroProvider } from 'kumodocs-core/framework/astro';
 
 // React アイランド内でレンダリングされるため、Astro ページから pathname と params を渡します。
 export function Root({

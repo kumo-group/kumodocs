@@ -1,6 +1,6 @@
 import { McpServer } from '@modelcontextprotocol/server';
-import { registerSearchTool, registerSourceTools } from 'fumadocs-core/mcp';
-import { asMarkdown } from 'fumadocs-core/server';
+import { registerSearchTool, registerSourceTools } from 'kumodocs-core/mcp';
+import { asMarkdown } from 'kumodocs-core/server';
 import { getPageComponents } from '@/components/mdx/page';
 import { docsLlms } from '@/lib/llms';
 import { search } from '@/lib/search';
@@ -25,7 +25,7 @@ const files = ['/llms.txt', '/llms-full.txt'];
 
 const shown = '/docs/ui/components/banner';
 
-const guide = '/docs/cli/create-fumadocs-app';
+const guide = '/docs/cli/create-kumodocs-app';
 
 async function countProviders() {
   const row = /^\| `--ai-chat <name>` +\|(.+)$/m.exec(await docsSource(guide))?.[1];
@@ -41,7 +41,7 @@ export async function Agents() {
     return row(copy.agents, links.join(', '));
   }
 
-  const tools = new Tools({ name: 'fumadocs', version: '1.0.0' });
+  const tools = new Tools({ name: 'kumodocs', version: '1.0.0' });
   registerSourceTools(tools, source, docsLlms);
   registerSearchTool(tools, search);
   const page = docsPage(shown);

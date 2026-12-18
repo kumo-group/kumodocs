@@ -1,8 +1,8 @@
-import type * as GraphQL from '@fumadocs/graphql';
-import type * as Operation from '@fumadocs/graphql/operation';
-import type * as PlaygroundModule from '@fumadocs/graphql/playground';
-import type * as TypeDocs from '@fumadocs/graphql/type-docs';
-import type * as UI from '@fumadocs/graphql/ui';
+import type * as GraphQL from '@kumodocs/graphql';
+import type * as Operation from '@kumodocs/graphql/operation';
+import type * as PlaygroundModule from '@kumodocs/graphql/playground';
+import type * as TypeDocs from '@kumodocs/graphql/type-docs';
+import type * as UI from '@kumodocs/graphql/ui';
 
 export type OperationInfo = Operation.OperationInfo;
 export type OperationExample = GraphQL.OperationExample;

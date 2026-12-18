@@ -2,7 +2,7 @@ import { unstable_reactRouterRSC as reactRouterRSC } from '@react-router/dev/vit
 import rsc from '@vitejs/plugin-rsc';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin, type PluginOption } from 'vite';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { kumodocsMdx } from 'kumodocs-mdx/vite';
 
 // the client version reads a manifest of `@vitejs/plugin-rsc` that is not ready in `generateBundle` yet
 // remove after the next React Router release: https://github.com/remix-run/react-router/pull/15672
@@ -21,7 +21,7 @@ function fixClientVersion(plugins: PluginOption[]) {
 }
 
 export default defineConfig({
-  plugins: [fumadocsMdx(), tailwindcss(), fixClientVersion(reactRouterRSC()), rsc()],
+  plugins: [kumodocsMdx(), tailwindcss(), fixClientVersion(reactRouterRSC()), rsc()],
   resolve: {
     tsconfigPaths: true,
   },

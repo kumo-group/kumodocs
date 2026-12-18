@@ -1,5 +1,5 @@
-import type { Plugin } from 'fumadocs-core/framework/plugin';
-import type { PageData } from 'fumadocs-core/source';
+import type { Plugin } from 'kumodocs-core/framework/plugin';
+import type { PageData } from 'kumodocs-core/source';
 import type { ComponentType } from 'react';
 import { openapiTranslations } from '@/i18n';
 import type { CreateProxyOptions, OpenAPIPageData, OpenAPIServer, Proxy } from '@/server';
@@ -47,7 +47,7 @@ export default function openapiPlugin({
   const { proxyUrl, includeDocument = true } = server.options;
   if (!includeDocument && !ClientAPIPage)
     throw new Error(
-      '[Fumadocs OpenAPI] `includeDocument: false` leaves documents out of page props, pass a `ClientAPIPage` made with `createOpenAPIPage({ loadDocument })` to `openapiPlugin()`.',
+      '[Kumodocs OpenAPI] `includeDocument: false` leaves documents out of page props, pass a `ClientAPIPage` made with `createOpenAPIPage({ loadDocument })` to `openapiPlugin()`.',
     );
   const Page = ClientAPIPage ?? OpenAPIPage;
   // a pathname of the site, other URLs are proxies elsewhere
@@ -55,7 +55,7 @@ export default function openapiPlugin({
   const proxy = createProxy ?? proxyPath !== undefined;
   if (proxy && !proxyPath)
     throw new Error(
-      '[Fumadocs OpenAPI] `createProxy` of `openapiPlugin()` serves the proxy at `proxyUrl`, set `proxyUrl` of `createOpenAPI()` to a pathname like "/api/proxy".',
+      '[Kumodocs OpenAPI] `createProxy` of `openapiPlugin()` serves the proxy at `proxyUrl`, set `proxyUrl` of `createOpenAPI()` to a pathname like "/api/proxy".',
     );
 
   return {

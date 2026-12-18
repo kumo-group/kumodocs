@@ -4,7 +4,7 @@ import { Dialog } from '@base-ui/react/dialog';
 import { Radio, Square, X } from 'lucide-react';
 import { useTranslations } from '@fuma-translate/react';
 import { StfProvider } from '@fumari/stf';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { buttonVariants } from 'kumodocs-ui/components/ui/button';
 import { Badge } from 'shared-api/components/badge';
 import { DialogPopup, PlaygroundTrigger } from 'shared-api/components/dialog';
 import { Spinner } from 'shared-api/components/spinner';

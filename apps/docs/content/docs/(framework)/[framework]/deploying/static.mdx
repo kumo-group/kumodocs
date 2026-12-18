@@ -1,6 +1,6 @@
 ---
 title: Static Build
-description: Output static website with Fumadocs.
+description: Output static website with Kumodocs.
 ---
 
 import { frameworkName } from '@/lib/framework';
@@ -9,7 +9,7 @@ import { frameworkName } from '@/lib/framework';
 
 <show when={props.framework !== 'astro'}>
 
-By default, Fumadocs uses a server-first approach, which requires a running server.
+By default, Kumodocs uses a server-first approach, which requires a running server.
 You can output a static build by configuring {frameworkName(props.framework)}.
 
 </show>
@@ -91,7 +91,7 @@ See [React Router Docs](https://reactrouter.com/how-to/spa) for details.
 ```ts title="react-router.config.ts"
 import type { Config } from '@react-router/dev/config';
 import { glob } from 'node:fs/promises';
-import { createGetUrl, getSlugs } from 'fumadocs-core/source';
+import { createGetUrl, getSlugs } from 'kumodocs-core/source';
 
 const getUrl = createGetUrl('/docs');
 

@@ -10,7 +10,7 @@ function release(tag: string, data: object = {}) {
     prerelease: false,
     created_at: '2026-10-09T10:00:00Z',
     published_at: '2026-10-09T10:08:15Z',
-    html_url: `https://github.com/fuma-nama/fumadocs/releases/tag/${tag}`,
+    html_url: `https://github.com/fuma-cli/releases/tag/${tag}`,
     ...data,
   };
 }
@@ -29,29 +29,29 @@ afterEach(() => {
 
 test('releases to entries', async () => {
   const fetch = mockReleases([
-    release('@fumadocs/asyncapi@0.4.4'),
-    release('cli@16.2.18', { name: 'create-fumadocs-app@16.2.18', prerelease: true }),
+    release('@kumodocs/asyncapi@0.4.4'),
+    release('cli@16.2.18', { name: 'create-kumodocs-app@16.2.18', prerelease: true }),
     release('v1.0.0', { name: 'Big Release', body: '', published_at: null }),
-    release('fumadocs@16.17.2', { draft: true }),
+    release('kumodocs@16.17.2', { draft: true }),
   ]);
 
-  expect(await githubReleases({ owner: 'fuma-nama', repo: 'fumadocs', token: 'secret' })).toEqual({
+  expect(await githubReleases({ owner: 'kumo-group', repo: 'kumodocs', token: 'secret' })).toEqual({
     entries: [
       {
-        id: '@fumadocs/asyncapi@0.4.4',
-        title: '@fumadocs/asyncapi@0.4.4',
+        id: '@kumodocs/asyncapi@0.4.4',
+        title: '@kumodocs/asyncapi@0.4.4',
         date: new Date('2026-10-09T10:08:15Z'),
-        versions: [{ name: '@fumadocs/asyncapi', version: '0.4.4' }],
-        url: 'https://github.com/fuma-nama/fumadocs/releases/tag/@fumadocs/asyncapi@0.4.4',
-        content: 'notes of @fumadocs/asyncapi@0.4.4',
+        versions: [{ name: '@kumodocs/asyncapi', version: '0.4.4' }],
+        url: 'https://github.com/fuma-cli/releases/tag/@kumodocs/asyncapi@0.4.4',
+        content: 'notes of @kumodocs/asyncapi@0.4.4',
         prerelease: false,
       },
       {
         id: 'cli@16.2.18',
-        title: 'create-fumadocs-app@16.2.18',
+        title: 'create-kumodocs-app@16.2.18',
         date: new Date('2026-10-09T10:08:15Z'),
-        versions: [{ name: 'create-fumadocs-app', version: '16.2.18' }],
-        url: 'https://github.com/fuma-nama/fumadocs/releases/tag/cli@16.2.18',
+        versions: [{ name: 'create-kumodocs-app', version: '16.2.18' }],
+        url: 'https://github.com/fuma-cli/releases/tag/cli@16.2.18',
         content: 'notes of cli@16.2.18',
         prerelease: true,
       },
@@ -60,7 +60,7 @@ test('releases to entries', async () => {
         title: 'Big Release',
         date: new Date('2026-10-09T10:00:00Z'),
         versions: undefined,
-        url: 'https://github.com/fuma-nama/fumadocs/releases/tag/v1.0.0',
+        url: 'https://github.com/fuma-cli/releases/tag/v1.0.0',
         content: undefined,
         prerelease: false,
       },
@@ -69,7 +69,7 @@ test('releases to entries', async () => {
   });
 
   const [url, init] = fetch.mock.calls[0];
-  expect(url).toBe('https://api.github.com/repos/fuma-nama/fumadocs/releases?per_page=30&page=1');
+  expect(url).toBe('https://api.github.com/repos/kumo-group/kumodocs/releases?per_page=30&page=1');
   expect(new Headers(init.headers).get('authorization')).toBe('Bearer secret');
 });
 
@@ -79,14 +79,14 @@ test('pagination', async () => {
   });
 
   const { nextPage } = await githubReleases({
-    owner: 'fuma-nama',
-    repo: 'fumadocs',
+    owner: 'kumo-group',
+    repo: 'kumodocs',
     page: 2,
     perPage: 2,
   });
   expect(nextPage).toBe(3);
   expect(fetch.mock.calls[0][0]).toBe(
-    'https://api.github.com/repos/fuma-nama/fumadocs/releases?per_page=2&page=2',
+    'https://api.github.com/repos/kumo-group/kumodocs/releases?per_page=2&page=2',
   );
 });
 
@@ -95,7 +95,7 @@ test('pages beyond the results of GitHub', async () => {
     Response.json({ message: 'Only the first 1000 results are available.' }, { status: 422 }),
   );
 
-  expect(await githubReleases({ owner: 'fuma-nama', repo: 'fumadocs', page: 9999 })).toEqual({
+  expect(await githubReleases({ owner: 'kumo-group', repo: 'kumodocs', page: 9999 })).toEqual({
     entries: [],
   });
 });

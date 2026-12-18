@@ -10,13 +10,13 @@ import type {
   StaticSource,
   VirtualFile,
   Page,
-} from 'fumadocs-core/source';
+} from 'kumodocs-core/source';
 import { fromSchema, getPageProps, type OutputEntry } from '@/utils/pages/builder';
 import { type InternalOpenAPIMeta, toStaticData } from '@/utils/pages/to-static-data';
 import { type SourceOptions, toMetaFiles, toVirtualFiles } from 'shared-api/source';
 import type { OpenAPIPageProps_Preloaded, OpenAPIPageProps_Spec } from '@/ui';
-import type { StructuredData } from 'fumadocs-core/mdx-plugins/remark-structure';
-import type { TOCItemType } from 'fumadocs-core/toc';
+import type { StructuredData } from 'kumodocs-core/mdx-plugins/remark-structure';
+import type { TOCItemType } from 'kumodocs-core/toc';
 import { createAutoPreset, type SchemaToPagesOptions } from '@/utils/pages/preset-auto';
 import { MethodLabel } from '@/ui/components/method-label';
 
@@ -60,14 +60,14 @@ export interface OpenAPIServer {
   readonly options: OpenAPIOptions;
 
   /**
-   * Generate virtual pages for Fumadocs Source API
+   * Generate virtual pages for Kumodocs Source API
    */
   staticSource: (
     options?: OpenAPISourceOptions,
   ) => Promise<StaticSource<{ metaData: MetaData; pageData: OpenAPIPageData }>>;
 
   /**
-   * Generate virtual pages for Fumadocs Source API (note: please disable cache to allow built-in revalidation)
+   * Generate virtual pages for Kumodocs Source API (note: please disable cache to allow built-in revalidation)
    */
   dynamicSource: (
     options?: OpenAPISourceOptions,
@@ -78,7 +78,7 @@ export interface OpenAPIServer {
   ) => Promise<Pick<OpenAPIPageProps_Preloaded, 'preloaded'>>;
 
   /**
-   * Fumadocs Source API integration, pass this to `plugins` array in `loader()`.
+   * Kumodocs Source API integration, pass this to `plugins` array in `loader()`.
    */
   loaderPlugin: () => LoaderPlugin;
 }
@@ -114,7 +114,7 @@ export function createOpenAPI(options: OpenAPIOptions = {}): OpenAPIServer {
   async function getSchema(schemaId: string): Promise<LoadedDocument> {
     if (!Object.hasOwn(resolvedInput, schemaId)) {
       throw new Error(
-        `[Fumadocs OpenAPI] the document "${schemaId}" is not listed in "input", only documents from "input" can be loaded.`,
+        `[Kumodocs OpenAPI] the document "${schemaId}" is not listed in "input", only documents from "input" can be loaded.`,
       );
     }
 
@@ -235,7 +235,7 @@ export function createOpenAPI(options: OpenAPIOptions = {}): OpenAPIServer {
 
 function loaderPlugin(): LoaderPlugin {
   return {
-    name: 'fumadocs:openapi',
+    name: 'kumodocs:openapi',
     enforce: 'pre',
     transformPageTree: {
       file(node, filePath) {
@@ -277,7 +277,7 @@ function loaderPlugin(): LoaderPlugin {
 }
 
 /**
- * Generate virtual pages for Fumadocs Source API
+ * Generate virtual pages for Kumodocs Source API
  */
 export async function openapiSource(server: OpenAPIServer, options: OpenAPISourceOptions = {}) {
   return server.staticSource(options);

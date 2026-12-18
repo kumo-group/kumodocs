@@ -5,7 +5,7 @@ description: Turn content sources into a unified interface
 
 ## What it does?
 
-`loader()` provides an interface for Fumadocs to integrate with different content sources.
+`loader()` provides an interface for Kumodocs to integrate with different content sources.
 
 - Generate [page slugs and page tree](/docs/headless/page-conventions).
 - Assign URL to each page.
@@ -20,17 +20,17 @@ description: Turn content sources into a unified interface
 
 ## Usage
 
-You can use it with content sources like Fumadocs MDX, see [`source`](/docs/headless/source-api/source) for details.
+You can use it with content sources like Kumodocs MDX, see [`source`](/docs/headless/source-api/source) for details.
 
 ```ts title="lib/source.ts"
-import { loader } from 'fumadocs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { loader } from 'kumodocs-core/source';
+import { defineDocs } from 'kumodocs-mdx/macro';
 
 const docs = defineDocs({
   dir: 'content/docs',
 });
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
 });
 ```
@@ -40,9 +40,9 @@ export const source = loader(docs.toFumadocsSource(), {
 You can override the base URL, or specify a function to generate URL for each page.
 
 ```ts
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-loader(docs.toFumadocsSource(), {
+loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   // or you can customize it with function
   url(slugs, locale) {
@@ -57,9 +57,9 @@ loader(docs.toFumadocsSource(), {
 Define a custom function to generate slugs from page files.
 
 ```ts
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-loader(docs.toFumadocsSource(), {
+loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   slugs(file, next) {
     console.log(file.path, file.data);
@@ -76,11 +76,11 @@ loader(docs.toFumadocsSource(), {
 Resolve the [icon](/docs/headless/page-conventions#icons) names of pages and meta files to React elements. Icons that are already elements, like those from frontmatter in code, skip the `icon` handler.
 
 ```ts
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 import { icons } from 'lucide-react';
 import { createElement } from 'react';
 
-loader(docs.toFumadocsSource(), {
+loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   icon(icon) {
     if (!icon) {
@@ -99,9 +99,9 @@ Pass the `i18n` config to loader.
 
 ```ts title="lib/source.ts"
 import { i18n } from '@/lib/i18n';
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'kumodocs-core/source';
 
-export const source = loader(docs.toFumadocsSource(), {
+export const source = loader(docs.toKumodocsSource(), {
   baseUrl: '/docs',
   i18n, // [!code highlight]
 });
@@ -276,13 +276,13 @@ async function loader() {
 ```
 
 ```tsx tab="Client"
-import { useFumadocsLoader } from 'fumadocs-core/source/client';
+import { useKumodocsLoader } from 'kumodocs-core/source/client';
 
 function MyComponent() {
   // `useLoaderData()` receives loader data (provided by your React framework)
-  const { pageTree, ...data } = useFumadocsLoader(useLoaderData());
+  const { pageTree, ...data } = useKumodocsLoader(useLoaderData());
 
-  // now render it (e.g. via Fumadocs UI)
+  // now render it (e.g. via Kumodocs UI)
   return <DocsLayout tree={pageTree}>...</DocsLayout>;
 }
 ```
@@ -292,7 +292,7 @@ function MyComponent() {
 `dynamicLoader()` provides extra revalidation functionality to content sources, you should use it with a [dynamic source](/docs/headless/source-api/source#dynamic-source).
 
 ```ts
-import { dynamicLoader } from 'fumadocs-core/source';
+import { dynamicLoader } from 'kumodocs-core/source';
 import { createMySource } from './my-source';
 
 const source = dynamicLoader(createMySource(), {

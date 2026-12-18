@@ -10,7 +10,7 @@ function isSupportedFramework(v: string): v is Framework {
   return frameworks.includes(v as Framework);
 }
 
-/** a site of Fumapress: it sets up docs and their features with plugins, only the UI of Fumadocs is for it */
+/** a site of Fumapress: it sets up docs and their features with plugins, only the UI of Kumodocs is for it */
 export async function isFumapress(cwd = process.cwd()): Promise<boolean> {
   const files = await fs.readdir(cwd).catch(() => []);
   return files.some((file) => file.startsWith('press.config.'));
@@ -25,14 +25,14 @@ async function detect(cwd: string): Promise<Framework | undefined> {
   if (isSupportedFramework(framework)) return framework;
 }
 
-/** `fumadocs-ui` is on Radix UI before v17, or when aliased to `@fumadocs/radix-ui` */
+/** `kumodocs-ui` is on Radix UI before v17, or when aliased to `@kumodocs/radix-ui` */
 async function detectUILibrary(cwd: string): Promise<LoadedConfig['uiLibrary']> {
   const packageJson: { dependencies?: Record<string, string> } = await fs
     .readFile(path.join(cwd, 'package.json'), 'utf-8')
     .then(JSON.parse)
     .catch(() => ({}));
-  const version = packageJson.dependencies?.['fumadocs-ui'] ?? '';
-  return /@fumadocs\/radix-ui|^[\^~]?1[0-6]\b/.test(version) ? 'radix-ui' : 'base-ui';
+  const version = packageJson.dependencies?.['kumodocs-ui'] ?? '';
+  return /@kumodocs\/radix-ui|^[\^~]?1[0-6]\b/.test(version) ? 'radix-ui' : 'base-ui';
 }
 
 /** directories from shadcn's `components.json`, so components are installed at the same place */
@@ -101,7 +101,7 @@ export async function createConfigSchema(cwd = process.cwd()) {
         );
 
       return {
-        $schema: input.$schema ?? 'node_modules/@fumadocs/cli/dist/schema.json',
+        $schema: input.$schema ?? 'node_modules/@kumodocs/cli/dist/schema.json',
         aliases: {
           uiDir: shadcn.ui ?? './components/ui',
           componentsDir: shadcn.components ?? './components',

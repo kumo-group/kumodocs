@@ -1,4 +1,4 @@
-import { asMarkdown } from 'fumadocs-core/server';
+import { asMarkdown } from 'kumodocs-core/server';
 import { type Framework, frameworks } from '@/lib/framework';
 import { docsSource, row, shell } from '../../markdown';
 import { fine, heavy, Section } from '../../ui/story';
@@ -8,7 +8,7 @@ import { type Entry, Project, Starter, type Template, Templates } from './starte
 
 const { title } = copy.start;
 
-const guide = '/docs/cli/create-fumadocs-app';
+const guide = '/docs/cli/create-kumodocs-app';
 
 async function countFeatures() {
   const raw = await docsSource('/docs/cli');
@@ -53,7 +53,7 @@ const files: Record<string, Record<Framework, string>> = {
   },
 };
 
-/** the project `create-fumadocs-app` makes: the files in the deepest folder they share, then the first page */
+/** the project `create-kumodocs-app` makes: the files in the deepest folder they share, then the first page */
 function project(framework: Framework): Entry {
   const routes: Entry[] = [];
   for (const [role, paths] of Object.entries(files)) routes.push({ name: paths[framework], role });

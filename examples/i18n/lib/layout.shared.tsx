@@ -1,7 +1,7 @@
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'kumodocs-ui/layouts/shared';
 import { i18n } from '@/lib/i18n';
-import { zhTW } from '@fumadocs/language/zh-tw';
-import { uiTranslations } from 'fumadocs-ui/i18n';
+import { zhTW } from '@kumodocs/language/zh-tw';
+import { uiTranslations } from 'kumodocs-ui/i18n';
 
 export const translations = i18n.translations().extend(uiTranslations()).preset('cn', zhTW());
 

@@ -6,26 +6,26 @@ import type { LoaderContext } from 'astro/loaders';
 import type { Plugin } from 'vite';
 import type { SatteriResolvedOptions } from '@astrojs/markdown-satteri';
 import { type Data, mdxToJs } from 'satteri';
-import { frontmatter } from 'fumadocs-core/content/md/frontmatter';
-import { loader } from 'fumadocs-core/source';
-import { pageSchema } from 'fumadocs-core/source/schema';
+import { frontmatter } from 'kumodocs-core/content/md/frontmatter';
+import { loader } from 'kumodocs-core/source';
+import { pageSchema } from 'kumodocs-core/source/schema';
 import { afterAll, expect, it, vi } from 'vitest';
-import fumadocs from '@/index';
+import kumodocs from '@/index';
 import { frontmatterQuery } from '@/shared';
-import { toFumadocsSource, type MetaEntry, type PageEntry } from '@/source';
+import { toKumodocsSource, type MetaEntry, type PageEntry } from '@/source';
 
 const config = vi.hoisted(() => ({
   loaders: {} as Record<string, object>,
   root: '/',
   features: {} as object,
 }));
-vi.mock('virtual:fumadocs/config', () => config);
+vi.mock('virtual:kumodocs/config', () => config);
 /** the files of the collection, as `glob()` loads them */
 const files = vi.hoisted(() => [] as string[]);
 vi.mock('astro/loaders', async () => {
   const fs = await import('node:fs/promises');
   const { pathToFileURL } = await import('node:url');
-  const { frontmatter } = await import('fumadocs-core/content/md/frontmatter');
+  const { frontmatter } = await import('kumodocs-core/content/md/frontmatter');
   return {
     glob: ({ base }: { base: string }) => ({
       name: 'glob',
@@ -72,7 +72,7 @@ async function setup() {
   } as unknown as SatteriResolvedOptions;
   let plugins: Plugin[] = [];
   await (
-    fumadocs({ rehypeCodeOptions: false }).hooks['astro:config:setup'] as (
+    kumodocs({ rehypeCodeOptions: false }).hooks['astro:config:setup'] as (
       options: object,
     ) => Promise<void>
   )({
@@ -126,7 +126,7 @@ Run the installer of {props.version}.`,
     data: { title: 'Install', staticParams: [{ version: 'v1' }, { version: 'v2' }] },
   };
   await compile(entry);
-  const source = loader(toFumadocsSource([entry]), { baseUrl: '/docs' });
+  const source = loader(toKumodocsSource([entry]), { baseUrl: '/docs' });
 
   for (const version of ['v1', 'v2']) {
     const { toc, structuredData } = await source.getPage([version, 'install'])!.data.load();
@@ -149,7 +149,7 @@ Run the installer of {props.version}.`,
 it('renders the compiled content without props', async () => {
   const entry: PageEntry = { id: 'index.mdx', body: 'Hello', data: { title: 'Home' } };
   await compile(entry);
-  const source = loader(toFumadocsSource([entry]), { baseUrl: '/docs' });
+  const source = loader(toKumodocsSource([entry]), { baseUrl: '/docs' });
   const { body } = await source.getPage([], { props: {} })!.data.load();
   expect(body).toBe((rendered.get(entry.id) as { Content: unknown }).Content);
 });
@@ -189,7 +189,7 @@ $$`,
 
   // the module of the frontmatter in code, as the plugin of Vite loads it
   const { plugins } = await setup();
-  const plugin = plugins.find((item) => item.name === '@fumadocs/astro:frontmatter')!;
+  const plugin = plugins.find((item) => item.name === '@kumodocs/astro:frontmatter')!;
   const load = (plugin.load as { handler: (id: string) => Promise<string> }).handler;
   for (const id of files) {
     const file = path.join(content, id);
@@ -228,7 +228,7 @@ $$`,
     ]),
   } as unknown as LoaderContext);
 
-  const source = loader(toFumadocsSource(entries, meta), { baseUrl: '/docs' });
+  const source = loader(toKumodocsSource(entries, meta), { baseUrl: '/docs' });
   expect(source.pageTree.children.map((node) => node.name)).toEqual(['v1', 'Latest']);
   // each params listed in the meta file
   expect(source.getPage(['v1', 'install'])!.data).toMatchObject({

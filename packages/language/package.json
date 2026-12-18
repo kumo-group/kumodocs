@@ -1,15 +1,15 @@
 {
-  "name": "@fumadocs/language",
+  "name": "@kumodocs/language",
   "version": "0.2.22",
-  "description": "Common language packs for Fumadocs",
+  "description": "Common language packs for Kumodocs",
   "keywords": [
     "documentation",
-    "fumadocs"
+    "kumodocs"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumodocs",
   "files": [
     "dist"
   ],
@@ -107,48 +107,48 @@
     "translate": "node ./scripts/translate.ts"
   },
   "devDependencies": {
-    "@fumadocs/ai-chat": "workspace:*",
-    "@fumadocs/asyncapi": "workspace:*",
-    "@fumadocs/graphql": "workspace:*",
-    "@fumadocs/story": "workspace:*",
+    "@kumodocs/ai-chat": "workspace:*",
+    "@kumodocs/asyncapi": "workspace:*",
+    "@kumodocs/graphql": "workspace:*",
+    "@kumodocs/story": "workspace:*",
     "@types/node": "26.6.11",
-    "fumadocs-core": "workspace:*",
-    "fumadocs-openapi": "workspace:*",
-    "fumadocs-ui": "workspace:*",
+    "kumodocs-core": "workspace:*",
+    "kumodocs-openapi": "workspace:*",
+    "kumodocs-ui": "workspace:*",
     "gt": "2.28.6",
     "tsconfig": "workspace:*",
     "tsdown": "0.23.8",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {
-    "@fumadocs/ai-chat": "*",
-    "@fumadocs/asyncapi": "*",
-    "@fumadocs/graphql": "*",
-    "@fumadocs/story": "*",
-    "fumadocs-core": "*",
-    "fumadocs-openapi": "*",
-    "fumadocs-ui": "*"
+    "@kumodocs/ai-chat": "*",
+    "@kumodocs/asyncapi": "*",
+    "@kumodocs/graphql": "*",
+    "@kumodocs/story": "*",
+    "kumodocs-core": "*",
+    "kumodocs-openapi": "*",
+    "kumodocs-ui": "*"
   },
   "peerDependenciesMeta": {
-    "@fumadocs/ai-chat": {
+    "@kumodocs/ai-chat": {
       "optional": true
     },
-    "@fumadocs/asyncapi": {
+    "@kumodocs/asyncapi": {
       "optional": true
     },
-    "@fumadocs/graphql": {
+    "@kumodocs/graphql": {
       "optional": true
     },
-    "@fumadocs/story": {
+    "@kumodocs/story": {
       "optional": true
     },
-    "fumadocs-core": {
+    "kumodocs-core": {
       "optional": true
     },
-    "fumadocs-openapi": {
+    "kumodocs-openapi": {
       "optional": true
     },
-    "fumadocs-ui": {
+    "kumodocs-ui": {
       "optional": true
     }
   }

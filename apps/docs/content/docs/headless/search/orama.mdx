@@ -1,9 +1,9 @@
 ---
 title: Built-in Search
-description: Built-in document search of Fumadocs
+description: Built-in document search of Kumodocs
 ---
 
-Fumadocs supports document search with [ZBSearch](https://www.zbsearch.dev). It is the default and the recommended option, since it can be self-hosted for free.
+Kumodocs supports document search with [ZBSearch](https://www.zbsearch.dev). It is the default and the recommended option, since it can be self-hosted for free.
 
 ## Setup
 
@@ -31,7 +31,7 @@ Create the server from source object.
 
 ```ts tab="Astro" title="src/pages/api/search.ts"
 import type { APIRoute } from 'astro';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 import { source } from '@/lib/source';
 
 // render per request, needs an adapter
@@ -46,12 +46,12 @@ export const GET: APIRoute = ({ request }) => server.GET(request);
 
 Create the server from search indexes. Each index needs a `structuredData` field.
 
-Usually, it is provided by your content source (e.g. Fumadocs MDX). You can also extract it from Markdown/MDX document using the [Remark Structure](/docs/headless/mdx/structure) plugin.
+Usually, it is provided by your content source (e.g. Kumodocs MDX). You can also extract it from Markdown/MDX document using the [Remark Structure](/docs/headless/mdx/structure) plugin.
 
 Replace `createFromSource(source)` in your [search route](#from-source) with `createSearchAPI()`:
 
 ```ts
-import { createSearchAPI } from 'fumadocs-core/search/server';
+import { createSearchAPI } from 'kumodocs-core/search/server';
 import { source } from '@/lib/source';
 
 const server = createSearchAPI('advanced', {
@@ -72,16 +72,16 @@ const server = createSearchAPI('advanced', {
 
 You can search documents using:
 
-- **Fumadocs UI**: Supported out-of-the-box, see [Search UI](/docs/search/orama) for details.
+- **Kumodocs UI**: Supported out-of-the-box, see [Search UI](/docs/search/orama) for details.
 - **Search Client**:
 
 ```ts twoslash
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 
 const { search, onSearchChange, isLoading, data } = useFetchSearch();
 ```
 
-<auto-type-table type='import("fumadocs-core/search/client/fetch").FetchOptions' />
+<auto-type-table type='import("kumodocs-core/search/client/fetch").FetchOptions' />
 
 ## Configurations
 
@@ -91,7 +91,7 @@ Support filtering results by tag, it's useful for implementing multi-docs simila
 
 ```ts
 import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 
 const server = createFromSource(source, {
   async buildIndex(page) {
@@ -110,11 +110,11 @@ const server = createFromSource(source, {
 
 and update your search client:
 
-- **Fumadocs UI**: Configure [Tag Filter](/docs/search/orama#tag-filter) on Search UI.
+- **Kumodocs UI**: Configure [Tag Filter](/docs/search/orama#tag-filter) on Search UI.
 - **Search Client**: pass a tag to `useFetchSearch()`.
 
 ```ts
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 
 const { search, onSearchChange, isLoading, data } = useFetchSearch({
   tag: '<value>', // [!code ++]
@@ -127,7 +127,7 @@ To support usage with static site, use `staticGET` from search server and make t
 
 ```ts tab="Next.js" title="app/api/search/route.ts"
 import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 
 // statically cached [!code highlight:3]
 export const revalidate = false;
@@ -174,7 +174,7 @@ export default defineConfig({
 
 ```ts tab="Waku" title="src/pages/_api/api/search.ts"
 import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 
 // [!code highlight]
 export const { staticGET: GET } = createFromSource(source);
@@ -187,7 +187,7 @@ export const getConfig = async () => ({
 
 ```ts tab="Astro" title="src/pages/api/search.ts"
 import type { APIRoute } from 'astro';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 import { source } from '@/lib/source';
 
 const server = createFromSource(source);
@@ -200,17 +200,17 @@ export const GET: APIRoute = () => server.staticGET();
 
 and update your search clients:
 
-- **Fumadocs UI**: use [static client](/docs/search/orama#static) on Search UI.
+- **Kumodocs UI**: use [static client](/docs/search/orama#static) on Search UI.
 
 - **Search Client**: use `useStaticSearch()` instead of `useFetchSearch()`.
 
   ```ts
-  import { useStaticSearch } from 'fumadocs-core/search/client';
+  import { useStaticSearch } from 'kumodocs-core/search/client';
 
   const { search, onSearchChange, isLoading, data } = useStaticSearch();
   ```
 
-  <auto-type-table type='import("fumadocs-core/search/client/orama-static").StaticOptions' />
+  <auto-type-table type='import("kumodocs-core/search/client/orama-static").StaticOptions' />
 
 <Callout type='warn' title="Be Careful">
 
@@ -227,7 +227,7 @@ Search works with every language out of the box - the default `multilingual` mod
 
 ```ts title="app/api/search/route.ts" tab="From Source"
 import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'kumodocs-core/search/server';
 
 // no extra configuration needed for i18n
 const server = createFromSource(source);
@@ -235,7 +235,7 @@ const server = createFromSource(source);
 
 ```ts tab="From Search Indexes"
 import { source } from '@/lib/source';
-import { createI18nSearchAPI } from 'fumadocs-core/search/server';
+import { createI18nSearchAPI } from 'kumodocs-core/search/server';
 import { i18n } from '@/lib/i18n';
 
 const server = createI18nSearchAPI('advanced', {
@@ -256,12 +256,12 @@ const server = createI18nSearchAPI('advanced', {
 
 and update your search clients:
 
-- **Fumadocs UI**: No changes needed, Fumadocs UI handles this when you have i18n configured correctly.
+- **Kumodocs UI**: No changes needed, Kumodocs UI handles this when you have i18n configured correctly.
 - **Search Client**:
   Add `locale` to the search client, this will only allow pages with specified locale to be searchable by the user.
 
 ```ts
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'kumodocs-core/search/client';
 
 const { search, onSearchChange, isLoading, data } = useFetchSearch({
   locale: 'cn',
@@ -279,7 +279,7 @@ This also applies to **Static Mode**, pass `locale` to `useStaticSearch()` inste
 
     ```ts
     import { source } from '@/lib/source';
-    import { createFromSource } from 'fumadocs-core/search/server';
+    import { createFromSource } from 'kumodocs-core/search/server';
     import { stemmer } from '@zbsearch/stemmers/english';
 
     const server = createFromSource(source, {
@@ -299,7 +299,7 @@ This also applies to **Static Mode**, pass `locale` to `useStaticSearch()` inste
 You can host the search server on other backend such as Express and Elysia.
 
 ```ts
-import { initAdvancedSearch } from 'fumadocs-core/search/server';
+import { initAdvancedSearch } from 'kumodocs-core/search/server';
 
 const server = initAdvancedSearch({
   // you still have to pass indexes

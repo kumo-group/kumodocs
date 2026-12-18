@@ -14,9 +14,9 @@ It exports a `useBreadcrumb` hook:
 ```ts twoslash
 declare const tree: any;
 // ---cut---
-import { useBreadcrumb } from 'fumadocs-core/breadcrumb';
+import { useBreadcrumb } from 'kumodocs-core/breadcrumb';
 // or the hook provided by your React framework
-import { usePathname } from 'fumadocs-core/framework';
+import { usePathname } from 'kumodocs-core/framework';
 
 const pathname = usePathname();
 const items = useBreadcrumb(pathname, tree);
@@ -25,16 +25,16 @@ const items = useBreadcrumb(pathname, tree);
 
 ### Example
 
-A styled example. `usePathname()` and `Link` of Fumadocs work on every framework with its [framework provider](/docs/headless#installation).
+A styled example. `usePathname()` and `Link` of Kumodocs work on every framework with its [framework provider](/docs/headless#installation).
 
 ```tsx
 'use client';
-import { usePathname } from 'fumadocs-core/framework';
-import { useBreadcrumb } from 'fumadocs-core/breadcrumb';
-import type { PageTree } from 'fumadocs-core/page-tree';
+import { usePathname } from 'kumodocs-core/framework';
+import { useBreadcrumb } from 'kumodocs-core/breadcrumb';
+import type { PageTree } from 'kumodocs-core/page-tree';
 import { Fragment } from 'react';
 import { ChevronRight } from 'lucide-react';
-import Link from 'fumadocs-core/link';
+import Link from 'kumodocs-core/link';
 
 export function Breadcrumb({ tree }: { tree: PageTree.Root }) {
   const pathname = usePathname();
