@@ -46,7 +46,7 @@ describe('rehype-toc', () => {
   });
 
   it('keeps elements with expressions in headings', async () => {
-    const code = await compile('## A ![icon](./icon.png) <Badge value={1} /> <Badge text="b" />');
+    const code = await compile('## A ![icon](./favicon.png) <Badge value={1} /> <Badge text="b" />');
 
     expect(tocExport(code)).toMatchInlineSnapshot(`
       "[{

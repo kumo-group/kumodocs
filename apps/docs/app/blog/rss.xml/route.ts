@@ -15,8 +15,8 @@ export function GET() {
     language: 'en',
 
     image: `${baseUrl}/banner.png`,
-    favicon: `${baseUrl}/icon.png`,
-    copyright: 'All rights reserved 2025, Fuma Nama',
+    favicon: `${baseUrl}/favicon.ico`,
+    copyright: 'All rights reserved 2025, Kumo',
   });
 
   for (const post of getPosts(blogLoader.getPages(), blogAuthors)) {
